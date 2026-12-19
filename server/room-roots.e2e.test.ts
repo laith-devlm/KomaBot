@@ -8,6 +8,7 @@ import { expect, it } from "vitest";
 
 import { launchVerificationServer, runControlKomaBot, verificationServerArgs, verificationServerEnvironment } from "../scripts/control-komabot.ts";
 import { createControlClient } from "./control-client.ts";
+import type { Message } from "./store.ts";
 import { removeTempDir, waitForExit } from "./testing/cleanup.ts";
 import { freePortBlock } from "./testing/ports.ts";
 import { hostTimeout } from "./testing/host-timeout.ts";
@@ -148,27 +149,60 @@ async function scenario(test: (f: any) => Promise<void>, options: { fake?: Recor
 
 const nothingLive = (f: any) => f.db().assignments.filter((row: any) => !["completed", "failed", "cancelled"].includes(row.status));
 
-it("R1 runs each responder of a person's room message as a root in the room thread", () => scenario(async (f) => {
+it("R1 runs each responder of a person's room message through a room root and its own execution lane child", () => scenario(async (f) => {
   const mira = await f.bot("Mira", "Engineering");
   const room = await f.room("Engineering", [f.clive.id, mira.id], { kind: "mentions" });
   f.script(f.clive.id, { key: "C0", match: ["R1-JOB"], reply: "R1-CLIVE: the invoices are in." });
   f.script(mira.id, { key: "M0", match: ["R1-JOB"], reply: "R1-MIRA: the total is 42." });
+  const expectedReplies = new Map([
+    [f.clive.id, "R1-CLIVE: the invoices are in."],
+    [mira.id, "R1-MIRA: the total is 42."],
+  ]);
   await f.post(room, "@Clive @Mira R1-JOB: summarise the week's invoices.");
   await f.final(room.threadId, "R1-CLIVE");
   await f.final(room.threadId, "R1-MIRA");
-  await expect.poll(() => f.roomRoots(room.threadId).map((row: any) => row.status), { timeout: 15_000 }).toEqual(["completed", "completed"]);
+  await expect.poll(() => f.db().assignments.map((row: Row) => row.status), { timeout: 15_000 }).toEqual(["completed", "completed", "completed", "completed"]);
+  const assignments = f.db().assignments;
+  expect(assignments).toHaveLength(4);
   const rows = f.roomRoots(room.threadId);
   expect(rows.map((row: any) => row.assignee.botId).sort()).toEqual([f.clive.id, mira.id].sort());
+  const laneThreadIds = new Set<string>();
+  const turns = f.turns();
+  expect(turns).toHaveLength(2);
   for (const row of rows) {
-    expect(row).toMatchObject({ depth: 0, executions: 1, restarts: 0, outcome: "done",
+    expect(row).toMatchObject({ depth: 0, executions: 1, restarts: 0, outcome: "done", reply: "poll", result: "",
       requester: { kind: "person", threadId: room.threadId, botId: row.assignee.botId },
       origin: { kind: "person", quote: expect.stringContaining("R1-JOB") },
       assignee: { destination: { kind: "room_thread", groupId: room.id, threadId: room.threadId } } });
     expect(row.brief).toContain("R1-JOB");
     expect(f.eventsOf(row.id)).toEqual(expect.arrayContaining(["enqueued", "started", "settled"]));
+    const children = assignments.filter((candidate: any) => candidate.parentId === row.id);
+    expect(children).toHaveLength(1);
+    const child = children[0];
+    expect(child).toMatchObject({
+      rootId: row.id,
+      parentId: row.id,
+      depth: 1,
+      status: "completed",
+      outcome: "done",
+      executions: 1,
+      restarts: 0,
+      assignee: { botId: row.assignee.botId, destination: { kind: "work_thread" } },
+      result: expectedReplies.get(row.assignee.botId),
+    });
+    const laneThreadId = child.assignee.destination.threadId;
+    expect(laneThreadId).toEqual(expect.any(String));
+    expect(laneThreadId).not.toBe(room.threadId);
+    expect(child.assignee.destination.groupId).toBeUndefined();
+    expect(turns.filter((turn) => turn.botId === row.assignee.botId)).toEqual([expect.objectContaining({ threadId: laneThreadId })]);
+    laneThreadIds.add(laneThreadId);
   }
-  expect(rows.find((row: any) => row.assignee.botId === f.clive.id).result).toBe("R1-CLIVE: the invoices are in.");
-  expect(f.db().assignments).toHaveLength(2);
+  expect(laneThreadIds.size).toBe(2);
+  const roomMessages: Message[] = await f.messages(room.threadId);
+  for (const [botId, text] of expectedReplies) {
+    const replies = roomMessages.filter((message) => message.role === "bot" && message.kind === "text" && message.text === text);
+    expect(replies.map((message) => message.from?.botId)).toEqual([botId]);
+  }
   expect(nothingLive(f)).toEqual([]);
   await expect.poll(async () => (await f.roomView(room.id)).working, { timeout: 15_000 }).toBe(false);
   expect((await f.roomView(room.id)).busyBotId).toBeNull();
@@ -536,17 +570,19 @@ it("R7 a goal step the watchdog stops after it posted a credential card fails as
 it("R8 runs a chained @mention as a root of its own, with the hop recorded", () => scenario(async (f) => {
   const mira = await f.bot("Mira", "Engineering");
   const room = await f.room("Engineering", [f.clive.id, mira.id], { kind: "member", botId: f.clive.id });
-  f.script(f.clive.id, { key: "C0", match: ["R8-JOB"], reply: "R8-CLIVE: @Mira please confirm the total." });
-  f.script(mira.id, { key: "M1", match: ["R8-JOB", "R8-CLIVE"], reply: "R8-MIRA: confirmed, 42." });
+  const cliveReply = "@Mira R8-CLIVE: please confirm the total.";
+  const miraReply = "R8-MIRA: confirmed, 42.";
+  f.script(f.clive.id, { key: "C0", match: ["R8-JOB"], reply: cliveReply });
+  f.script(mira.id, { key: "M1", match: ["R8-JOB", "R8-CLIVE"], reply: miraReply });
   await f.post(room, "R8-JOB: what is the week's total?");
   await f.final(room.threadId, "R8-MIRA");
   await expect.poll(() => f.roomRoots(room.threadId).map((row: any) => row.status), { timeout: 15_000 }).toEqual(["completed", "completed"]);
   const [first, mentioned] = f.roomRoots(room.threadId);
-  expect(first).toMatchObject({ assignee: { botId: f.clive.id }, executions: 1, result: "R8-CLIVE: @Mira please confirm the total." });
+  expect(first).toMatchObject({ assignee: { botId: f.clive.id }, executions: 1, result: cliveReply });
   expect(first.brief).toContain("R8-JOB");
   expect(mentioned).toMatchObject({ assignee: { botId: mira.id, destination: { kind: "room_thread", threadId: room.threadId } }, depth: 0, executions: 1,
-    requester: { kind: "person", threadId: room.threadId }, origin: { kind: "person", quote: expect.stringContaining("R8-JOB") }, result: "R8-MIRA: confirmed, 42." });
-  expect(mentioned.brief.startsWith("Mentioned by Clive (hop 1): R8-CLIVE"), mentioned.brief).toBe(true);
+    requester: { kind: "person", threadId: room.threadId }, origin: { kind: "person", quote: expect.stringContaining("R8-JOB") }, result: miraReply });
+  expect(mentioned.brief).toBe(`Mentioned by Clive (hop 1): ${cliveReply}`);
   expect(mentioned.parentId).toBeUndefined();
   expect(f.db().assignments).toHaveLength(2);
   expect(f.turns().map((record: any) => record.planKey)).toEqual(["C0", "M1"]);
@@ -557,18 +593,28 @@ it("R8 runs a chained @mention as a root of its own, with the hop recorded", () 
 it("R8 answers a direct bot @mention again for a bot that already spoke, up to three hops", () => scenario(async (f) => {
   const mira = await f.bot("Mira", "Engineering");
   const room = await f.room("Engineering", [f.clive.id, mira.id], { kind: "member", botId: f.clive.id });
+  const job = "R8B-JOB: what is the week's total?";
+  const c0Reply = "@Mira R8B-C0: please check the total.";
+  const m1Reply = "@Clive R8B-M1: 42. Anything else?";
+  const c2Reply = "@Mira R8B-C2: and the tax line?";
+  const m3Reply = "@Clive R8B-M3: done, tax is 4.";
   f.script(f.clive.id,
-    { key: "C0", match: ["R8B-JOB"], reply: "R8B-C0: @Mira please check the total." },
-    { key: "C2", match: ["R8B-M1"], reply: "R8B-C2: @Mira and the tax line?" },
+    { key: "C0", match: ["R8B-JOB"], reply: c0Reply },
+    { key: "C2", match: ["R8B-M1"], reply: c2Reply },
     { key: "C-EXTRA", repeat: true, match: ["R8B"], reply: "R8B-EXTRA" });
   f.script(mira.id,
-    { key: "M1", match: ["R8B-C0"], reply: "R8B-M1: 42. @Clive anything else?" },
-    { key: "M3", match: ["R8B-C2"], reply: "R8B-M3: tax is 4. @Clive done." },
+    { key: "M1", match: ["R8B-C0"], reply: m1Reply },
+    { key: "M3", match: ["R8B-C2"], reply: m3Reply },
     { key: "M-EXTRA", repeat: true, match: ["R8B"], reply: "R8B-EXTRA" });
-  await f.post(room, "R8B-JOB: what is the week's total?");
+  await f.post(room, job);
   await f.final(room.threadId, "R8B-M3");
   await expect.poll(() => f.roomRoots(room.threadId).map((row: any) => row.status), { timeout: 15_000 }).toEqual(["completed", "completed", "completed", "completed"]);
-  expect(f.roomRoots(room.threadId).map((row: any) => row.brief.split(":")[0])).toEqual(["R8B-JOB", "Mentioned by Clive (hop 1)", "Mentioned by Mira (hop 2)", "Mentioned by Clive (hop 3)"]);
+  expect(f.roomRoots(room.threadId).map((row: any) => row.brief)).toEqual([
+    job,
+    `Mentioned by Clive (hop 1): ${c0Reply}`,
+    `Mentioned by Mira (hop 2): ${m1Reply}`,
+    `Mentioned by Clive (hop 3): ${c2Reply}`,
+  ]);
   expect(f.turns().map((record: any) => record.planKey)).toEqual(["C0", "M1", "C2", "M3"]);
   expect(nothingLive(f)).toEqual([]);
 }), hostTimeout(90_000));
@@ -577,34 +623,61 @@ it("R8 does not run a bot twice for one reply when a nested mention already woke
   const mira = await f.bot("Mira", "Engineering");
   const bee = await f.bot("Bee", "Engineering");
   const room = await f.room("Engineering", [f.clive.id, mira.id, bee.id], { kind: "mentions" });
+  const job = "@Clive R8C-JOB: ask around.";
+  const c0Reply = "@Mira @Bee R8C-C0: please check and confirm.";
+  const m1Reply = "@Bee R8C-M1: 42, agree?";
+  const b1Reply = "R8C-B1: agreed.";
   f.script(bee.id,
-    { key: "B0", match: ["R8C-JOB"], reply: "R8C-B0: noted." },
-    { key: "B1", match: ["R8C-M1"], reply: "R8C-B1: agreed." },
+    { key: "B1", match: ["R8C-M1"], reply: b1Reply },
     { key: "B-EXTRA", repeat: true, match: ["R8C"], reply: "R8C-EXTRA" });
   f.script(f.clive.id,
-    { key: "C0", match: ["R8C-JOB"], reply: "R8C-C0: @Mira please check, @Bee please confirm." },
+    { key: "C0", match: ["R8C-JOB"], reply: c0Reply },
     { key: "C-EXTRA", repeat: true, match: ["R8C"], reply: "R8C-EXTRA" });
   f.script(mira.id,
-    { key: "M1", match: ["R8C-C0"], reply: "R8C-M1: 42. @Bee agree?" },
+    { key: "M1", match: ["R8C-C0"], reply: m1Reply },
     { key: "M-EXTRA", repeat: true, match: ["R8C"], reply: "R8C-EXTRA" });
-  await f.post(room, "R8C-JOB: @Bee note this, then @Clive ask around.");
+  await f.post(room, job);
   await f.final(room.threadId, "R8C-B1");
   await expect.poll(() => nothingLive(f), { timeout: 15_000 }).toEqual([]);
-  expect(f.turns().map((record: any) => record.planKey)).toEqual(["B0", "C0", "M1", "B1"]);
+  const rows = f.roomRoots(room.threadId);
+  expect(rows.map((row: any) => row.status)).toEqual(["completed", "completed", "completed"]);
+  expect(rows.map((row: any) => row.brief)).toEqual([
+    job,
+    `Mentioned by Clive (hop 1): ${c0Reply}`,
+    `Mentioned by Mira (hop 2): ${m1Reply}`,
+  ]);
+  expect(rows[2]).toMatchObject({
+    assignee: { botId: bee.id, destination: { kind: "room_thread", threadId: room.threadId } },
+    depth: 0,
+    executions: 1,
+    requester: { kind: "person", threadId: room.threadId },
+    origin: { kind: "person", quote: expect.stringContaining("R8C-JOB") },
+    result: b1Reply,
+  });
+  expect(rows[2].parentId).toBeUndefined();
+  expect(f.db().assignments).toHaveLength(3);
+  expect(f.turns().map((record: any) => record.planKey)).toEqual(["C0", "M1", "B1"]);
 }), hostTimeout(90_000));
 
 it("R8 does not wake a bot that already spoke for an @everyone from another bot", () => scenario(async (f) => {
   const mira = await f.bot("Mira", "Engineering");
   const room = await f.room("Engineering", [f.clive.id, mira.id], { kind: "member", botId: f.clive.id });
+  const job = "R8D-JOB: what is the week's total?";
+  const c0Reply = "@Mira R8D-C0: please check the total.";
+  const m1Reply = "@everyone R8D-M1: 42. Thanks all.";
   f.script(f.clive.id,
-    { key: "C0", match: ["R8D-JOB"], reply: "R8D-C0: @Mira please check the total." },
+    { key: "C0", match: ["R8D-JOB"], reply: c0Reply },
     { key: "C-EXTRA", repeat: true, match: ["R8D"], reply: "R8D-EXTRA" });
   f.script(mira.id,
-    { key: "M1", match: ["R8D-C0"], reply: "R8D-M1: 42. Thanks @everyone." },
+    { key: "M1", match: ["R8D-C0"], reply: m1Reply },
     { key: "M-EXTRA", repeat: true, match: ["R8D"], reply: "R8D-EXTRA" });
-  await f.post(room, "R8D-JOB: what is the week's total?");
+  await f.post(room, job);
   await f.final(room.threadId, "R8D-M1");
   await expect.poll(() => nothingLive(f), { timeout: 15_000 }).toEqual([]);
+  expect(f.roomRoots(room.threadId).map((row: any) => row.brief)).toEqual([
+    job,
+    `Mentioned by Clive (hop 1): ${c0Reply}`,
+  ]);
   expect(f.turns().map((record: any) => record.planKey)).toEqual(["C0", "M1"]);
 }), hostTimeout(90_000));
 

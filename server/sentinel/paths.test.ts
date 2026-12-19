@@ -14,7 +14,7 @@ describe("sentinel paths", () => {
 
   it("gives any other data dir its own subfolder, the same one every time", () => {
     const other = defaultSentinelOut("/srv/komabot-data", "linux", "/home/komabot", {});
-    expect(other).toMatch(/^\/home\/koma\/\.local\/state\/komabot-sentinel\/data-[0-9a-f]{12}$/);
+    expect(other).toMatch(/^\/home\/komabot\/\.local\/state\/komabot-sentinel\/data-[0-9a-f]{12}$/);
     expect(defaultSentinelOut("/srv/komabot-data", "linux", "/home/komabot", {})).toBe(other);
     expect(defaultSentinelOut("/srv/komabot-data-2", "linux", "/home/komabot", {})).not.toBe(other);
   });

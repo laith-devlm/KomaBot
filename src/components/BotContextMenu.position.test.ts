@@ -35,12 +35,18 @@ const bot: Bot = {
   color: "green", unread: false, messages: [], modelSelection: { instanceId: "test", model: "test" },
 };
 const listeners = new Map<string, () => void>();
+const cssVars = new Map<string, string>();
 beforeEach(() => {
   fixture.advanced = false;
   fixture.effects = [];
   fixture.portal = null;
   listeners.clear();
-  vi.stubGlobal("document", { body: {} });
+  cssVars.clear();
+  const root = {};
+  vi.stubGlobal("document", { body: {}, documentElement: root });
+  vi.stubGlobal("getComputedStyle", (element: unknown) => ({
+    getPropertyValue: (name: string) => (element === root ? cssVars.get(name) ?? "" : ""),
+  }));
   vi.stubGlobal("window", {
     innerWidth: 1_000, innerHeight: 800,
     addEventListener: (name: string, listener: () => void) => listeners.set(name, listener),
@@ -109,6 +115,20 @@ describe("bot actions menu viewport placement", () => {
     const negative = measuredMenu(228, 468);
     layoutEffects();
     expect(negative.style).toEqual({ top: "8px", left: "8px" });
+  });
+
+  it("keeps the menu inside nonzero rail insets on both edges", () => {
+    cssVars.set("--rail-left", "60px");
+    cssVars.set("--rail-right", "40px");
+    render(990, 795);
+    const right = measuredMenu(228, 468);
+    layoutEffects();
+    expect(right.style).toEqual({ top: "324px", left: "724px" });
+    fixture.effects = [];
+    render(10, 20);
+    const left = measuredMenu(228, 468);
+    layoutEffects();
+    expect(left.style).toEqual({ top: "20px", left: "68px" });
   });
 
   it("lets Simple pin or unpin a bot first, and offers no folders", () => {

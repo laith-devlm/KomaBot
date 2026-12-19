@@ -1,16 +1,6 @@
 {
   "prompts": [
     {
-      "file": "open-ended-v1.md",
-      "version": "open-ended-v1",
-      "sha256": "31bfc837c8c7ffcc15c9d24d8d2041674340e3284384ca95e5475dc66d5f1120"
-    },
-    {
-      "file": "reply-habits-v1.md",
-      "version": "reply-habits-v1",
-      "sha256": "b4bf93d8d5f0b8244d28423a6214a818314c872e62c30907fd6c74b4fec2e65f"
-    },
-    {
       "file": "open-ended-v2.md",
       "version": "open-ended-v2",
       "sha256": "367b7fa20bc8b6d380d82700aa21891aae7529aabb07fe4f8f6e4d9996c28ddb"
@@ -19,6 +9,16 @@
       "file": "reply-habits-v2.md",
       "version": "reply-habits-v2",
       "sha256": "d3b3e65b95c46c3c5cc6cedfec093e3f2dcf74a7d6abc7736b755bf5579317b7"
+    },
+    {
+      "file": "open-ended-v3.md",
+      "version": "open-ended-v3",
+      "sha256": "8cb2f8105aaab7248bcd4059506b2e06f255cf821d5e3490c13e2b74cad90f69"
+    },
+    {
+      "file": "reply-habits-v3.md",
+      "version": "reply-habits-v3",
+      "sha256": "f34e15f82a42bc7edfed09168224ab5345d852f22209f66f27db614844c905b6"
     }
   ]
 }

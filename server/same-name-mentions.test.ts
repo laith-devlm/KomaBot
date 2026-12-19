@@ -36,9 +36,10 @@ describe("room routing with picks", () => {
     expect(mentionedBots("@Quill take this", room, [analyst.id])).toEqual([analyst]);
   });
 
-  it("wakes none of the bots of a shared name a bot tagged with no pick, and still the others it named", () => {
+  it("wakes nobody for a standalone or mixed ambiguous address unless the shared name is picked", () => {
     expect(roomResponders("@Quill take this", room, { kind: "mentions" })).toEqual([]);
-    expect(roomResponders("@Quill and @Scout take this", room, { kind: "mentions" })).toEqual([scout]);
+    expect(roomResponders("@Quill and @Scout take this", room, { kind: "mentions" })).toEqual([]);
+    expect(roomResponders("@Quill and @Scout take this", room, { kind: "mentions" }, [chief.id])).toEqual([chief, scout]);
     expect(mentionedBots("@Quill take this", room)).toEqual([analyst, chief]);
   });
 

@@ -378,6 +378,7 @@ it("a changed key replaces only its engine and tells only that engine's requeste
 });
 
 it("ends a room stopped by the harness with its cause, and one the person stopped as theirs", () => {
+  const operationId = "00000000-0000-4000-8000-000000000001";
   const run = (outcome?: { status: "stopped"; detail: string; byHarness: true }) => {
     const calls: string[] = [];
     const context = vm.createContext({
@@ -387,7 +388,8 @@ it("ends a room stopped by the harness with its cause, and one the person stoppe
       },
       stopParkedCards: (threadId: string) => calls.push(`cards-stopped:${threadId}`),
       roomMemberLock: { releaseThread: (threadId: string) => calls.push(`member-claims:${threadId}`) },
-      groupTurnOperations: new Map([["g", new Set([{ threadId: "room", cancellation: new AbortController() }])]]),
+      settleOperationClaims: (id: string, settledOutcome: "failed" | "stopped") => calls.push(`operation-claims:${id}|${settledOutcome}`),
+      groupTurnOperations: new Map([["g", new Set([{ id: operationId, threadId: "room", cancellation: new AbortController() }])]]),
       finishGroupGoalRun: (_groupId: string, _operation: unknown, status: string, detail: string) => calls.push(`goal:${status}|${detail}`),
       markCancelledProviderHandshake() {},
     });
@@ -399,10 +401,11 @@ it("ends a room stopped by the harness with its cause, and one the person stoppe
   expect(run({ status: "stopped", detail: "Turn interrupted — provider settings changed.", byHarness: true })).toEqual([
     "assignments:g|room|Turn interrupted — provider settings changed.|failed",
     "member-claims:room",
+    `operation-claims:${operationId}|stopped`,
     "goal:stopped|Turn interrupted — provider settings changed.",
   ]);
   expect(run()).toEqual([
     "cards-stopped:room", "stop-awaiting:room",
-    "assignments:g|room", "member-claims:room", "goal:stopped|Stopped by you.",
+    "assignments:g|room", "member-claims:room", `operation-claims:${operationId}|stopped`, "goal:stopped|Stopped by you.",
   ]);
 });

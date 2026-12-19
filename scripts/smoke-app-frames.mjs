@@ -45,7 +45,8 @@ const PROBE = `<!DOCTYPE html>
     catch (error) { out[name] = { ok: false, error: String((error && (error.name || error.message)) || error) }; }
   };
   const timeout = (ms) => new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms));
-  out.preload = typeof window.komabot;
+  out.preloadMarker = window.komabot != null && "marker" in Object(window.komabot);
+  out.preloadOpenExternal = window.komabot != null && "openExternal" in Object(window.komabot);
   out.webkitHandlers = typeof (window.webkit && window.webkit.messageHandlers);
   out.androidAppHost = typeof window.appHost;
   out.helper = typeof (window.komabot && window.komabot.send);
@@ -275,7 +276,10 @@ async function run() {
   const js = (code) => win.webContents.executeJavaScript(code, true);
 
   // The control: the host page has the preload bridge.
-  assert.equal(await js("typeof window.komabot"), "object");
+  assert.deepEqual(
+    await js(`({ marker: window.komabot && window.komabot.marker, openExternal: typeof (window.komabot && window.komabot.openExternal) })`),
+    { marker: "preload", openExternal: "function" },
+  );
   await js(`window.__mount("probe", ${JSON.stringify(input.probeDoc)})`);
   const attrs = await js(`(() => { const f = document.querySelector("#box-probe iframe"); return { sandbox: f.getAttribute("sandbox"), allow: f.hasAttribute("allow"), srcdoc: f.getAttribute("srcdoc") === ${JSON.stringify(input.probeDoc.srcdoc)} }; })()`);
   assert.deepEqual(attrs, { sandbox: "allow-scripts allow-forms", allow: false, srcdoc: true }, "rule 1: the frame element");
@@ -319,7 +323,11 @@ async function run() {
   for (const entry of sinkNavigations) assert.equal(entry.allowed, false, `rule 5: ${entry.url} (${entry.origin})`);
   assert.equal(sinkNavigations[0].origin, "null", "rule 5: an app frame's navigation is seen with an opaque origin");
   assert.equal(frameUrl, "cross-origin", "the frame is still its own opaque document");
-  assert.deepEqual([probe.preload, probe.webkitHandlers, probe.androidAppHost], ["undefined", "undefined", "undefined"], "rule 6");
+  assert.deepEqual(
+    [probe.preloadMarker, probe.preloadOpenExternal, probe.webkitHandlers, probe.androidAppHost],
+    [false, false, "undefined", "undefined"],
+    "rule 6",
+  );
   assert.equal(probe.helper, "function", "the bot helper is there");
   for (const name of ["microphone", "camera", "displayMedia", "geolocation"]) assert.equal(probe[name].ok, false, `rule 8: ${name} (${JSON.stringify(probe[name])})`);
   assert.notEqual(probe.notification.value, "granted", "rule 8: notifications");
