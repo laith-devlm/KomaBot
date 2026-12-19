@@ -1,0 +1,15 @@
+# Local-only placeholders. Copy this file to .dev.vars and replace the secret.
+BETTER_AUTH_URL=https://auth.komabot.test
+BETTER_AUTH_SECRET=replace-with-at-least-32-random-bytes
+EMAIL_FROM=no-reply@auth.komabot.test
+EMAIL_PROVIDER=disabled
+ALLOWED_ORIGINS=https://app.komabot.test
+# The deployed profile is account-pilot. To reproduce a legacy managed
+# deployment locally, set CONTROL_PLANE_PROFILE=legacy and these variables:
+# CONTROL_PLANE_PROFILE=legacy
+# CLOUDFLARE_API_TOKEN=replace-with-a-scoped-cloudflare-api-token
+# CLOUDFLARE_ACCOUNT_ID=00000000000000000000000000000000
+# CLOUDFLARE_ZONE_ID=00000000000000000000000000000000
+# COMPANION_HOST_SUFFIX=komabot.test
+# Further Cloudflare accounts (README "Several Cloudflare accounts").
+# For a synthetic multi-account fixture, see test/endpoint-accounts.test.ts.

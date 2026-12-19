@@ -1,0 +1,213 @@
+name: Sync published release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Published tag to mirror when LEGACY_RELEASES_REPO is configured"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-mirror-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: Sync optional legacy updater mirror
+    environment: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check legacy updater mirror configuration
+        id: config
+        env:
+          LEGACY_RELEASES_REPO: ${{ vars.LEGACY_RELEASES_REPO }}
+          RELEASES_PAT: ${{ secrets.RELEASES_PAT }}
+        run: |
+          if [ -n "$LEGACY_RELEASES_REPO" ]; then
+            if [ -z "$RELEASES_PAT" ]; then
+              echo "::error::LEGACY_RELEASES_REPO ($LEGACY_RELEASES_REPO) is configured, so RELEASES_PAT is required"
+              exit 1
+            fi
+            echo "legacy_enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::LEGACY_RELEASES_REPO is unset; skipping legacy mirror sync."
+            echo "legacy_enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download and verify the canonical release
+        if: steps.config.outputs.legacy_enabled == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          test -n "$TAG" || { echo "::error::missing release tag"; exit 1; }
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+            echo "::error::release tag must be vX.Y.Z, got: $TAG"; exit 1; }
+          version=${TAG#v}
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --json isDraft,isPrerelease --jq 'select(.isDraft == false and .isPrerelease == false) | true' | grep -q true || {
+              echo "::error::$TAG is not a published stable release in $GITHUB_REPOSITORY"; exit 1; }
+          mkdir assets
+          # Canonical-only artifacts (npm tarball, SBOM, consolidated checksums, metadata)
+          # are not legacy desktop updater assets.
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir assets \
+            --pattern '*.yml' --pattern 'KomaBot*.dmg' --pattern 'KomaBot*.zip' \
+            --pattern 'KomaBot*.exe' --pattern 'KomaBot*.deb' --pattern 'KomaBot*.AppImage' \
+            --pattern 'KomaBot*.blockmap' --pattern 'SHA256SUMS-ubuntu-x64.txt'
+          required=(
+            latest-linux.yml latest-mac.yml latest.yml
+            "KomaBot-$version-amd64.deb"
+            "KomaBot-$version-arm64.dmg"
+            "KomaBot-$version-arm64.dmg.blockmap"
+            "KomaBot-$version-arm64.zip"
+            "KomaBot-$version-arm64.zip.blockmap"
+            "KomaBot-$version-setup.exe"
+            "KomaBot-$version-setup.exe.blockmap"
+            "KomaBot-$version-x64.dmg"
+            "KomaBot-$version-x64.dmg.blockmap"
+            "KomaBot-$version-x64.zip"
+            "KomaBot-$version-x64.zip.blockmap"
+            "KomaBot-$version-x86_64.AppImage"
+            KomaBot-amd64.deb KomaBot-intel.dmg KomaBot-setup.exe
+            KomaBot.AppImage KomaBot.dmg SHA256SUMS-ubuntu-x64.txt
+          )
+          for file in "${required[@]}"; do
+            test -s "assets/$file" || { echo "::error::$TAG is missing $file"; exit 1; }
+          done
+          test "$(find assets -maxdepth 1 -type f | wc -l | tr -d ' ')" = "${#required[@]}" || {
+            echo "::error::$TAG has an unexpected desktop release asset set"
+            find assets -maxdepth 1 -type f -print
+            exit 1
+          }
+          (
+            cd assets
+            node --input-type=module - "$version" <<'EOF'
+          import { createHash } from "node:crypto";
+          import { readFileSync, statSync } from "node:fs";
+          const version = process.argv[2];
+          const sha512 = (file) => createHash("sha512").update(readFileSync(file)).digest("base64");
+          const expected = new Map([
+            ["latest-mac.yml", [
+              `KomaBot-${version}-x64.zip`,
+              `KomaBot-${version}-arm64.zip`,
+              `KomaBot-${version}-x64.dmg`,
+              `KomaBot-${version}-arm64.dmg`,
+            ]],
+            ["latest.yml", [`KomaBot-${version}-setup.exe`]],
+            ["latest-linux.yml", [
+              `KomaBot-${version}-x86_64.AppImage`,
+              `KomaBot-${version}-amd64.deb`,
+            ]],
+          ]);
+          let bad = 0;
+          for (const [feed, expectedUrls] of expected) {
+            const text = readFileSync(feed, "utf8");
+            const entries = [...text.matchAll(/url:\s+(\S+)[\s\S]*?sha512:\s+(\S+)\n\s+size:\s+(\d+)/g)];
+            const urls = entries.map(([, url]) => url).sort();
+            if (JSON.stringify(urls) !== JSON.stringify([...expectedUrls].sort())) {
+              console.error(`WRONG PATHS in ${feed}: ${urls.join(", ") || "none"}`);
+              bad++;
+              continue;
+            }
+            for (const [, url, hash, size] of entries) {
+              if (sha512(url) !== hash || statSync(url).size !== Number(size)) {
+                console.error(`MISMATCH ${url} in ${feed}`);
+                bad++;
+              } else {
+                console.log(`ok ${url}`);
+              }
+            }
+          }
+          if (bad) process.exit(1);
+          console.log("ok: every updater feed matches the exact staged bytes");
+          EOF
+          )
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body > "$RUNNER_TEMP/release-notes.md"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json name --jq .name > "$RUNNER_TEMP/release-title.txt"
+          node --input-type=module - "$TAG" <<'EOF'
+          import { createHash } from "node:crypto";
+          import { execFileSync } from "node:child_process";
+          import { readFileSync, readdirSync } from "node:fs";
+          import { join } from "node:path";
+          const tag = process.argv[2];
+          const version = tag.slice(1);
+          const canonicalOnly = new Set([
+            `komabot-${version}.tgz`,
+            `KomaBot-${version}-sbom.cdx.json`,
+            "SHA256SUMS.txt",
+            "release-metadata.json",
+          ]);
+          const expected = new Map(readdirSync("assets").map((name) => [
+            name,
+            `sha256:${createHash("sha256").update(readFileSync(join("assets", name))).digest("hex")}`,
+          ]));
+          const inventory = JSON.parse(execFileSync("gh", ["release", "view", tag, "--repo", process.env.GITHUB_REPOSITORY, "--json", "assets"], { encoding: "utf8" })).assets;
+          const remote = inventory.filter((asset) => !canonicalOnly.has(asset.name));
+          if (remote.length !== expected.size) throw new Error(`canonical release has ${remote.length} desktop assets but ${expected.size} downloaded`);
+          for (const asset of remote) {
+            if (expected.get(asset.name) !== asset.digest) throw new Error(`canonical digest mismatch for ${asset.name}`);
+          }
+          console.log(`ok: downloaded ${remote.length} canonical desktop assets with matching digests`);
+          EOF
+
+      - name: Create or update the legacy updater mirror
+        if: steps.config.outputs.legacy_enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_PAT }}
+          CANONICAL_TOKEN: ${{ github.token }}
+          LEGACY_TOKEN: ${{ secrets.RELEASES_PAT }}
+          LEGACY_RELEASES_REPO: ${{ vars.LEGACY_RELEASES_REPO }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          title=$(cat "$RUNNER_TEMP/release-title.txt")
+          state=missing
+          if gh release view "$TAG" --repo "$LEGACY_RELEASES_REPO" > /dev/null 2>&1; then
+            state=$(gh release view "$TAG" --repo "$LEGACY_RELEASES_REPO" --json isDraft --jq .isDraft)
+          else
+            gh release create "$TAG" --repo "$LEGACY_RELEASES_REPO" \
+              --draft --title "$title" --notes-file "$RUNNER_TEMP/release-notes.md"
+            state=true
+          fi
+          if [ "$state" != false ]; then
+            for file in assets/*; do
+              gh release upload "$TAG" "$file" --repo "$LEGACY_RELEASES_REPO" --clobber
+            done
+          fi
+          node --input-type=module - "$TAG" <<'EOF'
+          import { execFileSync } from "node:child_process";
+          const tag = process.argv[2];
+          const version = tag.slice(1);
+          const canonicalOnly = new Set([
+            `komabot-${version}.tgz`,
+            `KomaBot-${version}-sbom.cdx.json`,
+            "SHA256SUMS.txt",
+            "release-metadata.json",
+          ]);
+          const assets = (repo, token) => new Map(JSON.parse(execFileSync(
+            "gh",
+            ["release", "view", tag, "--repo", repo, "--json", "assets"],
+            { encoding: "utf8", env: { ...process.env, GH_TOKEN: token } },
+          )).assets.map((asset) => [asset.name, asset.digest]));
+          const canonical = assets(process.env.GITHUB_REPOSITORY, process.env.CANONICAL_TOKEN);
+          for (const name of canonicalOnly) canonical.delete(name);
+          const legacy = assets(process.env.LEGACY_RELEASES_REPO, process.env.LEGACY_TOKEN);
+          if (canonical.size !== legacy.size) throw new Error(`legacy mirror has ${legacy.size} assets; canonical has ${canonical.size}`);
+          for (const [name, digest] of canonical) {
+            if (legacy.get(name) !== digest) throw new Error(`legacy mirror differs for ${name}`);
+          }
+          console.log(`ok: legacy mirror has ${legacy.size} byte-identical assets`);
+          EOF
+          gh release edit "$TAG" --repo "$LEGACY_RELEASES_REPO" \
+            --title "$title" --notes-file "$RUNNER_TEMP/release-notes.md"
+          if [ "$state" != false ]; then
+            gh release edit "$TAG" --repo "$LEGACY_RELEASES_REPO" --draft=false --latest
+          fi
+          gh release view "$TAG" --repo "$LEGACY_RELEASES_REPO" \
+            --json isDraft --jq .isDraft | grep -q false

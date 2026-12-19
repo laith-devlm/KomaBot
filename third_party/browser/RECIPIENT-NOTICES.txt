@@ -1,0 +1,193 @@
+KomaBot bundled browser recipient notices
+Windows engine agent-browser 0.36.0-komabot.1 and Chromium Headless Shell 153.0.8010.47.
+
+Windows executable
+------------------
+Filename: agent-browser-win32-x64-0.36.0-komabot.1.exe
+Bytes: 13822464
+SHA-256: b3e0ba535f9a9e25295bb71cd38d9b78f4a112f648debbf0ddca78ab510cb19a
+Intended KomaBot release URL for these bytes:
+https://github.com/laith-devlm/KomaBot/releases/download/browser-engine-v0.36.0-komabot.1/agent-browser-win32-x64-0.36.0-komabot.1.exe
+
+Credit and provenance
+---------------------
+Vercel agent-browser v0.36.0, commit eb05921bad874cd2a1b4fa5d1149f1ed26576cae:
+https://github.com/vercel-labs/agent-browser/tree/eb05921bad874cd2a1b4fa5d1149f1ed26576cae
+Verified source archive: https://codeload.github.com/vercel-labs/agent-browser/tar.gz/eb05921bad874cd2a1b4fa5d1149f1ed26576cae
+Source archive SHA-256: ed24a72a5260d9c1ea454cd849c44159bac570a6939ac645e4c5bdb98a421646
+
+KomaBot built the Windows executable from that source with the adjacent
+agent-browser-windows-stdio.patch (6019 bytes,
+SHA-256 d66c0323d28590adb65ff524af940534b560c72288bc81ca1fc6cd16278eaf42). The patch carries holny's Windows
+stdout/stderr handle-inheritance change from
+https://github.com/vercel-labs/agent-browser/pull/1781 (commit 81a98c349d04195396ffae6898bd375ad64280de)
+and adds CREATE_NO_WINDOW for Chrome children and its Windows regression test.
+The changes are marked in the patched files. Vercel's Apache-2.0 license is
+included in agent-browser-LICENSE.txt. The pinned upstream source has no root
+NOTICE. The published source and adjacent KomaBot patch describe the modifications.
+
+Pinned source, applied patch, toolchain versions, locks, built dashboard and
+executable digest are recorded in the candidate release provenance.
+Cargo lock SHA-256: 33e86d8a6094c5a23bc9d43568925f533eac8da5112de3baaee89d61e8488536
+pnpm lock SHA-256: 7641e01eeb1fced7688e340d8763daa5758f0cda85814fd35f045c1033b4541f
+Dashboard inventory SHA-256: aefc79ec37e9af44b9c2c83663c2ab12208a49ceb7908171eec955baf46e366f
+
+Geist font
+----------
+The verified dashboard output supplies five WOFF2 files. The Geist notices state:
+Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
+Family: Geist
+Version: 1.800
+Unique name: 1.800;VRCL;Geist-Regular
+License URL: https://openfontlicense.org
+OFL.txt is the Geist 1.8.0 SIL Open Font License, Version 1.1, copied from
+https://github.com/vercel/geist-font/blob/91158e012bdc4abd59fa066d0eae9fc11c2c9f24/OFL.txt
+Bytes: 4387
+SHA-256: 1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f
+The license text is also at https://openfontlicense.org/open-font-license-official-text/
+
+axe-core source offer
+---------------------
+The verified source supplies the vendored axe-core 4.12.1 snapshot, exactly
+572599 bytes, SHA-256
+66a8aaa95a8b044a7fd74a5435873bf04ff65a1ca75567c921b7509742085a14.
+It begins "/*! axe v4.12.1" and includes "Copyright (c) 2015 - 2026 Deque
+Systems, Inc." and the Mozilla Public License, v. 2.0 header. That snapshot
+is cli/src/native/a11y/axe.min.js at the Vercel commit above:
+https://github.com/vercel-labs/agent-browser/blob/eb05921bad874cd2a1b4fa5d1149f1ed26576cae/cli/src/native/a11y/axe.min.js
+
+MPL 2.0 section 3.2 requires this notice of how to obtain the covered
+preferred-form source. The preferred form of axe-core 4.12.1 is tag v4.12.1,
+commit 5d002cca1f862a0699d9f1bb7b5a1ec334fa1b22:
+https://github.com/dequelabs/axe-core/tree/5d002cca1f862a0699d9f1bb7b5a1ec334fa1b22
+
+LICENSE-axe-core.txt is the MPL text. LICENSE-axe-core-THIRD-PARTY.txt is the
+embedded dependencies' MIT/ISC notices. This offer applies to the MPL-covered
+axe-core material in the vendored snapshot.
+
+ring 0.17.14
+------------
+The Windows dependency graph resolves ring 0.17.14. That
+version is the lock entry whose crates.io checksum is
+a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7.
+crates.io declares the license Apache-2.0 AND ISC. The license files from that
+crate are included unchanged:
+
+LICENSE-ring.txt
+  the crate's LICENSE index, 499 bytes
+  SHA-256 b3d734001a94efff3579978d953391aa7115f877657d25eb54037a43875d078a
+LICENSE-ring-other-bits.txt
+  ISC notice, Copyright 2015-2025 Brian Smith, 731 bytes
+  SHA-256 f025ccfb7dfb6bdfedc75ca0f67acc69e6fb4998143d834f7c2f38a29989680f
+LICENSE-ring-BoringSSL.txt
+  Apache-2.0 text distributed with ring's BoringSSL-derived code, 14870 bytes
+  SHA-256 005fc765ddc5115da796cca915baa9557abae13ff35e0a47c47affc56f6c414d
+  The file states that its Go and Chromium test-infrastructure licenses are
+  not triggered by distributing code linked against BoringSSL.
+LICENSE-ring-once_cell-APACHE.txt
+  10847 bytes
+  SHA-256 a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2
+LICENSE-ring-once_cell-MIT.txt
+  1022 bytes
+  SHA-256 6ee2ed6c77710de911761acd5fc1ad1da00f476beb1a7ef27e78c2d1858deafc
+  This MIT text has no separate copyright line above the permission grant.
+LICENSE-ring-fiat.txt
+  Apache-2.0 notice, Copyright 2015-2020 the fiat-crypto authors, 638 bytes
+  SHA-256 9eacbcb81be660840c714a560a9d65ba07913db98dd4baf969f78dd499fdd60f
+
+These files show what the crate distributes. They do not prove that every
+source file in the crate was linked into the executable.
+
+Windows dependencies
+--------------------
+The candidate's Cargo graph resolves 213 Windows dependencies.
+RUST-COMPONENTS.txt supplies identified crate copyright and license records.
+The option-ext 0.2.0 text and its exact source archive link follow in the
+notice coverage below.
+
+DASHBOARD-COMPONENTS.txt supplies notice records for the locked dashboard.
+The verified built files include references to Next 16.1.1 and Jotai 2.19.0.
+Geist remains covered by OFL.txt. The Rust and dashboard inventories are
+dependency and source evidence. The release also carries the CycloneDX SBOMs.
+
+Toolchain
+---------
+  rustc 1.97.1 (8bab26f4f 2026-07-14)
+  cargo 1.97.1 (c980f4866 2026-06-30)
+  Node v24.22.3; pnpm 11.1.3
+  x86_64-w64-mingw32-gcc (GCC) 13-win32
+  GNU ld (GNU Binutils) 2.41.90.20240122
+  binutils-mingw-w64-x86-64 2.41.90.20240122-1ubuntu1+11.4
+  gcc-mingw-w64-x86-64-win32 13.2.0-6ubuntu1+26.1
+  gcc-mingw-w64-x86-64-win32-runtime 13.2.0-6ubuntu1+26.1
+  mingw-w64-common 11.0.1-3build1
+  mingw-w64-x86-64-dev 11.0.1-3build1
+
+Chromium Headless Shell
+-----------------------
+Google's archive, not a KomaBot release asset:
+https://storage.googleapis.com/chrome-for-testing-public/153.0.8010.47/win64/chrome-headless-shell-win64.zip
+Bytes: 120466147
+SHA-256: 9f405cfaf7bc08bf9e046e653cd3086c0faa1d4e25907de857f7e7f093a20122
+Manifest: https://googlechromelabs.github.io/chrome-for-testing/153.0.8010.47.json
+The packaged tree keeps the extracted archive, including ABOUT and
+LICENSE.headless_shell. The checked tree has 290 files. LICENSE.headless_shell
+is 2300816 bytes and has 298 titled license blocks, including the Chromium BSD
+notice. ABOUT names Google LLC and points at the Chrome terms:
+https://www.google.com/chrome/terms/
+
+The ffmpeg block in that license says most FFmpeg files are LGPL-2.1 or later
+and that GPL parts are used only when configure is passed --enable-gpl. That
+is FFmpeg's own note. It is not this Chrome-for-Testing build's configure
+result, and no LGPL source or relink offer was assembled. Unresolved.
+
+hyphenation-patterns is present as hyphen-data/*.hyb. The license block shown
+for hyph-af.hyb is MIT, for Copyright (C) 2013 Tilla Fick and Chris Swanepoel.
+A preferred-form source offer for every pattern was not assembled. Unresolved.
+
+symphonia and its bundles are present as Mozilla Public License 2.0 text in
+LICENSE.headless_shell. The matching preferred-form source for the revisions
+in this archive was not identified here. Unresolved.
+
+dav1d, opus, and OpenH264 have copyright and redistribution notices inside
+LICENSE.headless_shell, which is kept with the binaries. That does not clear
+the LGPL, MPL, hyphenation-source, or Chrome-terms items above.
+
+Unresolved — not cleared
+------------------------
+The Chromium installer gate remains open.
+
+5. Chromium FFmpeg configuration and LGPL source or relink terms, Symphonia
+   and other MPL preferred-form source, hyphenation preferred-form source, and
+   confirmation of the Chrome terms for this headless Chrome-for-Testing build.
+
+The sections below record the available engine notice coverage.
+LICENSE-RUST-TOOLCHAIN-STDLIB.html is COPYRIGHT-library.html from the rustc
+1.97.1 x86_64-pc-windows-gnu archive for channel date 2026-07-16 (279302 bytes,
+SHA-256 0a65bb747c49c7bb816cbc7188319bd6e4e8d08091c1190b8a3c0971c47968ed).
+The toolchain-wide COPYRIGHT.html in that same archive is not copied here.
+The installed Ubuntu GCC/MinGW package revisions are listed in RUST-COMPONENTS.txt.
+The Ubuntu patch delta against upstream and applicable copyright text for
+packages with license fields only still require review. The dashboard
+coverage includes the pinned Next 16.1.1 vendor notices.
+
+1. Copyright and NOTICE text for the Rust components is in RUST-COMPONENTS.txt,
+   including the Unicode-3.0, Zlib, ISC, CDLA-Permissive-2.0, and MPL-2.0
+   texts. A manifest classification is not a separate proof of linkage.
+   image-webp 0.2.4 publishes MIT and Apache-2.0 texts and no copyright line.
+2. option-ext 0.2.0 is MPL-2.0. LICENSE-option-ext.txt is that text.
+   Preferred-form source for the exact version is
+   https://static.crates.io/crates/option-ext/option-ext-0.2.0.crate
+   SHA-256 04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d.
+   Linkage remains manifest: no option-ext, dirs, or dirs-sys registry path
+   was recorded.
+3. The MinGW-w64 runtime, winpthreads, the public-domain pseudo-reloc header,
+   GPL-3.0, and the GCC Runtime Library Exception are included. The exception
+   text accompanies the GCC runtimes identified from the rustc link line.
+4. Embedded-dashboard notices are DASHBOARD-COMPONENTS.txt and
+   LICENSE-DASHBOARD-NONSTANDARD.txt. Exact bundled modules, beyond the
+   next@16.1.1 and jotai@2.19.0 source-map evidence, were not reconstructed.
+
+
+Nothing in this file clears public distribution of the installer while the
+Chromium item remains open.

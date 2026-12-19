@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability (Private Disclosure)
+    url: https://github.com/laith-devlm/KomaBot/blob/main/SECURITY.md
+    about: Do not open a public issue for security vulnerabilities. Report them privately to komabot.dev@gmail.com per SECURITY.md.
+  - name: GitHub Discussions
+    url: https://github.com/laith-devlm/KomaBot/discussions
+    about: Ask questions, share ideas, and discuss significant features or architectural changes before implementation.

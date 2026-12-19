@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img">
+  <title>Chief of Staff</title>
+  <circle cx="12" cy="12" r="11" fill="#F59E0B"/>
+  <path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.65" stroke-linejoin="round"
+        d="m12 5.9 1.79 3.63 4.01.58-2.9 2.83.68 3.99L12 15.05l-3.58 1.88.68-3.99-2.9-2.83 4.01-.58L12 5.9Z"/>
+</svg>

@@ -1,0 +1,2287 @@
+KomaBot bundled browser — Rust components for the pinned Windows engine
+agent-browser 0.36.0-komabot.1, target x86_64-pc-windows-gnu, release profile.
+
+This inventory carries crate notices whose checksums match the resolved Windows GNU
+dependency graph. A confirmed-path entry has a Cargo registry path in the
+candidate executable. Manifest entries give dependency and license evidence.
+See the candidate Cargo SBOM for the full resolved graph. Neither inventory
+establishes complete binary linkage. A weak feature such as quinn?/ring does
+not turn the optional crate on: reqwest's http3 feature is off, and h3
+and h3-quinn are absent from the lock, so quinn is not listed.
+
+Standard MIT terms are LICENSE-ring-once_cell-MIT.txt. Standard
+Apache-2.0 terms are LICENSE-ring-once_cell-APACHE.txt. Those files are
+the ring crate's copies and match the grant used by the other components
+that point at them. Each component's own copyright lines are below.
+License files that are not that MIT grant or that Apache-2.0 grant are
+copied in LICENSE-RUST-NONSTANDARD.txt, except option-ext's MPL-2.0 text,
+which is LICENSE-option-ext.txt, and ring's own files, which keep their
+existing names. Where an SPDX expression offers more than one license,
+every alternative text that the crate distributes is included. The
+expression is the crate's statement. It is not a statement that the
+executable as a whole is under every alternative.
+
+option-ext 0.2.0 is MPL-2.0. The patched lock reaches it from dirs 5.0.1
+through dirs-sys 0.4.1. No option-ext, dirs, or dirs-sys registry path
+was recorded in the executable, so linkage is manifest rather than
+confirmed-path. Preferred-form source for this exact version is the
+crates.io crate, which is also the form whose checksum is in the lock:
+https://static.crates.io/crates/option-ext/option-ext-0.2.0.crate
+SHA-256 04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d
+Repository: https://github.com/soc/option-ext.git
+Version directory: https://crates.io/crates/option-ext/0.2.0
+
+Rust toolchain and the windows-gnu link line
+---------------------------------------------
+The toolchain that produced the executable is rustc 1.97.1
+(8bab26f4f 2026-07-14), commit 8bab26f4f68e0e26f0bb7960be334d5b520ea452.
+LICENSE-RUST-TOOLCHAIN-COPYRIGHT.txt, LICENSE-RUST-TOOLCHAIN-MIT.txt, and
+LICENSE-RUST-TOOLCHAIN-APACHE.txt are that commit's COPYRIGHT, LICENSE-MIT,
+and LICENSE-APACHE. The rustc 1.97.1 x86_64-pc-windows-gnu archive for channel
+date 2026-07-16 carries the same COPYRIGHT bytes (1571 bytes, SHA-256
+172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af).
+COPYRIGHT says per-file detail is in the generated COPYRIGHT.html and
+COPYRIGHT-library.html shipped with a Rust binary release.
+LICENSE-RUST-TOOLCHAIN-STDLIB.html is that archive's COPYRIGHT-library.html,
+the standard-library inventory (279302 bytes, SHA-256
+0a65bb747c49c7bb816cbc7188319bd6e4e8d08091c1190b8a3c0971c47968ed).
+The toolchain-wide COPYRIGHT.html is in the same archive and is not copied here.
+
+compiler/rustc_target/src/spec/base/windows_gnu.rs at that commit sets
+the linker to gcc. Its late link libraries are -lmsvcrt -lmingwex
+-lmingw32 -lgcc, then -lmsvcrt -lmingwex again, then -luser32 -lkernel32.
+When Rust crates are statically linked, it also adds -lgcc_eh and
+-l:libpthread.a so the binary can be redistributed without
+libgcc_s-dw2-1.dll. When any Rust crate is dynamically linked, it adds
+-lgcc_s instead. Dynamic linking of Rust crates was not established for
+this executable. libstdc++ is not on that line. user32, kernel32, and
+msvcrt are Windows system libraries and are not redistributed. The MinGW
+import libraries used to link them are toolchain objects.
+
+libgcc and libgcc_eh are covered by GPL-3.0, LICENSE-GCC-GPL-3.txt,
+together with the GCC Runtime Library Exception 3.1,
+LICENSE-GCC-RUNTIME-EXCEPTION.txt. The exception is an additional
+permission for those runtime libraries. It does not relicense the rest
+of the executable. The GCC source tree also contains a file named COPYING
+which is GPL-2. That file was not established as the license of the
+linked runtime libraries. provenance.json records the compiler as
+"x86_64-w64-mingw32-gcc (GCC) 13-win32". That string is the Ubuntu
+gcc-mingw-w64 wrapper, not a GCC point release. The GPL-3 text and the
+runtime exception are byte-identical in the gcc 13.2.0 and 13.3.0 tags.
+Installed compiler package: gcc-mingw-w64-x86-64-win32 13.2.0-6ubuntu1+26.1.
+
+libmingwex and libmingw32 are covered by LICENSE-MINGW-W64-RUNTIME.txt,
+the MinGW-w64 runtime terms from the mingw-w64 v11.0.1 tree. Ubuntu 24.04
+publishes that runtime as mingw-w64 11.0.1-3build1. The Debian patch
+delta of that Ubuntu package against upstream v11.0.1 was not compared.
+The executable contains "Mingw-w64 runtime failure:", the message in
+upstream v11.0.1 mingw-w64-crt/crt/pseudo-reloc.c. The header of that
+file is LICENSE-MINGW-W64-PSEUDO-RELOC.txt and says the file is not
+copyrighted. That surviving string shows some CRT code. It is not a full
+link map. libpthread is winpthreads, LICENSE-WINPTHREADS.txt, Copyright
+(c) 2011 mingw-w64 project. The local linker reports:
+  GNU ld (GNU Binutils) 2.41.90.20240122
+Installed Ubuntu compiler, runtime and linker packages:
+  binutils-mingw-w64-x86-64 2.41.90.20240122-1ubuntu1+11.4
+  gcc-mingw-w64-x86-64-win32 13.2.0-6ubuntu1+26.1
+  gcc-mingw-w64-x86-64-win32-runtime 13.2.0-6ubuntu1+26.1
+  mingw-w64-common 11.0.1-3build1
+  mingw-w64-x86-64-dev 11.0.1-3build1
+Binutils was used as a build tool.
+
+Components with retained notice records: 213
+confirmed-path: 71
+manifest: 142
+
+adler2 2.0.1
+  class: manifest
+  checksum: 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
+  spdx: 0BSD OR MIT OR Apache-2.0
+  repository: https://github.com/oyvindln/adler2
+  via: miniz_oxide@0.8.9
+  copyright: Copyright (C) Jonas Schievink <jonasschievink@gmail.com>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 861399f8c21c042b110517e76dc6b63a2b334276c8cf17412fc3c8908ca8dc17
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 8ada45cd9f843acf64e4722ae262c622a2b3b3007c7310ef36ac1061a30f6adb
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+
+aead 0.5.2
+  class: manifest
+  checksum: d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/traits
+  via: aes-gcm@0.10.3
+  copyright: Copyright (c) 2019 The RustCrypto Project Developers
+  copyright: Copyright (c) 2019 MobileCoin, LLC
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 b1cf9a3333ca78152b859012cd4a804156e5243e9ca20ad1df7327ba5ea7405c
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 949ab7b3e7140fee216f06fe3a2bd67d68dd511f8ea73c1e01c98cb348e9c8ae
+
+aes 0.8.4
+  class: confirmed-path
+  checksum: b169f7a6d4742236a0a00c541b845991d0ac43e546831af1249753ab4c3aa3a0
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/block-ciphers
+  via: aes-gcm@0.10.3
+  copyright: Copyright (c) 2018 Artyom Pavlov
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f7e8ab639afef15573680c97f796166835cbeb3865175882fea41c60d106b733
+
+aes-gcm 0.10.3
+  class: manifest
+  checksum: 831010a0f742e1209b3bcea8fab6a8e149051ba6099432c8cb2cc117dec3ead1
+  spdx: Apache-2.0 OR MIT
+  repository: https://github.com/RustCrypto/AEADs
+  via: agent-browser@0.36.0-komabot.1
+  copyright: Copyright (c) 2019 The RustCrypto Project Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 3c0dfa33fd2e6976038555b52095699452653b1fcabe113074f14e0848a6b11e
+
+aligned 0.4.3
+  class: manifest
+  checksum: ee4508988c62edf04abd8d92897fca0c2995d907ce1dfeaf369dac3716a40685
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-embedded-community/aligned
+  via: av-scenechange@0.14.1
+  copyright: Copyright (c) 2017 Jorge Aparicio
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 035e70219855119df4273b3c5b97543ae82e0dd60c520416e759107c602f651b
+
+aligned-vec 0.6.4
+  class: manifest
+  checksum: dc890384c8602f339876ded803c97ad529f3842aba97f6392b3dba0dd171769b
+  spdx: MIT
+  repository: https://github.com/sarah-ek/aligned-vec/
+  via: rav1e@0.8.1, v_frame@0.3.9
+  copyright: Copyright (c) 2022 sarah
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 bf5a93d1014429b43e01c57d45bea928748fbf37d059306145a1a0a91aec2014
+
+anyhow 1.0.102
+  class: manifest
+  checksum: 7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/dtolnay/anyhow
+  via: av-scenechange@0.14.1, av1-grain@0.2.5
+  copyright: authors: David Tolnay <dtolnay@gmail.com>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+
+arrayvec 0.7.6
+  class: manifest
+  checksum: 7c02d123df017efcdfbd739ef81735b36c5ba83ec3c59c80a9d7ecc718f92e50
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/bluss/arrayvec
+  via: av-scenechange@0.14.1, av1-grain@0.2.5, avif-serialize@0.8.8, rav1e@0.8.1
+  copyright: Copyright (c) Ulrik Sverdrup "bluss" 2015-2023
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 4da95ec4ecb65b738d470b7d762894ad9c97da93e6cbfb18b570fc2c96f4b871
+
+as-slice 0.2.1
+  class: manifest
+  checksum: 516b6b4f0e40d50dcda9365d53964ec74560ad4284da2e7fc97122cd83174516
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/japaric/as-slice
+  via: aligned@0.4.3
+  copyright: Copyright (c) 2018 Jorge Aparicio
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c986bcdb83103d4ddf58aeb7b5302359782e54dc4eea14a0cc27c62dcbd50729
+
+atomic-waker 1.1.2
+  class: confirmed-path
+  checksum: 1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0
+  spdx: Apache-2.0 OR MIT
+  repository: https://github.com/smol-rs/atomic-waker
+  via: hyper@1.8.1
+  copyright: Copyright (c) 2016 Alex Crichton
+  copyright: Copyright (c) 2017 The Tokio Authors
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6226d0632e2e1a80c23597e964da9812ae193c535fe058154afb034e94167aa5
+
+av-scenechange 0.14.1
+  class: manifest
+  checksum: 0f321d77c20e19b92c39e7471cf986812cbb46659d2af674adc4331ef3f18394
+  spdx: MIT
+  repository: https://github.com/rust-av/av-scenechange
+  via: rav1e@0.8.1
+  copyright: Copyright (c) 2019 Multimedia and Rust
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 1e27e28eafbc439fd153d0cca093fcb9ca83f269d93393e641ce5664181fd41b
+
+av1-grain 0.2.5
+  class: manifest
+  checksum: 8cfddb07216410377231960af4fcab838eaa12e013417781b78bd95ee22077f8
+  spdx: BSD-2-Clause
+  repository: https://github.com/rust-av/av1-grain
+  via: rav1e@0.8.1
+  copyright: Copyright (c) 2022-2022, the rav1e contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 acc9e236b0011c638714a16f5634fa5bcd3be111182e237c3049db700c3521e2
+
+avif-serialize 0.8.8
+  class: manifest
+  checksum: 375082f007bd67184fb9c0374614b29f9aaa604ec301635f72338bb65386a53d
+  spdx: BSD-3-Clause
+  repository: https://github.com/kornelski/avif-serialize
+  via: ravif@0.12.0
+  copyright: Copyright (c) 2020, Cloudflare, Inc.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 04556ac17ea72a59b51986f9ce00ed6508b714fcdb432e4e76d8bb311c858b69
+
+base64 0.22.1
+  class: confirmed-path
+  checksum: 72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/marshallpierce/rust-base64
+  via: agent-browser@0.36.0-komabot.1, hyper-util@0.1.20, reqwest@0.12.28
+  copyright: Copyright (c) 2015 Alice Maz
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7
+
+bit_field 0.10.3
+  class: manifest
+  checksum: 1e4b40c7323adcfc0a41c4b88143ed58346ff65a288fc144329c5c45e05d70c6
+  spdx: Apache-2.0/MIT
+  repository: https://github.com/phil-opp/rust-bit-field
+  via: exr@1.74.0
+  copyright: Copyright (c) 2016 Philipp Oppermann
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 2346961b4509d62a2f1c9327f84c64958593d84d9c3d87dd8fee45e3de1a9a58
+
+bitflags 2.11.0
+  class: manifest
+  checksum: 843867be96c8daad0d758b57df9392b6d8d271134fce549de6ce169ff98a92af
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/bitflags/bitflags
+  via: png@0.18.1, tower-http@0.6.8
+  copyright: Copyright (c) 2014 The Rust Project Developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb
+
+bitstream-io 4.9.0
+  class: manifest
+  checksum: 60d4bd9d1db2c6bdf285e223a7fa369d5ce98ec767dec949c6ca62863ce61757
+  spdx: MIT/Apache-2.0
+  repository: https://github.com/tuffy/bitstream-io
+  via: rav1e@0.8.1
+  copyright: Copyright (c) 2017 Brian Langenberger
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7a65c85c057a5538fdd8215b7aa2f3e0353f3b07c3e00bb409070b2b81375895
+
+block-buffer 0.10.4
+  class: manifest
+  checksum: 3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/utils
+  via: digest@0.10.7
+  copyright: Copyright (c) 2018-2019 The RustCrypto Project Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 d5c22aa3118d240e877ad41c5d9fa232f9c77d757d4aac0c2f943afc0a95e0ef
+
+bumpalo 3.20.2
+  class: manifest
+  checksum: 5d20789868f4b01b2f2caec9f5c4e0213b41e3e5702a50157d699ae31ced2fcb
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/fitzgen/bumpalo
+  via: zopfli@0.8.3
+  copyright: Copyright (c) 2019 Nick Fitzgerald
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 65f94e99ddaf4f5d1782a6dae23f35d4293a9a01444a13135a6887017d353cee
+
+bytemuck 1.25.0
+  class: confirmed-path
+  checksum: c8efb64bd706a16a1bdde310ae86b351e4d21550d98d056f22f8a7f7a2183fec
+  spdx: Zlib OR Apache-2.0 OR MIT
+  repository: https://github.com/Lokathor/bytemuck
+  via: image@0.25.9, qoi@0.4.1
+  copyright: Copyright (c) 2019 Daniel "Lokathor" Gee.
+  copyright: Copyright (c) 2019 Daniel "Lokathor" Gee.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 9df9ba60a11af705f2e451b53762686e615d86f76b169cf075c3237730dbd7e2
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 84b34dd7608f7fb9b17bd588a6bf392bf7de504e2716f024a77d89f1b145a151
+
+byteorder 1.5.0
+  class: manifest
+  checksum: 1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b
+  spdx: Unlicense OR MIT
+  repository: https://github.com/BurntSushi/byteorder
+  via: tungstenite@0.24.0
+  copyright: Copyright (c) 2015 Andrew Gallant
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c
+
+byteorder-lite 0.1.0
+  class: manifest
+  checksum: 8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495
+  spdx: Unlicense OR MIT
+  repository: https://github.com/image-rs/byteorder-lite
+  via: image-webp@0.2.4, image@0.25.9
+  copyright: Copyright (c) 2015 Andrew Gallant
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c
+
+bytes 1.11.1
+  class: confirmed-path
+  checksum: 1e748733b7cbc798e1434b6ac524f0c1ff2ab456fe201501e6497c8417a4fc33
+  spdx: MIT
+  repository: https://github.com/tokio-rs/bytes
+  via: http-body-util@0.1.3, http-body@1.0.1, http@1.4.0, hyper-util@0.1.20, hyper@1.8.1, reqwest@0.12.28, tokio-util@0.7.18, tokio@1.49.0, tower-http@0.6.8, tungstenite@0.24.0
+  copyright: Copyright (c) 2018 Carl Lerche
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 45f522cacecb1023856e46df79ca625dfc550c94910078bd8aec6e02880b3d42
+
+cfg-if 1.0.4
+  class: manifest
+  checksum: 9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-lang/cfg-if
+  via: aes@0.8.4, crc32fast@1.5.0, getrandom@0.2.17, getrandom@0.4.1, half@2.7.1, maybe-rayon@0.1.1, polyval@0.6.2, rav1e@0.8.1, ring@0.17.14, sha1@0.10.6, sha2@0.10.9
+  copyright: Copyright (c) 2014 Alex Crichton
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397
+
+chrono 0.4.44
+  class: confirmed-path
+  checksum: c673075a2e0e5f4a1dde27ce9dee1ea4558c7ffe648f576438a20ca1d2acc4b0
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/chronotope/chrono
+  via: agent-browser@0.36.0-komabot.1
+  copyright: Apache 2.0 License [2]. Copyright (c) 2014--2026, Kang Seonghoon and
+  copyright: Copyright (c) 2014, Kang Seonghoon.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 946c9835d8034d24404f8cfec5f4654cee5dad17e944afc3d06d742cf2882831
+
+cipher 0.4.4
+  class: confirmed-path
+  checksum: 773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/traits
+  via: aes-gcm@0.10.3, aes@0.8.4, ctr@0.9.2
+  copyright: Copyright (c) 2016-2020 RustCrypto Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 5c7bd92d1f096f12203dc1b601e3cb17484fa1b023e30b6b8edcc80e416237ec
+
+color_quant 1.1.0
+  class: manifest
+  checksum: 3d7b894f5411737b7867f4827955924d7c254fc9f4d91a6aad6b097804b1018b
+  spdx: MIT
+  repository: https://github.com/image-rs/color_quant.git
+  via: gif@0.14.1, image@0.25.9
+  copyright: Copyright (c) 2016 PistonDevelopers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 592dc80f1a865d20d61a2006a2d29ce34a2bc28cd7e868ab300fdeed6da154ca
+
+core2 0.4.0
+  class: manifest
+  checksum: b49ba7ef1ad6107f8824dbe97de947cbaac53c44e7f9756a1fba0d37c1eec505
+  spdx: Apache-2.0 OR MIT
+  repository: https://github.com/bbqsrc/core2
+  via: bitstream-io@4.9.0
+  copyright: Copyright (c) 2020-2021  Brendan Molloy <brendan@bbqsrc.net>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f21c3bfdc47749b5912eb55f0661b2b8fd9696b3e09e7d97a1fc78fb52c3eb1b
+
+cpufeatures 0.2.17
+  class: manifest
+  checksum: 59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/utils
+  via: aes@0.8.4, polyval@0.6.2, sha1@0.10.6, sha2@0.10.9
+  copyright: Copyright (c) 2020-2025 The RustCrypto Project Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 ae9baa7beea910273c2f384c2a6b721fb7bd02bda3436074a1072e4ee689f985
+
+crc32fast 1.5.0
+  class: manifest
+  checksum: 9481c1c90cbf2ac953f07c8d4a58aa3945c425b7185c9154d67a65e4230da511
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/srijs/rust-crc32fast
+  via: flate2@1.1.9, png@0.18.1, zip@8.2.0, zopfli@0.8.3
+  copyright: Copyright (c) 2018 Sam Rijs, Alex Crichton and contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 61d383b05b87d78f94d2937e2580cce47226d17823c0430fbcad09596537efcf
+
+crossbeam-deque 0.8.6
+  class: confirmed-path
+  checksum: 9dd111b7b7f7d55b72c0a6ae361660ee5853c9af73f70c3c2ef6858b950e2e51
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/crossbeam-rs/crossbeam
+  via: rayon-core@1.13.0
+  copyright: Copyright (c) 2019 The Crossbeam Project Developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 5734ed989dfca1f625b40281ee9f4530f91b2411ec01cb748223e7eb87e201ab
+
+crossbeam-epoch 0.9.18
+  class: confirmed-path
+  checksum: 5b82ac4a3c2ca9c3460964f020e1402edd5753411d7737aa39c3714ad1b5420e
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/crossbeam-rs/crossbeam
+  via: crossbeam-deque@0.8.6
+  copyright: Copyright (c) 2019 The Crossbeam Project Developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 5734ed989dfca1f625b40281ee9f4530f91b2411ec01cb748223e7eb87e201ab
+
+crossbeam-utils 0.8.21
+  class: manifest
+  checksum: d0a5c400df2834b80a4c3327b3aad3a4c4cd4de0629063962b03235697506a28
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/crossbeam-rs/crossbeam
+  via: crossbeam-deque@0.8.6, crossbeam-epoch@0.9.18, rayon-core@1.13.0
+  copyright: Copyright (c) 2019 The Crossbeam Project Developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 5734ed989dfca1f625b40281ee9f4530f91b2411ec01cb748223e7eb87e201ab
+
+crypto-common 0.1.7
+  class: manifest
+  checksum: 78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/traits
+  via: aead@0.5.2, cipher@0.4.4, digest@0.10.7, universal-hash@0.5.1
+  copyright: Copyright (c) 2021 RustCrypto Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 3521672491a3479422d5fe1aca6645dd2984090f85da6e5205abfb18fb7a6897
+
+ctr 0.9.2
+  class: manifest
+  checksum: 0369ee1ad671834580515889b80f2ea915f23b8be8d0daa4bbaf2ac5c7590835
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/block-modes
+  via: aes-gcm@0.10.3
+  copyright: Copyright (c) 2018-2022 RustCrypto Developers
+  copyright: Copyright (c) 2018 Artyom Pavlov
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 63af4bea227c94d021e99427f6ca3a4b8efddadcca93ab6130f708cf6138cf68
+
+data-encoding 2.10.0
+  class: confirmed-path
+  checksum: d7a1e2f27636f116493b8b860f5546edb47c8d8f8ea73e1d2a20be88e28d1fea
+  spdx: MIT
+  repository: https://github.com/ia0/data-encoding
+  via: tungstenite@0.24.0
+  copyright: Copyright (c) 2015-2020 Julien Cretin
+  copyright: Copyright (c) 2017-2020 Google Inc.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 b68ad1a3367b825447089e1f8d6829b97f47a89eb78d2f4ebaef4672f5606186
+
+deranged 0.5.8
+  class: manifest
+  checksum: 7cd812cc2bc1d69d4764bd80df88b4317eaef9e773c75226407d9bc0876b211c
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/jhpratt/deranged
+  via: time@0.3.47
+  copyright: Copyright 2024 Jacob Pratt et al.
+  copyright: Copyright (c) 2024 Jacob Pratt et al.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 edd65bdd88957a205c47d53fa499eed8865a70320f0f03f6391668cb304ea376
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 231c837c45eb53f108fb48929e488965bc4fcc14e9ea21d35f50e6b99d98685b
+
+digest 0.10.7
+  class: manifest
+  checksum: 9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/traits
+  via: hmac@0.12.1, sha1@0.10.6, sha2@0.10.9
+  copyright: Copyright (c) 2017 Artyom Pavlov
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 9e0dfd2dd4173a530e238cb6adb37aa78c34c6bc7444e0e10c1ab5d8881f63ba
+
+dirs 5.0.1
+  class: manifest
+  checksum: 44c45a9d03d6676652bcb5e724c7e988de1acad23a711b5217ab9cbecbec2225
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/soc/dirs-rs
+  via: agent-browser@0.36.0-komabot.1
+  copyright: Copyright (c) 2018-2019 dirs-rs contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 d3174ad63e721d4c9dccb8ad4320848992d314369bc46319720b5802c9153fe9
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6a2e0ade09a7d5f816f11566fee2b151b32235a7fad52b41d49cce96f833c1a9
+
+dirs-sys 0.4.1
+  class: manifest
+  checksum: 520f05a5cbd335fae5a99ff7a6ab8627577660ee5cfd6a94a6a929b52ff0321c
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/dirs-dev/dirs-sys-rs
+  via: dirs@5.0.1
+  copyright: Copyright (c) 2018-2019 dirs-rs contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 d3174ad63e721d4c9dccb8ad4320848992d314369bc46319720b5802c9153fe9
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6a2e0ade09a7d5f816f11566fee2b151b32235a7fad52b41d49cce96f833c1a9
+
+either 1.15.0
+  class: manifest
+  checksum: 48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rayon-rs/either
+  via: itertools@0.14.0, rayon@1.11.0
+  copyright: Copyright (c) 2015
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545
+
+equator 0.4.2
+  class: manifest
+  checksum: 4711b213838dfee0117e3be6ac926007d7f433d7bbe33595975d4190cb07e6fc
+  spdx: MIT
+  repository: https://github.com/sarah-ek/equator/
+  via: aligned-vec@0.6.4
+  copyright: Copyright (c) 2023 sarah
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 97d3424e347e8fa236806725ce9837bb453d4dfc9ce1d4733fd6023a8038000a
+
+equivalent 1.0.2
+  class: manifest
+  checksum: 877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f
+  spdx: Apache-2.0 OR MIT
+  repository: https://github.com/indexmap-rs/equivalent
+  via: indexmap@2.13.0
+  copyright: Copyright (c) 2016--2023
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7365cc8878a1d7ce155a58c4ca09c3d7a6be413efa5334a80ea842912b669349
+
+exr 1.74.0
+  class: confirmed-path
+  checksum: 4300e043a56aa2cb633c01af81ca8f699a321879a7854d3896a0ba89056363be
+  spdx: BSD-3-Clause
+  repository: https://github.com/johannesvollmer/exrs
+  via: image@0.25.9
+  copyright: Copyright (c) Contributors to the OpenEXR Project. All rights reserved.
+  copyright: Copyright (c) Contributors to the exrs Project. All rights reserved.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 97e4d3aa7a9e8ac31979c16ca8bb2b628a9cb72c3362185ad2bf4ad77f43551f
+
+fax 0.2.6
+  class: confirmed-path
+  checksum: f05de7d48f37cd6730705cbca900770cab77a89f413d23e100ad7fad7795a0ab
+  spdx: MIT
+  repository: https://github.com/pdf-rs/fax
+  via: tiff@0.10.3
+  copyright: authors: Sebastian K <s3bk@protonmail.com>
+
+fdeflate 0.3.7
+  class: confirmed-path
+  checksum: 1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/image-rs/fdeflate
+  via: png@0.18.1
+  copyright: authors: The image-rs Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c77a4cf9da729987d0fe7ccd811e3bd27393914ddf3d23467c18cc22954513b3
+
+flate2 1.1.9
+  class: confirmed-path
+  checksum: 843fba2746e448b37e26a819579957415c8cef339bf08564fe8b7ddbd959573c
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-lang/flate2-rs
+  via: png@0.18.1, tiff@0.10.3, zip@8.2.0
+  copyright: Copyright (c) 2014-2026 Alex Crichton
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 025436edff4cfcdde17a5811fdea78892d8482efd1abdec5a17872d07a4f2112
+
+form_urlencoded 1.2.2
+  class: confirmed-path
+  checksum: cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/servo/rust-url
+  via: serde_urlencoded@0.7.1, url@2.5.8
+  copyright: Copyright (c) 2013-2016 The rust-url developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 20c7855c364d57ea4c97889a5e8d98470a9952dade37bd9248b9a54431670e5e
+
+futures-channel 0.3.32
+  class: confirmed-path
+  checksum: 07bbe89c50d7a535e539b8c17bc0b49bdb77747034daa8087407d655f3f7cc1d
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-lang/futures-rs
+  via: hyper-util@0.1.20, hyper@1.8.1
+  copyright: Copyright (c) 2016 Alex Crichton
+  copyright: Copyright (c) 2017 The Tokio Authors
+  copyright: Copyright (c) 2016 Alex Crichton
+  copyright: Copyright (c) 2017 The Tokio Authors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd
+
+futures-core 0.3.32
+  class: confirmed-path
+  checksum: 7e3450815272ef58cec6d564423f6e755e25379b217b0bc688e295ba24df6b1d
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-lang/futures-rs
+  via: futures-channel@0.3.32, futures-util@0.3.32, http-body-util@0.1.3, hyper@1.8.1, reqwest@0.12.28, sync_wrapper@1.0.2, tokio-util@0.7.18, tower@0.5.3
+  copyright: Copyright (c) 2016 Alex Crichton
+  copyright: Copyright (c) 2017 The Tokio Authors
+  copyright: Copyright (c) 2016 Alex Crichton
+  copyright: Copyright (c) 2017 The Tokio Authors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd
+
+futures-sink 0.3.32
+  class: manifest
+  checksum: c39754e157331b013978ec91992bde1ac089843443c49cbc7f46150b0fad0893
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-lang/futures-rs
+  via: futures-util@0.3.32, tokio-util@0.7.18
+  copyright: Copyright (c) 2016 Alex Crichton
+  copyright: Copyright (c) 2017 The Tokio Authors
+  copyright: Copyright (c) 2016 Alex Crichton
+  copyright: Copyright (c) 2017 The Tokio Authors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd
+
+futures-task 0.3.32
+  class: manifest
+  checksum: 037711b3d59c33004d3856fbdc83b99d4ff37a24768fa1be9ce3538a1cde4393
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-lang/futures-rs
+  via: futures-util@0.3.32
+  copyright: Copyright (c) 2016 Alex Crichton
+  copyright: Copyright (c) 2017 The Tokio Authors
+  copyright: Copyright (c) 2016 Alex Crichton
+  copyright: Copyright (c) 2017 The Tokio Authors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd
+
+futures-util 0.3.32
+  class: confirmed-path
+  checksum: 389ca41296e6190b48053de0321d02a77f32f8a5d2461dd38762c0593805c6d6
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-lang/futures-rs
+  via: agent-browser@0.36.0-komabot.1, hyper-util@0.1.20, reqwest@0.12.28, tokio-tungstenite@0.24.0, tower-http@0.6.8, tower@0.5.3
+  copyright: Copyright (c) 2016 Alex Crichton
+  copyright: Copyright (c) 2017 The Tokio Authors
+  copyright: Copyright (c) 2016 Alex Crichton
+  copyright: Copyright (c) 2017 The Tokio Authors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd
+
+generic-array 0.14.7
+  class: confirmed-path
+  checksum: 85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a
+  spdx: MIT
+  repository: https://github.com/fizyk20/generic-array.git
+  via: aead@0.5.2, block-buffer@0.10.4, crypto-common@0.1.7, inout@0.1.4
+  copyright: Copyright (c) 2015 Bartłomiej Kamiński
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c09aae9d3c77b531f56351a9947bc7446511d6b025b3255312d3e3442a9a7583
+
+getrandom 0.2.17
+  class: manifest
+  checksum: ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-random/getrandom
+  via: agent-browser@0.36.0-komabot.1, rand_core@0.6.4, ring@0.17.14
+  copyright: Copyright (c) 2018-2024 The rust-random Project Developers
+  copyright: Copyright (c) 2014 The Rust Project Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 42fa16951ce7f24b5a467a40e5b449a1d41e662f97ca779864f053f39e097737
+
+getrandom 0.4.1
+  class: manifest
+  checksum: 139ef39800118c7683f2fd3c98c1b23c09ae076556b435f8e9064ae108aaeeec
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-random/getrandom
+  via: uuid@1.21.0
+  copyright: Copyright (c) 2018-2026 The rust-random Project Developers
+  copyright: Copyright (c) 2014 The Rust Project Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 523a42c25d245dde9c015f882cec7f4555aad883382a6cf19b4b7d9b2cd5419b
+
+ghash 0.5.1
+  class: manifest
+  checksum: f0d8a4362ccb29cb0b265253fb0a2728f592895ee6854fd9bc13f2ffda266ff1
+  spdx: Apache-2.0 OR MIT
+  repository: https://github.com/RustCrypto/universal-hashes
+  via: aes-gcm@0.10.3
+  copyright: Copyright (c) 2019 RustCrypto Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c0fabcc308b450cb6fe62c9f56fae6abbeb9768eb80d992484c857d744846c2e
+
+gif 0.14.1
+  class: confirmed-path
+  checksum: f5df2ba84018d80c213569363bdcd0c64e6933c67fe4c1d60ecf822971a3c35e
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/image-rs/image-gif
+  via: image@0.25.9
+  copyright: Copyright (c) 2015 nwin
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 769f80b5bcb42ed0af4e4d2fd74e1ac9bf843cb80c5a29219d1ef3544428a6bb
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 77257f3d2181236b1aee78920238062ae64efe13c5d858b2db126e79c9e1b14f
+
+half 2.7.1
+  class: confirmed-path
+  checksum: 6ea2d84b969582b4b1864a92dc5d27cd2b77b622a8d79306834f1be5ba20d84b
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/VoidStarKat/half-rs
+  via: exr@1.74.0, tiff@0.10.3
+  copyright: authors: Kathryn Long <squeeself@gmail.com>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1
+
+hashbrown 0.16.1
+  class: confirmed-path
+  checksum: 841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-lang/hashbrown
+  via: indexmap@2.13.0
+  copyright: Copyright (c) 2016 Amanieu d'Antras
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2
+
+hex 0.4.3
+  class: manifest
+  checksum: 7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/KokaKiwi/rust-hex
+  via: agent-browser@0.36.0-komabot.1
+  copyright: Copyright (c) 2013-2014 The Rust Project Developers.
+  copyright: Copyright (c) 2015-2020 The rust-hex Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f7bdb3426d045cd50efd4953026e3eb5a83d0199f458a075602611b9344da5b9
+
+hmac 0.12.1
+  class: manifest
+  checksum: 6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/MACs
+  via: agent-browser@0.36.0-komabot.1
+  copyright: Copyright (c) 2017 Artyom Pavlov
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 9e0dfd2dd4173a530e238cb6adb37aa78c34c6bc7444e0e10c1ab5d8881f63ba
+
+http 1.4.0
+  class: confirmed-path
+  checksum: e3ba2a386d7f85a81f119ad7498ebe444d2e22c2af0b86b069416ace48b3311a
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/hyperium/http
+  via: http-body-util@0.1.3, http-body@1.0.1, hyper-rustls@0.27.7, hyper-util@0.1.20, hyper@1.8.1, reqwest@0.12.28, tower-http@0.6.8, tungstenite@0.24.0
+  copyright: Copyright 2017 http-rs authors
+  copyright: Copyright (c) 2017 http-rs authors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 8bb1b50b0e5c9399ae33bd35fab2769010fa6c14e8860c729a52295d84896b7a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 dc91f8200e4b2a1f9261035d4c18c33c246911a6c0f7b543d75347e61b249cff
+
+http-body 1.0.1
+  class: manifest
+  checksum: 1efedce1fb8e6913f23e0c92de8e62cd5b772a67e7b3946df930a62566c93184
+  spdx: MIT
+  repository: https://github.com/hyperium/http-body
+  via: http-body-util@0.1.3, hyper-util@0.1.20, hyper@1.8.1, reqwest@0.12.28, tower-http@0.6.8
+  copyright: Copyright (c) 2019-2024 Sean McArthur & Hyper Contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 cddabf8adc6ccd6c3e68f5d71eac9fae3094116623cf23a46af0a5fd6b8ee813
+
+http-body-util 0.1.3
+  class: confirmed-path
+  checksum: b021d93e26becf5dc7e1b75b1bed1fd93124b374ceb73f43d4d4eafec896a64a
+  spdx: MIT
+  repository: https://github.com/hyperium/http-body
+  via: reqwest@0.12.28
+  copyright: Copyright (c) 2019-2025 Sean McArthur & Hyper Contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 b843fb7430efdf9732c834b6814beda44fccf3f0ddf7c9e030b39da17f6b159c
+
+httparse 1.10.1
+  class: confirmed-path
+  checksum: 6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/seanmonstar/httparse
+  via: hyper@1.8.1, tungstenite@0.24.0
+  copyright: Copyright (c) 2015-2025 Sean McArthur
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 391a5396cec6230bfabd4ef4eb2350eb895bc5efce377a2218f5702ed020d3e3
+
+hyper 1.8.1
+  class: confirmed-path
+  checksum: 2ab2d4f250c3d7b1c9fcdff1cece94ea4e2dfbec68614f7b87cb205f24ca9d11
+  spdx: MIT
+  repository: https://github.com/hyperium/hyper
+  via: hyper-rustls@0.27.7, hyper-util@0.1.20, reqwest@0.12.28
+  copyright: Copyright (c) 2014-2025 Sean McArthur
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 8f2eee700f56dd8b381d92dc5b136befe09f90e186f2c1c8414a70c4c7534550
+
+hyper-rustls 0.27.7
+  class: confirmed-path
+  checksum: e3c93eb611681b207e1fe55d5a71ecf91572ec8a6705cdb6857f7d8d5242cf58
+  spdx: Apache-2.0 OR ISC OR MIT
+  repository: https://github.com/rustls/hyper-rustls
+  via: reqwest@0.12.28
+  copyright: Copyright (c) 2016, Joseph Birr-Pixton <jpixton@gmail.com>
+  copyright: Copyright (c) 2016 Joseph Birr-Pixton <jpixton@gmail.com>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 d1ef92123fc699442e1e8d971fe84921947efc8d9a1249ab037f1e661a972a6d
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7cfafc877eccc46c0e346ccbaa5c51bb6b894d2b818e617d970211e232785ad4
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 709e3175b4212f7b13aa93971c9f62ff8c69ec45ad8c6532a7e0c41d7a7d6f8c
+
+hyper-util 0.1.20
+  class: confirmed-path
+  checksum: 96547c2556ec9d12fb1578c4eaf448b04993e7fb79cbaad930a656880a6bdfa0
+  spdx: MIT
+  repository: https://github.com/hyperium/hyper-util
+  via: hyper-rustls@0.27.7, reqwest@0.12.28
+  copyright: Copyright (c) 2023-2025 Sean McArthur
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 9e0a97848ea543aef745c98e84fde696a9a3e0735538f6daefdd3cb1942effc1
+
+icu_collections 2.1.1
+  class: manifest
+  checksum: 4c6b649701667bbe825c3b7e6388cb521c23d88644678e83c0c4d0a621a34b43
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: icu_normalizer@2.1.1, icu_properties@2.1.2
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+icu_locale_core 2.1.1
+  class: manifest
+  checksum: edba7861004dd3714265b4db54a3c390e880ab658fec5f7db895fae2046b5bb6
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: icu_properties@2.1.2, icu_provider@2.1.1
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+icu_normalizer 2.1.1
+  class: confirmed-path
+  checksum: 5f6c8828b67bf8908d82127b2054ea1b4427ff0230ee9141c54251934ab1b599
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: idna_adapter@1.2.1
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+icu_normalizer_data 2.1.1
+  class: manifest
+  checksum: 7aedcccd01fc5fe81e6b489c15b247b8b0690feb23304303a9e560f37efc560a
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: icu_normalizer@2.1.1
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+icu_properties 2.1.2
+  class: manifest
+  checksum: 020bfc02fe870ec3a66d93e677ccca0562506e5872c650f893269e08615d74ec
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: idna_adapter@1.2.1
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+icu_properties_data 2.1.2
+  class: manifest
+  checksum: 616c294cf8d725c6afcd8f55abc17c56464ef6211f9ed59cccffe534129c77af
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: icu_properties@2.1.2
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+icu_provider 2.1.1
+  class: manifest
+  checksum: 85962cf0ce02e1e0a629cc34e7ca3e373ce20dda4c4d7294bbd0bf1fdb59e614
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: icu_normalizer@2.1.1, icu_properties@2.1.2
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+idna 1.1.0
+  class: confirmed-path
+  checksum: 3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/servo/rust-url/
+  via: url@2.5.8
+  copyright: Copyright (c) 2013-2025 The rust-url developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5
+
+idna_adapter 1.2.1
+  class: manifest
+  checksum: 3acae9609540aa318d1bc588455225fb2085b9ed0c4f6bd0d9d5bcd86f1a0344
+  spdx: Apache-2.0 OR MIT
+  repository: https://github.com/hsivonen/idna_adapter
+  via: idna@1.1.0
+  copyright: Copyright (c) The rust-url developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 8b43ce8accd61e9d370b5ca9e9c4f953279b5c239926c62315b40e24df51b726
+
+image 0.25.9
+  class: confirmed-path
+  checksum: e6506c6c10786659413faa717ceebcb8f70731c0a60cbae39795fdf114519c1a
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/image-rs/image
+  via: agent-browser@0.36.0-komabot.1
+  copyright: src/codecs/jpeg/transform.rs: This software is copyright (C) 1991-2014, Thomas G. Lane, Guido Vollbeding.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c77a4cf9da729987d0fe7ccd811e3bd27393914ddf3d23467c18cc22954513b3
+
+image-webp 0.2.4
+  class: confirmed-path
+  checksum: 525e9ff3e1a4be2fbea1fdf0e98686a6d98b4d8f937e1bf7402245af1909e8c3
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/image-rs/image-webp
+  via: image@0.25.9
+  copyright: no copyright line recovered from the crate's license files or source headers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c77a4cf9da729987d0fe7ccd811e3bd27393914ddf3d23467c18cc22954513b3
+
+imgref 1.12.0
+  class: manifest
+  checksum: e7c5cedc30da3a610cac6b4ba17597bdf7152cf974e8aab3afb3d54455e371c8
+  spdx: CC0-1.0 OR Apache-2.0
+  repository: https://github.com/kornelski/imgref
+  via: loop9@0.1.5, ravif@0.12.0
+  copyright: authors: Kornel Lesiński <kornel@geekhood.net>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+
+indexmap 2.13.0
+  class: confirmed-path
+  checksum: 7714e70437a7dc3ac8eb7e6f8df75fd8eb422675fc7678aff7364301092b1017
+  spdx: Apache-2.0 OR MIT
+  repository: https://github.com/indexmap-rs/indexmap
+  via: zip@8.2.0
+  copyright: Copyright (c) 2016--2017
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 ecc269ef87fd38a1d98e30bfac9ba964a9dbd9315c3770fed98d4d7cb5882055
+
+inout 0.1.4
+  class: manifest
+  checksum: 879f10e63c20629ecabbb64a8010319738c66a5cd0c29b02d63d272b03751d01
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/utils
+  via: cipher@0.4.4
+  copyright: Copyright (c) 2022 The RustCrypto Project Developers
+  copyright: Copyright (c) 2022 Artyom Pavlov
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 304b898acad7f02e03d6d8832d682a3b43ee729ab5d3a069af5a36979083b6b4
+
+ipnet 2.12.0
+  class: confirmed-path
+  checksum: d98f6fed1fde3f8c21bc40a1abb88dd75e67924f9cffc3ef95607bad8017f8e2
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/krisprice/ipnet
+  via: hyper-util@0.1.20
+  copyright: Copyright 2017 Juniper Networks, Inc.
+  copyright: Copyright 2017 Juniper Networks, Inc.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 87d9feb9238c6bd8e0024fc4733b06cff036f89f36d93b7df1c8a0549bbb7a5b
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 47dc9ff29128ddfb4d6a0435383c9f89120bc374dbcc1dd00b933a0b28aa7865
+
+iri-string 0.7.10
+  class: confirmed-path
+  checksum: c91338f0783edbd6195decb37bae672fd3b165faffb89bf7b9e6942f8b1a731a
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/lo48576/iri-string
+  via: tower-http@0.6.8
+  copyright: Copyright 2019-2024 YOSHIOKA Takuma
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 21ab3c8e9af71d0212606c98a210f71d6a86234b179b3babff0ccc4798b90f33
+
+itertools 0.14.0
+  class: manifest
+  checksum: 2b192c782037fadd9cfa75548310488aabdbf3d2da73885b31bd0abd03351285
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-itertools/itertools
+  via: rav1e@0.8.1
+  copyright: Copyright (c) 2015
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545
+
+itoa 1.0.17
+  class: confirmed-path
+  checksum: 92ecc6618181def0457392ccd0ee51198e065e016d1d527a7ac1b6dc7c1f09d2
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/dtolnay/itoa
+  via: http@1.4.0, hyper@1.8.1, serde_json@1.0.149, serde_urlencoded@0.7.1, time@0.3.47
+  copyright: authors: David Tolnay <dtolnay@gmail.com>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+
+lebe 0.5.3
+  class: manifest
+  checksum: 7a79a3332a6609480d7d0c9eab957bca6b455b91bb84e66d19f5ff66294b85b8
+  spdx: BSD-3-Clause
+  repository: https://github.com/johannesvollmer/lebe
+  via: exr@1.74.0
+  copyright: Copyright (c) 2022 Contributors to the lebe Project. All rights reserved.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f1b2855ae21da69e0a02499e13f57f3be92db7abbbffe9a89f33e04e9e21ec81
+
+libc 0.2.180
+  class: manifest
+  checksum: bcc35a38544a891a5f7c865aca548a982ccb3b8650a5b06d0fd33a10283c56fc
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-lang/libc
+  via: hyper-util@0.1.20, rav1e@0.8.1
+  copyright: Copyright (c) 2014-2020 The Rust Project Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a8d47ff51ca256f56a8932dba07660672dbfe3004257ca8de708aac1415937a1
+
+litemap 0.8.1
+  class: manifest
+  checksum: 6373607a59f0be73a39b6fe456b8192fcc3585f602af20751600e974dd455e77
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: icu_locale_core@2.1.1
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+log 0.4.29
+  class: manifest
+  checksum: 5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-lang/log
+  via: av-scenechange@0.14.1, av1-grain@0.2.5, rav1e@0.8.1, reqwest@0.12.28, tokio-tungstenite@0.24.0, tungstenite@0.24.0, zopfli@0.8.3
+  copyright: Copyright (c) 2014 The Rust Project Developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb
+
+loop9 0.1.5
+  class: manifest
+  checksum: 0fae87c125b03c1d2c0150c90365d7d6bcc53fb73a9acaef207d2d065860f062
+  spdx: MIT
+  repository: https://gitlab.com/kornelski/loop9.git
+  via: ravif@0.12.0
+  copyright: authors: Kornel <kornel@geekhood.net>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 af8a1cdcbe552c0378784bdb3e2d427bdfd6fca5d3af58df875c5cafa7c5a58b
+
+maybe-rayon 0.1.1
+  class: manifest
+  checksum: 8ea1f30cedd69f0a2954655f7188c6a834246d2bcf1e315e2ac40c4b24dc9519
+  spdx: MIT
+  repository: https://github.com/shssoichiro/maybe-rayon
+  via: rav1e@0.8.1
+  copyright: Copyright (c) 2021 Joshua Holmer
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 3b2dbf86845042813be71eecfea49de557bb4ea908b9b15f5b285259714fa183
+
+memchr 2.7.6
+  class: confirmed-path
+  checksum: f52b00d39961fc5b2736ea853c9cc86238e165017a493d1d5c8eac6bdc4cc273
+  spdx: Unlicense OR MIT
+  repository: https://github.com/BurntSushi/memchr
+  via: core2@0.4.0, nom@8.0.0, serde_json@1.0.149, zip@8.2.0
+  copyright: Copyright (c) 2015 Andrew Gallant
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c
+
+miniz_oxide 0.8.9
+  class: manifest
+  checksum: 1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316
+  spdx: MIT OR Zlib OR Apache-2.0
+  repository: https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
+  via: exr@1.74.0, flate2@1.1.9, png@0.18.1
+  copyright: Copyright 2013-2014 RAD Game Tools and Valve Software
+  copyright: Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC
+  copyright: Copyright (c) 2017 Frommi
+  copyright: Copyright (c) 2017-2024 oyvindln
+  copyright: Copyright 2013-2014 RAD Game Tools and Valve Software
+  copyright: Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC
+  copyright: Copyright (c) 2017 Frommi
+  copyright: Copyright (c) 2017-2024 oyvindln
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 4108245a1f2df9d4e94df8abed5b4ba0759bb2f9b40a6b939f1be141077ae50b
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 799e9ca9d179295ef372f25d3769cdda7d25bb2668add6a6a1e22d1e4c678b8d
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0a54e647fe54104658b5e563c04c6f9edf251710e47bce692e0bd990a4ddaa39
+
+mio 1.1.1
+  class: confirmed-path
+  checksum: a69bcab0ad47271a0234d9422b131806bf3968021e5dc9328caf2d4cd58557fc
+  spdx: MIT
+  repository: https://github.com/tokio-rs/mio
+  via: tokio@1.49.0
+  copyright: Copyright (c) 2014 Carl Lerche and other MIO contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 07919255c7e04793d8ea760d6c2ce32d19f9ff02bdbdde3ce90b1e1880929a9b
+
+moxcms 0.7.11
+  class: manifest
+  checksum: ac9557c559cd6fc9867e122e20d2cbefc9ca29d80d027a8e39310920ed2f0a97
+  spdx: BSD-3-Clause OR Apache-2.0
+  repository: https://github.com/awxkee/moxcms.git
+  via: image@0.25.9
+  copyright: Copyright 2024 Radzivon Bartoshyk
+  copyright: Copyright (c) Radzivon Bartoshyk. All rights reserved.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 90bf2d659c43045111b65c733ab2a6d4cbcb422a098368c8c58a9ba3db4ed0c5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 2aa92cada6431e75615e3fe6cb1a9082c98f777d48ae1c087c0da0e37f7b8bff
+
+new_debug_unreachable 1.0.6
+  class: manifest
+  checksum: 650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086
+  spdx: MIT
+  repository: https://github.com/mbrubeck/rust-debug-unreachable
+  via: rav1e@0.8.1
+  copyright: Copyright (c) 2015 Jonathan Reem
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f7715d38a3fa1b4ac97c5729740752505a39cb92ee83ab5b102aeb5eaa7cdea4
+
+nom 8.0.0
+  class: manifest
+  checksum: df9761775871bdef83bee530e60050f7e54b1105350d6884eb0fb4f46c2f9405
+  spdx: MIT
+  repository: https://github.com/rust-bakery/nom
+  via: av1-grain@0.2.5
+  copyright: Copyright (c) 2014-2019 Geoffroy Couprie
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 4dbda04344456f09a7a588140455413a9ac59b6b26a1ef7cdf9c800c012d87f0
+
+num-bigint 0.4.6
+  class: manifest
+  checksum: a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-num/num-bigint
+  via: num-rational@0.4.2
+  copyright: Copyright (c) 2014 The Rust Project Developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb
+
+num-conv 0.2.0
+  class: manifest
+  checksum: cf97ec579c3c42f953ef76dbf8d55ac91fb219dde70e49aa4a6b7d74e9919050
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/jhpratt/num-conv
+  via: time@0.3.47
+  copyright: Copyright 2023 Jacob Pratt
+  copyright: Copyright (c) 2023 Jacob Pratt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c0fd5f9df8d17e13587f8fe403d2326b835e60d532817d0b42ae4aea44209251
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 af85fff507d80e6c7ff242acfc4b0a7f5de9a72286bb3c883c782772ca4b4402
+
+num-integer 0.1.46
+  class: manifest
+  checksum: 7969661fd2958a5cb096e56c8e1ad0444ac2bbcd0061bd28660485a44879858f
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-num/num-integer
+  via: num-bigint@0.4.6, num-rational@0.4.2
+  copyright: Copyright (c) 2014 The Rust Project Developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb
+
+num-rational 0.4.2
+  class: manifest
+  checksum: f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-num/num-rational
+  via: av-scenechange@0.14.1, av1-grain@0.2.5
+  copyright: Copyright (c) 2014 The Rust Project Developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb
+
+num-traits 0.2.19
+  class: manifest
+  checksum: 071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-num/num-traits
+  via: av-scenechange@0.14.1, chrono@0.4.44, image@0.25.9, moxcms@0.7.11, num-bigint@0.4.6, num-integer@0.1.46, num-rational@0.4.2, rav1e@0.8.1, v_frame@0.3.9
+  copyright: Copyright (c) 2014 The Rust Project Developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb
+
+once_cell 1.21.3
+  class: manifest
+  checksum: 42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/matklad/once_cell
+  via: rustls@0.23.37, tracing-core@0.1.36
+  copyright: authors: Aleksey Kladov <aleksey.kladov@gmail.com>
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+
+opaque-debug 0.3.1
+  class: manifest
+  checksum: c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/utils
+  via: ghash@0.5.1, polyval@0.6.2
+  copyright: Copyright (c) 2018-2024 The RustCrypto Project Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f59f5a78193597e04fd932ee9af86254d14d08be5c9d0e003ab888feccce2161
+
+option-ext 0.2.0
+  class: manifest
+  checksum: 04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d
+  spdx: MPL-2.0
+  repository: https://github.com/soc/option-ext.git
+  via: dirs-sys@0.4.1
+  copyright: authors: Simon Ochsenreither <simon@ochsenreither.de>
+  text: LICENSE-option-ext.txt
+
+percent-encoding 2.3.2
+  class: confirmed-path
+  checksum: 9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/servo/rust-url/
+  via: form_urlencoded@1.2.2, hyper-util@0.1.20, reqwest@0.12.28, url@2.5.8
+  copyright: Copyright (c) 2013-2025 The rust-url developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5
+
+pin-project-lite 0.2.17
+  class: manifest
+  checksum: a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd
+  spdx: Apache-2.0 OR MIT
+  repository: https://github.com/taiki-e/pin-project-lite
+  via: futures-util@0.3.32, http-body-util@0.1.3, hyper-util@0.1.20, hyper@1.8.1, reqwest@0.12.28, tokio-util@0.7.18, tokio@1.49.0, tower-http@0.6.8, tower@0.5.3, tracing@0.1.44
+  copyright: src/lib.rs: SPDX-License-Identifier: Apache-2.0 OR MIT
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+
+pin-utils 0.1.0
+  class: manifest
+  checksum: 8b870d8c151b6f2fb93e84a13146138f05d02ed11c7e7c54f8826aaaf7c9f184
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-lang-nursery/pin-utils
+  via: hyper@1.8.1
+  copyright: Copyright 2018 The pin-utils authors
+  copyright: Copyright (c) 2018 The pin-utils authors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a4db788775cb25f2da419a7ccd3f1f89c3d2cfa8748fb25257596b88183b4c77
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 28802412d2bfbafe432b305634413b41a984d30fba0df41d30aa2c8a2077c5b1
+
+png 0.18.1
+  class: confirmed-path
+  checksum: 60769b8b31b2a9f263dae2776c37b1b28ae246943cf719eb6946a1db05128a61
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/image-rs/image-png
+  via: image@0.25.9
+  copyright: Copyright (c) 2015 nwin
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 eaf40297c75da471f7cda1f3458e8d91b4b2ec866e609527a13acfa93b638652
+
+polyval 0.6.2
+  class: manifest
+  checksum: 9d1fe60d06143b2430aa532c94cfe9e29783047f06c0d7fd359a9a51b729fa25
+  spdx: Apache-2.0 OR MIT
+  repository: https://github.com/RustCrypto/universal-hashes
+  via: ghash@0.5.1
+  copyright: Copyright (c) 2019-2023 RustCrypto Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a291b6910744d262a9e953c3b5868d74510e20161359f649a11e1791fde84fcd
+
+potential_utf 0.1.4
+  class: manifest
+  checksum: b73949432f5e2a09657003c25bca5e19a0e9c84f8058ca374f49e0ebe605af77
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: icu_collections@2.1.1
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+powerfmt 0.2.0
+  class: manifest
+  checksum: 439ee305def115ba05938db6eb1644ff94165c5ab5e9420d1c1bcedbba909391
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/jhpratt/powerfmt
+  via: deranged@0.5.8, time@0.3.47
+  copyright: Copyright 2023 Jacob Pratt et al.
+  copyright: Copyright (c) 2023 Jacob Pratt et al.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 155420c6403d4e0fca34105e3c03fdd6939b64c393c7ec6f95f5b72c5474eab0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 070dbc7dda03a29296f2d58bdb9b7331af90f2abc9f31df22875d1eabaf29852
+
+ppv-lite86 0.2.21
+  class: manifest
+  checksum: 85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/cryptocorrosion/cryptocorrosion
+  via: rand_chacha@0.3.1
+  copyright: Copyright 2019 The CryptoCorrosion Contributors
+  copyright: Copyright (c) 2019 The CryptoCorrosion Contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0218327e7a480793ffdd4eb792379a9709e5c135c7ba267f709d6f6d4d70af0a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 4cada0bd02ea3692eee6f16400d86c6508bbd3bafb2b65fed0419f36d4f83e8f
+
+profiling 1.0.17
+  class: manifest
+  checksum: 3eb8486b569e12e2c32ad3e204dbaba5e4b5b216e9367044f25f1dba42341773
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/aclysma/profiling
+  via: rav1e@0.8.1
+  copyright: authors: Philip Degarmo <aclysma@gmail.com>
+
+pxfm 0.1.28
+  class: manifest
+  checksum: b5a041e753da8b807c9255f28de81879c78c876392ff2469cde94799b2896b9d
+  spdx: BSD-3-Clause OR Apache-2.0
+  repository: https://github.com/awxkee/pxfm
+  via: moxcms@0.7.11
+  copyright: Copyright 2024 Radzivon Bartoshyk
+  copyright: Copyright (c) Radzivon Bartoshyk. All rights reserved.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 90bf2d659c43045111b65c733ab2a6d4cbcb422a098368c8c58a9ba3db4ed0c5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 2aa92cada6431e75615e3fe6cb1a9082c98f777d48ae1c087c0da0e37f7b8bff
+
+qoi 0.4.1
+  class: manifest
+  checksum: 7f6d64c71eb498fe9eae14ce4ec935c555749aef511cca85b5568910d6e48001
+  spdx: MIT/Apache-2.0
+  repository: https://github.com/aldanor/qoi-rust
+  via: image@0.25.9
+  copyright: Copyright (c) 2022 Ivan Smirnov
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 45adbcb6d50e4b2875f22f2b997bbf6689c6825fbf7e8285a29ed35896dbfa21
+
+quick-error 2.0.1
+  class: manifest
+  checksum: a993555f31e5a609f617c12db6250dedcac1b0a85076912c436e6fc9b2c8e6a3
+  spdx: MIT/Apache-2.0
+  repository: http://github.com/tailhook/quick-error
+  via: image-webp@0.2.4, ravif@0.12.0, tiff@0.10.3
+  copyright: Copyright (c) 2015 The quick-error Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 058f01fe181608d027fcde7e528fc03ea3cf90f30903c407644b0a9bbc54f500
+
+rand 0.8.5
+  class: confirmed-path
+  checksum: 34af8d1a0e25924bc5b7c43c079c942339d8f0a8b57c39049bef581b46327404
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-random/rand
+  via: tungstenite@0.24.0
+  copyright: Copyright 2018 Developers of the Rand project
+  copyright: Copyright (c) 2014 The Rust Project Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 90eb64f0279b0d9432accfa6023ff803bc4965212383697eee27a0f426d5f8d5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 35242e7a83f69875e6edeff02291e688c97caafe2f8902e4e19b49d3e78b4cab
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b
+
+rand_chacha 0.3.1
+  class: manifest
+  checksum: e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-random/rand
+  via: rand@0.8.5
+  copyright: Copyright 2018 Developers of the Rand project
+  copyright: Copyright (c) 2014 The Rust Project Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 90eb64f0279b0d9432accfa6023ff803bc4965212383697eee27a0f426d5f8d5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b
+
+rand_core 0.6.4
+  class: manifest
+  checksum: ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-random/rand
+  via: crypto-common@0.1.7, rand@0.8.5, rand_chacha@0.3.1
+  copyright: Copyright 2018 Developers of the Rand project
+  copyright: Copyright (c) 2014 The Rust Project Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 90eb64f0279b0d9432accfa6023ff803bc4965212383697eee27a0f426d5f8d5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6df43f6f4b5d4587f3d8d71e45532c688fd168afa5fe89d571cb32fa09c4ef51
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b
+
+rav1e 0.8.1
+  class: manifest
+  checksum: 43b6dd56e85d9483277cde964fd1bdb0428de4fec5ebba7540995639a21cb32b
+  spdx: BSD-2-Clause
+  repository: https://github.com/xiph/rav1e/
+  via: ravif@0.12.0
+  copyright: Copyright (c) 2017-2023, the rav1e contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 2dd0a109751e939dec3f80ddcfbc1ba91553f18c574399e85c159632182a2c0a
+
+ravif 0.12.0
+  class: manifest
+  checksum: ef69c1990ceef18a116855938e74793a5f7496ee907562bd0857b6ac734ab285
+  spdx: BSD-3-Clause
+  repository: https://github.com/kornelski/cavif-rs
+  via: image@0.25.9
+  copyright: Copyright (c) 2020, Kornel
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f78709143bb9643a3fd32071a371e261e14765cb69425831a4d1c586d2e72d0d
+
+rayon 1.11.0
+  class: manifest
+  checksum: 368f01d005bf8fd9b1206fb6fa653e6c4a81ceb1466406b81792d87c5677a58f
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rayon-rs/rayon
+  via: av-scenechange@0.14.1, image@0.25.9, maybe-rayon@0.1.1, ravif@0.12.0
+  copyright: Copyright (c) 2010 The Rust Project Developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720
+
+rayon-core 1.13.0
+  class: confirmed-path
+  checksum: 22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rayon-rs/rayon
+  via: exr@1.74.0, rayon@1.11.0
+  copyright: Copyright (c) 2010 The Rust Project Developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720
+
+reqwest 0.12.28
+  class: confirmed-path
+  checksum: eddd3ca559203180a307f12d114c268abf583f59b03cb906fd0b3ff8646c1147
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/seanmonstar/reqwest
+  via: agent-browser@0.36.0-komabot.1
+  copyright: Copyright 2016 Sean McArthur
+  copyright: Copyright (c) 2016-2025 Sean McArthur
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 751963a8b88c0e3a9f27e98933079fbcf09b9998b2c13ac49c2e4d58444520d6
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 47d4e1803702728e03d30f8a848ae2249ba274bbd9f8443e803f7924d83cd371
+
+rgb 0.8.53
+  class: manifest
+  checksum: 47b34b781b31e5d73e9fbc8689c70551fd1ade9a19e3e28cfec8580a79290cc4
+  spdx: MIT
+  repository: https://github.com/kornelski/rust-rgb
+  via: image@0.25.9, ravif@0.12.0
+  copyright: Copyright (c) 2019 Kornel
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 457b464bc0fba8a3d67d2458569104f5611869f0c1563a1a12d9c51a0bca9261
+
+ring 0.17.14
+  class: confirmed-path
+  checksum: a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7
+  spdx: Apache-2.0 AND ISC
+  repository: https://github.com/briansmith/ring
+  via: rustls-webpki@0.103.13, rustls@0.23.37
+  copyright: Copyright (c) 2009 The Go Authors. All rights reserved.
+  copyright: Copyright 2015 The Chromium Authors. All rights reserved.
+  copyright: Copyright 2015-2025 Brian Smith.
+  text: LICENSE is byte-identical to LICENSE-ring.txt
+  text: LICENSE-BoringSSL is byte-identical to LICENSE-ring-BoringSSL.txt
+  text: LICENSE-other-bits is byte-identical to LICENSE-ring-other-bits.txt
+
+rust-embed 8.11.0
+  class: manifest
+  checksum: 04113cb9355a377d83f06ef1f0a45b8ab8cd7d8b1288160717d66df5c7988d27
+  spdx: MIT
+  repository: https://pyrossh.dev/repos/rust-embed
+  via: agent-browser@0.36.0-komabot.1
+  copyright: Copyright (c) 2018 pyros2097
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 d517148a36db1081efe894d3534c5c3d2694d1fea434f8b0c5a5871016374495
+
+rust-embed-utils 8.11.0
+  class: manifest
+  checksum: 5bcdef0be6fe7f6fa333b1073c949729274b05f123a0ad7efcb8efd878e5c3b1
+  spdx: MIT
+  repository: https://pyrossh.dev/repos/rust-embed
+  via: rust-embed@8.11.0
+  copyright: Copyright (c) 2018 pyros2097
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 d517148a36db1081efe894d3534c5c3d2694d1fea434f8b0c5a5871016374495
+
+rustls 0.23.37
+  class: confirmed-path
+  checksum: 758025cb5fccfd3bc2fd74708fd4682be41d99e5dff73c377c0646c6012c73a4
+  spdx: Apache-2.0 OR ISC OR MIT
+  repository: https://github.com/rustls/rustls
+  via: agent-browser@0.36.0-komabot.1, hyper-rustls@0.27.7, reqwest@0.12.28, tokio-rustls@0.26.4, tokio-tungstenite@0.24.0, tungstenite@0.24.0
+  copyright: Copyright (c) 2016, Joseph Birr-Pixton <jpixton@gmail.com>
+  copyright: Copyright (c) 2016 Joseph Birr-Pixton <jpixton@gmail.com>
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7cfafc877eccc46c0e346ccbaa5c51bb6b894d2b818e617d970211e232785ad4
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 709e3175b4212f7b13aa93971c9f62ff8c69ec45ad8c6532a7e0c41d7a7d6f8c
+
+rustls-pemfile 2.2.0
+  class: manifest
+  checksum: dce314e5fee3f39953d46bb63bb8a46d40c2f8fb7cc5a3b6cab2bde9721d6e50
+  spdx: Apache-2.0 OR ISC OR MIT
+  repository: https://github.com/rustls/pemfile
+  via: agent-browser@0.36.0-komabot.1
+  copyright: Copyright (c) 2016, Joseph Birr-Pixton <jpixton@gmail.com>
+  copyright: Copyright (c) 2016 Joseph Birr-Pixton <jpixton@gmail.com>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c5dae4585d8520d1bc3d435dc5dd813be63046ebccc3c4eb866044eff304f0f0
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7cfafc877eccc46c0e346ccbaa5c51bb6b894d2b818e617d970211e232785ad4
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 709e3175b4212f7b13aa93971c9f62ff8c69ec45ad8c6532a7e0c41d7a7d6f8c
+
+rustls-pki-types 1.14.0
+  class: confirmed-path
+  checksum: be040f8b0a225e40375822a563fa9524378b9d63112f53e19ffff34df5d33fdd
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rustls/pki-types
+  via: hyper-rustls@0.27.7, reqwest@0.12.28, rustls-pemfile@2.2.0, rustls-webpki@0.103.13, rustls@0.23.37, tokio-tungstenite@0.24.0, tungstenite@0.24.0, webpki-roots@1.0.5
+  copyright: Copyright 2023 Dirkjan Ochtman
+  copyright: Copyright (c) 2023 Dirkjan Ochtman <dirkjan@ochtman.nl>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 45fd05c4865e7c350b98ad7ac50e1b15462d49af4a91e9b0c9dd933dc9a69742
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 9117d922e667125508dde62b02c1f57ed22f5ad21eb536aa2e2d99e1c796e639
+
+rustls-webpki 0.103.13
+  class: confirmed-path
+  checksum: 61c429a8649f110dddef65e2a5ad240f747e85f7758a6bccc7e5777bd33f756e
+  spdx: ISC
+  repository: https://github.com/rustls/webpki
+  via: rustls@0.23.37
+  copyright: Copyright 2015 Brian Smith.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 5b698ca13897be3afdb7174256fa1574f8c6892b8bea1a66dd6469d3fe27885a
+
+ryu 1.0.23
+  class: manifest
+  checksum: 9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f
+  spdx: Apache-2.0 OR BSL-1.0
+  repository: https://github.com/dtolnay/ryu
+  via: serde_urlencoded@0.7.1
+  copyright: src/common.rs: Copyright 2018 Ulf Adams
+  copyright: src/d2s.rs: Copyright 2018 Ulf Adams
+  copyright: src/d2s_full_table.rs: Copyright 2018 Ulf Adams
+  copyright: src/d2s_intrinsics.rs: Copyright 2018 Ulf Adams
+  copyright: src/d2s_small_table.rs: Copyright 2018 Ulf Adams
+  copyright: src/digit_table.rs: Copyright 2018 Ulf Adams
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
+
+same-file 1.0.6
+  class: manifest
+  checksum: 93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502
+  spdx: Unlicense/MIT
+  repository: https://github.com/BurntSushi/same-file
+  via: walkdir@2.5.0
+  copyright: Copyright (c) 2017 Andrew Gallant
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 cb3c929a05e6cbc9de9ab06a4c57eeb60ca8c724bef6c138c87d3a577e27aa14
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c
+
+serde 1.0.228
+  class: manifest
+  checksum: 9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/serde-rs/serde
+  via: agent-browser@0.36.0-komabot.1, reqwest@0.12.28, serde_urlencoded@0.7.1
+  copyright: authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>
+  copyright: authors: David Tolnay <dtolnay@gmail.com>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+
+serde_core 1.0.228
+  class: manifest
+  checksum: 41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/serde-rs/serde
+  via: serde@1.0.228, serde_json@1.0.149
+  copyright: authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>
+  copyright: authors: David Tolnay <dtolnay@gmail.com>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+
+serde_json 1.0.149
+  class: confirmed-path
+  checksum: 83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/serde-rs/json
+  via: agent-browser@0.36.0-komabot.1, reqwest@0.12.28
+  copyright: authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>
+  copyright: authors: David Tolnay <dtolnay@gmail.com>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+
+serde_urlencoded 0.7.1
+  class: manifest
+  checksum: d3491c14715ca2294c4d6a88f15e84739788c1d030eed8c110436aafdaa2f3fd
+  spdx: MIT/Apache-2.0
+  repository: https://github.com/nox/serde_urlencoded
+  via: reqwest@0.12.28
+  copyright: Copyright (c) 2016 Anthony Ramine
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 b9eb266294324f672cbe945fe8f2e32f85024f0d61a1a7d14382cdde0ac44769
+
+sha1 0.10.6
+  class: manifest
+  checksum: e3bf829a2d51ab4a5ddf1352d8470c140cadc8301b2ae1789db023f01cedd6ba
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/hashes
+  via: tungstenite@0.24.0
+  copyright: Copyright (c) 2006-2009 Graydon Hoare
+  copyright: Copyright (c) 2009-2013 Mozilla Foundation
+  copyright: Copyright (c) 2016 Artyom Pavlov
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 b4eb00df6e2a4d22518fcaa6a2b4646f249b3a3c9814509b22bd2091f1392ff1
+
+sha2 0.10.9
+  class: manifest
+  checksum: a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/hashes
+  via: agent-browser@0.36.0-komabot.1, rust-embed-utils@8.11.0
+  copyright: Copyright (c) 2006-2009 Graydon Hoare
+  copyright: Copyright (c) 2009-2013 Mozilla Foundation
+  copyright: Copyright (c) 2016 Artyom Pavlov
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 b4eb00df6e2a4d22518fcaa6a2b4646f249b3a3c9814509b22bd2091f1392ff1
+
+simd-adler32 0.3.8
+  class: manifest
+  checksum: e320a6c5ad31d271ad523dcf3ad13e2767ad8b1cb8f047f75a8aeaf8da139da2
+  spdx: MIT
+  repository: https://github.com/mcountryman/simd-adler32
+  via: fdeflate@0.3.7, miniz_oxide@0.8.9, zopfli@0.8.3, zune-inflate@0.2.54
+  copyright: Copyright (c) [2021] [Marvin Countryman]
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 42a35170233e83e18856792e748de4c1ce4a63b2afce9a370c89ef3fe23f9f2d
+
+similar 2.7.0
+  class: confirmed-path
+  checksum: bbbb5d9659141646ae647b42fe094daf6c6192d1620870b449d9557f748b2daa
+  spdx: Apache-2.0
+  repository: https://github.com/mitsuhiko/similar
+  via: agent-browser@0.36.0-komabot.1
+  copyright: authors: Armin Ronacher <armin.ronacher@active-4.com>
+  copyright: authors: Pierre-Étienne Meunier <pe@pijul.org>
+  copyright: authors: Brandon Williams <bwilliams.eng@gmail.com>
+  text: LICENSE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+
+slab 0.4.12
+  class: manifest
+  checksum: 0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5
+  spdx: MIT
+  repository: https://github.com/tokio-rs/slab
+  via: futures-util@0.3.32
+  copyright: Copyright (c) 2019 Carl Lerche
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 8ce0830173fdac609dfb4ea603fdc002c2f4af0dc9b1a005653f5da9cf534b18
+
+smallvec 1.15.1
+  class: confirmed-path
+  checksum: 67b1b7a3b5fe4f1376887184045fcf45c69e92af734b7aaddc05fb777b6fbd03
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/servo/rust-smallvec
+  via: exr@1.74.0, hyper@1.8.1, icu_normalizer@2.1.1, idna@1.1.0
+  copyright: Copyright (c) 2018 The Servo Project Developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0b28172679e0009b655da42797c03fd163a3379d5cfa67ba1f1655e974a2a1a9
+
+socket2 0.6.2
+  class: confirmed-path
+  checksum: 86f4aa3ad99f2088c990dfa82d367e19cb29268ed67c574d10d0a4bfe71f07e0
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rust-lang/socket2
+  via: agent-browser@0.36.0-komabot.1, hyper-util@0.1.20, tokio@1.49.0
+  copyright: Copyright (c) 2014 Alex Crichton
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397
+
+stable_deref_trait 1.2.1
+  class: manifest
+  checksum: 6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/storyyeller/stable_deref_trait
+  via: as-slice@0.2.1, yoke@0.8.1
+  copyright: Copyright (c) 2017 Robert Grosse
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 5e05b024f653a5ce199e77cbbbd42fb5553562ec714b819421ed0c3e552a75d7
+
+subtle 2.6.1
+  class: manifest
+  checksum: 13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292
+  spdx: BSD-3-Clause
+  repository: https://github.com/dalek-cryptography/subtle
+  via: aes-gcm@0.10.3, digest@0.10.7, rustls@0.23.37, universal-hash@0.5.1
+  copyright: Copyright (c) 2016-2017 Isis Agora Lovecruft, Henry de Valence. All rights reserved.
+  copyright: Copyright (c) 2016-2024 Isis Agora Lovecruft. All rights reserved.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 d1fc1bc0d155df60b2e7705b6b2ae02a05c96f948e1cec6e2fb86360b09f346b
+
+sync_wrapper 1.0.2
+  class: manifest
+  checksum: 0bf256ce5efdfa370213c1dabab5935a12e49f2c58d15e9eac2870d3b4f27263
+  spdx: Apache-2.0
+  repository: https://github.com/Actyx/sync_wrapper
+  via: reqwest@0.12.28, tower@0.5.3
+  copyright: src/lib.rs: Copyright 2020 Actyx AG
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+
+thiserror 1.0.69
+  class: manifest
+  checksum: b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/dtolnay/thiserror
+  via: tungstenite@0.24.0
+  copyright: authors: David Tolnay <dtolnay@gmail.com>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+
+thiserror 2.0.18
+  class: manifest
+  checksum: 4288b5bcbc7920c07a1149a35cf9590a2aa808e0bc1eafaade0b80947865fbc4
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/dtolnay/thiserror
+  via: av-scenechange@0.14.1, rav1e@0.8.1
+  copyright: authors: David Tolnay <dtolnay@gmail.com>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+
+tiff 0.10.3
+  class: confirmed-path
+  checksum: af9605de7fee8d9551863fd692cce7637f548dbd9db9180fcc07ccc6d26c336f
+  spdx: MIT
+  repository: https://github.com/image-rs/image-tiff
+  via: image@0.25.9
+  copyright: Copyright (c) 2018 PistonDevelopers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 20c097d0de27e2adc179140a3d542091951a030699c7e1c78655f2a2d08d4e3e
+
+time 0.3.47
+  class: confirmed-path
+  checksum: 743bd48c283afc0388f9b8827b976905fb217ad9e647fae3a379a9283c4def2c
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/time-rs/time
+  via: agent-browser@0.36.0-komabot.1
+  copyright: Copyright (c) Jacob Pratt et al.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 2537228d9a1b44a5dc595241349cae7090b326c8de165aaf89bfddef4a00d0fc
+
+time-core 0.1.8
+  class: manifest
+  checksum: 7694e1cfe791f8d31026952abf09c69ca6f6fa4e1a1229e18988f06a04a12dca
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/time-rs/time
+  via: time@0.3.47
+  copyright: Copyright (c) Jacob Pratt et al.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 2537228d9a1b44a5dc595241349cae7090b326c8de165aaf89bfddef4a00d0fc
+
+tinystr 0.8.2
+  class: manifest
+  checksum: 42d3e9c45c09de15d06dd8acf5f4e0e399e85927b7f00711024eb7ae10fa4869
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: icu_locale_core@2.1.1
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+tokio 1.49.0
+  class: confirmed-path
+  checksum: 72a2903cd7736441aac9df9d7688bd0ce48edccaadf181c3b90be801e81d3d86
+  spdx: MIT
+  repository: https://github.com/tokio-rs/tokio
+  via: agent-browser@0.36.0-komabot.1, hyper-rustls@0.27.7, hyper-util@0.1.20, hyper@1.8.1, reqwest@0.12.28, tokio-rustls@0.26.4, tokio-tungstenite@0.24.0, tokio-util@0.7.18, tower@0.5.3
+  copyright: Copyright (c) Tokio Contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 253cd04c6714889df2d32f3f64d669179a1c95c76ac43c40882c52eb06bc3552
+
+tokio-rustls 0.26.4
+  class: confirmed-path
+  checksum: 1729aa945f29d91ba541258c8df89027d5792d85a8841fb65e8bf0f4ede4ef61
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/rustls/tokio-rustls
+  via: hyper-rustls@0.27.7, reqwest@0.12.28, tokio-tungstenite@0.24.0
+  copyright: Copyright 2017 quininer kel
+  copyright: Copyright (c) 2017 quininer kel
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 cc117d90b498b32b11a886f279b359da16a73c3b01efbb2f5cc004b20262334e
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 e20fa2b8e0a2565f24a792b94b4bf4b6c2b9d36f781d8a9516e218a036e6677a
+
+tokio-tungstenite 0.24.0
+  class: confirmed-path
+  checksum: edc5f74e248dc973e0dbb7b74c7e0d6fcc301c694ff50049504004ef4d0cdcd9
+  spdx: MIT
+  repository: https://github.com/snapview/tokio-tungstenite
+  via: agent-browser@0.36.0-komabot.1
+  copyright: Copyright (c) 2017 Daniel Abramov
+  copyright: Copyright (c) 2017 Alexey Galakhov
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 fdd55e2b2da854b0fbdc1e607df7c2ba1e1ebf91ecb77c515511ebeef972bc8f
+
+tokio-util 0.7.18
+  class: manifest
+  checksum: 9ae9cec805b01e8fc3fd2fe289f89149a9b66dd16786abd8b19cfa7b48cb0098
+  spdx: MIT
+  repository: https://github.com/tokio-rs/tokio
+  via: reqwest@0.12.28
+  copyright: Copyright (c) Tokio Contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 253cd04c6714889df2d32f3f64d669179a1c95c76ac43c40882c52eb06bc3552
+
+tower 0.5.3
+  class: confirmed-path
+  checksum: ebe5ef63511595f1344e2d5cfa636d973292adc0eec1f0ad45fae9f0851ab1d4
+  spdx: MIT
+  repository: https://github.com/tower-rs/tower
+  via: reqwest@0.12.28, tower-http@0.6.8
+  copyright: Copyright (c) 2019 Tower Contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482
+
+tower-http 0.6.8
+  class: manifest
+  checksum: d4e6559d53cc268e5031cd8429d05415bc4cb4aefc4aa5d6cc35fbf5b924a1f8
+  spdx: MIT
+  repository: https://github.com/tower-rs/tower-http
+  via: reqwest@0.12.28
+  copyright: Copyright (c) 2019-2021 Tower Contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 5049cf464977eff4b4fcfa7988d84e74116956a3eb9d5f1d451b3f828f945233
+
+tower-layer 0.3.3
+  class: manifest
+  checksum: 121c2a6cda46980bb0fcd1647ffaf6cd3fc79a013de288782836f6df9c48780e
+  spdx: MIT
+  repository: https://github.com/tower-rs/tower
+  via: tower-http@0.6.8, tower@0.5.3
+  copyright: Copyright (c) 2019 Tower Contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482
+
+tower-service 0.3.3
+  class: manifest
+  checksum: 8df9b6e13f2d32c91b9bd719c00d1958837bc7dec474d94952798cc8e69eeec3
+  spdx: MIT
+  repository: https://github.com/tower-rs/tower
+  via: hyper-rustls@0.27.7, hyper-util@0.1.20, reqwest@0.12.28, tower-http@0.6.8, tower@0.5.3
+  copyright: Copyright (c) 2019 Tower Contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 4249c8e6c5ebb85f97c77e6457c6fafc1066406eb8f1ef61e796fbdc5ff18482
+
+tracing 0.1.44
+  class: manifest
+  checksum: 63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100
+  spdx: MIT
+  repository: https://github.com/tokio-rs/tracing
+  via: hyper-util@0.1.20
+  copyright: Copyright (c) 2019 Tokio Contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1
+
+tracing-core 0.1.36
+  class: manifest
+  checksum: db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a
+  spdx: MIT
+  repository: https://github.com/tokio-rs/tracing
+  via: tracing@0.1.44
+  copyright: Copyright (c) 2019 Tokio Contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1
+
+try-lock 0.2.5
+  class: manifest
+  checksum: e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b
+  spdx: MIT
+  repository: https://github.com/seanmonstar/try-lock
+  via: want@0.3.1
+  copyright: Copyright (c) 2018-2023 Sean McArthur
+  copyright: Copyright (c) 2016 Alex Crichton
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c816a0749cdc6bf062a5111c159723de51b2bfac66a1dac2655abd9e6b1583eb
+
+tungstenite 0.24.0
+  class: confirmed-path
+  checksum: 18e5b8366ee7a95b16d32197d0b2604b43a0be89dc5fac9f8e96ccafbaedda8a
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/snapview/tungstenite-rs
+  via: tokio-tungstenite@0.24.0
+  copyright: Copyright (c) 2017 Alexey Galakhov
+  copyright: Copyright (c) 2016 Jason Housley
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7fea0ee51a4ca5d5cea7464135fd55e8b09caf3a61da3d451ac8a22af95c033f
+
+typed-path 0.12.3
+  class: confirmed-path
+  checksum: 8e28f89b80c87b8fb0cf04ab448d5dd0dd0ade2f8891bae878de66a75a28600e
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/chipsenkbeil/typed-path
+  via: zip@8.2.0
+  copyright: authors: Chip Senkbeil <chip@senkbeil.org>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+
+typenum 1.19.0
+  class: manifest
+  checksum: 562d481066bde0658276a35467c4af00bdc6ee726305698a55b86e61d7ad82bb
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/paholg/typenum
+  via: crypto-common@0.1.7, generic-array@0.14.7
+  copyright: Copyright 2014 Paho Lurie-Gregg
+  copyright: Copyright (c) 2014 Paho Lurie-Gregg
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 db11fec9946737df39ca3898d9cd8c10ec6f6c3a884a6802b0ad0b81b4e8f23a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 516b24e051bf5630880ebbd55c40a25ce9552ebaf8970a53e8976eb70e522406
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a825bd853ab71619a4923d7b4311221427848070ff44d990da39b0b274c1683f
+
+universal-hash 0.5.1
+  class: manifest
+  checksum: fc1de2c688dc15305988b563c3854064043356019f97a4b46276fe734c4f07ea
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/RustCrypto/traits
+  via: polyval@0.6.2
+  copyright: Copyright (c) 2019-2020 RustCrypto Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 6b50510a0400c72172355cc5d2ba0f2c5c2eb33149b8f96539dc345fdc484920
+
+untrusted 0.9.0
+  class: confirmed-path
+  checksum: 8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1
+  spdx: ISC
+  repository: https://github.com/briansmith/untrusted
+  via: ring@0.17.14, rustls-webpki@0.103.13
+  copyright: Copyright 2015-2016 Brian Smith.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7abd9b6960dcf7d4d0a48606a5b71bfe37d472db68d70637f3a58a56785f1621
+
+url 2.5.8
+  class: confirmed-path
+  checksum: ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/servo/rust-url
+  via: agent-browser@0.36.0-komabot.1, reqwest@0.12.28
+  copyright: Copyright (c) 2013-2025 The rust-url developers
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5
+
+urlencoding 2.1.3
+  class: manifest
+  checksum: daf8dba3b7eb870caf1ddeed7bc9d2a049f3cfdfae7cb521b087cc33ae4c49da
+  spdx: MIT
+  repository: https://github.com/kornelski/rust_urlencoding
+  via: agent-browser@0.36.0-komabot.1
+  copyright: authors: Kornel <kornel@geekhood.net>
+  copyright: authors: Bertram Truong <b@bertramtruong.com>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 5a952e4a62a3022a7f39e9f0eb8d0638addd3efffb3f4092890923668152296e
+
+utf-8 0.7.6
+  class: confirmed-path
+  checksum: 09cc8ee72d2a9becf2f2febe0205bbed8fc6615b7cb429ad062dc7b7ddd036a9
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/SimonSapin/rust-utf8
+  via: tungstenite@0.24.0
+  copyright: authors: Simon Sapin <simon.sapin@exyr.org>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+
+utf8_iter 1.0.4
+  class: manifest
+  checksum: b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be
+  spdx: Apache-2.0 OR MIT
+  repository: https://github.com/hsivonen/utf8_iter
+  via: idna@1.1.0
+  copyright: README.md: [COPYRIGHT](https://github.com/hsivonen/utf8_iter/blob/master/COPYRIGHT).
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c30152c94a6d75e021adbc52b3a52470366a46edb917e17deae3259251af244c
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c
+
+uuid 1.21.0
+  class: manifest
+  checksum: b672338555252d43fd2240c714dc444b8c6fb0a5c5335e65a07bba7742735ddb
+  spdx: Apache-2.0 OR MIT
+  repository: https://github.com/uuid-rs/uuid
+  via: agent-browser@0.36.0-komabot.1
+  copyright: Copyright (c) 2014 The Rust Project Developers
+  copyright: Copyright (c) 2018 Ashley Mannix, Christopher Armstrong, Dylan DPC, Hunar Roop Kahlon
+  text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 436bc5a105d8e57dcd8778730f3754f7bf39c14d2f530e4cde4bd2d17a83ec3d
+
+v_frame 0.3.9
+  class: manifest
+  checksum: 666b7727c8875d6ab5db9533418d7c764233ac9c0cff1d469aec8fa127597be2
+  spdx: BSD-2-Clause
+  repository: https://github.com/rust-av/v_frame
+  via: av-scenechange@0.14.1, av1-grain@0.2.5, rav1e@0.8.1
+  copyright: Copyright (c) 2017-2022, the rav1e contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 02b80951ce6c1dd25d7278977222a91b2f61a883ca272b0238c52a60a03ae90a
+
+walkdir 2.5.0
+  class: manifest
+  checksum: 29790946404f91d9c5d06f9874efddea1dc06c5efe94541a7d6863108e3a5e4b
+  spdx: Unlicense/MIT
+  repository: https://github.com/BurntSushi/walkdir
+  via: rust-embed-utils@8.11.0, rust-embed@8.11.0
+  copyright: Copyright (c) 2015 Andrew Gallant
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c
+
+want 0.3.1
+  class: confirmed-path
+  checksum: bfa7760aed19e106de2c7c0b581b509f2f25d3dacaf737cb82ac61bc6d760b0e
+  spdx: MIT
+  repository: https://github.com/seanmonstar/want
+  via: hyper@1.8.1
+  copyright: Copyright (c) 2018-2019 Sean McArthur
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 a65f5d0a945d267751344c95665945b90c030ea107faf5c85d518929886187da
+
+webpki-roots 0.26.11
+  class: manifest
+  checksum: 521bc38abb08001b01866da9f51eb7c5d647a19260e00054a8c7fd5f9e57f7a9
+  spdx: CDLA-Permissive-2.0
+  repository: https://github.com/rustls/webpki-roots
+  via: tokio-tungstenite@0.24.0
+  copyright: README.md: This is a crate containing Mozilla's root certificates for use with
+  copyright: README.md: uses the data provided by the [Common CA Database (CCADB)](https://www.ccadb.org/).
+  copyright: README.md: The underlying data is used via the [CCADB Data Usage Terms](https://www.ccadb.org/rootstores/usage#ccadb-data-usage-terms) (see [`LICENSE`](LICENSE)).
+  copyright: README.md: The data in this crate is a derived work of the CCADB data.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 e271993808fec50ab29350b39539cdec611a9103f827e0aa26d61da70e2d33f8
+
+webpki-roots 1.0.5
+  class: manifest
+  checksum: 12bed680863276c63889429bfd6cab3b99943659923822de1c8a39c49e4d722c
+  spdx: CDLA-Permissive-2.0
+  repository: https://github.com/rustls/webpki-roots
+  via: hyper-rustls@0.27.7, reqwest@0.12.28, webpki-roots@0.26.11
+  copyright: README.md: This is a crate containing Mozilla's root certificates for use with
+  copyright: README.md: uses the data provided by the [Common CA Database (CCADB)](https://www.ccadb.org/).
+  copyright: README.md: The underlying data is used via the [CCADB Data Usage Terms](https://www.ccadb.org/rootstores/usage#ccadb-data-usage-terms) (see [`LICENSE`](LICENSE)).
+  copyright: README.md: The data in this crate is a derived work of the CCADB data.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 e271993808fec50ab29350b39539cdec611a9103f827e0aa26d61da70e2d33f8
+
+weezl 0.1.12
+  class: confirmed-path
+  checksum: a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/image-rs/weezl
+  via: gif@0.14.1, tiff@0.10.3
+  copyright: Copyright (c) HeroicKatora 2020
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 769f80b5bcb42ed0af4e4d2fd74e1ac9bf843cb80c5a29219d1ef3544428a6bb
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 573f5227db835cd30bbdd3aed3f82615f80119a4d5c82b4daf642dbfe2b6afde
+
+winapi-util 0.1.11
+  class: manifest
+  checksum: c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22
+  spdx: Unlicense OR MIT
+  repository: https://github.com/BurntSushi/winapi-util
+  via: same-file@1.0.6, walkdir@2.5.0
+  copyright: Copyright (c) 2017 Andrew Gallant
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 cb3c929a05e6cbc9de9ab06a4c57eeb60ca8c724bef6c138c87d3a577e27aa14
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c
+
+windows-link 0.2.1
+  class: manifest
+  checksum: f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/microsoft/windows-rs
+  via: chrono@0.4.44, windows-sys@0.61.2
+  copyright: Copyright (c) Microsoft Corporation.
+  copyright: Copyright (c) Microsoft Corporation.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+
+windows-sys 0.48.0
+  class: manifest
+  checksum: 677d2418bec65e3338edb076e806bc1ec15693c5d0104683f2efe857f61056a9
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/microsoft/windows-rs
+  via: dirs-sys@0.4.1
+  copyright: Copyright (c) Microsoft Corporation.
+  copyright: Copyright (c) Microsoft Corporation.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+
+windows-sys 0.52.0
+  class: manifest
+  checksum: 282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/microsoft/windows-rs
+  via: agent-browser@0.36.0-komabot.1
+  copyright: Copyright (c) Microsoft Corporation.
+  copyright: Copyright (c) Microsoft Corporation.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+
+windows-sys 0.60.2
+  class: manifest
+  checksum: f2f500e4d28234f72040990ec9d39e3a6b950f9f22d3dba18416c35882612bcb
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/microsoft/windows-rs
+  via: socket2@0.6.2
+  copyright: Copyright (c) Microsoft Corporation.
+  copyright: Copyright (c) Microsoft Corporation.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+
+windows-sys 0.61.2
+  class: manifest
+  checksum: ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/microsoft/windows-rs
+  via: mio@1.1.1, tokio@1.49.0, winapi-util@0.1.11
+  copyright: Copyright (c) Microsoft Corporation.
+  copyright: Copyright (c) Microsoft Corporation.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+
+windows-targets 0.48.5
+  class: manifest
+  checksum: 9a2fa6e2155d7247be68c096456083145c183cbbbc2764150dda45a87197940c
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/microsoft/windows-rs
+  via: windows-sys@0.48.0
+  copyright: Copyright (c) Microsoft Corporation.
+  copyright: Copyright (c) Microsoft Corporation.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+
+windows-targets 0.52.6
+  class: manifest
+  checksum: 9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/microsoft/windows-rs
+  via: windows-sys@0.52.0
+  copyright: Copyright (c) Microsoft Corporation.
+  copyright: Copyright (c) Microsoft Corporation.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+
+windows-targets 0.53.5
+  class: manifest
+  checksum: 4945f9f551b88e0d65f3db0bc25c33b8acea4d9e41163edf90dcd0b19f9069f3
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/microsoft/windows-rs
+  via: windows-sys@0.60.2
+  copyright: Copyright (c) Microsoft Corporation.
+  copyright: Copyright (c) Microsoft Corporation.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+
+windows_x86_64_gnu 0.48.5
+  class: manifest
+  checksum: 53d40abd2583d23e4718fddf1ebec84dbff8381c07cae67ff7768bbf19c6718e
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/microsoft/windows-rs
+  via: windows-targets@0.48.5
+  copyright: Copyright (c) Microsoft Corporation.
+  copyright: Copyright (c) Microsoft Corporation.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+
+windows_x86_64_gnu 0.52.6
+  class: manifest
+  checksum: 147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/microsoft/windows-rs
+  via: windows-targets@0.52.6
+  copyright: Copyright (c) Microsoft Corporation.
+  copyright: Copyright (c) Microsoft Corporation.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+
+windows_x86_64_gnu 0.53.1
+  class: manifest
+  checksum: 9c3842cdd74a865a8066ab39c8a7a473c0778a3f29370b5fd6b4b9aa7df4a499
+  spdx: MIT OR Apache-2.0
+  repository: https://github.com/microsoft/windows-rs
+  via: windows-targets@0.53.5
+  copyright: Copyright (c) Microsoft Corporation.
+  copyright: Copyright (c) Microsoft Corporation.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383
+
+writeable 0.6.2
+  class: manifest
+  checksum: 9edde0db4769d2dc68579893f2306b26c6ecfbe0ef499b013d731b7b9247e0b9
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: icu_locale_core@2.1.1, icu_provider@2.1.1
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+y4m 0.8.0
+  class: manifest
+  checksum: 7a5a4b21e1a62b67a2970e6831bc091d7b87e119e7f9791aef9702e3bef04448
+  spdx: MIT
+  repository: https://github.com/image-rs/y4m.git
+  via: av-scenechange@0.14.1
+  copyright: Copyright (c) 2015-2019 PistonDevelopers
+  copyright: Copyright (c) 2019 image-rs contributors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 1327309babc5f34582ae4731b9022c75ff6fa9903eb17cfd113f4abae95b898b
+
+yoke 0.8.1
+  class: manifest
+  checksum: 72d6e5c6afb84d73944e5cedb052c4680d5657337201555f9f2a16b7406d4954
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: icu_collections@2.1.1, icu_provider@2.1.1, zerotrie@0.2.3, zerovec@0.11.5
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+zerocopy 0.8.40
+  class: manifest
+  checksum: a789c6e490b576db9f7e6b6d661bcc9799f7c0ac8352f56ea20193b2681532e5
+  spdx: BSD-2-Clause OR Apache-2.0 OR MIT
+  repository: https://github.com/google/zerocopy
+  via: half@2.7.1, ppv-lite86@0.2.21
+  copyright: Copyright 2023 The Fuchsia Authors
+  copyright: Copyright 2019 The Fuchsia Authors.
+  copyright: Copyright 2023 The Fuchsia Authors
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 9d185ac6703c4b0453974c0d85e9eee43e6941009296bb1f5eb0b54e2329e9f3
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 83c1763356e822adde0a2cae748d938a73fdc263849ccff6b27776dff213bd32
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 1a2f5c12ddc934d58956aa5dbdd3255fe55fd957633ab7d0d39e4f0daa73f7df
+
+zerofrom 0.1.6
+  class: manifest
+  checksum: 50cc42e0333e05660c3587f3bf9d0478688e15d870fab3346451ce7f8c9fbea5
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: icu_collections@2.1.1, icu_provider@2.1.1, yoke@0.8.1, zerotrie@0.2.3, zerovec@0.11.5
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+zeroize 1.8.2
+  class: manifest
+  checksum: b97154e67e32c85465826e8bcc1c59429aaaf107c1e4a9e53c8d8ccd5eff88d0
+  spdx: Apache-2.0 OR MIT
+  repository: https://github.com/RustCrypto/utils
+  via: rustls-pki-types@1.14.0, rustls@0.23.37
+  copyright: Copyright (c) 2018-2021 The RustCrypto Project Developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 0b04ee3ce0021a922f43f37a17fee09a5a1ee6d1f4e149d5bf75b72395a49c72
+
+zerotrie 0.2.3
+  class: manifest
+  checksum: 2a59c17a5562d507e4b54960e8569ebee33bee890c70aa3fe7b97e85a9fd7851
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: icu_properties@2.1.2, icu_provider@2.1.1
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+zerovec 0.11.5
+  class: manifest
+  checksum: 6c28719294829477f525be0186d13efa9a3c602f7ec202ca9e353d310fb9a002
+  spdx: Unicode-3.0
+  repository: https://github.com/unicode-org/icu4x
+  via: icu_collections@2.1.1, icu_locale_core@2.1.1, icu_normalizer@2.1.1, icu_properties@2.1.2, icu_provider@2.1.1, potential_utf@0.1.4, tinystr@0.8.2
+  copyright: Copyright © 2020-2024 Unicode, Inc.
+  copyright: SPDX-License-Identifier: Unicode-3.0
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2
+
+zip 8.2.0
+  class: confirmed-path
+  checksum: b680f2a0cd479b4cff6e1233c483fdead418106eae419dc60200ae9850f6d004
+  spdx: MIT
+  repository: https://github.com/zip-rs/zip2.git
+  via: agent-browser@0.36.0-komabot.1
+  copyright: Copyright (c) 2014 Mathijs van de Nes
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 04dc52136d82400b11df5f474949863a70a5d05d2278dec45b99c479494450a6
+
+zlib-rs 0.6.3
+  class: confirmed-path
+  checksum: 3be3d40e40a133f9c916ee3f9f4fa2d9d63435b5fbe1bfc6d9dae0aa0ada1513
+  spdx: Zlib
+  repository: https://github.com/trifectatechfoundation/zlib-rs
+  via: flate2@1.1.9
+  copyright: (C) 2024 Trifecta Tech Foundation
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 e72111c52b7d96ebe25348dee19f0744f444d3c95ae6b1ecb6ccaecc5bce05ba
+
+zmij 1.0.12
+  class: manifest
+  checksum: 2fc5a66a20078bf1251bde995aa2fdcc4b800c70b5d92dd2c62abc5c60f679f8
+  spdx: MIT
+  repository: https://github.com/dtolnay/zmij
+  via: serde_json@1.0.149
+  copyright: authors: David Tolnay <dtolnay@gmail.com>
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+
+zopfli 0.8.3
+  class: manifest
+  checksum: f05cd8797d63865425ff89b5c4a48804f35ba0ce8d125800027ad6017d2b5249
+  spdx: Apache-2.0
+  repository: https://github.com/zopfli-rs/zopfli
+  via: zip@8.2.0
+  copyright: Copyright 2011 Google Inc.
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 018b1cb87efdf7a04c2fcc13d57ed63f62149113fb207b27ea13430d64f13513
+
+zune-core 0.4.12
+  class: confirmed-path
+  checksum: 3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a
+  spdx: MIT OR Apache-2.0 OR Zlib
+  via: zune-jpeg@0.4.21
+  copyright: src/bit_depth.rs: Copyright (c) 2023.
+  copyright: src/bytestream/reader.rs: Copyright (c) 2023.
+  copyright: src/bytestream/traits.rs: Copyright (c) 2023.
+  copyright: src/bytestream/writer.rs: Copyright (c) 2023.
+  copyright: src/bytestream.rs: Copyright (c) 2023.
+  copyright: src/colorspace.rs: Copyright (c) 2023.
+
+zune-core 0.5.1
+  class: confirmed-path
+  checksum: cb8a0807f7c01457d0379ba880ba6322660448ddebc890ce29bb64da71fb40f9
+  spdx: MIT OR Apache-2.0 OR Zlib
+  repository: https://github.com/etemesi254/zune-image
+  via: image@0.25.9, zune-jpeg@0.5.12
+  copyright: Copyright (c) zune-image developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 d30047bca3b516639339a3c279bb84c3483124fb5a9dafe3c75056a85090e745
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 d201d14804d3bcd3b944147173175e4abfbd838b7c8069b6bd3452496bf13e6c
+
+zune-inflate 0.2.54
+  class: confirmed-path
+  checksum: 73ab332fe2f6680068f3582b16a24f90ad7096d5d39b974d1c0aff0125116f02
+  spdx: MIT OR Apache-2.0 OR Zlib
+  via: exr@1.74.0
+  copyright: src/encoder/fast_match_finder.rs: Copyright (c) 2023.
+  copyright: src/encoder.rs: Copyright (c) 2023.
+  copyright: src/lib.rs: Copyright (c) 2023.
+
+zune-jpeg 0.4.21
+  class: confirmed-path
+  checksum: 29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713
+  spdx: MIT OR Apache-2.0 OR Zlib
+  repository: https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg
+  via: tiff@0.10.3
+  copyright: src/bitstream.rs: Copyright (c) 2023.
+  copyright: src/color_convert/avx.rs: Copyright (c) 2023.
+  copyright: src/color_convert/neon64.rs: Copyright (c) 2025.
+  copyright: src/color_convert/scalar.rs: Copyright (c) 2023.
+  copyright: src/color_convert.rs: Copyright (c) 2023.
+  copyright: src/components.rs: Copyright (c) 2023.
+
+zune-jpeg 0.5.12
+  class: confirmed-path
+  checksum: 410e9ecef634c709e3831c2cfdb8d9c32164fae1c67496d5b68fff728eec37fe
+  spdx: MIT OR Apache-2.0 OR Zlib
+  repository: https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg
+  via: image@0.25.9
+  copyright: Copyright (c) zune-image developers
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 d30047bca3b516639339a3c279bb84c3483124fb5a9dafe3c75056a85090e745
+  text: LICENSE-RUST-NONSTANDARD.txt sha256 d201d14804d3bcd3b944147173175e4abfbd838b7c8069b6bd3452496bf13e6c

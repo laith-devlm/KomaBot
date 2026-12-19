@@ -1,0 +1,130 @@
+# Prepares a release/vX.Y.Z version-bump branch (updating package.json,
+# data-format baseline, ratchets, and locale source hashes) and dispatches CI
+# on that branch. Because repository-wide GitHub Actions PR creation remains
+# disabled by policy, this workflow does NOT open pull requests; the owner
+# opens the PR from the printed compare URL or runs `node scripts/prepare-release.mjs`
+# locally with `--open-pr`.
+name: Prepare next release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Version bump"
+        required: true
+        type: choice
+        default: patch
+        options:
+          - patch
+          - minor
+          - custom
+      version:
+        description: "Custom version (only used when Version bump is custom)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Push the version-bump branch and start CI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+
+      - name: Choose the next version
+        id: version
+        env:
+          BUMP: ${{ inputs.bump }}
+          CUSTOM_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          current=$(node -p "require('./package.json').version")
+          args=(scripts/prepare-release.mjs --print-next --bump "$BUMP")
+          if [ -n "$CUSTOM_VERSION" ]; then
+            args+=(--version "$CUSTOM_VERSION")
+          fi
+          next=$(node "${args[@]}")
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "next=$next" >> "$GITHUB_OUTPUT"
+
+      - name: Refuse an existing release, tag, or release branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEGACY_RELEASES_REPO: ${{ vars.LEGACY_RELEASES_REPO }}
+          VERSION: ${{ steps.version.outputs.next }}
+        run: |
+          set -euo pipefail
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "::error::v$VERSION already exists in $GITHUB_REPOSITORY"
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null 2>&1; then
+            echo "::error::Tag v$VERSION already exists on origin"
+            exit 1
+          fi
+          if [ -n "$LEGACY_RELEASES_REPO" ] && gh release view "v$VERSION" --repo "$LEGACY_RELEASES_REPO" > /dev/null 2>&1; then
+            echo "::error::v$VERSION already exists in the configured legacy updater mirror ($LEGACY_RELEASES_REPO)"
+            exit 1
+          fi
+          if git ls-remote --exit-code --heads origin "release/v$VERSION" > /dev/null 2>&1; then
+            echo "::error::release/v$VERSION already exists — open or reuse its PR"
+            exit 1
+          fi
+
+      - name: Commit and push the version-bump branch
+        env:
+          VERSION: ${{ steps.version.outputs.next }}
+        run: |
+          set -euo pipefail
+          npm pkg set "version=$VERSION"
+          test "$(node -p "require('./package.json').version")" = "$VERSION"
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "release/v$VERSION"
+          node scripts/tighten-ratchets.mjs
+          node scripts/record-data-format.mjs
+          node scripts/generate-locale.mjs --record-hashes
+          git add package.json server/data-format-released.json scripts/testing/file-size-ratchet.test.ts scripts/testing/index-route-ratchet.test.ts src/locales/source-hashes.json
+          git commit -m "chore(release): bump version to $VERSION"
+          git push --set-upstream origin "release/v$VERSION"
+
+      - name: Record owner PR instructions
+        env:
+          VERSION: ${{ steps.version.outputs.next }}
+        run: |
+          compare_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...release/v${VERSION}?expand=1"
+          {
+            echo "### Release branch ready: \`release/v${VERSION}\`"
+            echo ""
+            echo "GitHub Actions PR creation is disabled by policy. Open the release PR as the repository owner:"
+            echo ""
+            echo "- Compare URL: ${compare_url}"
+            echo "- CLI: \`gh pr create --base main --head release/v${VERSION} --title \"chore(release): bump version to ${VERSION}\"\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # GITHUB_TOKEN-created branches do not emit another push/pull_request
+      # workflow event. Dispatch CI explicitly so the normal required checks
+      # run immediately against release/vX.Y.Z.
+      - name: Start CI for the release branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.next }}
+        run: gh workflow run ci.yml --ref "release/v$VERSION"

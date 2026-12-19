@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img">
+  <title>KomaBot</title>
+  <path id="body" fill="#8B5CF6" d="M128 16C173 16 209 52 209 96C209 148 169 216 99 239C94 241 91 237 95 233C112 217 123 197 128 176C83 176 47 140 47 96C47 52 83 16 128 16Z"/>
+  <g fill="#FFFFFF">
+    <rect x="95" y="65" width="18" height="29" rx="9"/>
+    <rect x="143" y="65" width="18" height="29" rx="9"/>
+  </g>
+  <path d="M114 108Q128 122 142 108" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+</svg>

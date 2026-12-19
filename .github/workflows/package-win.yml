@@ -1,0 +1,136 @@
+# Windows x64 candidate installer build and live install smoke.
+# Produces verified workflow artifacts only and never publishes a partial
+# GitHub release. Official multi-platform releases are assembled and published
+# exclusively through .github/workflows/release.yml after full-matrix CI passes.
+name: Package Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Full 40-char commit SHA to build (defaults to the dispatch commit)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-win-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: Build and smoke Windows x64 candidate
+    runs-on: windows-latest
+    timeout-minutes: 45
+    outputs:
+      sha: ${{ steps.source.outputs.sha }}
+      version: ${{ steps.source.outputs.version }}
+    steps:
+      - name: Validate the requested source and public analytics token
+        shell: bash
+        env:
+          SOURCE: ${{ inputs.ref || github.sha }}
+          VITE_POSTHOG_TOKEN: ${{ vars.VITE_POSTHOG_TOKEN }}
+        run: |
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Supply a full 40-character commit SHA."; exit 1; }
+          if [ -n "$VITE_POSTHOG_TOKEN" ] && [[ ! "$VITE_POSTHOG_TOKEN" =~ ^phc_[A-Za-z0-9_-]+$ ]]; then
+            echo "::error::VITE_POSTHOG_TOKEN must be a publishable PostHog project key starting with phc_"
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Record the candidate source
+        id: source
+        shell: bash
+        env:
+          SOURCE: ${{ inputs.ref || github.sha }}
+        run: |
+          sha=$(git rev-parse HEAD)
+          [[ "$sha" == "$SOURCE" ]]
+          version=$(node -p "require('./package.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "### Windows x64 Candidate Build (Unsigned Development/Candidate Artifact)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Version: \`$version\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Commit: \`$sha\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Status: Artifact-only candidate (not an official published release)" >> "$GITHUB_STEP_SUMMARY"
+      - run: pnpm install --frozen-lockfile
+      - name: Clean generated outputs
+        shell: bash
+        run: rm -rf dist dist-electron dist-server dist-companion dist-native release
+      - name: Download the pinned Windows browser engine
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KOMABOT_BROWSER_ARCHIVE_DIR: ${{ runner.temp }}/komabot-browser-archives
+        run: |
+          New-Item -ItemType Directory -Path $env:KOMABOT_BROWSER_ARCHIVE_DIR -Force | Out-Null
+          gh release download browser-engine-v0.36.0-komabot.1 --repo $env:GITHUB_REPOSITORY --pattern agent-browser-win32-x64-0.36.0-komabot.1.exe --dir $env:KOMABOT_BROWSER_ARCHIVE_DIR
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build the NSIS installer
+        shell: bash
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+          KOMABOT_BROWSER_ARCHIVE_DIR: ${{ runner.temp }}/komabot-browser-archives
+          ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/komabot-builder-${{ github.run_attempt }}
+          VITE_POSTHOG_TOKEN: ${{ vars.VITE_POSTHOG_TOKEN }}
+        run: |
+          pnpm package:prepare
+          pnpm build:cua:win
+          pnpm exec electron-builder --win nsis --x64 --publish never
+      - name: Verify the bundled browser with an empty home
+        run: node scripts/smoke-browser-bundle.mjs --resources "$env:GITHUB_WORKSPACE/release/win-unpacked/resources"
+      - name: Verify the packaged server discovers its browser
+        env:
+          KOMABOT_SMOKE_DIST: ${{ github.workspace }}/release/win-unpacked/resources/server
+        run: node scripts/smoke-packaged-server.mjs --browser-bundle "$env:GITHUB_WORKSPACE/release/win-unpacked/resources/browser-engine"
+      - name: Verify the packaged tree
+        shell: bash
+        run: |
+          res=release/win-unpacked/resources
+          for file in server/index.js server/desktop-entry.mjs ui/index.html cloudflared/cloudflared.exe licenses/cloudflared-LICENSE.txt licenses/cloudflared-README.md app-update.yml; do
+            [[ -s "$res/$file" ]] || { echo "::error::Missing $res/$file"; exit 1; }
+          done
+          expected=$(node --input-type=module -e "import { CLOUDFLARED_ASSETS } from './scripts/prepare-cloudflared.mjs'; console.log(Object.values(CLOUDFLARED_ASSETS).find((asset) => asset.name === 'cloudflared-windows-amd64.exe').binarySha256)")
+          actual=$(sha256sum "$res/cloudflared/cloudflared.exe" | cut -d' ' -f1)
+          [[ "$actual" == "$expected" ]]
+          "$res/cloudflared/cloudflared.exe" version | grep -Fq "cloudflared version 2026.10.3 "
+          grep -Eq '^owner: laith-devlm$' "$res/app-update.yml"
+          grep -Eq '^repo: KomaBot$' "$res/app-update.yml"
+          if grep -q '^publisherName:' "$res/app-update.yml"; then
+            echo "::error::Unexpected publisherName on the unsigned Windows build."
+            exit 1
+          fi
+          node scripts/check-module-scopes.mjs "$res"
+      - name: Verify the release assets and write checksums
+        shell: bash
+        env:
+          VERSION: ${{ steps.source.outputs.version }}
+        run: |
+          node scripts/verify-windows-release.mjs "$VERSION"
+          (cd release && sha256sum "KomaBot-$VERSION-setup.exe" "KomaBot-$VERSION-setup.exe.blockmap" KomaBot-setup.exe latest.yml > SHA256SUMS-windows-x64.txt)
+          cat release/SHA256SUMS-windows-x64.txt
+      - name: Install and launch the exact candidate installer
+        env:
+          VERSION: ${{ steps.source.outputs.version }}
+        run: ./scripts/smoke-windows-installer.ps1 -Installer "release/KomaBot-${env:VERSION}-setup.exe" -Version $env:VERSION
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: komabot-windows-candidate-${{ steps.source.outputs.version }}-x64
+          path: |
+            release/KomaBot-${{ steps.source.outputs.version }}-setup.exe
+            release/KomaBot-${{ steps.source.outputs.version }}-setup.exe.blockmap
+            release/KomaBot-setup.exe
+            release/latest.yml
+            release/SHA256SUMS-windows-x64.txt
+          if-no-files-found: error
+          retention-days: 14

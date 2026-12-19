@@ -1,0 +1,125 @@
+# KomaBot-owned Windows agent-browser vendor candidate build (0.36.0-komabot.1).
+# Produces and qualifies a candidate executable without circular reliance on
+# prior browser-engine release assets, and never publishes or promotes it.
+# This workflow verifies build inputs and qualifies candidate bytes.
+# Normal packaging resolves the independently published, verified release pin.
+name: Windows browser vendor build
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/browser-vendor-windows.yml
+      - scripts/build-windows-browser-vendor.mjs
+      - scripts/build-windows-browser-vendor.test.mjs
+      - scripts/prepare-browser.mjs
+      - scripts/smoke-browser-bundle.mjs
+      - third_party/browser/agent-browser-windows-stdio.patch
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-vendor-windows-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build KomaBot Windows browser candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RUSTUP_TOOLCHAIN: 1.97.1
+      CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: x86_64-w64-mingw32-gcc
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      # Upstream agent-browser's package manager, not KomaBot's pnpm version.
+      - run: npm install --global pnpm@11.1.3
+      - name: Install the pinned Rust toolchain and Windows GNU cross-linker
+        run: |
+          rustup toolchain install 1.97.1 --profile minimal --target x86_64-pc-windows-gnu
+          sudo apt-get update
+          sudo apt-get install -y mingw-w64
+      - name: Build from the verified upstream source and KomaBot Windows patch
+        run: node scripts/build-windows-browser-vendor.mjs --output "$RUNNER_TEMP/browser-vendor"
+      - name: Record candidate checksums in summary
+        run: |
+          {
+            echo "### Windows browser vendor candidate (not promoted)"
+            echo '```'
+            cat "$RUNNER_TEMP/browser-vendor/SHA256SUMS.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: windows-browser-vendor-candidate
+          path: ${{ runner.temp }}/browser-vendor/
+          if-no-files-found: error
+          retention-days: 14
+
+  smoke:
+    name: Qualify candidate on native Windows
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: windows-browser-vendor-candidate
+          path: ${{ runner.temp }}/browser-vendor
+      - name: Verify candidate checksums and provenance before execution
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP "browser-vendor"
+          $qual = Join-Path $env:RUNNER_TEMP "browser-vendor-qualification"
+          New-Item -ItemType Directory -Path $qual -Force | Out-Null
+          node --input-type=module -e "import { readFileSync } from 'node:fs'; import { join } from 'node:path'; import { verifyVendorCandidate, verifyVendorPatch, WINDOWS_VENDOR_ASSET } from './scripts/build-windows-browser-vendor.mjs'; const dir = process.argv[1]; const prov = JSON.parse(readFileSync(join(dir, 'provenance.json'), 'utf8')); verifyVendorCandidate(prov, readFileSync(join(dir, WINDOWS_VENDOR_ASSET))); verifyVendorPatch(readFileSync(join(dir, 'agent-browser-windows-stdio.patch'))); console.log('Candidate provenance verified:', prov.version, prov.executable.asset, prov.executable.sha256);" $dir
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item (Join-Path $dir "provenance.json") (Join-Path $qual "provenance.json")
+          Copy-Item (Join-Path $dir "SHA256SUMS.txt") (Join-Path $qual "SHA256SUMS.txt")
+      - name: Prove Chrome children do not acquire a Windows console
+        shell: pwsh
+        run: |
+          $qual = Join-Path $env:RUNNER_TEMP "browser-vendor-qualification"
+          $out = & "$env:RUNNER_TEMP/browser-vendor/agent-browser-tests.exe" --exact native::cdp::chrome::tests::test_chrome_child_has_no_console --nocapture 2>&1
+          $code = $LASTEXITCODE
+          $out | Tee-Object -FilePath (Join-Path $qual "console-test.txt")
+          if ($code -ne 0) { exit $code }
+      - name: Stage pinned Chromium, notices, and the verified candidate engine (no legacy release dependency)
+        shell: pwsh
+        run: |
+          $candidate = Join-Path $env:RUNNER_TEMP "browser-vendor/agent-browser-win32-x64-0.36.0-komabot.1.exe"
+          node scripts/prepare-browser.mjs --target win32-x64 --candidate-engine $candidate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Prove cold start, relay, profile isolation, close/reopen, and cleanup
+        shell: pwsh
+        run: |
+          $resources = Join-Path $env:RUNNER_TEMP "browser-vendor-resources"
+          $qual = Join-Path $env:RUNNER_TEMP "browser-vendor-qualification"
+          $candidate = Join-Path $env:RUNNER_TEMP "browser-vendor/agent-browser-win32-x64-0.36.0-komabot.1.exe"
+          New-Item -ItemType Directory -Path $resources -Force | Out-Null
+          Copy-Item -Recurse "$env:GITHUB_WORKSPACE/dist-native/browser/win32-x64" "$resources/browser-engine"
+          node scripts/smoke-browser-bundle.mjs --resources $resources --engine-candidate $candidate --results-out (Join-Path $qual "smoke-results.json")
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload qualification evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: windows-browser-vendor-qualification
+          path: ${{ runner.temp }}/browser-vendor-qualification/
+          if-no-files-found: warn
+          retention-days: 14
