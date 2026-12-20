@@ -3916,7 +3916,7 @@ const questionRouting = createQuestionRouting({ store, handedInUnproven, active:
 const reportHandoffResult = createCoordinatorReport({
   askCards, stopCards, parkedSeats, followupEndedRoots, store, threadLanguage, teamMessages, roomHandoffProblem,
   directRequestOwners, directReplyViewer, turnRows, canReadDirectReply, markTaskContextExternallyUpdated,
-  ownThreads: () => ownThreads, coordinator: () => coordinator, botWaits: () => botWaits,
+  ownThreads: () => ownThreads, coordinator: () => coordinator, botWaits: () => botWaits, privateTo: (threadId) => teamHost.privateTo(threadId),
 });
 const projectedReplies = createProjectedReplies({
   assignment: (threadId) => directCoordinationSettlers.get(activeInternalGenerationByThread.get(threadId) ?? "")?.nodeId,
