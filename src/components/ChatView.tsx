@@ -648,7 +648,7 @@ const MessagesList = memo(function MessagesList({
     if (messages[i]!.role === "user") newestUserMessageId = messages[i]!.id;
   }
   const focusedId = focus && !focus.consumed ? focus.messageId : null;
-  const unreadIds = useMemo(() => unreadMessageIds(messages, unreadDividerId), [messages, unreadDividerId]);
+  const unreadIds = useMemo(() => unreadMessageIds(liveTranscript, unreadDividerId), [liveTranscript, unreadDividerId]);
   let dividerPlaced = false;
   const layout = useMemo(() => simple ? simpleRowLayout(items, { botId, showToolCalls, unreadIds }) : null, [simple, items, unreadIds, showToolCalls, botId]);
   const joins = layout?.joins;
