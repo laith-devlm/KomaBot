@@ -17,7 +17,8 @@ import { decodeInjectId } from "../local-inject.ts";
 import { DeviceAuthController, deviceAuthInstanceSurface, type DeviceSignIn } from "../device-auth.ts";
 import { deletePromptSplitReceipt, promptHalves, readPromptSplitReceipt, splitSessionPrompt, writePromptSplitReceipt } from "../prompt-split.ts";
 import type { PromptSplitReceipt } from "../prompt-split.ts";
-import { describeSpawnFailure, execCli, keepSharedHermesGateway, killCliTree, sharedBoxScope, spawnCli } from "../../procs.ts";
+import { describeSpawnFailure, execCli, execCliBoxed, keepSharedHermesGateway, killCliTree, sharedBoxScope, spawnCli } from "../../procs.ts";
+import { botBox } from "../../bot-box/box.ts";
 import { runAcpOneShot } from "./background-text.ts";
 import { acpNativeLogMessage } from "./tool-log.ts";
 import { stripLeakedSystemHarnessMessages } from "../../../shared/system-message-guard.ts";
@@ -1551,7 +1552,7 @@ export function createAcpDriver(support: AcpSupport): ProviderDriver<AcpConfig> 
         const env = childEnv();
         if (support.snapshot) return support.snapshot(env, config, instanceId);
         const probe = await new Promise<{ version?: string; reason?: string; other?: true }>((resolve) => {
-          execCli(config.cli, ["--version"], { timeout: 8000, env }, (err, stdout, stderr) => {
+          const onProbe = (err: (Error & { code?: number | string | null; killed?: boolean }) | null, stdout: string, stderr = "") => {
             if (err) {
               const failure = err as NodeJS.ErrnoException & { killed?: boolean };
               const reason = failure.code === "ENOENT"
@@ -1567,7 +1568,12 @@ export function createAcpDriver(support: AcpSupport): ProviderDriver<AcpConfig> 
             }
             const version = versionFromProbe(stdout, stderr);
             resolve(!version ? { reason: `\`${config.cli}\` returned no version. Check the configured executable with --version, then try again.` } : support.cliVersion && !support.cliVersion.test(version) ? { reason: notThisCli(config.cli, support.displayName), other: true } : { version });
-          });
+          };
+          if (botBox.enabled()) {
+            execCliBoxed(config.cli, ["--version"], { timeout: 8000, env, box: { allowEnv: instanceEnvNames(input.environment, env) } }, onProbe);
+          } else {
+            execCli(config.cli, ["--version"], { timeout: 8000, env }, onProbe);
+          }
         });
         if (!probe.version) return { state: "unavailable", reason: probe.reason, ...(probe.other ? { notEngineCli: true } : {}) };
         return { state: "available", version: probe.version, authenticated: await support.isAuthenticated(env, config, instanceId, instanceEnvNames(input.environment, env)) };
