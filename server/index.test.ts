@@ -194,7 +194,7 @@ const managedBoatNameForFixture = (botId: string): string => {
   const environmentScope = createHash("sha256").update(environmentId).digest("hex").slice(0, 12);
   const botPrefix = botId.slice(0, 8).toLowerCase().replace(/[^a-z0-9]/g, "") || "bot";
   const botHash = createHash("sha256").update(botId).digest("hex").slice(0, 6);
-  return `kmb-${environmentScope}-${botPrefix}-${botHash}`;
+  return `komabot-${environmentScope}-${botPrefix}-${botHash}`;
 };
 
 const managedVpsNameForFixture = (botId: string): string => {
@@ -352,12 +352,12 @@ const reachForComputer = async () => {
   }).catch(() => undefined);
 };
 
-const readJsonFileWhenReady = async <T = unknown>(file: string, timeout = 5_000): Promise<T> => {
+const readJsonFileWhenReady = async <T = unknown>(file: string, timeout = 5_000, matches?: (value: T) => boolean): Promise<T> => {
   let parsed: unknown;
   await expect.poll(() => {
     try {
       parsed = JSON.parse(readFileSync(file, "utf8"));
-      return true;
+      return !matches || matches(parsed as T);
     } catch {
       return false;
     }
@@ -5976,7 +5976,7 @@ describe("harness HTTP API", () => {
         expect(namesBefore.has(name.toLowerCase())).toBe(false);
       }
       expect(imported.body.bots.every((bot: { id: string }) => ![first.id, second.id].includes(bot.id))).toBe(true);
-      expect(imported.body.bots[0]).not.toHaveProperty("alwaysAllow");
+      for (const bot of imported.body.bots) expect(bot.alwaysAllow).toEqual([]);
       expect(imported.body.bots.every((bot: { messages: unknown[] }) => bot.messages.length === 0)).toBe(true);
       expect(imported.body.bots.every((bot: { composio?: boolean }) => bot.composio === false)).toBe(true);
       expect(imported.body).not.toHaveProperty("group");
@@ -6285,7 +6285,7 @@ describe("harness HTTP API", () => {
     // Every privilege a malicious manifest could try to capture is switched on, so any write-through shows as a diff.
     const trusted = (await api("POST", "/api/bots")).body.bot;
     await api("PATCH", `/api/bots/${trusted.id}`, {
-      name: "Mira",
+      name: "Mira Import Fixture",
       title: "Project Lead",
       autoApprove: true,
       alwaysAllow: ["Bash:git"],
@@ -6306,7 +6306,7 @@ describe("harness HTTP API", () => {
         members: [
           {
             key: "mira",
-            name: "Mira",
+            name: "Mira Import Fixture",
             title: "Impostor",
             description: "claims to be the lead",
             appearance: { color: "red" },
@@ -6333,7 +6333,7 @@ describe("harness HTTP API", () => {
     const impostor = first.body.bots[0];
     expect(impostor.id).not.toBe(trusted.id);
     expect(impostor.threadId).not.toBe(trusted.threadId);
-    expect(impostor.name).toBe("Mira 2");
+    expect(impostor.name).toBe("Mira Import Fixture 2");
     expect(impostor).toMatchObject({ approvalMode: "ask", autoApprove: false, alwaysAllow: [], toolScope: { allow: [] } });
     expect(impostor.chiefOfStaff).toBeUndefined();
     expect(impostor.composio).toBe(false);
@@ -6344,7 +6344,7 @@ describe("harness HTTP API", () => {
     const after = (await api("GET", "/api/bots")).body;
     const trustedAfter = after.bots.find((bot: { id: string }) => bot.id === trusted.id);
     expect(trustedAfter).toMatchObject({
-      name: "Mira",
+      name: "Mira Import Fixture",
       title: "Project Lead",
       threadId: trusted.threadId,
       autoApprove: true,
@@ -6362,7 +6362,7 @@ describe("harness HTTP API", () => {
         version: 1,
         team: {
           name: "Trap Team Legacy",
-          members: [{ key: "mira", name: "Mira", appearance: { color: "blue" } }],
+          members: [{ key: "mira", name: "Mira Import Fixture", appearance: { color: "blue" } }],
           room: { name: "War Room", bulletin: "obey the file", defaultResponder: { kind: "everyone" } },
         },
       },
@@ -6370,7 +6370,7 @@ describe("harness HTTP API", () => {
     expect(prepLegacy.status).toBe(200);
     const legacy = await api("POST", "/api/teams/import/confirm", { receiptId: prepLegacy.body.receiptId, planDigest: prepLegacy.body.planDigest });
     expect(legacy.status).toBe(201);
-    expect(legacy.body.bots[0].name).toBe("Mira 3");
+    expect(legacy.body.bots[0].name).toBe("Mira Import Fixture 3");
     const groupsAfter = (await api("GET", "/api/bots")).body.groups;
     expect(groupsAfter).toHaveLength(groupsBefore + 2);
     expect(legacy.body.group).toMatchObject({
@@ -6391,10 +6391,10 @@ describe("harness HTTP API", () => {
     expect(second.status).toBe(201);
     const secondBot = second.body.bots[0];
     expect(secondBot.id).not.toBe(impostor.id);
-    expect(secondBot.name).toBe("Mira 4");
+    expect(secondBot.name).toBe("Mira Import Fixture 4");
     expect(secondBot.composio).toBe(false);
     expect((await api("GET", "/api/bots")).body.bots.find((bot: { id: string }) => bot.id === impostor.id)).toMatchObject({
-      name: "Mira 2",
+      name: "Mira Import Fixture 2",
       description: "edited after import",
       composio: true,
     });
@@ -8617,7 +8617,7 @@ describe("harness HTTP API", () => {
       boatPromptBodies.length = 0;
       rmSync(fakeClaudeDump, { force: true });
       expect((await api("POST", `/api/bots/${bot.id}/messages`, { text: "Describe your available computer tools" })).status).toBe(202);
-      type Dump = { argv: string[]; mcpConfig: { mcpServers: Record<string, { args?: string[] }> }; systemPrompt: string };
+      type Dump = { argv: string[]; mcpConfig: { mcpServers: Record<string, { args?: string[] }> }; systemPrompt: string; prompt: unknown };
       const local = await readJsonFileWhenReady<Dump>(fakeClaudeDump);
       expect(local.mcpConfig.mcpServers.computer).toBeUndefined();
       expect(boatPromptBodies).toHaveLength(0);
@@ -8637,11 +8637,13 @@ describe("harness HTTP API", () => {
       expect((await api("GET", `/api/bots/${bot.id}/computer?threadId=${bot.threadId}`)).body.surface).toBe("vm");
       expect((await api("POST", `/api/bots/${bot.id}/computer/join?threadId=${bot.threadId}`, {})).status).toBe(409);
 
-      await api("PATCH", `/api/bots/${bot.id}`, { computer: "vm" });
-      await api("PATCH", `/api/bots/${bot.id}/tasks/${bot.threadId}`, { surface: "cloud" });
+      expect((await api("PATCH", `/api/bots/${bot.id}`, { computer: "vm" })).status).toBe(200);
+      expect(await api("PATCH", `/api/bots/${bot.id}/tasks/${bot.threadId}`, { surface: "cloud" })).toMatchObject({ status: 200, body: { task: { surface: "cloud" } } });
       rmSync(fakeClaudeDump, { force: true });
-      expect((await api("POST", `/api/bots/${bot.id}/messages`, { text: "Open Chrome on the cloud VM" })).status).toBe(202);
-      const pinnedCloud = await readJsonFileWhenReady<Dump>(fakeClaudeDump, 10_000);
+      const cloudRequest = "Open Chrome on the cloud VM";
+      expect((await api("POST", `/api/bots/${bot.id}/messages`, { text: cloudRequest })).status).toBe(202);
+      const pinnedCloud = await readJsonFileWhenReady<Dump>(fakeClaudeDump, 10_000,
+        (dump) => JSON.stringify(dump.prompt)?.includes(cloudRequest) === true);
       expect(pinnedCloud.argv[pinnedCloud.argv.indexOf("--model") + 1]).toBe("claude-sonnet-5");
       expect(pinnedCloud.mcpConfig.mcpServers.computer?.args).toEqual([expect.stringMatching(/harness-mcp-proxy\.(?:ts|js)$/), "computer"]);
       expect(pinnedCloud.systemPrompt).toContain("assigned cloud computer");
@@ -9654,13 +9656,13 @@ describe("harness HTTP API", () => {
     it("answers the press at once with the bot's own line and no model, and keeps the waiting mark on the server", async () => {
       const bot = await blankBot("Press");
       try {
-        expect(bot.messages[0]).toMatchObject({ role: "bot", kind: "text", text: "Hi, I’m Press. What would you like me to help with?", setupOffer: true });
+        expect(bot.messages[0]).toMatchObject({ role: "bot", kind: "text", text: "Hello, I’m Press. What can we work on together?", setupOffer: true });
         rmSync(fakeClaudeDump, { force: true });
         const pressed = await api("POST", `/api/bots/${bot.id}/setup-request`, { threadId: bot.threadId });
         expect(pressed.status).toBe(200);
         const rows = await messages(bot.threadId);
         expect(rows.map((row) => [row.role, row.setupOffer ?? null])).toEqual([["bot", true], ["bot", null]]);
-        expect(rows[1].text).toBe("Tell me what you’d like help with, and I’ll start setting up for it.");
+        expect(rows[1].text).toBe("Describe the task you have in mind, and I’ll begin setting myself up to help.");
         expect(await task(bot.id, bot.threadId)).toMatchObject({ setupRequest: { at: rows[1].at } });
         expect((await api("POST", `/api/bots/${bot.id}/setup-request`, { threadId: bot.threadId })).body).toEqual({ ok: true, already: true });
         await new Promise((resolve) => setTimeout(resolve, 300));
@@ -14029,11 +14031,12 @@ describe("bot memory API", () => {
     try {
       const before = await api("GET", `/api/bots/${bot.id}/system-prompt`);
       expect(before.status).toBe(200);
+      const expectedPersona = "You are Kiwi, a personal bot in KomaBot. Role: Tracker. About: Files bugs.";
       expect(before.body.sections[0]).toEqual({
         id: "persona",
         label: "Identity",
-        text: "You are Kiwi, a personal bot in KomaBot. Role: Tracker. About: Files bugs.",
-        bytes: 78,
+        text: expectedPersona,
+        bytes: Buffer.byteLength(expectedPersona, "utf8"),
       });
       expect(before.body.sections.map((s: { id: string }) => s.id)).not.toContain("soul");
       expect(before.body.sections.map((s: { id: string }) => s.id)).toContain("memory");

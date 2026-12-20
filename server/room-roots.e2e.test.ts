@@ -167,7 +167,7 @@ it("R1 runs each responder of a person's room message through a room root and it
   const rows = f.roomRoots(room.threadId);
   expect(rows.map((row: any) => row.assignee.botId).sort()).toEqual([f.clive.id, mira.id].sort());
   const laneThreadIds = new Set<string>();
-  const turns = f.turns();
+  const turns: Array<{ botId: string; threadId: string }> = f.turns();
   expect(turns).toHaveLength(2);
   for (const row of rows) {
     expect(row).toMatchObject({ depth: 0, executions: 1, restarts: 0, outcome: "done", reply: "poll", result: "",
