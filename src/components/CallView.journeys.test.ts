@@ -137,7 +137,12 @@ const press = (element: Element | null) => {
   if (!element) throw new Error("nothing to press");
   flushSync(() => (element as HTMLElement).click());
 };
-const menuItems = () => Array.from(container.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]'));
+const modeTrigger = () => container.querySelector<HTMLButtonElement>('[aria-label="Call mode"]');
+const menuItems = () => {
+  const id = modeTrigger()?.getAttribute("aria-controls");
+  const menu = id ? document.getElementById(id) : null;
+  return Array.from(menu?.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]') ?? []);
+};
 const text = () => container.textContent ?? "";
 
 async function firstLiveCall() {
@@ -167,31 +172,34 @@ async function firstLiveCall() {
 }
 
 function expectTurnsDisabled(reason: string) {
-  press(container.querySelector('[aria-label="Call mode"]'));
+  const trigger = modeTrigger();
+  press(trigger);
+  expect(trigger?.getAttribute("aria-expanded")).toBe("true");
+  expect(menuItems()).toHaveLength(2);
   const [turns, live] = menuItems();
   expect(turns?.textContent).toContain("Take turns");
-  expect(turns?.getAttribute("aria-disabled")).toBe("true");
+  expect(turns?.disabled).toBe(true);
   expect(turns?.textContent).toContain(reason);
   expect(turns?.getAttribute("aria-checked")).toBe("false");
   expect(live?.textContent).toContain("Live");
-  expect(live?.hasAttribute("aria-disabled")).toBe(false);
+  expect(live?.disabled).toBe(false);
   expect(live?.getAttribute("aria-checked")).toBe("true");
-  expect(text()).not.toContain("Choose This computer");
+  expect(`${text()}${turns?.textContent}${live?.textContent}`).not.toContain("Choose This computer");
   expect(document.activeElement).toBe(live);
   const key = (name: string) => flushSync(() => document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: name, bubbles: true })));
-  key("ArrowUp");
-  expect(document.activeElement).toBe(turns);
-  key("ArrowDown");
-  expect(document.activeElement).toBe(live);
-  key("Home");
-  expect(document.activeElement).toBe(turns);
+  for (const name of ["ArrowUp", "ArrowDown", "Home", "End"]) {
+    key(name);
+    expect(document.activeElement).toBe(live);
+  }
   const mode = callMode();
   press(turns);
   expect(menuItems()).toHaveLength(2);
   expect(callMode()).toBe(mode);
   expect(currentCall()).toBeNull();
   expect(getUserMedia).not.toHaveBeenCalled();
-  press(container.querySelector('[aria-label="Call mode"]'));
+  key("Escape");
+  expect(trigger?.getAttribute("aria-expanded")).toBe("false");
+  expect(document.activeElement).toBe(trigger);
   expect(menuItems()).toHaveLength(0);
 }
 
@@ -271,9 +279,9 @@ describe("calling a bot off the Mac", () => {
     open(desktopApp(platform, "this-computer"));
     chat({ ...THIS_COMPUTER, savedKeys: { fishAudioKey: { configured: true } } } as AppState["config"]);
     expect(callButton()?.getAttribute("aria-label")).toBe("Call Ada");
-    press(container.querySelector('[aria-label="Call mode"]'));
+    press(modeTrigger());
     const [turns] = menuItems();
-    expect(turns?.hasAttribute("aria-disabled")).toBe(false);
+    expect(turns?.disabled).toBe(false);
     expect(turns?.textContent).toContain("Fish Audio (or ElevenLabs, if that's the key you saved) turns what you say into text, so your voice goes there.");
   });
 
@@ -311,9 +319,9 @@ describe("calling a bot off the Mac", () => {
     open(desktopApp("darwin", "this-computer"));
     chat(THIS_COMPUTER);
     expect(callButton()?.getAttribute("aria-label")).toBe("Call Ada");
-    press(container.querySelector('[aria-label="Call mode"]'));
-    expect(menuItems().map((item) => [item.getAttribute("aria-disabled"), item.getAttribute("aria-checked")])).toEqual([[null, "true"], [null, "false"]]);
-    press(container.querySelector('[aria-label="Call mode"]'));
+    press(modeTrigger());
+    expect(menuItems().map((item) => [item.disabled, item.getAttribute("aria-checked")])).toEqual([[false, "true"], [false, "false"]]);
+    press(modeTrigger());
 
     press(callButton());
     expect(currentCall()).toBe("ada");

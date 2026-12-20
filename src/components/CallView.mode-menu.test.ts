@@ -29,6 +29,7 @@ vi.mock("./DesktopCapabilities", () => ({
 }));
 
 import { CallModeMenu, CallTargetButton } from "./CallView";
+import { LiveKeyNeeded } from "./LiveKeyNeeded";
 import { setCallMode, type CallMode } from "@/lib/call-mode";
 import { currentCall, endCall, startCall } from "@/lib/call";
 import { configureLiveMedia, liveMedia, resetLiveMedia, startLiveCall } from "@/lib/live-call-media";
@@ -199,10 +200,15 @@ describe("the call mode menu", () => {
     expect(markup).not.toContain("flex-row-reverse");
   });
 
-  it("says where the OpenAI key stays: this computer, or the person's Cloud", () => {
+  it("shows the generic Live hint in the menu and discloses OpenAI key storage during setup", () => {
     const props = { id: "m", mode: "live" as const, onChoose: vi.fn(), onClose: vi.fn() };
-    expect(renderToStaticMarkup(createElement(CallModeMenu, props))).toContain("The OpenAI key stays on your computer.");
-    const cloud = renderToStaticMarkup(createElement(CallModeMenu, { ...props, cloudHome: true }));
+    const menu = renderToStaticMarkup(createElement(CallModeMenu, props));
+    expect(menu).toContain("Talk naturally and interrupt any time; the bot still does the work.");
+    expect(menu).not.toContain("The OpenAI key stays");
+    fixture.liveConfigured = false;
+    expect(renderToStaticMarkup(createElement(LiveKeyNeeded))).toContain("The OpenAI key stays on your computer.");
+    fixture.cloudHome = true;
+    const cloud = renderToStaticMarkup(createElement(LiveKeyNeeded));
     expect(cloud).toContain("The OpenAI key stays in the Cloud.");
     expect(cloud).not.toContain("stays on your computer");
   });
