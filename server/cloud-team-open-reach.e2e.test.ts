@@ -16,11 +16,10 @@ const BOB = { email: "bob@acme.test", role: "member" as const };
 const ENGINE = `process.env.FAKE_CLAUDE_ROOM_PLAN = process.env.FAKE_CLAUDE_FIXTURE_DIR + "/plan.json";`;
 const ASK = "can you write @Bolt please, and ask him if we can upgrade to the latest PHP version?";
 const ANSWER = "Yes: we can upgrade to the latest PHP version. Our code already runs on it.";
-const RELAYED = "Bolt says yes: we can upgrade to the latest PHP version, our code already runs on it.";
 const NAMESAKE_REPLY = "Your tag already reached Olive's inbox.";
 
 type Bot = { id: string; name: string; threadId: string };
-type Message = { role: string; kind?: string; text?: string; tool?: { name: string; ok?: boolean }; threadRef?: { botId: string; threadId: string } };
+type Message = { role: string; kind?: string; text?: string; from?: { botId: string }; tool?: { name: string; ok?: boolean }; threadRef?: { botId: string; threadId: string } };
 type Turn = { botId: string; turnIndex: number; system: string; prompt: unknown; evidence: Array<{ step?: unknown; response?: { result?: { isError?: boolean; content?: Array<{ text: string }> } }; result?: { content?: Array<{ text: string }> } }> };
 
 let fx: CloudSendFixture, team: CloudTeamFixture;
@@ -47,7 +46,8 @@ const settled = async () => {
 };
 
 beforeAll(async () => {
-  fx = await launchCloudSendFixture({ onePasswordToken: `ops_fake-team-${randomBytes(8).toString("hex")}`, team: { id: "team-acme-1", name: "Acme", engine: ENGINE } });
+  fx = await launchCloudSendFixture({ onePasswordToken: `ops_fake-team-${randomBytes(8).toString("hex")}`,
+    team: { id: "team-acme-1", name: "Acme", engine: ENGINE, env: { KOMABOT_BOT_BOX: "0" } } });
   team = fx.team!;
   olive = (await team.pair(OLIVE)).token!;
   bob = (await team.pair(BOB)).token!;
@@ -63,7 +63,6 @@ beforeAll(async () => {
   writeFileSync(planPath(), JSON.stringify({
     [scout.id]: { turns: [
       { steps: [{ arguments: { bot_ids: ["Bolt"], message: "Can we upgrade to the latest PHP version?", consult: true, reason: "Bob asked about upgrading PHP" } }], reply: "I've asked Bolt; I'll tell you what he says." },
-      { reply: RELAYED },
       { steps: [
         { expectError: true, arguments: { group_id: room.id, bot_ids: ["Bolt"], message: "Bob's PHP question, for the room" } },
         { tool: "post_to_room", expectError: true, arguments: { group_id: room.id, message: "Bob's PHP question, for the room" } },
@@ -84,7 +83,8 @@ afterAll(async () => {
 it("lets Scout, in Bob's private chat, ask Bolt in another department and brings Bolt's answer back", async () => {
   const sent = await team.as(bob, "POST", `/api/bots/${scout.id}/messages`, { text: ASK, threadId: bobsChat });
   expect(sent.status, JSON.stringify(sent.body)).toBe(202);
-  await expect.poll(async () => (await messages(bob, bobsChat)).messages.some((message) => message.text === RELAYED), { timeout: 60_000 }).toBe(true);
+  await expect.poll(async () => (await messages(bob, bobsChat)).messages.some((message) => message.text === ANSWER && message.from?.botId === bolt.id),
+    { timeout: 60_000 }).toBe(true);
   await expect.poll(settled, { timeout: 20_000 }).toBe(true);
 
   const asked = turns().find((turn) => turn.botId === scout.id && turn.turnIndex === 0)!;
@@ -105,7 +105,11 @@ it("lets Scout, in Bob's private chat, ask Bolt in another department and brings
   const chip = chat.find((message) => message.kind === "activity" && message.tool?.name === "Sent to Bolt");
   expect(chip?.tool?.ok).toBe(true);
   expect(chip?.threadRef?.botId).toBe(bolt.id);
-  expect(chat.findIndex((message) => message.text === RELAYED)).toBeGreaterThan(chat.indexOf(chip!));
+  const replies = chat.filter((message) => message.kind === "text" && message.text === ANSWER);
+  expect(replies).toHaveLength(1);
+  expect(replies[0]?.from?.botId).toBe(bolt.id);
+  expect(chat.indexOf(replies[0]!)).toBeGreaterThan(chat.indexOf(chip!));
+  expect(turns().filter((turn) => turn.botId === scout.id)).toHaveLength(1);
 
   // Bob's chat and the question it sent Bolt stay Bob's: Olive, who owns Bolt and the team, reads neither.
   const boltThread = chip!.threadRef!.threadId;
@@ -132,9 +136,9 @@ it("keeps Bob's Chief supervising only Bob's bots, while it can reach Bolt too",
 it("never carries Bob's private chat into a room, by a hand-off or a post", async () => {
   const sent = await team.as(bob, "POST", `/api/bots/${scout.id}/messages`, { text: "Post that in the Launch room too", threadId: bobsChat });
   expect(sent.status, JSON.stringify(sent.body)).toBe(202);
-  await expect.poll(() => turns().some((turn) => turn.botId === scout.id && turn.turnIndex === 2), { timeout: 60_000 }).toBe(true);
+  await expect.poll(() => turns().some((turn) => turn.botId === scout.id && turn.turnIndex === 1), { timeout: 60_000 }).toBe(true);
   await expect.poll(settled, { timeout: 20_000 }).toBe(true);
-  const attempt = turns().find((turn) => turn.botId === scout.id && turn.turnIndex === 2)!;
+  const attempt = turns().find((turn) => turn.botId === scout.id && turn.turnIndex === 1)!;
   expect(JSON.parse(attempt.evidence[1]!.result!.content![0]!.text).rooms).toEqual([]);
   const refusals = attempt.evidence.filter((entry) => entry.step).map((entry) => entry.response!.result!);
   expect(refusals).toHaveLength(2);
@@ -151,9 +155,9 @@ it("takes an @ that a teammate and a bot share as the teammate's: the bot hears 
   expect(said).toHaveLength(1);
   const sent = await team.as(bob, "POST", `/api/bots/${scout.id}/messages`, { text: "@Olive can you sign off the PHP upgrade?", threadId: bobsChat });
   expect(sent.status, JSON.stringify(sent.body)).toBe(202);
-  await expect.poll(() => turns().some((turn) => turn.botId === scout.id && turn.turnIndex === 3), { timeout: 60_000 }).toBe(true);
+  await expect.poll(() => turns().some((turn) => turn.botId === scout.id && turn.turnIndex === 2), { timeout: 60_000 }).toBe(true);
   await expect.poll(settled, { timeout: 20_000 }).toBe(true);
-  const asked = turns().find((turn) => turn.botId === scout.id && turn.turnIndex === 3)!;
+  const asked = turns().find((turn) => turn.botId === scout.id && turn.turnIndex === 2)!;
   expect(`${asked.system}\n${JSON.stringify(asked.prompt)}`).not.toContain("The user named these existing teammates");
   expect(turns().some((turn) => turn.botId === namesake.id), "the bot of that name never ran").toBe(false);
 }, hostTimeout(90_000));

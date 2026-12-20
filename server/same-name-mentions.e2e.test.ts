@@ -54,7 +54,8 @@ const say = (text: string, extra: Record<string, unknown> = {}) =>
   team.as(olive, "POST", `/api/groups/${room.id}/messages`, { text, sendId: randomUUID(), ...extra });
 
 beforeAll(async () => {
-  fx = await launchCloudSendFixture({ onePasswordToken: `ops_fake-team-${randomBytes(8).toString("hex")}`, team: { id: "team-acme-1", name: "Acme", engine: ENGINE } });
+  fx = await launchCloudSendFixture({ onePasswordToken: `ops_fake-team-${randomBytes(8).toString("hex")}`,
+    team: { id: "team-acme-1", name: "Acme", engine: ENGINE, env: { KOMABOT_BOT_BOX: "0" } } });
   team = fx.team!;
   olive = (await team.pair(OLIVE)).token!;
   lead = await create({ name: "Tessaly", title: "Support lead", reportsTo: OLIVE.email });
