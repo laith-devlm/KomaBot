@@ -1,10 +1,10 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BUILT_IN_DRIVERS } from "./drivers/builtIn.ts";
 import { computerEngineMoveText, removedComputerInstanceIds, writeComputerEngineMoveLines } from "./computer-engine-removal.ts";
 import { DATA_DIR, instanceConfigs, persistableInstanceConfigs, type AppConfig } from "./config.ts";
-import { SECTION_CONTEXTS_FILE } from "./section-context.ts";
 import { Store, type BotRecord } from "./store.ts";
 
 describe("the Computer engine is not offered", () => {
@@ -246,15 +246,31 @@ describe("moving saved bots off the engine", () => {
   it("changes nothing when the save fails, so the next try moves the bot", () => {
     const store = new Store(newBotDefault);
     const bot = store.createBot({ modelSelection: { instanceId: "computer", model: "claude-fable-5" } }, { seedMessages: false });
-    // An unreadable teams file stops every bots save.
-    mkdirSync(DATA_DIR, { recursive: true });
-    writeFileSync(SECTION_CONTEXTS_FILE, "not json");
+    const botsFile = join(DATA_DIR, "bots.json");
+    const backupFile = join(DATA_DIR, "bots.json.bak");
+    const beforeDisk = readFileSync(botsFile, "utf8");
+    renameSync(botsFile, backupFile);
+    try {
+      mkdirSync(botsFile);
+      let failure: unknown;
+      try {
+        store.retireInstances(removed, replacement, boat);
+      } catch (error) {
+        failure = error;
+      }
+      expect(failure).toMatchObject({ code: expect.stringMatching(/^(?:EISDIR|EPERM|EACCES|EBUSY)$/) });
+      expect(failure instanceof Error ? failure.message : String(failure)).toContain("bots.json");
+      expect(store.bot(bot.id)).toMatchObject({ modelSelection: { instanceId: "computer", model: "claude-fable-5" } });
+      expect(store.bot(bot.id)?.computer).toBeUndefined();
+    } finally {
+      rmSync(botsFile, { recursive: true, force: true });
+      renameSync(backupFile, botsFile);
+    }
+    expect(readFileSync(botsFile, "utf8")).toBe(beforeDisk);
+    const restored = new Store(newBotDefault).bot(bot.id);
+    expect(restored).toMatchObject({ modelSelection: { instanceId: "computer", model: "claude-fable-5" } });
+    expect(restored?.computer).toBeUndefined();
 
-    expect(() => store.retireInstances(removed, replacement, boat)).toThrow();
-    expect(store.bot(bot.id)).toMatchObject({ modelSelection: { instanceId: "computer", model: "claude-fable-5" } });
-    expect(store.bot(bot.id)?.computer).toBeUndefined();
-
-    rmSync(SECTION_CONTEXTS_FILE, { force: true });
     expect(store.retireInstances(removed, replacement, boat)).toEqual([
       { botId: bot.id, threadId: bot.threadId, scope: "bot", cloud: true, noComputer: false, askNow: false },
     ]);

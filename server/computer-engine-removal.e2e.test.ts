@@ -16,6 +16,22 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const FAKE_CLI = join(ROOT, "server/testing/fake-claude-cli.ts");
 const ENGINE_NAME = "Verification Claude";
 const REMOVED = "The Computer choice in the model list was removed.";
+const BOTS_RENAME_FAULT = "injected bots.json rename failure";
+const migrationWriteFault = (botsFile: string, sentinel: string, botId: string) => `data:text/javascript,${encodeURIComponent(`
+import fs from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
+const rename = fs.renameSync;
+fs.renameSync = (from, to) => {
+  if (to === ${JSON.stringify(botsFile)} && fs.existsSync(${JSON.stringify(sentinel)})) {
+    const bot = JSON.parse(fs.readFileSync(from, "utf8")).find(({ id }) => id === ${JSON.stringify(botId)});
+    if (bot?.modelSelection?.instanceId && bot.modelSelection.instanceId !== "computer") {
+      throw Object.assign(new Error(${JSON.stringify(BOTS_RENAME_FAULT)}), { code: "EROFS" });
+    }
+  }
+  rename(from, to);
+};
+syncBuiltinESMExports();
+`)}`;
 const JPEG = Buffer.from("/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAABAAEDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==", "base64");
 
 function install(home: string, boatPort: () => number) {
@@ -75,11 +91,11 @@ function install(home: string, boatPort: () => number) {
     expect(settled.status, JSON.stringify(settled)).toBe("settled");
     return dump();
   };
-  async function start() {
+  async function start(nodeImport?: string) {
     const port = await freePortBlock([0, 1]);
     base = `http://127.0.0.1:${port}`;
     output = "";
-    const proc = spawn(process.execPath, [join(ROOT, "server/index.ts")], {
+    const proc = spawn(process.execPath, [...(nodeImport ? ["--import", nodeImport] : []), join(ROOT, "server/index.ts")], {
       cwd: ROOT, env: {
         PATH: dirname(process.execPath), ...(process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {}),
         HOME: home, USERPROFILE: home, KOMABOT_DATA_DIR: data,
@@ -104,7 +120,7 @@ function install(home: string, boatPort: () => number) {
     child = null;
     await waitForExit(proc, { signal: "SIGTERM" });
   }
-  return { data, dumpFile, api, send, bots, bot, editSavedBot, editConfig, lines, moveLines, turn, start, stop, log: () => output };
+  return { data, dumpFile, api, send, bots, bot, savedBots, editSavedBot, editConfig, lines, moveLines, turn, start, stop, log: () => output };
 }
 
 const claudeEntry = (dumpFile: string) => ({
@@ -322,29 +338,39 @@ describe("removing the Computer engine", () => {
   }, 120_000);
 
   it("keeps serving when the move fails at start, and moves the bots on a later try", async () => {
-    const { server } = fresh();
-    const teams = join(server.data, "section-contexts.json");
+    const { home, server } = fresh();
+    const faultSentinel = join(home, "fail-bots-rename.sentinel");
     server.editConfig(config => Object.assign(config, { box: { token: "box_verification_fixture" }, instances: { claude: claudeEntry(server.dumpFile) } }));
     await server.start();
     const [starter] = await server.bots();
     await server.stop();
     server.editConfig(config => Object.assign(config, { instances: { claude: claudeEntry(server.dumpFile), computer: { driver: "boxAgent" } } }));
     server.editSavedBot(starter.id, savedOnEngine);
-    // An unreadable teams file stops every save of the bots, the move's too.
-    writeFileSync(teams, "not json");
+    writeFileSync(faultSentinel, "1");
 
-    await server.start();
-    expect(server.log()).toContain("[engines] moving bots off the removed Computer engine failed");
-    expect((await server.bot(starter.id)).modelSelection.instanceId).toBe("computer");
-    expect(await server.moveLines(starter.threadId)).toEqual([]);
+    try {
+      await server.start(migrationWriteFault(join(server.data, "bots.json"), faultSentinel, starter.id));
+      expect(server.log()).toContain("[engines] moving bots off the removed Computer engine failed");
+      expect(server.log()).toContain(BOTS_RENAME_FAULT);
+      expect((await server.bot(starter.id)).modelSelection.instanceId).toBe("computer");
+      expect(server.savedBots().find(entry => entry.id === starter.id).modelSelection.instanceId).toBe("computer");
+      expect(await server.moveLines(starter.threadId)).toEqual([]);
+    } finally {
+      rmSync(faultSentinel, { force: true });
+    }
 
-    rmSync(teams);
     await server.send(starter.id, starter.threadId, "hello");
     await expect.poll(async () => (await server.bot(starter.id)).modelSelection.instanceId, { timeout: 15_000 }).toBe("claude");
     expect((await server.bot(starter.id)).computer).toBe("cloud");
-    expect(await server.moveLines(starter.threadId)).toEqual([
-      `${starter.name} now uses ${ENGINE_NAME}. ${REMOVED} ${starter.name} still works on its cloud desktop.`,
-    ]);
+    expect(server.savedBots().find(entry => entry.id === starter.id)).toMatchObject({
+      modelSelection: { instanceId: "claude" },
+      computer: "cloud",
+    });
+    const expectedLine = `${starter.name} now uses ${ENGINE_NAME}. ${REMOVED} ${starter.name} still works on its cloud desktop.`;
+    expect(await server.moveLines(starter.threadId)).toEqual([expectedLine]);
+    await server.stop();
+    await server.start();
+    expect(await server.moveLines(starter.threadId)).toEqual([expectedLine]);
     await server.stop();
   }, 120_000);
 
