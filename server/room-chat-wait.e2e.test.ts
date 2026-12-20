@@ -68,7 +68,7 @@ beforeAll(async () => {
       quick: fixture("Quick fixture", { FAKE_CLAUDE_MODE: "happy" }),
       summoner: fixture("Summoning fixture", {
         FAKE_CLAUDE_MODE: "happy",
-        FAKE_CLAUDE_REPLIES: JSON.stringify(["Let me pull in @Bee for this."]),
+        FAKE_CLAUDE_REPLIES: JSON.stringify(["@Bee please take this."]),
         FAKE_CLAUDE_REPLY_STATE: join(home, "summoner-replies.txt"),
       }),
     },
@@ -85,6 +85,8 @@ beforeAll(async () => {
       KOMABOT_PORT: String(port),
       KOMABOT_WEBHOOK_PORT: String(port + 1),
       KOMABOT_STATIC_DIR: staticDir,
+      KOMABOT_TEST_SEALED_PATH: "1",
+      KOMABOT_DISABLE_MODEL_MANIFEST_FETCH: "1",
     },
     stdio: ["ignore", "pipe", "pipe"],
   });

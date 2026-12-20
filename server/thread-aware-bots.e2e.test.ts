@@ -221,6 +221,8 @@ beforeAll(async () => {
       KOMABOT_PORT: String(port),
       KOMABOT_WEBHOOK_PORT: String(port + 1),
       KOMABOT_TEST_INTERNAL_CAPABILITY_KEY: TEST_CAPABILITY_KEY,
+      KOMABOT_TEST_SEALED_PATH: "1",
+      KOMABOT_DISABLE_MODEL_MANIFEST_FETCH: "1",
     },
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -912,17 +914,17 @@ describe("a Chief of Staff tidying its team (MOCA-202)", () => {
       release(child.threadId);
       release(pm.threadId);
       await expect.poll(() => handoffs().find(node => node.id === child.id)?.status, { timeout: 15_000 }).toBe("completed");
-      await expect.poll(async () => (await taskOf(qa.id, child.threadId)).closedBy, { timeout: 15_000 })
-        .toMatchObject({ botId: pm.id, name: "Parker" });
+      await expect.poll(async () => (await taskOf(qa.id, child.threadId)).collaboration, { timeout: 15_000 }).toBe(true);
+      expect((await taskOf(qa.id, child.threadId)).closedBy).toBeUndefined();
       token = await heldTurn(pm, "Close the completed QA task.");
       const closed = await close(opened.body.threadId);
       expect(closed.status).toBe(200);
-      expect(closed.body).toMatchObject({ closed: true, alreadyClosed: true, title: "@Parker · work", botName: "Quinn" });
+      expect(closed.body).toMatchObject({ closed: true, title: "@Parker · work", botName: "Quinn" });
       expect((await taskOf(qa.id, opened.body.threadId)).closedBy).toMatchObject({ botId: pm.id, name: "Parker" });
       const listed = (await api("GET", "/api/internal/threads", undefined, token)).body.threads as any[];
       expect(listed.find((row) => row.threadId === opened.body.threadId)).toMatchObject({ state: "closed" });
       expect((await close(opened.body.threadId)).body).toMatchObject({ closed: true, alreadyClosed: true });
-      expect((await messages(opened.body.threadId)).filter((message) => message.tool?.name === "Closed by @Parker")).toHaveLength(0);
+      expect((await messages(opened.body.threadId)).filter((message) => message.tool?.name === "Closed by @Parker")).toHaveLength(1);
       const own = (await api("POST", `/api/bots/${pm.id}/tasks`, { title: "Notes" })).body.task.threadId as string;
       expect((await close(own)).status).toBe(200);
       expect((await taskOf(pm.id, own)).closedBy).toMatchObject({ name: "Parker" });

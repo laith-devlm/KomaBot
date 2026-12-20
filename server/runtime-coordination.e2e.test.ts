@@ -150,7 +150,7 @@ it("S1 assigns a teammate under the envelope and resumes the Chief once with the
   expect(assignment).toContain(ENVELOPE_MARK);
   expect(assignment).toContain("Clive");
   expect(assignment).toContain(brief);
-  await expect.poll(async () => (await f.messages(job)).filter((message: any) => message.tool?.name === "Mira replied").length, { timeout: 30_000 }).toBe(1);
+  await expect.poll(async () => (await f.messages(job)).filter((message: any) => message.kind === "text" && message.from?.botId === f.mira.id && message.roomRequest?.phase === "result").length, { timeout: 30_000 }).toBe(1);
   await f.final(job, "S1-FINAL", 45_000);
   await expect.poll(() => f.roots()[0]?.status, { timeout: 15_000 }).toBe("completed");
   expect(f.turns(f.mira.id).map((record: any) => record.planKey)).toEqual(["M1"]);
@@ -159,7 +159,7 @@ it("S1 assigns a teammate under the envelope and resumes the Chief once with the
   expect(resume).toContain(SETTLED);
   expect(resume).toContain(REPORT_FROM_MIRA);
   expect(resume).toContain("S1-RESULT: exported 42 rows");
-  expect((await f.messages(job)).filter((message: any) => message.tool?.name === "Mira replied")).toHaveLength(1);
+  expect((await f.messages(job)).filter((message: any) => message.kind === "text" && message.from?.botId === f.mira.id && message.roomRequest?.phase === "result" && message.text?.includes("S1-RESULT: exported 42 rows"))).toHaveLength(1);
   expect(existsSync(join(f.dataDir, "runtime.db"))).toBe(true);
   const { assignments } = f.db();
   expect(assignments).toHaveLength(2);
@@ -220,7 +220,7 @@ it("S2 parks a teammate on NEEDS INPUT, passes her question to the Chief once, c
   expect(f.children()[0].answer).toBeUndefined();
   expect(f.children()[0].question).toBeUndefined();
   expect(f.eventsOf(parked.id).map((event: any) => event.kind)).toEqual(expect.arrayContaining(["parked", "answered", "settled", "reported"]));
-  expect((await f.messages(job)).filter((message: any) => message.tool?.name === "Mira replied")).toHaveLength(1);
+  expect((await f.messages(job)).filter((message: any) => message.kind === "text" && message.from?.botId === f.mira.id && message.roomRequest?.phase === "result" && message.text?.includes("S2-RESULT: tagged v1.2.0"))).toHaveLength(1);
 }), hostTimeout(60_000));
 
 it("S2b resumes the Chief once with a parked question, keeps one question chip across a restart and names the parked thread as waiting on the person", () => scenario(async (f) => {
@@ -306,7 +306,7 @@ it("S3 runs a cut teammate turn again once after a restart and resumes the Chief
     || f.eventsOf(root.id).some((event: any) => event.kind === "restart_reconciled" && /teammates/.test(event.detail ?? ""));
   expect(rootHeard, `resume prompt: ${resume.slice(0, 400)}; root events: ${JSON.stringify(f.eventsOf(root.id))}`).toBe(true);
   expect(root).toMatchObject({ status: "completed", outcome: "done" });
-  expect((await f.messages(job)).filter((message: any) => message.tool?.name === "Mira replied")).toHaveLength(1);
+  expect((await f.messages(job)).filter((message: any) => message.kind === "text" && message.from?.botId === f.mira.id && message.roomRequest?.phase === "result" && message.text?.includes("S3-RESULT: migration applied once."))).toHaveLength(1);
 }), hostTimeout(90_000));
 
 it("S4 cancels queued work and the Chief's record when the person stops the conversation, and resumes nothing", () => scenario(async (f) => {
