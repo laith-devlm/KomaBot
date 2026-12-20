@@ -69,7 +69,9 @@ const liveRows = () => [...log().querySelectorAll('[data-mid^="live:"]')];
 const rowOf = (id: string) => log().querySelector(`[data-mid="${id}"]`);
 const occurrences = (text: string) => (log().textContent ?? "").split(text).length - 1;
 /** A row's markup with the ids that name it taken out: what the eye sees. */
-const looks = (row: Element) => row.outerHTML.replace(/live:[^"]+|data-mid="[^"]+"|data-citation-source="[^"]+"/g, "");
+const looks = (row: Element) => row.outerHTML
+  .replace(/live:[^"]+|data-mid="[^"]+"|data-citation-source="[^"]+"/g, "")
+  .replace(/\bmascot[0-9a-z]+-(grad|clip)\b/g, "mascot-$1");
 
 beforeEach(() => {
   vi.useFakeTimers({ now: started + 5_000 });

@@ -59,7 +59,7 @@ const searchInput = () => [...document.querySelectorAll("input")].find((input) =
 const sectionTitle = () => document.querySelector('[data-sidebar-section-id="builtin:bots"] [data-section]')?.getAttribute("data-section") ?? null;
 const inboxText = () => document.querySelector("[data-sidebar-inbox]")?.textContent ?? "";
 const composerPlaceholder = () => [...document.querySelectorAll("textarea")].map((field) => field.placeholder).find((placeholder) => placeholder === "Message Atlas" || placeholder === "مراسلة Atlas") ?? null;
-const attachLabel = () => [...document.querySelectorAll("button")].map((button) => button.getAttribute("aria-label")).find((label) => label === "Attach a file" || label === "إرفاق ملف") ?? null;
+const addButton = () => document.querySelector("[data-composer-plus]")?.closest("button");
 const crown = () => document.querySelector('[data-testid="chief-crown"]')?.getAttribute("alt") ?? null;
 
 async function expectLanguage(language: "en" | "ar") {
@@ -71,12 +71,20 @@ async function expectLanguage(language: "en" | "ar") {
     expect(sectionTitle()).toBe(arabic ? "الروبوتات" : "Bots");
     expect(inboxText()).toContain(arabic ? "البريد الوارد" : "Inbox");
     expect(composerPlaceholder()).toBe(arabic ? "مراسلة Atlas" : "Message Atlas");
-    expect(attachLabel()).toBe(arabic ? "إرفاق ملف" : "Attach a file");
+    expect(addButton()?.getAttribute("aria-label")).toMatch(arabic ? /^إضافة/ : /^Add/);
     expect(crown()).toBe(arabic ? "مدير المكتب" : "Chief of Staff");
   }, { timeout: 10_000 });
   expect(document.body.textContent).toContain("Atlas");
   expect(document.body.textContent).toContain("Ship the notes");
   expect(localStorage.getItem("komabot-language")).toBe(language);
+  const button = addButton()!;
+  flushSync(() => button.click());
+  try {
+    const menu = document.getElementById(button.getAttribute("aria-controls") ?? "");
+    expect(menu?.textContent).toContain(arabic ? "إرفاق ملفات" : "Attach files");
+  } finally {
+    flushSync(() => button.click());
+  }
 }
 
 let root: Root;

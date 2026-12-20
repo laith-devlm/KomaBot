@@ -71,12 +71,12 @@ describe("pairing devices from a hosted server's settings", () => {
     expect(member).not.toContain("komabot pair");
   });
 
-  it("on an KomaBot Cloud home, which is personal, offers no chat-only choice, lists only the owner's devices, and says why in one line", () => {
+  it("on a personal KomaBot Cloud home offers no chat-only choice and lists only the owner's devices", () => {
     const admin = { kind: "session" as const, id: "s", label: "Mac", scopes: ["admin", "client"], expiresAt: 1 };
     const cloud = renderToStaticMarkup(createElement(ServerPairingCard, { initialSession: admin, cloudHome: true, placeName: "My Cloud" }));
     expect(cloud).toContain(">Pair a phone<");
     expect(cloud).not.toContain("Chat and approvals only");
-    expect(cloud, "one untitled row says what to do; the code and \"scan this code\" are only in the dialog").toContain("Pair the KomaBot app on your phone with this workspace.");
+    expect(cloud, "one untitled row says what to do; the code and \"scan this code\" are only in the dialog").toContain("Pair the KomaBot app on your phone with this installation.");
     expect(cloud).not.toContain("is always on");
     const elsewhere = renderToStaticMarkup(createElement(ServerPairingCard, { initialSession: admin }));
     expect(elsewhere).toContain("Chat and approvals only");

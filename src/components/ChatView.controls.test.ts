@@ -589,7 +589,7 @@ describe("thread control placement", () => {
     ];
     try {
       const markup = renderToStaticMarkup(createElement(ChatView, { bot: { ...bot, busy: false, messages } }));
-      expect(markup).toContain('data-mid="recovery"><div role="status"');
+      expect(markup).toMatch(/data-mid="recovery"[^>]*>(?:<div[^>]*>[^<]*<\/div>)?<div role="status"/);
       expect(markup).toContain(explanation);
       expect(markup).not.toContain(`recovery: ${explanation}`);
       expect(markup.match(/Automatic recovery:/g)).toHaveLength(1);
@@ -609,7 +609,7 @@ describe("thread control placement", () => {
     ];
     try {
       const markup = renderToStaticMarkup(createElement(ChatView, { bot: { ...bot, busy: false, messages } }));
-      expect(markup).toContain('data-mid="notice"><div role="status"');
+      expect(markup).toMatch(/data-mid="notice"[^>]*>(?:<div[^>]*>[^<]*<\/div>)?<div role="status"/);
       expect(markup.match(/no longer offers/g)).toHaveLength(1);
       expect(markup).not.toContain(`notice: ${explanation}`);
       if (!showToolCalls) expect(markup).not.toContain('data-testid="tool-activity"');
@@ -672,9 +672,9 @@ describe("thread control placement", () => {
 
   it("keeps the Chief of Staff badge on one line instead of stacking a word per line", () => {
     const markup = renderToStaticMarkup(createElement(ChatView, { bot: { ...bot, busy: false, chiefOfStaff: true } }));
-    const badge = /<span title="Chief of Staff" class="([^"]*)"><svg[^>]*lucide-crown[^]*?<\/svg> <span class="([^"]*)">Chief of Staff<\/span>/.exec(markup)!;
-    expect(badge[1].split(" ")).toEqual(expect.arrayContaining(["shrink-0", "whitespace-nowrap"]));
-    expect(badge[2].split(" ")).toContain("@max-4xl/chathead:sr-only");
+    const badge = /<span title="Chief of Staff" class="([^"]*)"><img[^>]+aria-hidden="true"[^>]*> <span class="([^"]*)">Chief of Staff<\/span>/.exec(markup);
+    expect(badge?.[1].split(" ")).toEqual(expect.arrayContaining(["shrink-0", "whitespace-nowrap"]));
+    expect(badge?.[2].split(" ")).toContain("@max-4xl/chathead:sr-only");
   });
 
   it("puts the selected thread model and permissions below the editor, once", () => {

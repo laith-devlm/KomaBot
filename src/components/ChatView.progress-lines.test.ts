@@ -61,7 +61,7 @@ const rows = (container: HTMLElement) => [...transcript(container).querySelector
 afterEach(() => vi.unstubAllGlobals());
 
 describe("a finished turn in a conversation", () => {
-  it("keeps the bot's progress lines above its answer, with no chip when steps are hidden", () => {
+  it("keeps the bot's progress lines above its answer while tool steps are collapsed", () => {
     vi.stubGlobal("fetch", () => new Promise(() => {}));
     const { container, unmount } = mount(false);
     try {
@@ -70,20 +70,20 @@ describe("a finished turn in a conversation", () => {
       expect(text).toContain("I'll check current pricing since this changes often.");
       expect(text).toContain("I'll spin up a research specialist");
       expect(text.indexOf("I'll check current pricing")).toBeLessThan(text.indexOf("Fathom, Fireflies and Granola"));
-      expect(text).not.toContain("Worked for");
-      expect(transcript(container).querySelector("button.ui-pill")).toBeNull();
+      expect(transcript(container).querySelector('button[title="Show every step"]')?.getAttribute("aria-expanded")).toBe("false");
     } finally { unmount(); }
   });
 
-  it("folds only its tool steps into one Worked-for chip when steps are shown", () => {
+  it("unfolds only the tool steps after the visible conversation and keeps the answer duration", () => {
     vi.stubGlobal("fetch", () => new Promise(() => {}));
     const { container, unmount } = mount(true);
     try {
       expect(rows(container)).toEqual(["ask", "ack", "helper", "answer"]);
-      const chips = [...transcript(container).querySelectorAll<HTMLButtonElement>("button.ui-pill")];
-      expect(chips.map((chip) => chip.textContent)).toEqual(["Worked for 29s"]);
+      const chips = [...transcript(container).querySelectorAll<HTMLButtonElement>('button[title="Show every step"]')];
+      expect(chips.map((chip) => chip.textContent)).toEqual(["Show every step"]);
+      expect(transcript(container).querySelector('[data-mid="answer"] [data-bot-speech]')?.getAttribute("title")).toMatch(/^Worked for 29s · /);
       flushSync(() => chips[0]!.click());
-      expect(rows(container)).toEqual(["ask", "ack", "search", "fetch", "fetch-2", "helper", "answer"]);
+      expect(rows(container)).toEqual(["ask", "ack", "helper", "answer", "search", "fetch", "fetch-2"]);
     } finally { unmount(); }
   });
 });

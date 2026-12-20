@@ -54,7 +54,7 @@ it("labels a directly addressed teammate's answer with the teammate's identity",
   draw(luna([{ id: "answer", role: "bot", kind: "text", at: 1, text: "The release is Thursday",
     from: { botId: "scout", name: "Scout", color: "blue" }, roomRequest: { id: "handoff", phase: "result" } }]));
   const answer = row("The release is Thursday");
-  expect(answer.querySelector("[data-teammate-answer='scout']")?.textContent).toContain("Scout");
+  expect(answer.querySelector('bdi[data-bot-color="blue"]')?.textContent).toBe("Scout");
 });
 
 it("shows a teammate's line in a shared chat as theirs, with their name, and only the viewer's own in their bubble", () => {
