@@ -10753,6 +10753,10 @@ function startGroupTurn(
   if (!group.dm) {
     const addressed = stopWordPlacement(text) === "adjacent" ? undefined : message.id;
     for (const held of responders.filter(isHeld)) noteHeldSkip(group.id, threadId, held, addressed);
+    if (route?.holdOnly && control) {
+      const newlyHeld = control.holdAll ? availableMembers : availableMembers.filter((member) => control.hold.includes(member.id));
+      for (const held of newlyHeld.filter(isHeld)) noteHeldSkip(group.id, threadId, held, undefined);
+    }
     responders = responders.filter((responder) => !isHeld(responder));
   }
   const unsentPick = undeliveredPickBots(options.pointed, responders);
