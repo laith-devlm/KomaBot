@@ -129,7 +129,7 @@ await import(${JSON.stringify(pathToFileURL(join(SERVER_DIR, "testing", "fake-cl
     env: {
       PATH: process.env.PATH, ...(process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {}),
       HOME: home, USERPROFILE: home, KOMABOT_DATA_DIR: dataDir, KOMABOT_PORT: String(port), KOMABOT_WEBHOOK_PORT: String(port + 1),
-      KOMABOT_CLOUD_ROLE: "home", KOMABOT_CLOUD_MACHINE_ID: "3f9c2a4e-8b1d-4c6e-9a7f-2d5e8c1b0a93", KOMABOT_CLOUD_ADMIN_URL: "https://cloud.example.test",
+      KOMABOT_CLOUD_ROLE: "home", KOMABOT_BOT_BOX: "0", KOMABOT_CLOUD_MACHINE_ID: "3f9c2a4e-8b1d-4c6e-9a7f-2d5e8c1b0a93", KOMABOT_CLOUD_ADMIN_URL: "https://cloud.example.test",
       KOMABOT_CLOUD_BOOTSTRAP_SECRET: secret, KOMABOT_PUBLIC_URL: `https://${HOST}`,
     },
     stdio: ["ignore", "pipe", "pipe"],

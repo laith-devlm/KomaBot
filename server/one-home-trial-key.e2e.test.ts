@@ -8,6 +8,7 @@ import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { launchCloudSendFixture, type CloudSendFixture } from "../scripts/testing/cloud-send-fixture.ts";
 import { CLOUD_CREDIT_INSTANCE } from "./cloud-credit-provider.ts";
+import { API_KEY_FLEET } from "./instance-fleets.ts";
 import { hostTimeout } from "./testing/host-timeout.ts";
 import { TRIAL_CREDIT_OWN_AI, TRIAL_KEY_HELD } from "./trial-credit.ts";
 
@@ -41,6 +42,7 @@ beforeAll(async () => {
   const url = `http://127.0.0.1:${(relay.address() as AddressInfo).port}${RELAY_PATH}/v1`;
   // A new Cloud on its trial: its own Claude is signed out, and the credit is all it has.
   fx = await launchCloudSendFixture({ onePasswordToken: `ops_fake-trial-${randomBytes(8).toString("hex")}`, cloudSignedIn: false,
+    instances: { openrouter: API_KEY_FLEET.openrouter },
     cloudEnv: { KOMABOT_CLOUD_AI_URL: url, KOMABOT_CLOUD_AI_TOKEN: CREDIT_TOKEN } });
 }, hostTimeout(90_000));
 afterAll(async () => {
