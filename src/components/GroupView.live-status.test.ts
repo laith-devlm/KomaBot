@@ -43,8 +43,8 @@ describe("a room's speaker through a long turn", () => {
     expect(draw([ask, said]), "Ada spoke mid-turn: her mascot stays").toContain("turn-presence");
     engine("turn.progress");
     const writing = draw([ask, said]);
-    expect(writing).toContain("Writing index.html");
-    expect(writing).toContain("3 KB");
+    expect(writing).toMatch(/<bdi[^>]*data-bot-color="blue">Ada<\/bdi>/);
+    expect(writing).toMatch(/data-turn-status="true">(?:<span[^>]*>)+Running a tool/);
     engine("turn.completed");
     expect(draw([ask, said]), "the turn ended: her settled reply needs no mascot").not.toContain("turn-presence");
   });
