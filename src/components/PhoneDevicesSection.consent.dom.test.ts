@@ -79,7 +79,7 @@ it("opens an encrypted QR with only Relay enabled after the relay says hello", a
   await vi.waitFor(() => expect(turnOn()?.disabled).toBe(false));
   turnOn()!.click();
   await vi.waitFor(() => expect(companion.setRoute).toHaveBeenCalledWith("relay", true));
-  await vi.waitFor(() => expect(companion.pairing).toHaveBeenCalledWith(true));
+  await vi.waitFor(() => expect(companion.pairing).toHaveBeenCalledWith(true, undefined, "local"));
   expect(document.querySelector('[aria-label="Device pairing QR code"]')).toBeNull();
   state = { ...state, e2e: { enabled: true, relay: "connected", node: "relay1.komabot.com", descriptor } };
   await vi.waitFor(() => expect(document.querySelector('[aria-label="Device pairing QR code"]')).not.toBeNull());
