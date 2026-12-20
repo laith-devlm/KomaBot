@@ -264,3 +264,27 @@ it("leaves a healthy HTTP server mounted, and takes one off only when initialize
     await Promise.all([healthy.close(), events.close(), locked.close(), blip.close(), plain.close()]);
   }
 });
+
+it("skips automatic health probes for personal-scoped MCP servers while still probing team servers", async () => {
+  const data = mkdtempSync(join(tmpdir(), "komabot-mcp-host-"));
+  dirs.push(data);
+  const probed: string[] = [];
+  const cfg = {
+    mcpServers: {
+      team_docs: { type: "http", url: "http://127.0.0.1:1/team", headers: { Authorization: "Bearer team" }, enabled: true },
+      personal_mail: { type: "http", url: "http://127.0.0.1:1/personal", headers: { Authorization: "" }, enabled: true },
+    },
+  } as AppConfig;
+  const host = createMcpServersHost({
+    dataDir: data, cfg: () => cfg, persist: (next) => { cfg.mcpServers = next; }, bots: () => [PAUL],
+    startsServers: () => true, boxed: () => false, policy: (servers) => servers, tell: () => {},
+    personMcp: () => ["personal_mail"],
+    start: async (name) => { probed.push(name); return { ok: true }; },
+  });
+  host.boot();
+  host.health.changed("personal_mail");
+  host.health.changed("team_docs");
+  await host.health.settled();
+  expect(probed).toContain("team_docs");
+  expect(probed).not.toContain("personal_mail");
+});
