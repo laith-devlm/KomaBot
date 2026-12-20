@@ -207,7 +207,7 @@ it("gives the return turn a result that landed while a newer message was running
   await expect.poll(() => f.nodes().find((node: any) => node.botId === f.lead.id)?.status, { timeout: 15_000 }).toBe("running");
   expect((await f.send("Meanwhile, what is 2+2?")).queued).toBeUndefined();
   f.open(f.gate("lead"));
-  await expect.poll(async () => (await f.messages()).some((m: any) => m.tool?.name === "Engineering lead replied"), { timeout: 20_000 }).toBe(true);
+  await expect.poll(async () => (await f.messages()).some((m: any) => m.kind === "text" && m.from?.botId === f.lead.id && m.roomRequest?.phase === "result" && m.text === "LEAD_RESULT_TOKEN"), { timeout: 20_000 }).toBe(true);
   f.open(f.gate("steer"));
   await f.wait();
 
@@ -650,8 +650,11 @@ it.each(["SIGTERM", "SIGKILL"] as const)("runs each teammate turn a restart cut 
     await expect.poll(() => f.nodes().filter((node: any) => node.threadId !== f.qa.activeTaskId).every((node: any) => node.status === "completed"), { timeout: 15_000 }).toBe(true);
     const chiefRows = (await f.messages()).map((m: any) => m.tool?.name).filter(Boolean);
     expect(chiefRows).toEqual(expect.arrayContaining(["Engineering lead was cut off by a restart; resuming", "Ops was cut off by a restart; resuming",
-      "Engineering lead replied", "Ops replied", "Resumed with Engineering lead, Ops results after a restart, reviewing"]));
+      "Resumed with Engineering lead, Ops results after a restart, reviewing"]));
     expect(chiefRows.filter((name: string) => name.startsWith("error:") || name.includes("failed"))).toEqual([]);
+    const chiefMessages = await f.messages();
+    expect(chiefMessages.some((m: any) => m.kind === "text" && m.from?.botId === f.lead.id && m.roomRequest?.phase === "result" && m.text === "LEAD_RESUMED_RESULT")).toBe(true);
+    expect(chiefMessages.some((m: any) => m.kind === "text" && m.from?.botId === f.ops.id && m.roomRequest?.phase === "result" && m.text === "OPS_RESUMED_RESULT")).toBe(true);
     for (const [botId, threadId] of Object.entries(workThreads)) {
       const rows = (await f.messages(threadId)).map((m: any) => m.tool?.name).filter(Boolean);
       expect(rows.filter((name: string) => name === "Resuming after a restart"), `${botId}: ${JSON.stringify(rows)}`).toHaveLength(1);

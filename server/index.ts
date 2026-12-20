@@ -7720,7 +7720,15 @@ async function beginTurn(
         if ((m.roomRequest.phase === "request" && m.roomRequest.id === opts.coordination.id) ||
           (m.roomRequest.phase === "result" && coordinationChildren?.has(m.roomRequest.id))) skipTranscript.add(m.id);
       }
-      const references = trackReferenceReads(() => { const auth = opts?.addressActor && addressAuth(opts.addressActor); return referenceReader(auth && visibleTo(viewerFor(auth)), auth ? addressViewer(auth) : {}); });
+      const references = trackReferenceReads(() => {
+        const auth = opts?.addressActor && addressAuth(opts.addressActor);
+        if (auth) return referenceReader(visibleTo(viewerFor(auth)), addressViewer(auth));
+        const node = opts?.coordination ? coordinator.node(opts.coordination.id) : undefined;
+        const root = node ? coordinator.node(node.rootId) : undefined;
+        const visible = root?.origin?.kind === "user" && root.origin.messageId
+          ? directReplyViewer(root.threadId, root.origin.messageId) : undefined;
+        return referenceReader(visible, {});
+      });
       const context = directContext(bot, threadId, activeMessages, references.read);
       const contextOrder = context.map(m => m.id);
       const replayable = context.filter(m => !skipTranscript.has(m.id));
