@@ -5089,6 +5089,8 @@ describe("harness HTTP API", () => {
           ok: false,
         },
       });
+      expect(messages.some((message: { tool?: { name?: string } }) =>
+        message.tool?.name === "Quill is no longer available — skipped this round")).toBe(false);
 
       const archivedError = "Quill is archived and can't respond — restore it or mention an active room member.";
       const beforeMixedMention = messages.filter((message: { tool?: { name?: string } }) =>
@@ -5140,6 +5142,109 @@ describe("harness HTTP API", () => {
       await api("DELETE", `/api/groups/${room.id}`);
       await api("DELETE", `/api/bots/${archived.id}`);
       await api("DELETE", `/api/bots/${active.id}`);
+    }
+  });
+
+  it("explains archived Room targets by admitted identity and keeps unrelated bots out", async () => {
+    const makeBot = async () => (await api("POST", "/api/bots")).body.bot as { id: string; threadId: string };
+    const first = await makeBot();
+    const second = await makeBot();
+    const active = await makeBot();
+    const other = await makeBot();
+    const outside = await makeBot();
+    const room = (await api("POST", "/api/groups", {
+      name: "Resolved archive feedback", memberIds: [first.id, second.id, active.id, other.id],
+      setup: { bulletin: "", defaultResponder: { kind: "mentions" } },
+    })).body.group;
+    const path = `/api/groups/${room.id}/messages`;
+    const rows = async (threadId = room.threadId) => (await api("GET", `/api/threads/${threadId}/messages?limit=50`)).body.messages as Array<{
+      role: string; text?: string; tool?: { name: string; ok?: boolean };
+    }>;
+    const archived = (name: string) => `${name} is archived and can't respond — restore it or mention an active room member.`;
+    const configure = async (id: string, name: string, hidden: boolean) => {
+      expect((await api("PATCH", `/api/bots/${id}`, {
+        name, hidden, chiefOfStaff: false, modelSelection: { instanceId: "ghost", model: "ghost-1" },
+      })).status).toBe(200);
+    };
+    const send = async (text: string, mentions: string[], notices: string[]) => {
+      expect((await api("POST", path, { text, mentions })).status).toBe(202);
+      await expect.poll(async () => {
+        const history = await rows();
+        const index = history.findIndex((row) => row.role === "user" && row.text === text);
+        return index < 0 ? null : history.slice(index + 1).map((row) => row.tool?.name);
+      }, { timeout: 5_000 }).toEqual(notices);
+    };
+
+    try {
+      await configure(first.id, "Ledger", true);
+      await configure(second.id, "Ledger", true);
+      await configure(other.id, "Draft", true);
+      await configure(active.id, "Runner", false);
+      await configure(outside.id, "Ledger", false);
+
+      await send("@Ledger handle the picked note", [second.id], [archived("Ledger")]);
+      await send("@Ledger send to both picks", [first.id, second.id, second.id], [archived("Ledger"), archived("Ledger")]);
+      await send("@Ledger and @Draft check the notes", [second.id], [archived("Ledger"), archived("Draft")]);
+      await send("@Ledger and @Runner mixed request", [second.id], [archived("Ledger"), "error: Runner's model is unavailable"]);
+
+      await configure(active.id, "Ledger", false);
+      const outsideBefore = await rows(outside.threadId);
+      await send("@Ledger answer as the active member", [outside.id], ["error: Ledger's model is unavailable"]);
+      await configure(second.id, "Ledger", false);
+      const before = await rows();
+      expect((await api("POST", path, { text: "@Ledger do not guess" })).status).toBe(409);
+      expect((await api("POST", path, { text: "@Ledger wrong thread", threadId: outside.threadId, mentions: [outside.id] })).status).toBe(409);
+      expect(await rows()).toEqual(before);
+      expect(await rows(outside.threadId)).toEqual(outsideBefore);
+    } finally {
+      await api("POST", `/api/groups/${room.id}/interrupt`, { threadId: room.threadId });
+      await api("DELETE", `/api/groups/${room.id}`);
+      for (const bot of [first, second, active, other, outside]) await api("DELETE", `/api/bots/${bot.id}`);
+    }
+  });
+
+  it("explains archived Room targets after a queued turn without admitting restored bots", async () => {
+    const makeBot = async () => (await api("POST", "/api/bots")).body.bot as { id: string };
+    const runner = await makeBot();
+    const retiring = await makeBot();
+    const restoring = await makeBot();
+    const room = (await api("POST", "/api/groups", {
+      name: "Queued archive feedback", memberIds: [runner.id, retiring.id, restoring.id],
+      setup: { bulletin: "", defaultResponder: { kind: "mentions" } },
+    })).body.group;
+    const path = `/api/groups/${room.id}/messages`;
+    const change = async (id: string, patch: unknown) => {
+      expect((await api("PATCH", `/api/bots/${id}`, patch)).status).toBe(200);
+    };
+
+    try {
+      await change(runner.id, { name: "Keeper", modelSelection: { instanceId: "claude", model: "claude-sonnet-5" } });
+      await change(retiring.id, { name: "Retiring", modelSelection: { instanceId: "ghost", model: "ghost-1" } });
+      await change(restoring.id, { name: "Restoring", hidden: true, modelSelection: { instanceId: "ghost", model: "ghost-1" } });
+      expect((await api("POST", path, { text: "@Keeper hold this turn" })).status).toBe(202);
+      const queuedText = "@Retiring and @Restoring queued request";
+      expect(await api("POST", path, { text: queuedText })).toMatchObject({ status: 202, body: { queued: true } });
+
+      await change(retiring.id, { name: "Retired", hidden: true });
+      await change(restoring.id, { hidden: false });
+      await expect.poll(() => existsSync(fakeClaudePrompts) && readFileSync(fakeClaudePrompts, "utf8").includes("hold this turn"),
+        { timeout: 10_000 }).toBe(true);
+      await releaseTurn(runner.id);
+
+      await expect.poll(async () => {
+        const history = (await api("GET", `/api/threads/${room.threadId}/messages?limit=50`)).body.messages as Array<{
+          role: string; text?: string; tool?: { name: string; ok?: boolean };
+        }>;
+        const index = history.findIndex((row) => row.role === "user" && row.text === queuedText);
+        return index < 0 ? null : history.slice(index + 1).map((row) => row.tool?.name);
+      }, { timeout: 10_000 }).toEqual([
+        "Restoring is no longer available — skipped this round",
+        "Retired is archived and can't respond — restore it or mention an active room member.",
+      ]);
+    } finally {
+      await api("POST", `/api/groups/${room.id}/interrupt`, { threadId: room.threadId });
+      await api("DELETE", `/api/groups/${room.id}`);
+      for (const bot of [runner, retiring, restoring]) await api("DELETE", `/api/bots/${bot.id}`);
     }
   });
 

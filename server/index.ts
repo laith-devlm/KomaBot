@@ -10720,19 +10720,9 @@ function startGroupTurn(
   const titled = group.dm ? null : store.titleGroupTaskFromFirstMessage(group.id, text, threadId);
   const snippet = titled?.title;
 
-  const archived = members.filter((member) => member.hidden);
-  const mentionedArchived = mentionedBots(text, archived.map(({ name }) => ({ name })))[0]; for (const line of placesElsewhere.missed(text, store.bots)) store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: line, ok: false } });
-  if (mentionedArchived) {
-    store.appendMessage(threadId, {
-      role: "bot",
-      kind: "activity",
-      tool: {
-        name: serverLine(threadLanguage(threadId), "server.rooms.archived", { bot: mentionedArchived.name }),
-        ok: false,
-      },
-    });
-  }
+  for (const line of placesElsewhere.missed(text, store.bots)) store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: line, ok: false } });
   const route = options.roomRoute;
+  const address = route ?? resolveRoomAddress(text, members, options.mentions ?? []);
   const candidates = route?.eligibleIds ? availableMembers.filter((member) => route.eligibleIds!.includes(member.id)) : availableMembers;
   const policy = route ? route.policyKind === "member" ? { kind: "member" as const, botId: route.policyBotId! } : { kind: route.policyKind } : group.defaultResponder;
   const pageBots = channelMode === "chat" ? pointedResponders(options.pointed, candidates, () => route ? candidates.filter((member) => route.ids.includes(member.id)) : roomResponders(text, candidates, { kind: "mentions" }, options.mentions)) : [];
@@ -10743,18 +10733,29 @@ function startGroupTurn(
     : control && (control.release.length || control.hold.length || control.holdAll) ? candidates.filter(member => control.holdAll || control.release.includes(member.id) || control.hold.includes(member.id))
     : route ? candidates.filter(member => policy.kind === "everyone" || member.id === (route.policyBotId ?? (policy.kind === "auto" ? candidates[0]?.id : undefined)))
     : roomResponders(text, members, policy, options.mentions);
-  for (const id of route?.kind === "explicit" ? [...route.unavailableIds, ...route.ids.filter(id => !candidates.some(bot => bot.id === id))] : []) {
-    store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: serverLine(threadLanguage(threadId), "server.rooms.unavailable", { bot: store.bot(id)?.name ?? id }), ok: false } });
+  const unavailableIds = new Set(address.kind === "explicit"
+    ? [...address.unavailableIds, ...address.ids.filter(id => !candidates.some(bot => bot.id === id))]
+    : []);
+  for (const id of unavailableIds) {
+    const member = members.find(bot => bot.id === id);
+    const name = member?.name ?? route?.receiptMembers?.find(bot => bot.id === id)?.name ?? id;
+    const line = member?.hidden ? "server.rooms.archived" : "server.rooms.unavailable";
+    store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: serverLine(threadLanguage(threadId), line, { bot: name }), ok: false } });
   }
   if (!group.dm) {
     const addressed = stopWordPlacement(text) === "adjacent" ? undefined : message.id;
     for (const held of responders.filter(isHeld)) noteHeldSkip(group.id, threadId, held, addressed);
     responders = responders.filter((responder) => !isHeld(responder));
-  } const unsentPick = undeliveredPickBots(options.pointed, responders), notePickNotSent = (id: string) => store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: serverLine(threadLanguage(threadId), "server.rooms.pickNotSent", { bot: store.bot(id)?.name ?? id }), ok: false } }); for (const id of unsentPick) notePickNotSent(id);
+  }
+  const unsentPick = undeliveredPickBots(options.pointed, responders);
+  const notePickNotSent = (id: string) => {
+    if (unavailableIds.has(id)) return;
+    store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: serverLine(threadLanguage(threadId), "server.rooms.pickNotSent", { bot: store.bot(id)?.name ?? id }), ok: false } });
+  };
+  for (const id of unsentPick) notePickNotSent(id);
   const eligible = candidates.filter(member => !isHeld(member));
-  const goalAddress = route ?? resolveRoomAddress(text, members, options.mentions ?? []);
   const goalCoordinator = channelMode === "goal"
-    ? requestedGoalCoordinator ?? (goalAddress.kind === "explicit" ? goalAddress.ids.flatMap(id => eligible.filter(member => member.id === id))[0] ?? null : goalAddress.kind === "ambiguous" ? null : selectGroupGoalCoordinator(eligible, policy))
+    ? requestedGoalCoordinator ?? (address.kind === "explicit" ? address.ids.flatMap(id => eligible.filter(member => member.id === id))[0] ?? null : address.kind === "ambiguous" ? null : selectGroupGoalCoordinator(eligible, policy))
     : null;
   if (!responders.length && group.dm && (!route || route.kind === "policy")) {
     const lastSpeakerId = [...store.messagesFor(threadId)]
@@ -10768,21 +10769,15 @@ function startGroupTurn(
     roomResponders(text, availableMembers, { kind: "mentions" }, options.mentions).length === 0;
 
   if (!responders.length && !goalCoordinator && !autoRoute) {
-    const defaultArchivedId = group.defaultResponder.kind === "member" ? group.defaultResponder.botId : undefined;
-    const defaultArchived = archived.find((member) => member.id === defaultArchivedId);
+    const defaultArchived = address.kind === "policy" && policy.kind === "member"
+      ? members.find(member => member.id === policy.botId && member.hidden) : undefined;
     let unavailableMessage: string | undefined;
-    if (!mentionedArchived && !availableMembers.length) {
+    if (!unavailableIds.size && address.kind !== "ambiguous" && !availableMembers.length) {
       unavailableMessage = serverLine(threadLanguage(threadId), "server.rooms.noneActive");
-    } else if (!mentionedArchived && defaultArchived) {
+    } else if (defaultArchived) {
       unavailableMessage = serverLine(threadLanguage(threadId), "server.rooms.archived", { bot: defaultArchived.name });
     }
-    if (unavailableMessage) {
-      store.appendMessage(threadId, {
-        role: "bot",
-        kind: "activity",
-        tool: { name: unavailableMessage, ok: false },
-      });
-    }
+    if (unavailableMessage) store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: unavailableMessage, ok: false } });
     return message;
   }
 
