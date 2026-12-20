@@ -35,6 +35,7 @@ function runInBox(argv: string[]): { status: number | null; stdout: string } {
 describe.skipIf(!available)(`an attached file inside a real box (${available ? "bubblewrap works here" : `skipped: ${detection.reason}`})`, () => {
   it("is unreadable at its upload path, and readable but never writable at the path the engine is given", () => {
     mkdirSync(uploads, { recursive: true });
+    mkdirSync(join(dataDir, "workspaces", "bot-a"), { recursive: true });
     mkdirSync(cwd, { recursive: true });
     const upload = join(uploads, "5c1e0d2a.md");
     writeFileSync(upload, "quarterly notes\n");

@@ -91,6 +91,9 @@ beforeAll(async () => {
       }
       return res.end(JSON.stringify({ jsonrpc: "2.0", id: body.id, result: { content: [{ type: "text", text: "relay-ok" }] } }));
     }
+    if (req.url?.startsWith("/api/connected_accounts")) {
+      return res.end(JSON.stringify({ items: [{ id: "fixture-account", toolkit: { slug: "gmail" }, status: "ACTIVE" }] }));
+    }
     return res.end(JSON.stringify({ items: [{ slug: "gmail", connected_account: { id: "fixture-account", status: "ACTIVE" } }] }));
   });
   await new Promise<void>(resolve => broker.listen(0, "127.0.0.1", resolve));
@@ -470,6 +473,8 @@ it("honors Ask every time enabled while a Full-access send is waiting for dispat
   const b = fullBot;
   await api("PATCH", `/api/bots/${b.id}`, { outbound: { policy: "allow" }, connectorScopes: { apps: { gmail: "write" } } });
   const token = await mint(b.id, b.threadId);
+  // Warm connectedServiceSlugs before arming blockSession so the session gate traps relayMcp's pre-dispatch fetch, not slug discovery before outboundHold.
+  expect((await relay(token, "GMAIL_LIST_MESSAGES", {})).body.result.isError).not.toBe(true);
   const before = relayed.length;
   sessionEntered = false;
   blockSession = () => {};
@@ -497,6 +502,7 @@ it("honors Ask every time enabled while a Full-access send is waiting for dispat
 
 it("sends nothing when a duplicate draft refuses a mixed batch", async () => {
   const b = fullBot;
+  await api("PATCH", `/api/bots/${b.id}`, { outbound: { policy: "allow" }, connectorScopes: { apps: { gmail: "write" } } });
   const token = await mint(b.id, b.threadId);
   const draft = { thread_id: "duplicate-in-batch", body: "Review this" };
   const before = relayed.length;

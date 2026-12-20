@@ -10,7 +10,7 @@ import { afterAll, beforeAll, expect, it } from "vitest";
 import { launchVerificationServer, runControlKomaBot, type VerificationServer } from "../scripts/control-komabot.ts";
 import { FAKE_POSTIZ_KEY, startFakePostiz, type FakePostiz } from "./testing/fake-postiz.ts";
 
-type Dump = { prompt?: string; systemPrompt: string | null; mcpConfig: { mcpServers: Record<string, { url?: string; alwaysLoad?: boolean }> } };
+type Dump = { prompt?: string; systemPrompt: string | null; mcpConfig: { mcpServers: Record<string, { url?: string; alwaysLoad?: boolean; env?: Record<string, string> }> } };
 
 let cloud: FakePostiz;
 let own: FakePostiz;
@@ -105,9 +105,10 @@ it("signs in with Postiz Cloud, gives the bot the postiz tools behind a hidden t
 
   const bot = await newBot("Buzz");
   const mounted = await turn(bot.id, [{ server: "postiz", name: "schedulePostTool", input: draft }]);
-  expect(mounted.mcpConfig.mcpServers.postiz).toMatchObject({ url: signInUrl });
+  const mountedPostiz = mounted.mcpConfig.mcpServers.postiz;
+  expect(JSON.parse(mountedPostiz?.env?.KOMABOT_REMOTE_MCP_SERVER ?? "{}")).toMatchObject({ url: signInUrl });
   // A third-party server: Claude Code loads its tools on demand through tool search.
-  expect(mounted.mcpConfig.mcpServers.postiz?.alwaysLoad).toBeUndefined();
+  expect(mountedPostiz?.alwaysLoad).toBeUndefined();
   expect(cloud.calls).toEqual([{ name: "schedulePostTool", arguments: draft, authorization: `Bearer ${token}` }]);
   const messages = JSON.stringify((await api("GET", `/api/threads/${bot.threadId}/messages?limit=50`)).body);
   expect(messages).toContain("post_1");
@@ -155,7 +156,7 @@ it("connects a person's own Postiz with an API key, refuses a wrong key or addre
 
   const bot = await newBot("Buzz with a key");
   const mounted = await turn(bot.id, [{ server: "postiz", name: "schedulePostTool", input: draft }]);
-  expect(mounted.mcpConfig.mcpServers.postiz).toMatchObject({ url: `${own.url}/mcp` });
+  expect(JSON.parse(mounted.mcpConfig.mcpServers.postiz?.env?.KOMABOT_REMOTE_MCP_SERVER ?? "{}")).toMatchObject({ url: `${own.url}/mcp` });
   expect(own.calls).toEqual([{ name: "schedulePostTool", arguments: draft, authorization: `Bearer ${FAKE_POSTIZ_KEY}` }]);
   expect(cloud.calls.length).toBe(1);
   const messages = JSON.stringify((await api("GET", `/api/threads/${bot.threadId}/messages?limit=50`)).body);
