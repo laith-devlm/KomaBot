@@ -154,15 +154,23 @@ describe("skills library migration", () => {
   });
 
   it("maps organization stamps onto library entries so org installs become a source", () => {
+    const unreviewed = SKILL("org-unreviewed");
+    const unreviewedStamp = { installId: "d".repeat(32), key: "org-unreviewed", release: "2.0.1", r: "e".repeat(64), w: "f".repeat(64) };
+    skills.installOrgSkill(botA, "org:acme/sales-skills@2.0.1", unreviewed, unreviewedStamp);
     const content = SKILL("org-playbook");
     const stamp = { installId: "a".repeat(32), key: "org-playbook", release: "2.0.1", r: "b".repeat(64), w: "c".repeat(64) };
-    skills.installOrgSkill(botA, "org:acme/sales-skills@2.0.1", content, stamp);
-    migration.migrateBotSkillsToLibrary(botA);
+    skills.installOrgSkill(botA, "org:acme/sales-skills@2.0.1", content, stamp, { enabled: true });
+    const report = migration.migrateBotSkillsToLibrary(botA);
 
+    const pending = library.readSkillLibraryIndex()["org-unreviewed"]!;
+    expect(pending.source).toBe("org:acme/sales-skills@2.0.1");
+    expect(pending.package).toEqual(unreviewedStamp);
+    expect(pending.reviewState).toBe("disabled");
     const entry = library.readSkillLibraryIndex()["org-playbook"]!;
     expect(entry.source).toBe("org:acme/sales-skills@2.0.1");
     expect(entry.package).toEqual(stamp);
     expect(entry.reviewState).toBe("approved");
+    expect(report.assignments[botA]).toEqual(["org-playbook"]);
   });
 
   it("keeps a deduplicated copy whose on/off differs from the library entry", () => {
