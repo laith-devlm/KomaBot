@@ -186,3 +186,47 @@ export function heldMemberLine(name: string, language?: string): string {
 export function isHeldMemberLine(text: string): boolean {
   return isServerLine("server.rooms.held", text);
 }
+
+export interface HeldSkipStore {
+  group(groupId: string): {
+    holds?: Record<string, RoomHold>;
+    heldMessages?: Record<string, RoomHeldMessage[]>;
+  } | undefined;
+  patchGroup(groupId: string, patch: {
+    holds?: Record<string, RoomHold>;
+    heldMessages?: Record<string, RoomHeldMessage[]>;
+  }): unknown;
+  appendMessage(threadId: string, message: {
+    role: "bot";
+    kind: "activity";
+    from: { botId: string; name: string; color: string };
+    tool: { name: string; ok: false };
+  }): unknown;
+}
+
+export function noteHeldSkip(
+  store: HeldSkipStore,
+  language: (threadId: string) => string | undefined,
+  groupId: string,
+  threadId: string,
+  bot: { id: string; name: string; color: string },
+  messageId: string | undefined,
+): void {
+  const group = store.group(groupId);
+  const hold = group?.holds?.[bot.id];
+  if (!group || !hold) return;
+  const heldMessages = messageId
+    ? rememberHeldMessage(group.heldMessages, bot.id, { threadId, messageId })
+    : group.heldMessages;
+  store.patchGroup(groupId, {
+    ...(heldMessages !== group.heldMessages ? { heldMessages } : {}),
+    ...(hold.noted ? {} : { holds: { ...group.holds, [bot.id]: { ...hold, noted: true } } }),
+  });
+  if (hold.noted) return;
+  store.appendMessage(threadId, {
+    role: "bot",
+    kind: "activity",
+    from: { botId: bot.id, name: bot.name, color: bot.color },
+    tool: { name: heldMemberLine(bot.name, language(threadId)), ok: false },
+  });
+}

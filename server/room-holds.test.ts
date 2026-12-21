@@ -4,7 +4,9 @@ import {
   addressesEveryone,
   applyHoldDirective,
   classifyHoldDirective,
+  heldMemberLine,
   isStopCommand,
+  noteHeldSkip,
   roomHoldDirective, roomHoldMentionIds,
   MAX_HELD_MESSAGES,
   rememberHeldMessage,
@@ -147,5 +149,72 @@ describe("isStopCommand", () => {
       "why did it stop?", "it stopped", "never stop", "non-stop", "stop-loss at 5%", "cancel my 3pm", "please stop the server and restart it", "stop\nthen deploy"]) {
       expect(isStopCommand(text), text).toBe(false);
     }
+  });
+});
+
+describe("noteHeldSkip", () => {
+  const bee = { id: "bee", name: "Bee", color: "blue" };
+  const language = () => "de";
+
+  function recorder(group?: {
+    holds?: Record<string, { at: number; noted?: boolean }>;
+    heldMessages?: Record<string, { threadId: string; messageId: string }[]>;
+  }) {
+    const calls: Array<{ op: "patch" | "append"; value: unknown }> = [];
+    const store = {
+      group: () => group,
+      patchGroup: (_id: string, patch: { holds?: NonNullable<typeof group>["holds"]; heldMessages?: NonNullable<typeof group>["heldMessages"] }) => {
+        calls.push({ op: "patch" as const, value: patch });
+        if (!group) return;
+        if (patch.holds) group.holds = patch.holds;
+        if ("heldMessages" in patch) group.heldMessages = patch.heldMessages;
+      },
+      appendMessage: (_threadId: string, message: unknown) => { calls.push({ op: "append" as const, value: message }); },
+    };
+    return { calls, store };
+  }
+
+  it("does nothing when the room or the hold is gone", () => {
+    const missing = recorder();
+    noteHeldSkip(missing.store, language, "room", "thread", bee, "m1");
+    const unheld = recorder({ holds: {} });
+    noteHeldSkip(unheld.store, language, "room", "thread", bee, "m1");
+    expect(missing.calls).toEqual([]);
+    expect(unheld.calls).toEqual([]);
+  });
+
+  it("records the missed message, then the held line, and keeps the other holds", () => {
+    const { calls, store } = recorder({ holds: { bee: { at: 4 }, ann: { at: 1, noted: true } } });
+    noteHeldSkip(store, language, "room", "thread", bee, "m1");
+    expect(calls.map((call) => call.op)).toEqual(["patch", "append"]);
+    expect(calls[0]?.value).toEqual({
+      heldMessages: { bee: [{ threadId: "thread", messageId: "m1" }] },
+      holds: { bee: { at: 4, noted: true }, ann: { at: 1, noted: true } },
+    });
+    expect(calls[1]?.value).toEqual({
+      role: "bot",
+      kind: "activity",
+      from: { botId: "bee", name: "Bee", color: "blue" },
+      tool: { name: heldMemberLine("Bee", "de"), ok: false },
+    });
+  });
+
+  it("keeps a later miss without writing the held line again", () => {
+    const heldMessages = { bee: [{ threadId: "thread", messageId: "m1" }] };
+    const { calls, store } = recorder({ holds: { bee: { at: 4, noted: true } }, heldMessages });
+    noteHeldSkip(store, language, "room", "thread", bee, "m2");
+    expect(calls).toEqual([{
+      op: "patch",
+      value: { heldMessages: { bee: [{ threadId: "thread", messageId: "m1" }, { threadId: "thread", messageId: "m2" }] } },
+    }]);
+    noteHeldSkip(store, language, "room", "thread", bee, "m2");
+    expect(calls[1]).toEqual({ op: "patch", value: {} });
+  });
+
+  it("notes a skip that has no message to remember", () => {
+    const { calls, store } = recorder({ holds: { bee: { at: 4 } }, heldMessages: { ann: [{ threadId: "other", messageId: "a" }] } });
+    noteHeldSkip(store, language, "room", "thread", bee, undefined);
+    expect(calls.map((call) => call.op)).toEqual(["patch", "append"]);
+    expect(calls[0]?.value).toEqual({ holds: { bee: { at: 4, noted: true } } });
   });
 });

@@ -95,7 +95,7 @@ import { routeDirectTurn } from "./turn-route.ts"; import { QuickModelFallback }
 import { groupTurnCwd } from "./room-cwd.ts";
 import { RoomTurnDeadline, RoomTurnStallRegistry, effectiveRoomTurnTimeoutMinutes, parseConversationTurnTimeout, roomTurnTimeoutMessage } from "./room-turn-timeout.ts";
 import { roomTurnEnd, type RoomClaimEnd } from "./room-turn-end.ts";
-import { applyHoldDirective, roomHoldDirective, heldMemberLine, rememberHeldMessage, stopWordPlacement } from "./room-holds.ts";
+import { applyHoldDirective, roomHoldDirective, heldMemberLine, noteHeldSkip, stopWordPlacement } from "./room-holds.ts";
 import { refusalBody, userError, userErrorFields, userErrorThrown } from "./user-errors.ts";
 import { chatNotice, failedNoticeTool, noticeTool, runtimeNoticeTool } from "./chat-notices.ts";
 import type { ServerErrorBody } from "../shared/server-text.ts";
@@ -4170,26 +4170,6 @@ function roomThreadIds(group: GroupRecord): string[] {
 
 function latestRoomTextId(threadId: string): string | undefined {
   return store.activePath(threadId).findLast((message) => message.kind === "text" && Boolean(message.text))?.id;
-}
-
-function noteHeldSkip(groupId: string, threadId: string, bot: BotRecord, messageId: string | undefined): void {
-  const group = store.group(groupId);
-  const hold = group?.holds?.[bot.id];
-  if (!group || !hold) return;
-  const heldMessages = messageId
-    ? rememberHeldMessage(group.heldMessages, bot.id, { threadId, messageId })
-    : group.heldMessages;
-  store.patchGroup(groupId, {
-    ...(heldMessages !== group.heldMessages ? { heldMessages } : {}),
-    ...(hold.noted ? {} : { holds: { ...group.holds, [bot.id]: { ...hold, noted: true } } }),
-  });
-  if (hold.noted) return;
-  store.appendMessage(threadId, {
-    role: "bot",
-    kind: "activity",
-    from: { botId: bot.id, name: bot.name, color: bot.color },
-    tool: { name: heldMemberLine(bot.name, threadLanguage(threadId)), ok: false },
-  });
 }
 
 async function interruptHeldMember(groupId: string, botId: string): Promise<void> {
@@ -9573,7 +9553,7 @@ async function runClaimedGroupMemberTurn(
     : Boolean(group && store.groupTaskByThread(group.id, threadId));
   if (!group || !bot || !ownsThread) return false; try { assertInstalled(group, "group"); assertInstalled(bot, "bot"); } catch (error) { const message = error instanceof Error ? error.message : "Install unavailable."; onDispatchError?.(message); store.appendMessage(threadId, { role: "bot", kind: "activity", from: { botId: bot.id, name: bot.name, color: bot.color }, tool: failedTurnTool(message) }); return true; }
   if (roomHeld(group, bot.id)) {
-    noteHeldSkip(group.id, threadId, bot, latestRoomTextId(threadId));
+    noteHeldSkip(store, threadLanguage, group.id, threadId, bot, latestRoomTextId(threadId));
     if (orchestration) {
       orchestration.result.outcome = "unavailable";
       orchestration.result.stopReason = heldMemberLine(bot.name);
@@ -10752,10 +10732,10 @@ function startGroupTurn(
   }
   if (!group.dm) {
     const addressed = stopWordPlacement(text) === "adjacent" ? undefined : message.id;
-    for (const held of responders.filter(isHeld)) noteHeldSkip(group.id, threadId, held, addressed);
+    for (const held of responders.filter(isHeld)) noteHeldSkip(store, threadLanguage, group.id, threadId, held, addressed);
     if (route?.holdOnly && control) {
       const newlyHeld = control.holdAll ? availableMembers : availableMembers.filter((member) => control.hold.includes(member.id));
-      for (const held of newlyHeld.filter(isHeld)) noteHeldSkip(group.id, threadId, held, undefined);
+      for (const held of newlyHeld.filter(isHeld)) noteHeldSkip(store, threadLanguage, group.id, threadId, held, undefined);
     }
     responders = responders.filter((responder) => !isHeld(responder));
   }
