@@ -94,7 +94,7 @@ const defaultSetTimer = (callback, milliseconds) => {
   return timer;
 };
 
-/** An explicit origin only. Packaged and unpackaged builds stay dark until KOMABOT_CONTROL_PLANE_URL names one; an invalid override disables the feature. Production ownership of the managed control plane is unverified. */
+/** An explicit KOMABOT_CONTROL_PLANE_URL when that override is present; otherwise a packaged build with allowOfficialDefault uses the official origin. Unpackaged builds stay blank without an override. An invalid override disables the feature. */
 export function resolveCompanionControlPlaneURL({
   isPackaged = false,
   allowOfficialDefault = false,
