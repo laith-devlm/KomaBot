@@ -147,7 +147,7 @@ export function TeamImportDetails({ pending, importedNames, org = false }: {
       )}
       {Boolean(pending.skills?.length) && (
         <div className="mt-4 rounded-xl border border-hairline px-4 py-3 text-[13px] text-ink-secondary">
-          <div className="font-medium text-ink">{org ? t("orgLibrary.skillsOn") : pending.version === 2 ? t("teamImport.skillsOff") : t("templates.skillsDisabled")}</div>
+          <div className="font-medium text-ink">{org || pending.version === 2 ? t("teamImport.skillsOff") : t("templates.skillsDisabled")}</div>
           <p className="mt-1 break-words">{pending.skills?.join(", ")}</p>
           {!org && <p className="mt-1">{pending.version === 2 ? t("teamImport.skillsReview") : t("templates.skillsReview")}</p>}
         </div>
@@ -204,7 +204,7 @@ export function TeamImportDetails({ pending, importedNames, org = false }: {
           {pending.kind === "backup"
             ? t("templates.backupSafety", { archived: pending.archivedBots ? t("templates.archivedBots", { count: pending.archivedBots }) : "" })
             : org
-            ? pending.members.length ? t("orgLibrary.teamSafety") : t("orgLibrary.librarySafety")
+            ? pending.members.length ? t("teamImport.sharedTeamSafety") : t("orgLibrary.librarySafety")
             : pending.library
             ? t("teamImport.librarySafety")
             : pending.version === 2

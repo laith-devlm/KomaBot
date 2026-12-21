@@ -73,6 +73,7 @@ describe("bot setup and tools in the real renderer", () => {
     const reviewReadyBot = async (name: string, title: string) => {
       await click("New or share");
       await click("Templates");
+      await click("Explore");
       await expect.poll(snapshot, { timeout: 20_000 }).toContain(`Add ${name}, ${title}`);
       await click(`Add ${name}, ${title}`);
       await expect.poll(snapshot, { timeout: 10_000 }).toContain("Starting role");
