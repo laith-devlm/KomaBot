@@ -45,17 +45,47 @@ interface Launched {
   stderr: () => string;
 }
 
+// Windows kill("SIGINT") ends the process instead of delivering a signal, and the
+// dynamic Vite preview stalls after health (WSAETIMEDOUT 10060). The static
+// preview plus an IPC stop is the path whose cleanup actually runs.
+function windowsLaunchSource(args: string[]): string {
+  const launcher = new URL("./control-komabot-ui.ts", import.meta.url).href;
+  return `import { launchUi } from ${JSON.stringify(launcher)};
+process.on("message", (message) => { if (message === "stop") process.emit("SIGINT"); });
+try { await launchUi(${JSON.stringify(args)}, process.env, process, { staticPreview: true }); }
+finally { process.disconnect(); }
+`;
+}
+
+async function stopFixture(child: ReturnType<typeof spawn>): Promise<void> {
+  if (process.platform === "win32") {
+    if (child.connected) {
+      try { child.send("stop"); } catch { /* already closing */ }
+    }
+    await waitForExit(child, { graceMs: 30_000 });
+    return;
+  }
+  await waitForExit(child, { signal: "SIGINT", graceMs: 30_000 });
+}
+
 function launch(args: string[]): Promise<Launched> {
   return new Promise((done, fail) => {
-    // Own process group: a timeout must also take down whatever it is running.
-    const child = spawn(process.execPath, ["--experimental-strip-types", CLI, "ui", "launch", ...args], {
-      cwd: ROOT, env: process.env, stdio: ["ignore", "pipe", "pipe"], detached: process.platform !== "win32",
-    });
-    const killGroup = (signal: NodeJS.Signals) => {
-      if (child.pid && process.platform !== "win32") {
+    const windows = process.platform === "win32";
+    const child = windows
+      ? spawn(process.execPath, ["--experimental-strip-types", "--input-type=module", "-e", windowsLaunchSource(args)], {
+          cwd: ROOT, env: process.env, stdio: ["ignore", "pipe", "pipe", "ipc"],
+        })
+      : spawn(process.execPath, ["--experimental-strip-types", CLI, "ui", "launch", ...args], {
+          cwd: ROOT, env: process.env, stdio: ["ignore", "pipe", "pipe"], detached: true,
+        });
+    const requestStop = (signal: NodeJS.Signals) => {
+      if (windows && signal === "SIGINT" && child.connected) {
+        try { child.send("stop"); return; } catch { /* not listening yet */ }
+      }
+      if (!windows && child.pid) {
         try { process.kill(-child.pid, signal); return; } catch { /* group already gone */ }
       }
-      child.kill(signal);
+      try { child.kill(signal); } catch { /* already gone */ }
     };
     let stdout = "";
     let stderr = "";
@@ -63,8 +93,8 @@ function launch(args: string[]): Promise<Launched> {
     const timer = setTimeout(() => {
       if (settled) return;
       settled = true;
-      killGroup("SIGINT");
-      setTimeout(() => killGroup("SIGKILL"), 10_000).unref();
+      requestStop("SIGINT");
+      setTimeout(() => requestStop("SIGKILL"), 10_000).unref();
       fail(new Error(`ui launch printed no handle within ${LAUNCH_TIMEOUT_MS}ms\nstderr:\n${stderr}`));
     }, LAUNCH_TIMEOUT_MS);
     child.stderr!.on("data", (chunk: Buffer) => { stderr += String(chunk); });
@@ -106,7 +136,7 @@ describe("control-komabot ui drives the real renderer", () => {
 
   afterAll(async () => {
     if (launched && launched.child.exitCode === null && launched.child.signalCode === null) {
-      await waitForExit(launched.child, { signal: "SIGINT", graceMs: 30_000 });
+      await stopFixture(launched.child);
     }
     if (ownsEvidenceDir) await removeTempDir(evidenceDir);
   });
@@ -152,7 +182,7 @@ describe("control-komabot ui drives the real renderer", () => {
     await expect.poll(async () => (await ui("eval", info.ui, "--js", "[...document.querySelectorAll('mark')].some(mark => mark.textContent === 'zebra')")).result, { timeout: 10_000 }).toBe(true);
     await ui("eval", info.ui, "--js", "[...document.querySelectorAll('mark')].find(mark => mark.textContent === 'zebra').closest('button').click(); true");
     await expect.poll(highlighted, { timeout: 10_000 }).toBe("zebra");
-    await waitForExit(launched.child, { signal: "SIGINT", graceMs: 30_000 });
+    await stopFixture(launched.child);
     expect(launched.child.exitCode).toBe(0);
   }, LAUNCH_TIMEOUT_MS + 90_000);
 
@@ -238,7 +268,7 @@ describe("control-komabot ui drives the real renderer", () => {
     await expect.poll(() => evaluate(`${input} ?? null`), { timeout: 10_000 }).toBe(null);
     await expect.poll(() => evaluate("window.keyTests.length")).toBe(3);
     await expect.poll(verdict).toBe("Saved key: Model catalog reachable: fixture-model. Authentication and chat not verified.");
-    await waitForExit(launched.child, { signal: "SIGINT", graceMs: 30_000 });
+    await stopFixture(launched.child);
     expect(launched.child.exitCode).toBe(0);
     expect(existsSync(info.dataDir)).toBe(false);
   }, LAUNCH_TIMEOUT_MS + 180_000);
@@ -383,7 +413,7 @@ describe("control-komabot ui drives the real renderer", () => {
     const title = await ui("eval", info.ui, "--js", "document.title");
     expect(title).toMatchObject({ ok: true, result: "Isolated KomaBot Chat" });
 
-    await waitForExit(launched.child, { signal: "SIGINT", graceMs: 30_000 });
+    await stopFixture(launched.child);
     expect(launched.child.exitCode).toBe(0);
     expect(existsSync(info.dataDir)).toBe(false);
     expect(existsSync(info.logPath)).toBe(true);

@@ -48,15 +48,25 @@ function release(name: string) {
 
 describe("the organization library in the real renderer", () => {
   let child: ChildProcess | undefined;
-  afterAll(async () => { await waitForExit(child, { signal: "SIGINT", graceMs: 30_000 }); });
+  afterAll(async () => {
+    if (child?.connected) child.send("stop");
+    await waitForExit(child, { graceMs: 30_000 });
+  });
 
   (enabled ? it : it.skip)("has no shelf without an organization, then adds a team and a skill with one click each", async () => {
     const key = randomBytes(32).toString("hex");
     let stdout = "";
     let stderr = "";
     let info: { ui: string; url: string; botId: string; dataDir: string; logPath: string };
-    child = spawn(process.execPath, ["--experimental-strip-types", join(ROOT, "scripts/control-komabot.ts"), "ui", "launch"], {
-      cwd: ROOT, env: { ...process.env, KOMABOT_TEST_ORG_LIBRARY_KEY: key }, stdio: ["ignore", "pipe", "pipe"],
+    // Windows kill("SIGINT") terminates immediately instead of delivering a
+    // catchable signal, and its dynamic preview does not connect after the
+    // server is ready (WSAETIMEDOUT 10060). Linux still mounts that preview.
+    const launcher = new URL("./control-komabot-ui.ts", import.meta.url).href;
+    const bootstrap = `import { launchUi } from ${JSON.stringify(launcher)};
+      process.on('message', message => { if (message === 'stop') process.emit('SIGINT'); });
+      try { await launchUi([], process.env, process, { staticPreview: ${process.platform === "win32"} }); } finally { process.disconnect(); }`;
+    child = spawn(process.execPath, ["--experimental-strip-types", "--input-type=module", "-e", bootstrap], {
+      cwd: ROOT, env: { ...process.env, KOMABOT_TEST_ORG_LIBRARY_KEY: key }, stdio: ["ignore", "pipe", "pipe", "ipc"],
     });
     child.stdout!.on("data", (chunk: Buffer) => { stdout += String(chunk); });
     child.stderr!.on("data", (chunk: Buffer) => { stderr += String(chunk); });
