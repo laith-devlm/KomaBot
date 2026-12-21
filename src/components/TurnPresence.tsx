@@ -58,6 +58,10 @@ const NOTHING: readonly string[] = [];
 // The spaces keep copied text readable; the flex gap does the spacing on screen.
 const Dot = () => <span aria-hidden="true" className="text-[12px] text-ink-tertiary"> · </span>;
 
+function compactTooltip(lead: string, elapsed: string | null, rest: string | null, size?: string): string {
+  return [lead, elapsed, rest, size].filter(Boolean).join(" · ");
+}
+
 /** "last output 2 min ago" counts on by itself; the other states change only with a new frame. */
 function QuietPart({ quiet }: { quiet: StepQuiet }) {
   const [now, setNow] = useState(() => Date.now());
@@ -119,6 +123,7 @@ export function TurnPresence({
   const [open, setOpen] = useState(false);
   const wasAnswering = useRef(answering);
   const root = useRef<HTMLDivElement>(null);
+  const presenceRow = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const cardId = useId();
   const statusId = useId();
@@ -163,6 +168,18 @@ export function TurnPresence({
   const lead = label ?? t("chat.activity.working");
   const now = phrases && phrases.length > 0 ? phrases : null;
   const { current, previous } = useRotatingPhrase(now ?? NOTHING, phase ?? now?.[0] ?? "", seed, mounted && showWorking && now !== null);
+  const compactRest = detail ?? (now ? current : null);
+  useEffect(() => {
+    if (!mounted || !simple || !showWorking || since === null) return;
+    const write = () => {
+      const row = presenceRow.current;
+      if (!row) return;
+      row.title = compactTooltip(lead, formatElapsed(Date.now() - since), compactRest, size);
+    };
+    write();
+    const timer = setInterval(write, 1000);
+    return () => clearInterval(timer);
+  }, [mounted, simple, showWorking, since, lead, compactRest, size]);
   if (!mounted) return null;
   const status = showWorking && simple ? (
     <span id={statusId} className="flex min-w-0 items-baseline gap-x-1.5 text-[14px] leading-[22px] text-ink-tertiary" data-turn-status>
@@ -209,7 +226,8 @@ export function TurnPresence({
   return (
     <div ref={root} className={cn("turn-presence flex min-w-0 max-w-full flex-col items-start", className)}>
       <div
-        title={simple && showWorking ? [lead, since !== null ? formatElapsed(Date.now() - since) : null, detail ?? (now ? current : null), size].filter(Boolean).join(" · ") : undefined}
+        ref={presenceRow}
+        title={simple && showWorking ? compactTooltip(lead, since !== null ? formatElapsed(Date.now() - since) : null, compactRest, size) : undefined}
         className={cn(
           simple ? "flex h-9 min-w-0 max-w-full items-center gap-2 ps-2" : "flex min-w-0 max-w-full items-center gap-2",
           presencePhase === "think" && "turn-mascot-in",

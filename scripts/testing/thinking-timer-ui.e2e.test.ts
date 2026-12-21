@@ -117,6 +117,12 @@ function launch(args: string[]): Promise<Launched> {
 const ui = (verb: string, handle: string, ...args: string[]) =>
   runControlKomaBot(["ui", verb, "--ui", handle, ...args]) as Promise<Record<string, any>>;
 
+/** Compact TurnPresence keeps elapsed time in a title segment, not `.tabular-nums`. */
+const COMPACT_TIMER_READING = `(() => {
+  const title = document.querySelector('.turn-presence [title]')?.getAttribute('title');
+  return title?.split(' \u00b7 ').find(part => /^(?:\\d+m )?\\d+s$/.test(part)) ?? null;
+})()`;
+
 /** "42s" / "1m 05s" → seconds, so the readout can be compared to the stamp. */
 function elapsedSeconds(text: string): number {
   const minutes = /^(\d+)m (\d{2})s$/.exec(text);
@@ -177,10 +183,7 @@ describe("the thinking timer stays anchored across a thread switch", () => {
     const api = fixtureApi(info.url);
     const evaluate = async (js: string) => (await ui("eval", info.ui, "--js", js)).result;
     // Simple mode's working line says how long in its tooltip, worked out each time the line draws.
-    const timerText = () => evaluate(`(() => {
-      const title = document.querySelector('.turn-presence [title]')?.getAttribute('title');
-      return title?.split(' · ').find(part => /^(?:\\d+m )?\\d+s$/.test(part)) ?? null;
-    })()`);
+    const timerText = () => evaluate(COMPACT_TIMER_READING);
     const selectThread = (threadId: string) => evaluate(`document.querySelector('[data-sidebar-thread-row="${threadId}"]')?.click(); true`);
     const isCurrent = (threadId: string) => evaluate(`Boolean(document.querySelector('[data-sidebar-thread-row="${threadId}"][aria-current="page"]'))`);
     const taskOf = async (threadId: string) =>
@@ -241,7 +244,7 @@ describe("the thinking timer stays anchored across a thread switch", () => {
     const { info } = launched;
     const api = fixtureApi(info.url);
     const evaluate = async (js: string) => (await ui("eval", info.ui, "--js", js)).result;
-    const timerText = () => evaluate(`document.querySelector('.turn-presence .tabular-nums')?.textContent ?? null`);
+    const timerText = () => evaluate(COMPACT_TIMER_READING);
     const botsState = () => api("GET", "/api/bots");
     const groupState = async () => (await botsState()).groups.find((row: any) => row.id === groupId);
 
