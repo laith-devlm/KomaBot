@@ -131,6 +131,12 @@ const refsNamed = (snapshot: Record<string, any>, name: string, role?: string) =
     .filter(([, element]) => element.name === name && (!role || element.role === role))
     .map(([id]) => `@${id}`);
 
+/** A model row's name is its label, or that label plus a status or provider suffix. */
+const modelRowRefs = (snapshot: Record<string, any>, label: string) =>
+  Object.entries(snapshot.refs as Record<string, { name: string; role: string }>)
+    .filter(([, element]) => element.role === "button" && (element.name === label || element.name.startsWith(`${label} `) || element.name.startsWith(`${label} ·`)))
+    .map(([id]) => `@${id}`);
+
 describe("control-komabot ui drives the real renderer", () => {
   let launched: Launched | undefined;
 
@@ -292,26 +298,49 @@ describe("control-komabot ui drives the real renderer", () => {
     const originalBot = await savedBot();
     const originalModel = originalBot.modelSelection.model;
     const models = await runControlKomaBot(["models", "--url", info.url]) as any;
-    const options = models.instances.find((instance: any) => instance.instanceId === originalBot.modelSelection.instanceId).models.options;
+    const options = models.instances.find((row: any) => row.instanceId === originalBot.modelSelection.instanceId).models.options;
     const originalLabel = options.find((option: any) => option.id === originalModel).label;
     // A model the installed CLI is too old for is listed but cannot be picked.
     const nextModel = options.find((option: any) => option.id !== originalModel && !option.needsCliUpdate);
-    // The picker sets the bot's model, which every chat of it uses.
     const threadModel = async () => (await savedBot()).tasks.find((task: any) => task.threadId === originalBot.threadId).modelSelection.model;
-    await ui("click", info.ui, "--name", originalLabel);
-    await expect.poll(async () => (await ui("snapshot", info.ui)).snapshot, { timeout: 10_000 }).toContain("Pepper's model, used in all its chats");
+    const follow = `Uses ${originalBot.name}'s model`;
+    const readComposer = `(() => {
+      const buttons = [...document.querySelectorAll('button[data-tour="model"]')];
+      return { count: buttons.length, label: buttons[0]?.getAttribute("aria-label") ?? null };
+    })()`;
+    let ariaLabel = "";
+    await expect.poll(async () => {
+      const read = (await ui("eval", info.ui, "--js", readComposer)).result as { count?: number; label?: string | null };
+      ariaLabel = typeof read?.label === "string" ? read.label : "";
+      return read?.count === 1 && ariaLabel.includes(originalLabel) && ariaLabel.includes(follow);
+    }, { timeout: 10_000 }).toBe(true);
+    const composerName = ariaLabel.replace(/\s+/g, " ").trim();
+    expect(composerName).toContain(originalLabel);
+    expect(composerName).toContain(follow);
+    expect(composerName).not.toBe(originalLabel);
+    expect(refsNamed(await ui("snapshot", info.ui), composerName, "button")).toHaveLength(1);
+    await ui("click", info.ui, "--name", composerName);
+    const scopePressed = `document.querySelector('[aria-label="Apply model changes to"] button[aria-pressed="true"]')?.textContent?.trim() ?? null`;
+    await expect.poll(async () => (await ui("eval", info.ui, "--js", scopePressed)).result, { timeout: 10_000 }).toBe("Only this thread");
     mkdirSync(evidenceDir, { recursive: true });
     await ui("screenshot", info.ui, "--out", join(evidenceDir, "model-picker.png"));
-    await ui("click", info.ui, "--name", nextModel.label);
+    await ui("click", info.ui, "--name", "Thread + bot default");
+    await expect.poll(async () => (await ui("eval", info.ui, "--js", scopePressed)).result, { timeout: 10_000 }).toBe("Thread + bot default");
+    const rowFor = async (label: string) => {
+      let found: string[] = [];
+      await expect.poll(async () => {
+        found = modelRowRefs(await ui("snapshot", info.ui, "--interactive"), label);
+        return found.length;
+      }, { timeout: 10_000 }).toBe(1);
+      return found[0]!;
+    };
+    await ui("click", info.ui, "--ref", await rowFor(nextModel.label));
     await expect.poll(async () => (await savedBot()).modelSelection.model, { timeout: 10_000 }).toBe(nextModel.id);
     expect(await threadModel()).toBe(nextModel.id);
     // A model with reasoning levels keeps the menu open after the pick, so its level can be set next.
     expect(await ui("eval", info.ui, "--js", "String(Boolean(document.querySelector('[data-model-picker-content]')))"))
       .toMatchObject({ result: "true" });
-    const modelSnapshot = await ui("snapshot", info.ui, "--interactive");
-    const [originalRow] = refsNamed(modelSnapshot, originalLabel, "button");
-    expect(originalRow).toBeDefined();
-    await ui("click", info.ui, "--ref", originalRow);
+    await ui("click", info.ui, "--ref", await rowFor(originalLabel));
     await expect.poll(async () => (await savedBot()).modelSelection.model, { timeout: 10_000 }).toBe(originalModel);
     expect(await threadModel()).toBe(originalModel);
     expect((await savedBot()).approvalMode).toBe(originalBot.approvalMode);
