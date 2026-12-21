@@ -1,5 +1,5 @@
 KomaBot bundled browser — Rust components for the pinned Windows engine
-agent-browser 0.36.0-komabot.1, target x86_64-pc-windows-gnu, release profile.
+agent-browser 0.36.0-komabot.2, target x86_64-pc-windows-gnu, release profile.
 
 This inventory carries crate notices whose checksums match the resolved Windows GNU
 dependency graph. A confirmed-path entry has a Cargo registry path in the
@@ -130,7 +130,7 @@ aes-gcm 0.10.3
   checksum: 831010a0f742e1209b3bcea8fab6a8e149051ba6099432c8cb2cc117dec3ead1
   spdx: Apache-2.0 OR MIT
   repository: https://github.com/RustCrypto/AEADs
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: Copyright (c) 2019 The RustCrypto Project Developers
   text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
   text: LICENSE-RUST-NONSTANDARD.txt sha256 3c0dfa33fd2e6976038555b52095699452653b1fcabe113074f14e0848a6b11e
@@ -228,7 +228,7 @@ base64 0.22.1
   checksum: 72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6
   spdx: MIT OR Apache-2.0
   repository: https://github.com/marshallpierce/rust-base64
-  via: agent-browser@0.36.0-komabot.1, hyper-util@0.1.20, reqwest@0.12.28
+  via: agent-browser@0.36.0-komabot.2, hyper-util@0.1.20, reqwest@0.12.28
   copyright: Copyright (c) 2015 Alice Maz
   text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
   text: LICENSE-RUST-NONSTANDARD.txt sha256 0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7
@@ -340,7 +340,7 @@ chrono 0.4.44
   checksum: c673075a2e0e5f4a1dde27ce9dee1ea4558c7ffe648f576438a20ca1d2acc4b0
   spdx: MIT OR Apache-2.0
   repository: https://github.com/chronotope/chrono
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: Apache 2.0 License [2]. Copyright (c) 2014--2026, Kang Seonghoon and
   copyright: Copyright (c) 2014, Kang Seonghoon.
   text: LICENSE-RUST-NONSTANDARD.txt sha256 946c9835d8034d24404f8cfec5f4654cee5dad17e944afc3d06d742cf2882831
@@ -481,7 +481,7 @@ dirs 5.0.1
   checksum: 44c45a9d03d6676652bcb5e724c7e988de1acad23a711b5217ab9cbecbec2225
   spdx: MIT OR Apache-2.0
   repository: https://github.com/soc/dirs-rs
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: Copyright (c) 2018-2019 dirs-rs contributors
   text: LICENSE-RUST-NONSTANDARD.txt sha256 d3174ad63e721d4c9dccb8ad4320848992d314369bc46319720b5802c9153fe9
   text: LICENSE-RUST-NONSTANDARD.txt sha256 6a2e0ade09a7d5f816f11566fee2b151b32235a7fad52b41d49cce96f833c1a9
@@ -630,7 +630,7 @@ futures-util 0.3.32
   checksum: 389ca41296e6190b48053de0321d02a77f32f8a5d2461dd38762c0593805c6d6
   spdx: MIT OR Apache-2.0
   repository: https://github.com/rust-lang/futures-rs
-  via: agent-browser@0.36.0-komabot.1, hyper-util@0.1.20, reqwest@0.12.28, tokio-tungstenite@0.24.0, tower-http@0.6.8, tower@0.5.3
+  via: agent-browser@0.36.0-komabot.2, hyper-util@0.1.20, reqwest@0.12.28, tokio-tungstenite@0.24.0, tower-http@0.6.8, tower@0.5.3
   copyright: Copyright (c) 2016 Alex Crichton
   copyright: Copyright (c) 2017 The Tokio Authors
   copyright: Copyright (c) 2016 Alex Crichton
@@ -652,7 +652,7 @@ getrandom 0.2.17
   checksum: ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0
   spdx: MIT OR Apache-2.0
   repository: https://github.com/rust-random/getrandom
-  via: agent-browser@0.36.0-komabot.1, rand_core@0.6.4, ring@0.17.14
+  via: agent-browser@0.36.0-komabot.2, rand_core@0.6.4, ring@0.17.14
   copyright: Copyright (c) 2018-2024 The rust-random Project Developers
   copyright: Copyright (c) 2014 The Rust Project Developers
   text: LICENSE-RUST-NONSTANDARD.txt sha256 aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf
@@ -714,7 +714,7 @@ hex 0.4.3
   checksum: 7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70
   spdx: MIT OR Apache-2.0
   repository: https://github.com/KokaKiwi/rust-hex
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: Copyright (c) 2013-2014 The Rust Project Developers.
   copyright: Copyright (c) 2015-2020 The rust-hex Developers
   text: LICENSE-RUST-NONSTANDARD.txt sha256 c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08
@@ -725,7 +725,7 @@ hmac 0.12.1
   checksum: 6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e
   spdx: MIT OR Apache-2.0
   repository: https://github.com/RustCrypto/MACs
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: Copyright (c) 2017 Artyom Pavlov
   text: LICENSE-RUST-NONSTANDARD.txt sha256 a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5
   text: LICENSE-RUST-NONSTANDARD.txt sha256 9e0dfd2dd4173a530e238cb6adb37aa78c34c6bc7444e0e10c1ab5d8881f63ba
@@ -895,7 +895,7 @@ image 0.25.9
   checksum: e6506c6c10786659413faa717ceebcb8f70731c0a60cbae39795fdf114519c1a
   spdx: MIT OR Apache-2.0
   repository: https://github.com/image-rs/image
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: src/codecs/jpeg/transform.rs: This software is copyright (C) 1991-2014, Thomas G. Lane, Guido Vollbeding.
   text: LICENSE-RUST-NONSTANDARD.txt sha256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
   text: LICENSE-RUST-NONSTANDARD.txt sha256 c77a4cf9da729987d0fe7ccd811e3bd27393914ddf3d23467c18cc22954513b3
@@ -1388,7 +1388,7 @@ reqwest 0.12.28
   checksum: eddd3ca559203180a307f12d114c268abf583f59b03cb906fd0b3ff8646c1147
   spdx: MIT OR Apache-2.0
   repository: https://github.com/seanmonstar/reqwest
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: Copyright 2016 Sean McArthur
   copyright: Copyright (c) 2016-2025 Sean McArthur
   text: LICENSE-RUST-NONSTANDARD.txt sha256 751963a8b88c0e3a9f27e98933079fbcf09b9998b2c13ac49c2e4d58444520d6
@@ -1421,7 +1421,7 @@ rust-embed 8.11.0
   checksum: 04113cb9355a377d83f06ef1f0a45b8ab8cd7d8b1288160717d66df5c7988d27
   spdx: MIT
   repository: https://pyrossh.dev/repos/rust-embed
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: Copyright (c) 2018 pyros2097
   text: LICENSE-RUST-NONSTANDARD.txt sha256 d517148a36db1081efe894d3534c5c3d2694d1fea434f8b0c5a5871016374495
 
@@ -1439,7 +1439,7 @@ rustls 0.23.37
   checksum: 758025cb5fccfd3bc2fd74708fd4682be41d99e5dff73c377c0646c6012c73a4
   spdx: Apache-2.0 OR ISC OR MIT
   repository: https://github.com/rustls/rustls
-  via: agent-browser@0.36.0-komabot.1, hyper-rustls@0.27.7, reqwest@0.12.28, tokio-rustls@0.26.4, tokio-tungstenite@0.24.0, tungstenite@0.24.0
+  via: agent-browser@0.36.0-komabot.2, hyper-rustls@0.27.7, reqwest@0.12.28, tokio-rustls@0.26.4, tokio-tungstenite@0.24.0, tungstenite@0.24.0
   copyright: Copyright (c) 2016, Joseph Birr-Pixton <jpixton@gmail.com>
   copyright: Copyright (c) 2016 Joseph Birr-Pixton <jpixton@gmail.com>
   text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
@@ -1451,7 +1451,7 @@ rustls-pemfile 2.2.0
   checksum: dce314e5fee3f39953d46bb63bb8a46d40c2f8fb7cc5a3b6cab2bde9721d6e50
   spdx: Apache-2.0 OR ISC OR MIT
   repository: https://github.com/rustls/pemfile
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: Copyright (c) 2016, Joseph Birr-Pixton <jpixton@gmail.com>
   copyright: Copyright (c) 2016 Joseph Birr-Pixton <jpixton@gmail.com>
   text: LICENSE-RUST-NONSTANDARD.txt sha256 c5dae4585d8520d1bc3d435dc5dd813be63046ebccc3c4eb866044eff304f0f0
@@ -1510,7 +1510,7 @@ serde 1.0.228
   checksum: 9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e
   spdx: MIT OR Apache-2.0
   repository: https://github.com/serde-rs/serde
-  via: agent-browser@0.36.0-komabot.1, reqwest@0.12.28, serde_urlencoded@0.7.1
+  via: agent-browser@0.36.0-komabot.2, reqwest@0.12.28, serde_urlencoded@0.7.1
   copyright: authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>
   copyright: authors: David Tolnay <dtolnay@gmail.com>
   text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
@@ -1532,7 +1532,7 @@ serde_json 1.0.149
   checksum: 83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86
   spdx: MIT OR Apache-2.0
   repository: https://github.com/serde-rs/json
-  via: agent-browser@0.36.0-komabot.1, reqwest@0.12.28
+  via: agent-browser@0.36.0-komabot.2, reqwest@0.12.28
   copyright: authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>
   copyright: authors: David Tolnay <dtolnay@gmail.com>
   text: LICENSE-RUST-NONSTANDARD.txt sha256 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
@@ -1565,7 +1565,7 @@ sha2 0.10.9
   checksum: a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283
   spdx: MIT OR Apache-2.0
   repository: https://github.com/RustCrypto/hashes
-  via: agent-browser@0.36.0-komabot.1, rust-embed-utils@8.11.0
+  via: agent-browser@0.36.0-komabot.2, rust-embed-utils@8.11.0
   copyright: Copyright (c) 2006-2009 Graydon Hoare
   copyright: Copyright (c) 2009-2013 Mozilla Foundation
   copyright: Copyright (c) 2016 Artyom Pavlov
@@ -1586,7 +1586,7 @@ similar 2.7.0
   checksum: bbbb5d9659141646ae647b42fe094daf6c6192d1620870b449d9557f748b2daa
   spdx: Apache-2.0
   repository: https://github.com/mitsuhiko/similar
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: authors: Armin Ronacher <armin.ronacher@active-4.com>
   copyright: authors: Pierre-Étienne Meunier <pe@pijul.org>
   copyright: authors: Brandon Williams <bwilliams.eng@gmail.com>
@@ -1616,7 +1616,7 @@ socket2 0.6.2
   checksum: 86f4aa3ad99f2088c990dfa82d367e19cb29268ed67c574d10d0a4bfe71f07e0
   spdx: MIT OR Apache-2.0
   repository: https://github.com/rust-lang/socket2
-  via: agent-browser@0.36.0-komabot.1, hyper-util@0.1.20, tokio@1.49.0
+  via: agent-browser@0.36.0-komabot.2, hyper-util@0.1.20, tokio@1.49.0
   copyright: Copyright (c) 2014 Alex Crichton
   text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
   text: LICENSE-RUST-NONSTANDARD.txt sha256 378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397
@@ -1684,7 +1684,7 @@ time 0.3.47
   checksum: 743bd48c283afc0388f9b8827b976905fb217ad9e647fae3a379a9283c4def2c
   spdx: MIT OR Apache-2.0
   repository: https://github.com/time-rs/time
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: Copyright (c) Jacob Pratt et al.
   text: LICENSE-RUST-NONSTANDARD.txt sha256 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
   text: LICENSE-RUST-NONSTANDARD.txt sha256 2537228d9a1b44a5dc595241349cae7090b326c8de165aaf89bfddef4a00d0fc
@@ -1714,7 +1714,7 @@ tokio 1.49.0
   checksum: 72a2903cd7736441aac9df9d7688bd0ce48edccaadf181c3b90be801e81d3d86
   spdx: MIT
   repository: https://github.com/tokio-rs/tokio
-  via: agent-browser@0.36.0-komabot.1, hyper-rustls@0.27.7, hyper-util@0.1.20, hyper@1.8.1, reqwest@0.12.28, tokio-rustls@0.26.4, tokio-tungstenite@0.24.0, tokio-util@0.7.18, tower@0.5.3
+  via: agent-browser@0.36.0-komabot.2, hyper-rustls@0.27.7, hyper-util@0.1.20, hyper@1.8.1, reqwest@0.12.28, tokio-rustls@0.26.4, tokio-tungstenite@0.24.0, tokio-util@0.7.18, tower@0.5.3
   copyright: Copyright (c) Tokio Contributors
   text: LICENSE-RUST-NONSTANDARD.txt sha256 253cd04c6714889df2d32f3f64d669179a1c95c76ac43c40882c52eb06bc3552
 
@@ -1734,7 +1734,7 @@ tokio-tungstenite 0.24.0
   checksum: edc5f74e248dc973e0dbb7b74c7e0d6fcc301c694ff50049504004ef4d0cdcd9
   spdx: MIT
   repository: https://github.com/snapview/tokio-tungstenite
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: Copyright (c) 2017 Daniel Abramov
   copyright: Copyright (c) 2017 Alexey Galakhov
   text: LICENSE-RUST-NONSTANDARD.txt sha256 fdd55e2b2da854b0fbdc1e607df7c2ba1e1ebf91ecb77c515511ebeef972bc8f
@@ -1869,7 +1869,7 @@ url 2.5.8
   checksum: ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed
   spdx: MIT OR Apache-2.0
   repository: https://github.com/servo/rust-url
-  via: agent-browser@0.36.0-komabot.1, reqwest@0.12.28
+  via: agent-browser@0.36.0-komabot.2, reqwest@0.12.28
   copyright: Copyright (c) 2013-2025 The rust-url developers
   text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
   text: LICENSE-RUST-NONSTANDARD.txt sha256 b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5
@@ -1879,7 +1879,7 @@ urlencoding 2.1.3
   checksum: daf8dba3b7eb870caf1ddeed7bc9d2a049f3cfdfae7cb521b087cc33ae4c49da
   spdx: MIT
   repository: https://github.com/kornelski/rust_urlencoding
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: authors: Kornel <kornel@geekhood.net>
   copyright: authors: Bertram Truong <b@bertramtruong.com>
   text: LICENSE-RUST-NONSTANDARD.txt sha256 5a952e4a62a3022a7f39e9f0eb8d0638addd3efffb3f4092890923668152296e
@@ -1910,7 +1910,7 @@ uuid 1.21.0
   checksum: b672338555252d43fd2240c714dc444b8c6fb0a5c5335e65a07bba7742735ddb
   spdx: Apache-2.0 OR MIT
   repository: https://github.com/uuid-rs/uuid
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: Copyright (c) 2014 The Rust Project Developers
   copyright: Copyright (c) 2018 Ashley Mannix, Christopher Armstrong, Dylan DPC, Hunar Roop Kahlon
   text: LICENSE-APACHE is byte-identical to LICENSE-ring-once_cell-APACHE.txt
@@ -2017,7 +2017,7 @@ windows-sys 0.52.0
   checksum: 282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d
   spdx: MIT OR Apache-2.0
   repository: https://github.com/microsoft/windows-rs
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: Copyright (c) Microsoft Corporation.
   copyright: Copyright (c) Microsoft Corporation.
   text: LICENSE-RUST-NONSTANDARD.txt sha256 c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b
@@ -2199,7 +2199,7 @@ zip 8.2.0
   checksum: b680f2a0cd479b4cff6e1233c483fdead418106eae419dc60200ae9850f6d004
   spdx: MIT
   repository: https://github.com/zip-rs/zip2.git
-  via: agent-browser@0.36.0-komabot.1
+  via: agent-browser@0.36.0-komabot.2
   copyright: Copyright (c) 2014 Mathijs van de Nes
   text: LICENSE-RUST-NONSTANDARD.txt sha256 04dc52136d82400b11df5f474949863a70a5d05d2278dec45b99c479494450a6
 

@@ -1,5 +1,5 @@
 KomaBot bundled browser — dashboard components for the pinned Windows engine
-agent-browser 0.36.0-komabot.1. The dashboard is embedded from packages/dashboard/out.
+agent-browser 0.36.0-komabot.2. The dashboard is embedded from packages/dashboard/out.
 
 This source-backed notice inventory carries the existing license texts and
 copyright records for the production lock closure and the two direct CSS
@@ -10,7 +10,7 @@ optional platform variants and transitive CSS tools. Inventory membership
 alone cannot establish which modules are in the embedded JavaScript.
 
 The candidate build provenance records the output inventory SHA-256:
-aefc79ec37e9af44b9c2c83663c2ab12208a49ceb7908171eec955baf46e366f
+0c2a858b22e955f522befddb566026737f119d3858699256ca06de75ee0d5dac
 
 The closure walks dependencies and optionalDependencies of each snapshot.
 It does not walk devDependencies, except the two CSS packages named below.

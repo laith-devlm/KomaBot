@@ -1,13 +1,13 @@
 KomaBot bundled browser recipient notices
-Windows engine agent-browser 0.36.0-komabot.1 and Chromium Headless Shell 153.0.8010.47.
+Windows engine agent-browser 0.36.0-komabot.2 and Chromium Headless Shell 153.0.8010.47.
 
 Windows executable
 ------------------
-Filename: agent-browser-win32-x64-0.36.0-komabot.1.exe
-Bytes: 13822464
-SHA-256: b3e0ba535f9a9e25295bb71cd38d9b78f4a112f648debbf0ddca78ab510cb19a
+Filename: agent-browser-win32-x64-0.36.0-komabot.2.exe
+Bytes: 13773312
+SHA-256: 2b44a60954d50da72a89a50e4d31da8e90987d72809b623ba3b25c325d0ce972
 Intended KomaBot release URL for these bytes:
-https://github.com/laith-devlm/KomaBot/releases/download/browser-engine-v0.36.0-komabot.1/agent-browser-win32-x64-0.36.0-komabot.1.exe
+https://github.com/laith-devlm/KomaBot/releases/download/browser-engine-v0.36.0-komabot.2/agent-browser-win32-x64-0.36.0-komabot.2.exe
 
 Credit and provenance
 ---------------------
@@ -22,15 +22,21 @@ SHA-256 d66c0323d28590adb65ff524af940534b560c72288bc81ca1fc6cd16278eaf42). The p
 stdout/stderr handle-inheritance change from
 https://github.com/vercel-labs/agent-browser/pull/1781 (commit 81a98c349d04195396ffae6898bd375ad64280de)
 and adds CREATE_NO_WINDOW for Chrome children and its Windows regression test.
-The changes are marked in the patched files. Vercel's Apache-2.0 license is
+The changes are marked in the patched files. The adjacent
+agent-browser-windows-revision.patch (809 bytes, SHA-256
+59dfd6bd5dcdbdbb4bacc0d62274613fc35c82f850fbe42f7f663b36bfbb1d7d) changes only
+the Cargo package version to 0.36.0-komabot.2. Six dashboard provider-picker
+SVGs are original KomaBot marks copied over the upstream paths. Their SHA-256
+values are in the candidate provenance. Provider labels are unchanged. The old
+artwork bytes are not included. Vercel's Apache-2.0 license is
 included in agent-browser-LICENSE.txt. The pinned upstream source has no root
-NOTICE. The published source and adjacent KomaBot patch describe the modifications.
+NOTICE. The published source and adjacent KomaBot patches describe the modifications.
 
 Pinned source, applied patch, toolchain versions, locks, built dashboard and
 executable digest are recorded in the candidate release provenance.
-Cargo lock SHA-256: 33e86d8a6094c5a23bc9d43568925f533eac8da5112de3baaee89d61e8488536
+Cargo lock SHA-256: 43fba95e3965d2bb1b56ebcc870c671463171e206b2053d8ec904d6f525e7cf1
 pnpm lock SHA-256: 7641e01eeb1fced7688e340d8763daa5758f0cda85814fd35f045c1033b4541f
-Dashboard inventory SHA-256: aefc79ec37e9af44b9c2c83663c2ab12208a49ceb7908171eec955baf46e366f
+Dashboard inventory SHA-256: 0c2a858b22e955f522befddb566026737f119d3858699256ca06de75ee0d5dac
 
 Geist font
 ----------

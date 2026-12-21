@@ -1,4 +1,4 @@
-# KomaBot-owned Windows agent-browser vendor candidate build (0.36.0-komabot.1).
+# KomaBot-owned Windows agent-browser vendor candidate build (0.36.0-komabot.2).
 # Produces and qualifies a candidate executable without circular reliance on
 # prior browser-engine release assets, and never publishes or promotes it.
 # This workflow verifies build inputs and qualifies candidate bytes.
@@ -15,6 +15,8 @@ on:
       - scripts/prepare-browser.mjs
       - scripts/smoke-browser-bundle.mjs
       - third_party/browser/agent-browser-windows-stdio.patch
+      - third_party/browser/agent-browser-windows-revision.patch
+      - third_party/browser/provider-marks/**
 
 permissions:
   contents: read
@@ -87,7 +89,7 @@ jobs:
           $dir = Join-Path $env:RUNNER_TEMP "browser-vendor"
           $qual = Join-Path $env:RUNNER_TEMP "browser-vendor-qualification"
           New-Item -ItemType Directory -Path $qual -Force | Out-Null
-          node --input-type=module -e "import { readFileSync } from 'node:fs'; import { join } from 'node:path'; import { verifyVendorCandidate, verifyVendorPatch, WINDOWS_VENDOR_ASSET } from './scripts/build-windows-browser-vendor.mjs'; const dir = process.argv[1]; const prov = JSON.parse(readFileSync(join(dir, 'provenance.json'), 'utf8')); verifyVendorCandidate(prov, readFileSync(join(dir, WINDOWS_VENDOR_ASSET))); verifyVendorPatch(readFileSync(join(dir, 'agent-browser-windows-stdio.patch'))); console.log('Candidate provenance verified:', prov.version, prov.executable.asset, prov.executable.sha256);" $dir
+          node --input-type=module -e "import { readFileSync } from 'node:fs'; import { join } from 'node:path'; import { verifyVendorCandidate, verifyVendorPatch, verifyVendorRevisionPatch, WINDOWS_VENDOR_ASSET } from './scripts/build-windows-browser-vendor.mjs'; const dir = process.argv[1]; const prov = JSON.parse(readFileSync(join(dir, 'provenance.json'), 'utf8')); verifyVendorCandidate(prov, readFileSync(join(dir, WINDOWS_VENDOR_ASSET))); verifyVendorPatch(readFileSync(join(dir, 'agent-browser-windows-stdio.patch'))); verifyVendorRevisionPatch(readFileSync(join(dir, 'agent-browser-windows-revision.patch'))); console.log('Candidate provenance verified:', prov.version, prov.executable.asset, prov.executable.sha256);" $dir
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item (Join-Path $dir "provenance.json") (Join-Path $qual "provenance.json")
           Copy-Item (Join-Path $dir "SHA256SUMS.txt") (Join-Path $qual "SHA256SUMS.txt")
@@ -102,7 +104,7 @@ jobs:
       - name: Stage pinned Chromium, notices, and the verified candidate engine (no legacy release dependency)
         shell: pwsh
         run: |
-          $candidate = Join-Path $env:RUNNER_TEMP "browser-vendor/agent-browser-win32-x64-0.36.0-komabot.1.exe"
+          $candidate = Join-Path $env:RUNNER_TEMP "browser-vendor/agent-browser-win32-x64-0.36.0-komabot.2.exe"
           node scripts/prepare-browser.mjs --target win32-x64 --candidate-engine $candidate
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Prove cold start, relay, profile isolation, close/reopen, and cleanup
@@ -110,7 +112,7 @@ jobs:
         run: |
           $resources = Join-Path $env:RUNNER_TEMP "browser-vendor-resources"
           $qual = Join-Path $env:RUNNER_TEMP "browser-vendor-qualification"
-          $candidate = Join-Path $env:RUNNER_TEMP "browser-vendor/agent-browser-win32-x64-0.36.0-komabot.1.exe"
+          $candidate = Join-Path $env:RUNNER_TEMP "browser-vendor/agent-browser-win32-x64-0.36.0-komabot.2.exe"
           New-Item -ItemType Directory -Path $resources -Force | Out-Null
           Copy-Item -Recurse "$env:GITHUB_WORKSPACE/dist-native/browser/win32-x64" "$resources/browser-engine"
           node scripts/smoke-browser-bundle.mjs --resources $resources --engine-candidate $candidate --results-out (Join-Path $qual "smoke-results.json")

@@ -11,16 +11,18 @@ The desktop application ships two separate components:
   is no root-level NOTICE in that tag. All six official macOS/Linux binaries
   were downloaded and their SHA-256 digests checked against GitHub's release
   metadata on 2026-09-08.
-- **Windows: agent-browser 0.36.0-komabot.1** is the KomaBot build of Vercel v0.36.0
+- **Windows: agent-browser 0.36.0-komabot.2** is the KomaBot build of Vercel v0.36.0
   commit `eb05921bad874cd2a1b4fa5d1149f1ed26576cae`. It uses the Windows
   handle-inheritance change from [upstream PR 1781](https://github.com/vercel-labs/agent-browser/pull/1781)
   and adds console suppression for Chrome children. Its verified build uses
   `third_party/browser/agent-browser-windows-stdio.patch`, Rust 1.97.1, and
-  the Windows GNU x64 target. The native Windows regression and KomaBot browser
+  the Windows GNU x64 target. Revision .2 copies original neutral marks over
+  the six embedded provider-picker SVG paths and does not change provider
+  labels. The native Windows regression and KomaBot browser
   smoke exercised these bytes with Chromium Headless Shell 153.0.8010.47.
-  KomaBot's normal packaging retrieves `agent-browser-win32-x64-0.36.0-komabot.1.exe` at tag
-  `browser-engine-v0.36.0-komabot.1` and verifies 13822464 bytes and SHA-256
-  `b3e0ba535f9a9e25295bb71cd38d9b78f4a112f648debbf0ddca78ab510cb19a`.
+  KomaBot's normal packaging retrieves `agent-browser-win32-x64-0.36.0-komabot.2.exe` at tag
+  `browser-engine-v0.36.0-komabot.2` and verifies 13773312 bytes and SHA-256
+  `2b44a60954d50da72a89a50e4d31da8e90987d72809b623ba3b25c325d0ce972`.
   `RECIPIENT-NOTICES.txt` records the source, patch, and axe-core source offer.
   `RUST-COMPONENTS.txt` and `DASHBOARD-COMPONENTS.txt` describe the component
   notices, with the accompanying Rust, MinGW, GCC, Geist and dashboard
