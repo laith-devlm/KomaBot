@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { browserBundlePaths, browserBundleSpec, CHROME_VERSION, SUPPORTED_BROWSER_TARGETS } from "../server/browser-bundle-release.ts";
 import { resolveAgentBrowserReleaseAsset } from "../server/browser-engine-release.ts";
 import { BROWSER_LICENSE_FILES, browserExtractionCommand, bundleInventory, parsePrepareBrowserArgs, releaseBytes, stageBrowserTarget, targetsForPreparation, verifyAssetBytes, verifyBrowserBundle, verifyBundleInventory } from "./prepare-browser.mjs";
@@ -59,6 +61,19 @@ describe("pinned desktop browser preparation", () => {
     expect(parsePrepareBrowserArgs(["--current"], host)).toEqual({ current: true });
     expect(parsePrepareBrowserArgs(["--target", "linux-x64"], host)).toEqual({ current: false, target: "linux-x64" });
     for (const args of [["--all"], ["--current", "--current"], ["--current", "--target", "linux-x64"], ["--target"], ["--target", "../../tmp"]]) expect(() => parsePrepareBrowserArgs(args, host)).toThrow();
+  });
+
+  it("runs candidate verification when invoked as the staging CLI", () => {
+    const root = fixture();
+    const candidate = join(root, "candidate.exe");
+    writeFileSync(candidate, "invalid executable");
+    writeFileSync(join(root, "provenance.json"), "invalid provenance JSON");
+    const cli = fileURLToPath(new URL("./prepare-browser.mjs", import.meta.url));
+    const run = spawnSync(process.execPath, [cli, "--target", "win32-x64", "--candidate-engine", candidate], { encoding: "utf8", timeout: 10_000 });
+    expect(run.error).toBeUndefined();
+    expect(run.stderr).not.toContain("unsettled top-level await");
+    expect(run.stderr).toContain("SyntaxError:");
+    expect(run.status).toBe(1);
   });
 
   it("uses Windows' ZIP-capable system tar instead of Git Bash's GNU tar", () => {

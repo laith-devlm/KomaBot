@@ -10,6 +10,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/browser-vendor-windows.yml
+      - scripts/browser-asset-integrity.mjs
       - scripts/build-windows-browser-vendor.mjs
       - scripts/build-windows-browser-vendor.test.mjs
       - scripts/prepare-browser.mjs
