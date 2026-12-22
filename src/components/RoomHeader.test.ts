@@ -41,8 +41,8 @@ const room = (patch: Partial<Group> = {}): Group => ({
   ...patch,
 });
 
-const view = (group: Group, kmb?: unknown) => {
-  vi.stubGlobal("window", { ...globalThis.window, kmb });
+const view = (group: Group, komabot?: unknown) => {
+  vi.stubGlobal("window", { ...globalThis.window, komabot });
   try {
     return renderToStaticMarkup(createElement(GroupView, { group }));
   } finally {

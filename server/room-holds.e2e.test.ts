@@ -87,6 +87,8 @@ beforeAll(async () => {
       KOMABOT_PORT: String(port),
       KOMABOT_WEBHOOK_PORT: String(port + 1),
       KOMABOT_STATIC_DIR: staticDir,
+      KOMABOT_TEST_SEALED_PATH: "1",
+      KOMABOT_DISABLE_MODEL_MANIFEST_FETCH: "1",
     },
     stdio: ["ignore", "pipe", "pipe"],
   });

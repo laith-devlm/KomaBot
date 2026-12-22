@@ -236,10 +236,10 @@ describe("BotListItem", () => {
     expect(markup).not.toContain('aria-label="Archive Atlas"');
   });
 
-  it("marks the Chief of Staff with one crown after the name, not a line of its own", () => {
+  it("marks the Chief of Staff with one accessible icon after the name", () => {
     const markup = renderRow(bot({ chiefOfStaff: true, title: "Developer" }));
     expect(markup).toContain('data-testid="chief-crown"');
-    expect(markup).toContain('aria-label="Chief of Staff"');
+    expect(markup).toMatch(/<img\b[^>]*alt="Chief of Staff"[^>]*data-testid="chief-crown"[^>]*>/);
     expect(markup.indexOf('data-testid="chief-crown"')).toBeGreaterThan(markup.indexOf(">Atlas<"));
     expect(markup.indexOf('data-testid="bot-role"')).toBeGreaterThan(markup.indexOf('data-testid="chief-crown"'));
     expect(markup).not.toContain("Chief of Staff</span>");

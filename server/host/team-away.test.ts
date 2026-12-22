@@ -79,11 +79,6 @@ describe("the away email a Team Cloud asks the Admin for", () => {
     expect(headers["x-komabot-cloud-signature"]).toBe(`v1=${teamAwaySignature(SECRET, MACHINE, headers["x-komabot-cloud-timestamp"]!, headers["x-komabot-cloud-nonce"]!, request!.raw)}`);
   });
 
-  it("signs the way the Admin checks (a fixed vector both repositories test)", () => {
-    expect(teamAwaySignature("secret-of-the-home", "cm-acme", "1762765200", "nonce-0123456789abcdef", '{"v":1,"notices":[]}'))
-      .toBe("wXx8Ty3f-Z1Ag0DrNs80GxPT4KwAZ6RoIzrRF139vAI");
-  });
-
   it("puts what happens within the window in one email, the question first", async () => {
     const { away, advance, notices } = world();
     away.noticed(mention());

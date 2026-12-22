@@ -44,10 +44,10 @@ const RELEASES = new Map<string, AgentBrowserReleaseAsset>([
     {
       // Upstream 0.37.0 still lacks vercel-labs/agent-browser#1781's Windows cold-start fix.
       // Retain the native-verified revision until its replacement is tested.
-      target: "win32-x64", version: "0.36.0-komabot.1",
-      asset: "agent-browser-win32-x64-0.36.0-komabot.1.exe",
-      url: "https://github.com/laith-devlm/KomaBot/releases/download/browser-engine-v0.36.0-komabot.1/agent-browser-win32-x64-0.36.0-komabot.1.exe",
-      sha256: "b3e0ba535f9a9e25295bb71cd38d9b78f4a112f648debbf0ddca78ab510cb19a", bytes: 13822464,
+      target: "win32-x64", version: "0.36.0-komabot.2",
+      asset: "agent-browser-win32-x64-0.36.0-komabot.2.exe",
+      url: "https://github.com/laith-devlm/KomaBot/releases/download/browser-engine-v0.36.0-komabot.2/agent-browser-win32-x64-0.36.0-komabot.2.exe",
+      sha256: "2b44a60954d50da72a89a50e4d31da8e90987d72809b623ba3b25c325d0ce972", bytes: 13773312,
     },
   ],
 ]);

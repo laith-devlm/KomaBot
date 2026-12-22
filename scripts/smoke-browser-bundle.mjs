@@ -15,7 +15,7 @@ import { inflateSync } from "node:zlib";
 import { browserBundlePaths, browserBundleSpec } from "../server/browser-bundle-release.ts";
 import { executableTarget } from "./prepare-cloudflared.mjs";
 import { BROWSER_LICENSE_FILES } from "./prepare-browser.mjs";
-import { WINDOWS_VENDOR_VERSION, verifyVendorCandidate, verifyVendorPatch } from "./build-windows-browser-vendor.mjs";
+import { WINDOWS_VENDOR_VERSION, verifyVendorCandidate, verifyVendorPatch, verifyVendorRevisionPatch } from "./build-windows-browser-vendor.mjs";
 
 const { values } = parseArgs({ options: {
   resources: { type: "string" }, target: { type: "string" },
@@ -24,7 +24,7 @@ const { values } = parseArgs({ options: {
   "check-only": { type: "boolean", default: false }, help: { type: "boolean" },
 } });
 if (values.help) {
-  console.log("Usage: node scripts/smoke-browser-bundle.mjs --resources /absolute/app/resources [--target darwin-arm64] [--check-only] [--engine-candidate /absolute/vendor/agent-browser-win32-x64-0.36.0-komabot.1.exe] [--results-out /absolute/smoke-results.json]");
+  console.log("Usage: node scripts/smoke-browser-bundle.mjs --resources /absolute/app/resources [--target darwin-arm64] [--check-only] [--engine-candidate /absolute/vendor/agent-browser-win32-x64-0.36.0-komabot.2.exe] [--results-out /absolute/smoke-results.json]");
   process.exit(0);
 }
 if (values["results-out"] !== undefined) {
@@ -69,6 +69,7 @@ if (isCandidateMode) {
   const candidateBytes = await readFile(enginePath);
   verifyVendorCandidate(JSON.parse(await readFile(join(candidateDirectory, "provenance.json"), "utf8")), candidateBytes);
   verifyVendorPatch(await readFile(join(candidateDirectory, "agent-browser-windows-stdio.patch")));
+  verifyVendorRevisionPatch(await readFile(join(candidateDirectory, "agent-browser-windows-revision.patch")));
   assert.equal(executableTarget(candidateBytes), "win32-x64");
   candidateDigest = createHash("sha256").update(candidateBytes).digest("hex");
   candidateBytesLength = candidateBytes.length;

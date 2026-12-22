@@ -95,7 +95,7 @@ import { routeDirectTurn } from "./turn-route.ts"; import { QuickModelFallback }
 import { groupTurnCwd } from "./room-cwd.ts";
 import { RoomTurnDeadline, RoomTurnStallRegistry, effectiveRoomTurnTimeoutMinutes, parseConversationTurnTimeout, roomTurnTimeoutMessage } from "./room-turn-timeout.ts";
 import { roomTurnEnd, type RoomClaimEnd } from "./room-turn-end.ts";
-import { applyHoldDirective, roomHoldDirective, heldMemberLine, rememberHeldMessage, stopWordPlacement } from "./room-holds.ts";
+import { applyHoldDirective, roomHoldDirective, heldMemberLine, noteHeldSkip, stopWordPlacement } from "./room-holds.ts";
 import { refusalBody, userError, userErrorFields, userErrorThrown } from "./user-errors.ts";
 import { chatNotice, failedNoticeTool, noticeTool, runtimeNoticeTool } from "./chat-notices.ts";
 import type { ServerErrorBody } from "../shared/server-text.ts";
@@ -1396,7 +1396,7 @@ const attributeUsage = createUsageAttribution({ section: (botId) => store.bot(bo
   }
 }
 
-const providerAuthSessions = new ProviderAuthSessions({ signedIn: (instanceId) => limitTakeover.signedIn(instanceId) }); const mcpServersHost = createMcpServersHost({ dataDir: DATA_DIR, cfg: () => cfg, persist: persistMcpServers, bots: () => store.bots, policy: (servers) => managedPolicy.filterMcp(servers), tell: (text, about) => notify(buildNoticeNotification(about, store.bot(about.id)?.threadId ?? "", text)), startsServers: (botId) => { const bot = store.bot(botId); return Boolean(bot && registry.get(bot.modelSelection.instanceId)?.adapter.capabilities.customMcp === true); }, boxed: () => botBox.enabled(), keys: mcpKeys });
+const providerAuthSessions = new ProviderAuthSessions({ signedIn: (instanceId) => limitTakeover.signedIn(instanceId) }); const mcpServersHost = createMcpServersHost({ dataDir: DATA_DIR, cfg: () => cfg, persist: persistMcpServers, bots: () => store.bots, policy: (servers) => managedPolicy.filterMcp(servers), tell: (text, about) => notify(buildNoticeNotification(about, store.bot(about.id)?.threadId ?? "", text)), startsServers: (botId) => { const bot = store.bot(botId); return Boolean(bot && registry.get(bot.modelSelection.instanceId)?.adapter.capabilities.customMcp === true); }, boxed: () => botBox.enabled(), keys: mcpKeys, personMcp: () => teamConnections.personMcp() });
 const mcpOAuth = new McpOAuthManager({
   file: join(DATA_DIR, "mcp-oauth.json"),
   isOwnerLive: (owner) => owner === "loopback" || sessions.isLive(owner) || isCardOwnerLive(store, owner),
@@ -3916,7 +3916,7 @@ const questionRouting = createQuestionRouting({ store, handedInUnproven, active:
 const reportHandoffResult = createCoordinatorReport({
   askCards, stopCards, parkedSeats, followupEndedRoots, store, threadLanguage, teamMessages, roomHandoffProblem,
   directRequestOwners, directReplyViewer, turnRows, canReadDirectReply, markTaskContextExternallyUpdated,
-  ownThreads: () => ownThreads, coordinator: () => coordinator, botWaits: () => botWaits,
+  ownThreads: () => ownThreads, coordinator: () => coordinator, botWaits: () => botWaits, privateTo: (threadId) => teamHost.privateTo(threadId),
 });
 const projectedReplies = createProjectedReplies({
   assignment: (threadId) => directCoordinationSettlers.get(activeInternalGenerationByThread.get(threadId) ?? "")?.nodeId,
@@ -4170,26 +4170,6 @@ function roomThreadIds(group: GroupRecord): string[] {
 
 function latestRoomTextId(threadId: string): string | undefined {
   return store.activePath(threadId).findLast((message) => message.kind === "text" && Boolean(message.text))?.id;
-}
-
-function noteHeldSkip(groupId: string, threadId: string, bot: BotRecord, messageId: string | undefined): void {
-  const group = store.group(groupId);
-  const hold = group?.holds?.[bot.id];
-  if (!group || !hold) return;
-  const heldMessages = messageId
-    ? rememberHeldMessage(group.heldMessages, bot.id, { threadId, messageId })
-    : group.heldMessages;
-  store.patchGroup(groupId, {
-    ...(heldMessages !== group.heldMessages ? { heldMessages } : {}),
-    ...(hold.noted ? {} : { holds: { ...group.holds, [bot.id]: { ...hold, noted: true } } }),
-  });
-  if (hold.noted) return;
-  store.appendMessage(threadId, {
-    role: "bot",
-    kind: "activity",
-    from: { botId: bot.id, name: bot.name, color: bot.color },
-    tool: { name: heldMemberLine(bot.name, threadLanguage(threadId)), ok: false },
-  });
 }
 
 async function interruptHeldMember(groupId: string, botId: string): Promise<void> {
@@ -7720,7 +7700,15 @@ async function beginTurn(
         if ((m.roomRequest.phase === "request" && m.roomRequest.id === opts.coordination.id) ||
           (m.roomRequest.phase === "result" && coordinationChildren?.has(m.roomRequest.id))) skipTranscript.add(m.id);
       }
-      const references = trackReferenceReads(() => { const auth = opts?.addressActor && addressAuth(opts.addressActor); return referenceReader(auth && visibleTo(viewerFor(auth)), auth ? addressViewer(auth) : {}); });
+      const references = trackReferenceReads(() => {
+        const auth = opts?.addressActor && addressAuth(opts.addressActor);
+        if (auth) return referenceReader(visibleTo(viewerFor(auth)), addressViewer(auth));
+        const node = opts?.coordination ? coordinator.node(opts.coordination.id) : undefined;
+        const root = node ? coordinator.node(node.rootId) : undefined;
+        const visible = root?.origin?.kind === "user" && root.origin.messageId
+          ? directReplyViewer(root.threadId, root.origin.messageId) : undefined;
+        return referenceReader(visible, {});
+      });
       const context = directContext(bot, threadId, activeMessages, references.read);
       const contextOrder = context.map(m => m.id);
       const replayable = context.filter(m => !skipTranscript.has(m.id));
@@ -9565,7 +9553,7 @@ async function runClaimedGroupMemberTurn(
     : Boolean(group && store.groupTaskByThread(group.id, threadId));
   if (!group || !bot || !ownsThread) return false; try { assertInstalled(group, "group"); assertInstalled(bot, "bot"); } catch (error) { const message = error instanceof Error ? error.message : "Install unavailable."; onDispatchError?.(message); store.appendMessage(threadId, { role: "bot", kind: "activity", from: { botId: bot.id, name: bot.name, color: bot.color }, tool: failedTurnTool(message) }); return true; }
   if (roomHeld(group, bot.id)) {
-    noteHeldSkip(group.id, threadId, bot, latestRoomTextId(threadId));
+    noteHeldSkip(store, threadLanguage, group.id, threadId, bot, latestRoomTextId(threadId));
     if (orchestration) {
       orchestration.result.outcome = "unavailable";
       orchestration.result.stopReason = heldMemberLine(bot.name);
@@ -10720,19 +10708,9 @@ function startGroupTurn(
   const titled = group.dm ? null : store.titleGroupTaskFromFirstMessage(group.id, text, threadId);
   const snippet = titled?.title;
 
-  const archived = members.filter((member) => member.hidden);
-  const mentionedArchived = mentionedBots(text, archived.map(({ name }) => ({ name })))[0]; for (const line of placesElsewhere.missed(text, store.bots)) store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: line, ok: false } });
-  if (mentionedArchived) {
-    store.appendMessage(threadId, {
-      role: "bot",
-      kind: "activity",
-      tool: {
-        name: serverLine(threadLanguage(threadId), "server.rooms.archived", { bot: mentionedArchived.name }),
-        ok: false,
-      },
-    });
-  }
+  for (const line of placesElsewhere.missed(text, store.bots)) store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: line, ok: false } });
   const route = options.roomRoute;
+  const address = route ?? resolveRoomAddress(text, members, options.mentions ?? []);
   const candidates = route?.eligibleIds ? availableMembers.filter((member) => route.eligibleIds!.includes(member.id)) : availableMembers;
   const policy = route ? route.policyKind === "member" ? { kind: "member" as const, botId: route.policyBotId! } : { kind: route.policyKind } : group.defaultResponder;
   const pageBots = channelMode === "chat" ? pointedResponders(options.pointed, candidates, () => route ? candidates.filter((member) => route.ids.includes(member.id)) : roomResponders(text, candidates, { kind: "mentions" }, options.mentions)) : [];
@@ -10743,18 +10721,33 @@ function startGroupTurn(
     : control && (control.release.length || control.hold.length || control.holdAll) ? candidates.filter(member => control.holdAll || control.release.includes(member.id) || control.hold.includes(member.id))
     : route ? candidates.filter(member => policy.kind === "everyone" || member.id === (route.policyBotId ?? (policy.kind === "auto" ? candidates[0]?.id : undefined)))
     : roomResponders(text, members, policy, options.mentions);
-  for (const id of route?.kind === "explicit" ? [...route.unavailableIds, ...route.ids.filter(id => !candidates.some(bot => bot.id === id))] : []) {
-    store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: serverLine(threadLanguage(threadId), "server.rooms.unavailable", { bot: store.bot(id)?.name ?? id }), ok: false } });
+  const unavailableIds = new Set(address.kind === "explicit"
+    ? [...address.unavailableIds, ...address.ids.filter(id => !candidates.some(bot => bot.id === id))]
+    : []);
+  for (const id of unavailableIds) {
+    const member = members.find(bot => bot.id === id);
+    const name = member?.name ?? route?.receiptMembers?.find(bot => bot.id === id)?.name ?? id;
+    const line = member?.hidden ? "server.rooms.archived" : "server.rooms.unavailable";
+    store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: serverLine(threadLanguage(threadId), line, { bot: name }), ok: false } });
   }
   if (!group.dm) {
     const addressed = stopWordPlacement(text) === "adjacent" ? undefined : message.id;
-    for (const held of responders.filter(isHeld)) noteHeldSkip(group.id, threadId, held, addressed);
+    for (const held of responders.filter(isHeld)) noteHeldSkip(store, threadLanguage, group.id, threadId, held, addressed);
+    if (route?.holdOnly && control) {
+      const newlyHeld = control.holdAll ? availableMembers : availableMembers.filter((member) => control.hold.includes(member.id));
+      for (const held of newlyHeld.filter(isHeld)) noteHeldSkip(store, threadLanguage, group.id, threadId, held, undefined);
+    }
     responders = responders.filter((responder) => !isHeld(responder));
-  } const unsentPick = undeliveredPickBots(options.pointed, responders), notePickNotSent = (id: string) => store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: serverLine(threadLanguage(threadId), "server.rooms.pickNotSent", { bot: store.bot(id)?.name ?? id }), ok: false } }); for (const id of unsentPick) notePickNotSent(id);
+  }
+  const unsentPick = undeliveredPickBots(options.pointed, responders);
+  const notePickNotSent = (id: string) => {
+    if (unavailableIds.has(id)) return;
+    store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: serverLine(threadLanguage(threadId), "server.rooms.pickNotSent", { bot: store.bot(id)?.name ?? id }), ok: false } });
+  };
+  for (const id of unsentPick) notePickNotSent(id);
   const eligible = candidates.filter(member => !isHeld(member));
-  const goalAddress = route ?? resolveRoomAddress(text, members, options.mentions ?? []);
   const goalCoordinator = channelMode === "goal"
-    ? requestedGoalCoordinator ?? (goalAddress.kind === "explicit" ? goalAddress.ids.flatMap(id => eligible.filter(member => member.id === id))[0] ?? null : goalAddress.kind === "ambiguous" ? null : selectGroupGoalCoordinator(eligible, policy))
+    ? requestedGoalCoordinator ?? (address.kind === "explicit" ? address.ids.flatMap(id => eligible.filter(member => member.id === id))[0] ?? null : address.kind === "ambiguous" ? null : selectGroupGoalCoordinator(eligible, policy))
     : null;
   if (!responders.length && group.dm && (!route || route.kind === "policy")) {
     const lastSpeakerId = [...store.messagesFor(threadId)]
@@ -10768,21 +10761,15 @@ function startGroupTurn(
     roomResponders(text, availableMembers, { kind: "mentions" }, options.mentions).length === 0;
 
   if (!responders.length && !goalCoordinator && !autoRoute) {
-    const defaultArchivedId = group.defaultResponder.kind === "member" ? group.defaultResponder.botId : undefined;
-    const defaultArchived = archived.find((member) => member.id === defaultArchivedId);
+    const defaultArchived = address.kind === "policy" && policy.kind === "member"
+      ? members.find(member => member.id === policy.botId && member.hidden) : undefined;
     let unavailableMessage: string | undefined;
-    if (!mentionedArchived && !availableMembers.length) {
+    if (!unavailableIds.size && address.kind !== "ambiguous" && !availableMembers.length) {
       unavailableMessage = serverLine(threadLanguage(threadId), "server.rooms.noneActive");
-    } else if (!mentionedArchived && defaultArchived) {
+    } else if (defaultArchived) {
       unavailableMessage = serverLine(threadLanguage(threadId), "server.rooms.archived", { bot: defaultArchived.name });
     }
-    if (unavailableMessage) {
-      store.appendMessage(threadId, {
-        role: "bot",
-        kind: "activity",
-        tool: { name: unavailableMessage, ok: false },
-      });
-    }
+    if (unavailableMessage) store.appendMessage(threadId, { role: "bot", kind: "activity", tool: { name: unavailableMessage, ok: false } });
     return message;
   }
 
@@ -14081,7 +14068,9 @@ const handleRequest = async (req: IncomingMessage, res: ServerResponse) => {
         }
         let selection: ModelSelection;
         if (body.modelSelection === undefined) {
-          const copied = fields.modelSelection && checkedModelSelection(fields.modelSelection, undefined, true); selection = copied && copied.ok && !validateModelProposal(copied.selection) ? copied.selection : await defaultSelection();
+          const copied = fields.modelSelection && checkedModelSelection(fields.modelSelection, undefined, true);
+          const candidate = copied && copied.ok && !validateModelProposal(copied.selection) ? copied.selection : await defaultSelection();
+          selection = candidate.instanceId && candidate.model ? candidate : chief.modelSelection;
         } else {
           const checked = checkedModelSelection(body.modelSelection, undefined, true);
           if (!checked.ok) return json(res, checked.status, refusalBody(checked));

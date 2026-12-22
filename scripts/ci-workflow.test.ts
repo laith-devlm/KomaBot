@@ -59,6 +59,23 @@ describe("CI concurrency", () => {
     expect(workflow.on.schedule).toEqual([{ cron: expect.stringMatching(/^\d+ \d+ \* \* \*$/) }]);
   });
 
+  it("tells the full lane that cloud admin receiver compatibility stays deferred", () => {
+    const steps = workflow.jobs.static.steps as { name?: string; if?: string; run?: string }[];
+    const step = steps.find((candidate) => candidate.name === "Cloud admin receiver compatibility remains deferred");
+    expect(step?.if).toBe("github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'");
+    expect(step?.run).toContain("T-089");
+    expect(step?.run).toContain("T-098");
+    expect(step?.run).toContain("T-124");
+    expect(step?.run).toContain("T-164");
+    expect(step?.run).toContain("awaits an authoritative revision");
+    expect(step?.run).toContain("KOMABOT_VERIFY_CLOUD_ADMIN_CONTRACT=1 pnpm exec vitest run server/cloud-admin-contract.test.ts --maxWorkers=1");
+    expect(step?.run).toContain("set KOMABOT_VERIFY_CLOUD_ADMIN_CONTRACT=1&& pnpm exec vitest run server/cloud-admin-contract.test.ts --maxWorkers=1");
+    const deferred = steps.findIndex((candidate) => candidate.name === step?.name);
+    const boat = steps.findIndex((candidate) => candidate.name === "Remove what Boat installs and GitHub's runners lack");
+    expect(deferred).toBeGreaterThan(-1);
+    expect(deferred).toBeLessThan(boat);
+  });
+
   it("stops a closed PR's run by joining ci.yml's PR group", () => {
     const stop = parse(readFileSync(new URL("../.github/workflows/ci-stop-closed.yml", import.meta.url), "utf8"));
     expect(stop.on).toEqual({ pull_request: { types: ["closed"] } });

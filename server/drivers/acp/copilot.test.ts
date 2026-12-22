@@ -290,16 +290,16 @@ describe("GitHub Copilot ACP driver", () => {
       expect(text).toContain("trigger");
       expect(text).toContain("trigger_info");
       // Copilot refuses functions in its reserved `browser` namespace, so the built-in browser server is renamed for it.
-      expect(text).toContain("koma_browser: agent_browser_open");
+      expect(text).toContain("komabot_browser: agent_browser_open");
       const launch = JSON.parse(readFileSync(join(scratch, "launch.json"), "utf8"));
       const path = launch.argv[launch.argv.indexOf("--additional-mcp-config") + 1].slice(1) as string;
-      expect(Object.keys(JSON.parse(readFileSync(path, "utf8")).mcpServers).sort()).toEqual(["agents", "koma_browser"]);
+      expect(Object.keys(JSON.parse(readFileSync(path, "utf8")).mcpServers).sort()).toEqual(["agents", "komabot_browser"]);
     } finally { await browser.close(); }
   });
 
   it("keeps Copilot's MCP server names out of its reserved browser and computer namespaces", () => {
-    expect(copilotServerNames(["agents", "browser", "computer", "data"])).toEqual(["agents", "koma_browser", "koma_computer", "data"]);
-    expect(copilotServerNames(["browser", "koma_browser", "Computer"])).toEqual(["koma_browser_2", "koma_browser", "koma_Computer"]);
+    expect(copilotServerNames(["agents", "browser", "computer", "data"])).toEqual(["agents", "komabot_browser", "komabot_computer", "data"]);
+    expect(copilotServerNames(["browser", "komabot_browser", "Computer"])).toEqual(["komabot_browser_2", "komabot_browser", "komabot_Computer"]);
     expect(copilotServerNames(["agents", "my_browser", "computers"])).toEqual(["agents", "my_browser", "computers"]);
   });
 

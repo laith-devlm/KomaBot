@@ -118,6 +118,40 @@ describe("the status line", () => {
   });
 });
 
+describe("compact tooltip", () => {
+  const title = () => host.querySelector(".turn-presence [title]")?.getAttribute("title");
+
+  it("advances a quiet row's elapsed each second and stops writing it once the row leaves", () => {
+    vi.setSystemTime(100_000);
+    render({ simple: true, label: "Working", since: 96_000, detail: "Reading a file", size: "2 KB" });
+    expect(title()).toBe("Working · 4s · Reading a file · 2 KB");
+    act(() => void vi.advanceTimersByTime(6_000));
+    expect(title()).toBe("Working · 10s · Reading a file · 2 KB");
+
+    render({ simple: true, label: "Working", since: null, detail: "Reading a file", size: "2 KB" });
+    expect(title()).toBe("Working · Reading a file · 2 KB");
+    act(() => void vi.advanceTimersByTime(5_000));
+    expect(title()).toBe("Working · Reading a file · 2 KB");
+
+    vi.setSystemTime(100_000);
+    render({ simple: true, label: "Working", since: 96_000 });
+    expect(title()).toBe("Working · 4s");
+    render({ simple: false, label: "Working", since: 96_000 });
+    expect(title()).toBeUndefined();
+    expect(host.querySelector("[data-turn-status] .tabular-nums")?.textContent).toBe("4s");
+    act(() => void vi.advanceTimersByTime(3_000));
+    expect(title()).toBeUndefined();
+    expect(host.querySelector("[data-turn-status] .tabular-nums")?.textContent).toBe("7s");
+
+    render({ visible: false, simple: true, label: "Working", since: 96_000 });
+    expect(title()).toBeUndefined();
+    act(() => void vi.advanceTimersByTime(200));
+    expect(title()).toBeUndefined();
+    act(() => void vi.advanceTimersByTime(80));
+    expect(host.querySelector(".turn-presence")).toBeNull();
+  });
+});
+
 describe("a long step's quiet part", () => {
   const line = () => host.querySelector("[data-turn-status]")?.textContent?.replace(/\s+/g, " ").trim();
 

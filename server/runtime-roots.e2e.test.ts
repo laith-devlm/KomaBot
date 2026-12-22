@@ -392,7 +392,8 @@ it("T6 continues a person's step-capped turn in place on the same root", async (
 const itHost = process.platform === "linux" ? it.skip : it;
 itHost("T7 queues a root on the computer seat at the wait ceiling and continues it when the seat frees", async () => {
   const CEILING_MS = 1_500;
-  const home = mkdtempSync(join(tmpdir(), "komabot-runtime-roots-seat-"));
+  // macOS limits Unix socket paths to 103 bytes, including the broker's name under this directory.
+  const home = mkdtempSync(join(process.platform === "darwin" ? "/tmp" : tmpdir(), "komabot-runtime-roots-seat-"));
   const data = join(home, "data");
   const ui = join(home, "static");
   const stateFile = join(home, "vm.json");

@@ -135,6 +135,7 @@ describe("Preset bots in the real renderer", () => {
       const before = await bots();
       await clickWhenFree("New or share");
       await click("Templates");
+      await click("Explore");
       await expect.poll(snapshot, { timeout: 20_000 }).toContain("Add Waypoint, Researcher");
       await click("Add Waypoint, Researcher");
       await expect.poll(async () => (await ui("eval", "--js", "[...document.querySelectorAll('[role=dialog] button')].find(button => button.textContent.trim() === 'Create bot')?.disabled")).result, { timeout: 20_000 }).toBe(false);
@@ -153,9 +154,9 @@ describe("Preset bots in the real renderer", () => {
     expect(fromFile).toMatchObject({ name: expect.stringMatching(/^Sky/), installedPackage: { source: "file", presetKey: "new-bot-defaults" } });
     expect((await api(`/api/bots/${fromFile.id}/skills`)).skills).toEqual([expect.objectContaining({ name: "follow-up", enabled: false })]);
     expect((await api(`/api/bots/${fromFile.id}/memory/file?path=MEMORY.md`)).text).toBe("- Customers first.\n");
-    const fromOrg = await create("preset:org-preset-1", "Skills, added switched on: follow-up", "new-bot-org");
+    const fromOrg = await create("preset:org-preset-1", "Skills, added switched off: follow-up", "new-bot-org");
     expect(fromOrg.installedPackage).toMatchObject({ source: "org", presetKey: "new-bot-defaults", ref: "acme/sky" });
-    expect((await api(`/api/bots/${fromOrg.id}/skills`)).skills).toEqual([expect.objectContaining({ name: "follow-up", enabled: true })]);
+    expect((await api(`/api/bots/${fromOrg.id}/skills`)).skills).toEqual([expect.objectContaining({ name: "follow-up", enabled: false })]);
     process.stdout.write(`${JSON.stringify({ fixture: info!, savedFile: true, presetsInNewBot: 2 })}\n`);
   }, launchTimeout + 180_000);
 });

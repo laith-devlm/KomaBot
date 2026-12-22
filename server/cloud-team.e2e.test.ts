@@ -27,7 +27,8 @@ const adaKey = personKey({ id: "", email: MEMBER_A.email }), benKey = personKey(
 
 beforeAll(async () => {
   broker = await startBrokerFake();
-  fx = await launchCloudSendFixture({ onePasswordToken: TOKEN, broker, team: { id: "team-acme-1", name: "Acme", engine: ENGINE } });
+  fx = await launchCloudSendFixture({ onePasswordToken: TOKEN, broker,
+    team: { id: "team-acme-1", name: "Acme", engine: ENGINE, env: { KOMABOT_BOT_BOX: "0" } } });
   team = fx.team!;
   owner = (await team.pair(OWNER)).token!;
   admin = (await team.pair(ADMIN)).token!;

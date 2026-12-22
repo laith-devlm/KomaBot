@@ -38,17 +38,47 @@ interface Launched {
   stderr: () => string;
 }
 
+// Windows kill("SIGINT") ends the process instead of delivering a signal, and the
+// dynamic Vite preview stalls after health (WSAETIMEDOUT 10060). The static
+// preview plus an IPC stop is the path whose cleanup actually runs.
+function windowsLaunchSource(args: string[]): string {
+  const launcher = new URL("./control-komabot-ui.ts", import.meta.url).href;
+  return `import { launchUi } from ${JSON.stringify(launcher)};
+process.on("message", (message) => { if (message === "stop") process.emit("SIGINT"); });
+try { await launchUi(${JSON.stringify(args)}, process.env, process, { staticPreview: true }); }
+finally { process.disconnect(); }
+`;
+}
+
+async function stopFixture(child: ReturnType<typeof spawn>): Promise<void> {
+  if (process.platform === "win32") {
+    if (child.connected) {
+      try { child.send("stop"); } catch { /* already closing */ }
+    }
+    await waitForExit(child, { graceMs: 30_000 });
+    return;
+  }
+  await waitForExit(child, { signal: "SIGINT", graceMs: 30_000 });
+}
+
 function launch(args: string[]): Promise<Launched> {
   return new Promise((done, fail) => {
-    // Own process group: a timeout must also take down whatever it is running.
-    const child = spawn(process.execPath, ["--experimental-strip-types", CLI, "ui", "launch", ...args], {
-      cwd: ROOT, env: process.env, stdio: ["ignore", "pipe", "pipe"], detached: process.platform !== "win32",
-    });
-    const killGroup = (signal: NodeJS.Signals) => {
-      if (child.pid && process.platform !== "win32") {
+    const windows = process.platform === "win32";
+    const child = windows
+      ? spawn(process.execPath, ["--experimental-strip-types", "--input-type=module", "-e", windowsLaunchSource(args)], {
+          cwd: ROOT, env: process.env, stdio: ["ignore", "pipe", "pipe", "ipc"],
+        })
+      : spawn(process.execPath, ["--experimental-strip-types", CLI, "ui", "launch", ...args], {
+          cwd: ROOT, env: process.env, stdio: ["ignore", "pipe", "pipe"], detached: true,
+        });
+    const requestStop = (signal: NodeJS.Signals) => {
+      if (windows && signal === "SIGINT" && child.connected) {
+        try { child.send("stop"); return; } catch { /* not listening yet */ }
+      }
+      if (!windows && child.pid) {
         try { process.kill(-child.pid, signal); return; } catch { /* group already gone */ }
       }
-      child.kill(signal);
+      try { child.kill(signal); } catch { /* already gone */ }
     };
     let stdout = "";
     let stderr = "";
@@ -56,8 +86,8 @@ function launch(args: string[]): Promise<Launched> {
     const timer = setTimeout(() => {
       if (settled) return;
       settled = true;
-      killGroup("SIGINT");
-      setTimeout(() => killGroup("SIGKILL"), 10_000).unref();
+      requestStop("SIGINT");
+      setTimeout(() => requestStop("SIGKILL"), 10_000).unref();
       fail(new Error(`ui launch printed no handle within ${LAUNCH_TIMEOUT_MS}ms\nstderr:\n${stderr}`));
     }, LAUNCH_TIMEOUT_MS);
     child.stderr!.on("data", (chunk: Buffer) => { stderr += String(chunk); });
@@ -86,6 +116,12 @@ function launch(args: string[]): Promise<Launched> {
 
 const ui = (verb: string, handle: string, ...args: string[]) =>
   runControlKomaBot(["ui", verb, "--ui", handle, ...args]) as Promise<Record<string, any>>;
+
+/** Compact TurnPresence keeps elapsed time in a title segment, not `.tabular-nums`. */
+const COMPACT_TIMER_READING = `(() => {
+  const title = document.querySelector('.turn-presence [title]')?.getAttribute('title');
+  return title?.split(' \u00b7 ').find(part => /^(?:\\d+m )?\\d+s$/.test(part)) ?? null;
+})()`;
 
 /** "42s" / "1m 05s" → seconds, so the readout can be compared to the stamp. */
 function elapsedSeconds(text: string): number {
@@ -132,7 +168,7 @@ describe("the thinking timer stays anchored across a thread switch", () => {
         console.log("Thinking timer fixture evidence saved.");
       }
     } finally {
-      await waitForExit(current.child, { signal: "SIGINT", graceMs: 30_000 });
+      await stopFixture(current.child);
       expect(existsSync(current.info.dataDir)).toBe(false);
     }
   });
@@ -147,10 +183,7 @@ describe("the thinking timer stays anchored across a thread switch", () => {
     const api = fixtureApi(info.url);
     const evaluate = async (js: string) => (await ui("eval", info.ui, "--js", js)).result;
     // Simple mode's working line says how long in its tooltip, worked out each time the line draws.
-    const timerText = () => evaluate(`(() => {
-      const title = document.querySelector('.turn-presence [title]')?.getAttribute('title');
-      return title?.split(' · ').find(part => /^(?:\\d+m )?\\d+s$/.test(part)) ?? null;
-    })()`);
+    const timerText = () => evaluate(COMPACT_TIMER_READING);
     const selectThread = (threadId: string) => evaluate(`document.querySelector('[data-sidebar-thread-row="${threadId}"]')?.click(); true`);
     const isCurrent = (threadId: string) => evaluate(`Boolean(document.querySelector('[data-sidebar-thread-row="${threadId}"][aria-current="page"]'))`);
     const taskOf = async (threadId: string) =>
@@ -201,7 +234,7 @@ describe("the thinking timer stays anchored across a thread switch", () => {
     const logs = await ui("console", info.ui);
     expect((logs.messages as Array<{ type: string; text: string }>).filter((message) => message.type === "error")).toEqual([]);
 
-    await waitForExit(launched.child, { signal: "SIGINT", graceMs: 30_000 });
+    await stopFixture(launched.child);
     expect(launched.child.exitCode).toBe(0);
     expect(existsSync(info.dataDir)).toBe(false);
   }, LAUNCH_TIMEOUT_MS + 120_000);
@@ -211,7 +244,7 @@ describe("the thinking timer stays anchored across a thread switch", () => {
     const { info } = launched;
     const api = fixtureApi(info.url);
     const evaluate = async (js: string) => (await ui("eval", info.ui, "--js", js)).result;
-    const timerText = () => evaluate(`document.querySelector('.turn-presence .tabular-nums')?.textContent ?? null`);
+    const timerText = () => evaluate(COMPACT_TIMER_READING);
     const botsState = () => api("GET", "/api/bots");
     const groupState = async () => (await botsState()).groups.find((row: any) => row.id === groupId);
 
@@ -271,7 +304,7 @@ describe("the thinking timer stays anchored across a thread switch", () => {
     const logs = await ui("console", info.ui);
     expect((logs.messages as Array<{ type: string; text: string }>).filter((message) => message.type === "error")).toEqual([]);
 
-    await waitForExit(launched.child, { signal: "SIGINT", graceMs: 30_000 });
+    await stopFixture(launched.child);
     expect(launched.child.exitCode).toBe(0);
     expect(existsSync(info.dataDir)).toBe(false);
   }, LAUNCH_TIMEOUT_MS + 120_000);

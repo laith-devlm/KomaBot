@@ -33,10 +33,12 @@ describe("bot setup and tools in the real renderer", () => {
     let stderr = "";
     // Windows kill("SIGINT") terminates immediately instead of delivering a
     // catchable signal. Ask the disposable launcher to run its normal cleanup.
+    // Its dynamic preview does not connect after the server is ready
+    // (WSAETIMEDOUT 10060). Linux still mounts that preview.
     const launcher = new URL("./control-komabot-ui.ts", import.meta.url).href;
     const bootstrap = `import { launchUi } from ${JSON.stringify(launcher)};
       process.on('message', message => { if (message === 'stop') process.emit('SIGINT'); });
-      try { await launchUi([]); } finally { process.disconnect(); }`;
+      try { await launchUi([], process.env, process, { staticPreview: ${process.platform === "win32"} }); } finally { process.disconnect(); }`;
     child = spawn(process.execPath, ["--experimental-strip-types", "--input-type=module", "-e", bootstrap], {
       cwd: ROOT, env: process.env, stdio: ["ignore", "pipe", "pipe", "ipc"],
     });
@@ -71,6 +73,7 @@ describe("bot setup and tools in the real renderer", () => {
     const reviewReadyBot = async (name: string, title: string) => {
       await click("New or share");
       await click("Templates");
+      await click("Explore");
       await expect.poll(snapshot, { timeout: 20_000 }).toContain(`Add ${name}, ${title}`);
       await click(`Add ${name}, ${title}`);
       await expect.poll(snapshot, { timeout: 10_000 }).toContain("Starting role");

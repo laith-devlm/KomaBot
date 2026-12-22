@@ -121,6 +121,34 @@ jobs:
         # The tests that only read the source: seconds here, and they stay in the shards. On Nov 3-4 2026 one of them was
         # red on main for 11 hours, and each PR heard about it after about 70 minutes, once its shards had found a runner.
         run: pnpm exec vitest run src/locales/ scripts/testing/file-size-ratchet.test.ts scripts/testing/index-route-ratchet.test.ts scripts/testing/tighten-ratchets.test.ts scripts/testing/comment-history.test.ts scripts/testing/lazy-server-modules.test.ts scripts/testing/duration-sequencer.test.ts scripts/testing/host-e2e.test.ts scripts/testing/ci-retry-list.test.ts src/lib/copy-text.guard.test.ts src/components/Select.guard.test.ts --reporter=default --reporter=github-actions
+      - name: Cloud admin receiver compatibility remains deferred
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        # Display only. A green step here is not a compatibility pass.
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          ## Cloud admin receiver compatibility
+
+          T-089, T-098, T-124, and T-164 remain deferred. Receiver compatibility is not verified; it awaits an authoritative revision.
+
+          Opt-in (Unix):
+
+          ```sh
+          KOMABOT_VERIFY_CLOUD_ADMIN_CONTRACT=1 pnpm exec vitest run server/cloud-admin-contract.test.ts --maxWorkers=1
+          ```
+
+          Opt-in (Windows cmd):
+
+          ```bat
+          set KOMABOT_VERIFY_CLOUD_ADMIN_CONTRACT=1&& pnpm exec vitest run server/cloud-admin-contract.test.ts --maxWorkers=1
+          ```
+
+          Opt-in (Windows PowerShell):
+
+          ```powershell
+          $env:KOMABOT_VERIFY_CLOUD_ADMIN_CONTRACT='1'; pnpm exec vitest run server/cloud-admin-contract.test.ts --maxWorkers=1
+          ```
+          EOF
+          tail -n +1 "$GITHUB_STEP_SUMMARY"
       # The rest runs only on a Boat VM, where ci-scope moved the Linux jobs' work into this job.
       - name: Remove what Boat installs and GitHub's runners lack
         if: steps.scope.outputs.linux_lanes
@@ -658,9 +686,9 @@ jobs:
           KOMABOT_BROWSER_ARCHIVE_DIR: ${{ runner.temp }}/komabot-browser-archives
         run: |
           New-Item -ItemType Directory -Path $env:KOMABOT_BROWSER_ARCHIVE_DIR -Force | Out-Null
-          gh release download browser-engine-v0.36.0-komabot.1 --repo $env:GITHUB_REPOSITORY --pattern agent-browser-win32-x64-0.36.0-komabot.1.exe --dir $env:KOMABOT_BROWSER_ARCHIVE_DIR
+          gh release download browser-engine-v0.36.0-komabot.2 --repo $env:GITHUB_REPOSITORY --pattern agent-browser-win32-x64-0.36.0-komabot.2.exe --dir $env:KOMABOT_BROWSER_ARCHIVE_DIR
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $engine = Join-Path $env:KOMABOT_BROWSER_ARCHIVE_DIR agent-browser-win32-x64-0.36.0-komabot.1.exe
+          $engine = Join-Path $env:KOMABOT_BROWSER_ARCHIVE_DIR agent-browser-win32-x64-0.36.0-komabot.2.exe
           node --input-type=module -e "import { readFileSync } from 'node:fs'; import { verifyAssetBytes } from './scripts/prepare-browser.mjs'; import { resolveAgentBrowserReleaseAsset } from './server/browser-engine-release.ts'; verifyAssetBytes(readFileSync(process.argv[1]), resolveAgentBrowserReleaseAsset('win32', 'x64'))" $engine
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "KOMABOT_AGENT_BROWSER_PATH=$engine" >> $env:GITHUB_ENV

@@ -23,7 +23,7 @@ describe.skipIf(detection.box !== "bwrap")(`paths on a boxed command line (${det
     for (const file of [settings, join(dataDir, "messages.db"), join(dataDir, "workspaces", "bot-2", "MEMORY.md")]) writeFileSync(file, CANARY, { mode: 0o600 });
     writeFileSync(handed, "a file the server hands this turn");
     writeFileSync(outside, "the turn's own config");
-    expect((await box.start({ dataDir, home, port: 1, env: ENV, denyEnv: new Set(), log: () => {} })).box).toBe("bwrap");
+    expect((await box.start({ dataDir, home, port: 8799, env: ENV, denyEnv: new Set(), log: () => {} })).box).toBe("bwrap");
   });
   afterAll(async () => { await box.stop(); rmSync(root, { recursive: true, force: true }); });
 
@@ -70,12 +70,13 @@ describe.skipIf(detection.box !== "bwrap")(`paths on a boxed command line (${det
   }, 60_000);
 
   it("makes nothing of the data folder readable or writable through a configured server's environment", async () => {
+    const otherBotMemory = join(dataDir, "workspaces", "bot-2", "MEMORY.md");
     for (const name of ["XDG_CACHE_HOME", "CODEX_HOME", "CLAUDE_CONFIG_DIR"]) {
       for (const value of [dataDir, settings, join(dataDir, "workspaces", "bot-2")]) {
-        const tried = await run(["-c", `${cat}; echo x >> "$1" || ${checked}`, "sh", settings, join(dataDir, "workspaces", "bot-2", "MEMORY.md")], { env: { [name]: value }, configured: true });
+        const tried = await run(["-c", `${cat}; echo x >> "$1"; ${checked}`, "sh", settings, otherBotMemory], { env: { [name]: value }, configured: true });
         expect(tried, `${name}=${value}`).toBe("checked\n");
+        expect(readFileSync(settings, "utf8"), `${name}=${value}`).toBe(CANARY);
       }
     }
-    expect(readFileSync(settings, "utf8")).toBe(CANARY);
   }, 120_000);
 });

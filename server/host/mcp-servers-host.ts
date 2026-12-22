@@ -35,6 +35,8 @@ export interface McpServersHostDeps {
   start?: McpHealthDeps["start"];
   /** A server's `vault:<id>` keys, read when it is launched or called. */
   keys?: McpKeys;
+  /** Personal-scoped MCP servers on a Team Cloud: probed per person, never on the shared team template. */
+  personMcp?(): readonly string[];
 }
 
 const CLAIMED_FILE = (dataDir: string) => join(dataDir, "mcp-bot-servers.json");
@@ -127,7 +129,10 @@ export function createMcpServersHost(deps: McpServersHostDeps) {
   const checks = createMcpHealth({
     file: join(deps.dataDir, "mcp-health.json"),
     // A server whose Vault key is off is not started: it is off for that reason, not because it failed.
-    servers: () => Object.fromEntries(Object.entries(enabledCheckedServers(deps.cfg())).filter(([name, server]) => !deps.keys || deps.keys.resolve(name, server).ok)),
+    servers: () => {
+      const personal = new Set(deps.personMcp?.() ?? []);
+      return Object.fromEntries(Object.entries(enabledCheckedServers(deps.cfg())).filter(([name, server]) => !personal.has(name) && (!deps.keys || deps.keys.resolve(name, server).ok)));
+    },
     users: (name) => deps.bots().filter((bot) => started(bot).includes(name)),
     start,
     tell: deps.tell,

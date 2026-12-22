@@ -41,7 +41,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 it("in the app on another server, says the update is that server's, for whoever runs it", async () => {
   const workspaces = { state: vi.fn(async () => ({ local: false, name: "Office Mac", origin: "https://bots.example.test" })) };
-  expect(await checkedRow({ kmb: { app: { version: "0.1.127", ownPage: false }, workspaces }, location: { host: "bots.example.test" } })).toEqual({
+  expect(await checkedRow({ komabot: { app: { version: "0.1.127", ownPage: false }, workspaces }, location: { host: "bots.example.test" } })).toEqual({
     label: "Office Mac can update to 0.1.127",
     subtitle: "Whoever runs that server updates it with: npm install -g komabot@latest, then restarts it",
     attention: true,
@@ -50,7 +50,7 @@ it("in the app on another server, says the update is that server's, for whoever 
 
 it("names the server by its address until the app says its saved name", async () => {
   const workspaces = { state: vi.fn(() => new Promise(() => {})) };
-  expect((await checkedRow({ kmb: { app: { version: "0.1.127", ownPage: false }, workspaces }, location: { host: "bots.example.test" } })).label)
+  expect((await checkedRow({ komabot: { app: { version: "0.1.127", ownPage: false }, workspaces }, location: { host: "bots.example.test" } })).label)
     .toBe("bots.example.test can update to 0.1.127");
 });
 
@@ -61,5 +61,5 @@ it("keeps today's row in a browser on that server and in the app on this compute
     attention: true,
   };
   expect(await checkedRow({ location: { host: "bots.example.test" } })).toEqual(today);
-  expect(await checkedRow({ kmb: { app: { version: "0.1.127", ownPage: true } }, location: { host: "127.0.0.1:8799" } })).toEqual(today);
+  expect(await checkedRow({ komabot: { app: { version: "0.1.127", ownPage: true } }, location: { host: "127.0.0.1:8799" } })).toEqual(today);
 });

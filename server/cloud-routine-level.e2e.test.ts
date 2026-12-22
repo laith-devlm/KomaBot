@@ -89,12 +89,12 @@ await import(${JSON.stringify(pathToFileURL(join(SERVER_DIR, "testing", "fake-co
   const offline = `data:text/javascript,${encodeURIComponent('const real = globalThis.fetch; globalThis.fetch = async (url, init) => String(url).startsWith("http://127.0.0.1:") ? real(url, init) : new Response("offline fixture", { status: 503 });')}`;
   boot = async () => {
     // The stall clock runs only where HOME is the data dir, and a bot box would then hide the engines kept beside it.
-    const stall = stallClock ? { HOME: dataDir, USERPROFILE: dataDir, KOMABOT_TEST_STALL_CLOCK: "1", KOMABOT_BOT_BOX: "0" } : {};
+    const stall = stallClock ? { HOME: dataDir, USERPROFILE: dataDir, KOMABOT_TEST_STALL_CLOCK: "1" } : {};
     const hooks = stallClock ? ["--import", pathToFileURL(join(SERVER_DIR, "testing", "stall-clock-hooks.mjs")).href] : [];
     child = spawnWithSecrets(process.execPath, ["--import", offline, ...hooks, join(SERVER_DIR, "index.ts")], {
       PATH: process.env.PATH, ...(process.env.SystemRoot ? { SystemRoot: process.env.SystemRoot } : {}),
       HOME: home, USERPROFILE: home, KOMABOT_DATA_DIR: dataDir, KOMABOT_PORT: String(port), KOMABOT_WEBHOOK_PORT: String(port + 1),
-      KOMABOT_CLOUD_ROLE: "home", KOMABOT_CLOUD_MACHINE_ID: MACHINE_ID, KOMABOT_CLOUD_ADMIN_URL: "https://cloud.example.test",
+      KOMABOT_CLOUD_ROLE: "home", KOMABOT_BOT_BOX: "0", KOMABOT_CLOUD_MACHINE_ID: MACHINE_ID, KOMABOT_CLOUD_ADMIN_URL: "https://cloud.example.test",
       KOMABOT_PUBLIC_URL: `https://${HOST}`, KOMABOT_CLOUD_BOAT_URL: "https://cloud.example.test/api/cloud/services/boat/api/box/v1",
       KOMABOT_CLOUD_SECRETS_FD: "3", ...stall,
     }, { KOMABOT_CLOUD_BOOTSTRAP_SECRET: secret, KOMABOT_CLOUD_BOAT_TOKEN: `box_kmb_${randomBytes(32).toString("base64url")}` }, undefined, true);

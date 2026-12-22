@@ -355,8 +355,11 @@ it.each(["SIGTERM", "SIGKILL"] as const)("wakes the Chief after a restart cuts i
   expect(f.tree(job).map((node: any) => node.status)).toEqual(["completed", "completed", "completed"]);
   const chiefRows = await f.rows(job);
   expect(chiefRows).toEqual(expect.arrayContaining(["Mira was cut off by a restart; resuming", "Eli was cut off by a restart; resuming",
-    "Mira replied", "Eli replied", "Resumed with Mira, Eli results after a restart, reviewing"]));
+    "Resumed with Mira, Eli results after a restart, reviewing"]));
   expect(chiefRows.filter((name: string) => name.startsWith("error:") || name.includes("failed"))).toEqual([]);
+  const jobMessages = await f.messages(job);
+  expect(jobMessages.some((m: any) => m.kind === "text" && m.from?.botId === f.mira.id && m.roomRequest?.phase === "result" && m.text?.includes("SCHEMA-RESULT: one row per invoice line."))).toBe(true);
+  expect(jobMessages.some((m: any) => m.kind === "text" && m.from?.botId === f.eli.id && m.roomRequest?.phase === "result" && m.text?.includes("MIGRATE-RESULT: migration written and applied."))).toBe(true);
   for (const threadId of Object.values(work)) {
     const teammateRows = await f.rows(threadId);
     expect(teammateRows.filter((name: string) => name === "Resuming after a restart"), JSON.stringify(teammateRows)).toHaveLength(1);

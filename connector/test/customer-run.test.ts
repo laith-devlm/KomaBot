@@ -85,9 +85,9 @@ async function server(options: { image?: string; seats?: number | null } = {}) {
     onStep: ({ id, step }) => steps.push(`${id} ${step}`),
   });
   const install = async () => {
-    await docker.createContainer("komabot-kmb-1", { Image: image, Labels: compose("kmb"), HostConfig: { Mounts: [{ Type: "bind", Source: dataDir, Target: "/data" }] } });
-    await docker.createContainer("komabot-caddy-1", { Image: "caddy:2", Labels: compose("caddy"), HostConfig: { NetworkMode: "container:kmb" } });
-    await docker.startContainer("komabot-kmb-1");
+    await docker.createContainer("komabot-komabot-1", { Image: image, Labels: compose("komabot"), HostConfig: { Mounts: [{ Type: "bind", Source: dataDir, Target: "/data" }] } });
+    await docker.createContainer("komabot-caddy-1", { Image: "caddy:2", Labels: compose("caddy"), HostConfig: { NetworkMode: "container:komabot" } });
+    await docker.startContainer("komabot-komabot-1");
     await docker.startContainer("komabot-caddy-1");
     docker.folder(dataDir).files.set("chats.json", WRITTEN);
     docker.calls.length = 0;
@@ -310,7 +310,7 @@ describe("a customer-run server: the home its owner installed", () => {
     await fixture.install();
     expect(await standaloneServerPresent(fixture.docker)).toBe(true);
     expect(await findInstall(fixture.docker)).toMatchObject({ ok: true, install: { dataDir: fixture.dataDir } });
-    const built = await server({ image: "deploy-kmb" });
+    const built = await server({ image: "deploy-komabot" });
     await built.install();
     expect(await findInstall(built.docker)).toMatchObject({ ok: false, why: expect.stringContaining("was built here") });
   });
@@ -330,10 +330,10 @@ describe("a customer-run server: the home its owner installed", () => {
     const fixture = await server();
     await fixture.install();
     expect(await fixture.adopted.stop()).toEqual({ home: { state: "stopped", image: RUNNING, health: null } });
-    expect(fixture.docker.calls).toEqual(["stop komabot-caddy-1", "stop komabot-kmb-1"]);
+    expect(fixture.docker.calls).toEqual(["stop komabot-caddy-1", "stop komabot-komabot-1"]);
     fixture.docker.calls.length = 0;
     expect(await fixture.adopted.start()).toMatchObject({ home: { state: "running", health: { ok: true, version: "0.1.151" } } });
-    expect(fixture.docker.calls).toEqual(["start komabot-kmb-1", "exec komabot-kmb-1", "start komabot-caddy-1"]);
+    expect(fixture.docker.calls).toEqual(["start komabot-komabot-1", "exec komabot-komabot-1", "start komabot-caddy-1"]);
     fixture.docker.calls.length = 0;
     await fixture.adopted.restart();
     expect(fixture.docker.calls.filter((call) => /^(create|rm|rename|pull|rmi) /.test(call))).toEqual([]);
@@ -355,7 +355,7 @@ describe("a customer-run server: the home its owner installed", () => {
     await fixture.install();
     const { backup } = await fixture.adopted.backup("b1", "local");
     expect(fixture.docker.files(`komabot-backup-${backup.id}`)).toEqual({ "chats.json": WRITTEN });
-    expect(fixture.docker.container("komabot-kmb-1")?.status).toBe("running");
+    expect(fixture.docker.container("komabot-komabot-1")?.status).toBe("running");
     fixture.docker.folder(fixture.dataDir).files.set("chats.json", "changed since");
     fixture.docker.folder(fixture.dataDir).files.set("new.json", "made since");
     expect(await fixture.adopted.restore("r1", backup.id)).toMatchObject({ backupId: backup.id, home: { state: "running" } });
@@ -392,7 +392,7 @@ describe("a customer-run server: the home its owner installed", () => {
     fixture.state.saveHome({ ...fixture.state.home(), operation: { jobId: "r9", type: "restore", phase: "copy", previousImage: RUNNING, nextImage: null, target: `komabot-backup-${backup.id}`, dataAtRisk: true, wasRunning: true, startedAt: 1 } });
     expect(await fixture.adopted.recover()).toEqual({ id: "r9", ok: false, error: { code: "interrupted", message: "The connector restarted during this restore; the data was put back as it was before, and the home was started again." } });
     expect(Object.fromEntries(fixture.docker.folder(fixture.dataDir).files)).toEqual(before);
-    expect(fixture.docker.container("komabot-kmb-1")?.status).toBe("running");
+    expect(fixture.docker.container("komabot-komabot-1")?.status).toBe("running");
   });
 });
 

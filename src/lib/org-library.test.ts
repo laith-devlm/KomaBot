@@ -95,14 +95,15 @@ describe("the shelf card", () => {
 });
 
 describe("the preview and the provenance line", () => {
-  it("previews an organization team with its skills switched on, and a skills-only package without a team", () => {
+  it("previews an organization team with its skills switched off, and a skills-only package without a team", () => {
     const team = parsePackageDocument({ ...fixture("full-team.v2.json") });
     const preview = orgPackagePreview(team);
     expect(preview).toMatchObject({ kind: "package", version: 2, name: "Sales desk", members: expect.arrayContaining([{ name: "Scout", title: "Prospect researcher" }]) });
     const shown = text(renderToStaticMarkup(createElement(TeamImportDetails, { pending: preview, importedNames: preview.members.map((member) => member.name), org: true })));
-    expect(shown).toContain("Included skills (switched on)");
-    expect(shown).toContain("Skills arrive switched on and routines paused");
-    expect(shown).not.toContain("added switched off");
+    expect(shown).toContain("Included skills (added switched off)");
+    expect(shown).toContain("Skills arrive switched off and routines paused");
+    expect(shown).not.toContain("Included skills (switched on)");
+    expect(shown).not.toContain("Skills arrive switched on");
 
     const library = orgPackagePreview(parsePackageDocument(fixture("library-only.v2.json")));
     expect(library).toMatchObject({ name: "Sales skills", members: [], offeredSkills: ["objection-handling", "follow-up"], presets: ["Support agent"] });

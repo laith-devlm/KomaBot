@@ -1,9 +1,10 @@
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import type { WorldSnapshot } from "../scorers/snapshot.ts";
-import { loadJudgePrompt, parseJudgeVerdict } from "./judge/judge.ts";
+import { loadJudgePrompt, loadManifest, parseJudgeVerdict } from "./judge/judge.ts";
 import { loadLiveInstance, runLiveMain } from "./run-live.ts";
 import {
   applyThresholds,
@@ -123,16 +124,57 @@ describe("committed live scenarios", () => {
 });
 
 describe("judge prompts", () => {
-  it("verify the manifest checksum and refuse unknown versions", () => {
-    const prompt = loadJudgePrompt("open-ended-v1");
-    expect(prompt.text).toContain("{{task}}");
-    expect(prompt.text).toContain("{{reply}}");
-    expect(() => loadJudgePrompt("missing-v9")).toThrow(/no judge prompt version/);
-    expect(loadJudgePrompt("reply-habits-v1").text).toContain("{{reply}}");
-    for (const version of ["open-ended-v2", "reply-habits-v2"]) {
-      const current = loadJudgePrompt(version);
-      expect(current.text).toContain("KomaBot");
-      expect(current.text).toContain("{{reply}}");
+  it("verifies all manifest pins, active v3 refs, and rejects retired or unknown versions", () => {
+    const manifest = loadManifest();
+    expect(manifest.prompts.map((entry) => entry.version)).toEqual([
+      "open-ended-v2",
+      "reply-habits-v2",
+      "open-ended-v3",
+      "reply-habits-v3",
+    ]);
+    for (const entry of manifest.prompts) {
+      const prompt = loadJudgePrompt(entry.version);
+      expect(prompt.version).toBe(entry.version);
+      expect(prompt.text).toContain("KomaBot");
+      expect(prompt.text).toContain("{{task}}");
+      expect(prompt.text).toContain("{{reply}}");
+    }
+
+    const judged = loadLiveScenarios().filter((scenario) => scenario.judged !== undefined);
+    expect(judged.map((scenario) => [scenario.id, scenario.judged?.prompt])).toEqual([
+      ["live-open-ended-judge", "open-ended-v3"],
+      ["live-reply-dead-link", "reply-habits-v3"],
+      ["live-reply-plan-week", "reply-habits-v3"],
+      ["live-reply-remember", "reply-habits-v3"],
+      ["live-reply-research", "reply-habits-v3"],
+      ["live-reply-routine", "reply-habits-v3"],
+    ]);
+    for (const scenario of judged) {
+      expect(loadJudgePrompt(scenario.judged!.prompt).text).toContain("{{reply}}");
+    }
+
+    for (const version of ["open-ended-v1", "reply-habits-v1", "missing-v9"]) {
+      expect(() => loadJudgePrompt(version)).toThrow(/no judge prompt version/);
+    }
+  });
+
+  it("rejects modified prompt bytes against the manifest checksum", () => {
+    const dir = mkdtempSync(join(tmpdir(), "judge-prompt-"));
+    try {
+      const original = "Judge {{task}} against {{reply}}.\n";
+      const sha256 = createHash("sha256").update(original, "utf8").digest("hex");
+      writeFileSync(join(dir, "probe-v1.md"), original, "utf8");
+      writeFileSync(
+        join(dir, "manifest.json"),
+        JSON.stringify({ prompts: [{ file: "probe-v1.md", version: "probe-v1", sha256 }] }),
+        "utf8",
+      );
+      expect(loadJudgePrompt("probe-v1", dir).text).toBe(original);
+
+      writeFileSync(join(dir, "probe-v1.md"), original + "tampered\n", "utf8");
+      expect(() => loadJudgePrompt("probe-v1", dir)).toThrow(/does not match its manifest checksum/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
     }
   });
 

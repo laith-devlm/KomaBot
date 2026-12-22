@@ -281,7 +281,7 @@ describe("Release manifest, updater feed, blockmap, and checksum assembly", () =
 
 describe("Candidate browser bundle separation", () => {
   it("restricts --candidate-engine to win32-x64 and keeps verifyBrowserBundle failing closed on candidate manifests", () => {
-    const fakeCandidate = join(tmpdir(), "agent-browser-win32-x64-0.36.0-komabot.1.exe");
+    const fakeCandidate = join(tmpdir(), "agent-browser-win32-x64-0.36.0-komabot.2.exe");
     expect(
       parsePrepareBrowserArgs(["--target", "win32-x64", "--candidate-engine", fakeCandidate], { platform: "win32", arch: "x64" }),
     ).toMatchObject({ target: "win32-x64", candidateEngine: fakeCandidate });

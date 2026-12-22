@@ -547,7 +547,7 @@ posixOnly("mid-turn steering e2e", () => {
     await waitFor(async () => (await getGroup())?.working === false, "the burst turn to settle");
     expect(
       (await getGroup())?.messages.filter((m: any) => m.role === "bot" && m.kind === "text" && m.text?.startsWith("reply to:")),
-    ).toHaveLength(2);
+    ).toHaveLength(3);
 
     const nativeRows = readFileSync(
       join(home, ".komabot", "native", `${room.threadId}.ndjson`),
@@ -556,17 +556,22 @@ posixOnly("mid-turn steering e2e", () => {
       .trim()
       .split("\n")
       .map((line) => JSON.parse(line));
-    const followUp = nativeRows
+    const sdkMessages = nativeRows
       .filter((row) => row.dir === "out" && row.source === "claude.sdk.message")
-      .at(-1)?.msg;
-    expect(followUp.message.content).toEqual([
+      .map((row) => row.msg);
+    const imageTurn = sdkMessages.at(-2);
+    expect(imageTurn.message.content).toEqual([
       { type: "image", source: { type: "base64", media_type: "image/png", data: "[image data: 12 base64 chars]" } },
       expect.objectContaining({ type: "text" }),
     ]);
-    const textBlock = followUp.message.content.find((block: any) => block.type === "text").text;
+    const textBlock = imageTurn.message.content.find((block: any) => block.type === "text").text;
     expect(textBlock).toContain("look at the room screenshot");
-    expect(textBlock).toContain("and summarize it");
     expect(textBlock).not.toContain("<attached-image");
+    const followupTurn = sdkMessages.at(-1);
+    const followupText = typeof followupTurn.message.content === "string"
+      ? followupTurn.message.content
+      : followupTurn.message.content.find((block: any) => block.type === "text")?.text ?? "";
+    expect(followupText).toContain("and summarize it");
   }, 40_000);
 
   it("rejects a delayed steer acknowledgement after the bot is deleted", async () => {
@@ -912,19 +917,27 @@ posixOnly("mid-turn steering e2e", () => {
     });
     expect(steered.status).toBe(200);
     expect(steered.body.steered).toBe(true);
-    expect(steered.body.queueIds).toEqual([replying.body.queueId, plain.body.queueId]);
+    expect(steered.body.queueIds).toEqual([replying.body.queueId]);
 
     const nativeRows = readFileSync(join(home, ".komabot", "native", `${room.threadId}.ndjson`), "utf8")
       .trim().split("\n").map((line) => JSON.parse(line));
     const foldRow = nativeRows.find((row) => row.dir === "out" && row.msg?.method === "turn/steer")?.msg;
     const foldedText = foldRow?.params.input.map((block: any) => block.text).join("\n") ?? "";
     expect(foldedText).toContain("steer this reply line");
-    expect(foldedText).toContain("and this plain line");
+    expect(foldedText).not.toContain("and this plain line");
     expect(foldedText.match(/The current message is a reply to/g)).toHaveLength(1);
     expect(foldedText).toContain("first room turn");
 
-    await api("POST", `/api/groups/${room.id}/interrupt`, {});
-    await waitFor(async () => (await getGroup())?.working === false, "the steered room turn to settle");
+    const firstCardId = (await getGroup())?.messages.find((m: any) => m.card)?.id;
+    expect(firstCardId).toBeTruthy();
+    expect((await api("POST", `/api/groups/${room.id}/interrupt`, {})).status).toBe(200);
+    await waitFor(async () => {
+      const messages = (await getGroup())?.messages ?? [];
+      return messages.some((m: any) => m.text === "and this plain line") &&
+        messages.some((m: any) => m.card && m.id !== firstCardId);
+    }, "the unsteered line to start its own turn");
+    expect((await api("POST", `/api/groups/${room.id}/interrupt`, {})).status).toBe(200);
+    await waitFor(async () => (await getGroup())?.working === false, "the drained room turn to settle");
   }, 40_000);
 
   it("a queued room attachment refuses the fold and waits for a real turn", async () => {

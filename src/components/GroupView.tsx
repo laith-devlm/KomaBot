@@ -362,7 +362,7 @@ export const Transcript = memo(function Transcript({
   }, [dispatch, group.id, group.threadId, retryRequest, roomBusy]);
   const focus = state.focusMessage;
   const focusedId = focus && !focus.consumed && focus.threadId === group.threadId ? focus.messageId : null;
-  const unreadIds = useMemo(() => unreadMessageIds(messages, unreadDividerId), [messages, unreadDividerId]);
+  const unreadIds = useMemo(() => unreadMessageIds(liveTranscript, unreadDividerId), [liveTranscript, unreadDividerId]);
   let dividerPlaced = false;
   const dividerAbove = (rows: readonly Message[]) => {
     if (!unreadIds || dividerPlaced || !rows.some((row) => unreadIds.has(row.id))) return null;

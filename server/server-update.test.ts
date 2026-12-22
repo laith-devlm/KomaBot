@@ -80,7 +80,7 @@ describe("the button's state", () => {
     expect(status({})).toEqual({
       mode: "button", current: "0.1.150", latest: "0.1.151", available: true, activeTurns: 2,
       command: "cd /opt/komabot && sudo ./update.sh", rollback: "cd /opt/komabot && sudo ./update.sh --rollback",
-      logs: "cd /opt/komabot && sudo docker compose logs --tail 50 kmb", setup: "cd /opt/komabot && sudo ./update-runner.sh --install",
+      logs: "cd /opt/komabot && sudo docker compose logs --tail 50 komabot", setup: "cd /opt/komabot && sudo ./update-runner.sh --install",
     });
     expect(status({ facts: { ...runner, runner: { ...runner.runner!, held: true } } }).mode).toBe("held");
   });

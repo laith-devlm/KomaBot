@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import * as procs from "../../procs.ts";
+import { botBox } from "../../bot-box/box.ts";
 import { removeTempDir } from "../../testing/cleanup.ts";
 import { KimiAgentDriver } from "./kimi.ts";
 
@@ -48,4 +49,28 @@ it("detects a newly installed and then signed-in fake Kimi without recreating th
     await instance.dispose();
     await removeTempDir(home);
   }
+});
+
+it("runs --version inside execCliBoxed when botBox is enabled so raw provider keys stay out of the unboxed probe", async () => {
+  vi.spyOn(botBox, "enabled").mockReturnValue(true);
+  const unboxed = vi.spyOn(procs, "execCli");
+  const boxed = vi.spyOn(procs, "execCliBoxed").mockImplementation((_cli, _args, _opts, callback) => {
+    callback(null, "kimi-fixture 1.2.3\n", "");
+  });
+  const instance = await KimiAgentDriver.create({
+    instanceId: "fixture", displayName: undefined, enabled: true,
+    environment: { ANTHROPIC_API_KEY: "secret-owner-key", KIMI_PROBE_MARKER: "ok" },
+    config: { cli: "kimi", fullAuto: false },
+  });
+  try {
+    const snapshot = await instance.snapshot();
+    expect(snapshot).toMatchObject({ state: "available", version: "kimi-fixture 1.2.3" });
+    expect(unboxed).not.toHaveBeenCalled();
+    expect(boxed).toHaveBeenCalledOnce();
+    const [, args, opts] = boxed.mock.calls[0]!;
+    const box = opts?.box && typeof opts.box === "object" ? opts.box : undefined;
+    expect(args).toEqual(["--version"]);
+    expect(box?.allowEnv).toContain("KIMI_PROBE_MARKER");
+    expect(box?.allowEnv).not.toContain("ANTHROPIC_API_KEY");
+  } finally { await instance.dispose(); }
 });

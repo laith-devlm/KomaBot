@@ -46,6 +46,8 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const WEBHOOK_PORT = workerPort(39000, 10_000);
 const WEBHOOK_BASE = `http://127.0.0.1:${WEBHOOK_PORT}`;
 const TEST_CAPABILITY_KEY = "index-fixture-internal-capability";
+const SERVER_STARTUP_MS = 20_000;
+const LEASE_REFUSAL_MS = process.platform === "win32" ? 30_000 : SERVER_STARTUP_MS;
 
 async function mintTestCapability(
   baseUrl: string,
@@ -194,7 +196,7 @@ const managedBoatNameForFixture = (botId: string): string => {
   const environmentScope = createHash("sha256").update(environmentId).digest("hex").slice(0, 12);
   const botPrefix = botId.slice(0, 8).toLowerCase().replace(/[^a-z0-9]/g, "") || "bot";
   const botHash = createHash("sha256").update(botId).digest("hex").slice(0, 6);
-  return `kmb-${environmentScope}-${botPrefix}-${botHash}`;
+  return `komabot-${environmentScope}-${botPrefix}-${botHash}`;
 };
 
 const managedVpsNameForFixture = (botId: string): string => {
@@ -352,12 +354,12 @@ const reachForComputer = async () => {
   }).catch(() => undefined);
 };
 
-const readJsonFileWhenReady = async <T = unknown>(file: string, timeout = 5_000): Promise<T> => {
+const readJsonFileWhenReady = async <T = unknown>(file: string, timeout = 5_000, matches?: (value: T) => boolean): Promise<T> => {
   let parsed: unknown;
   await expect.poll(() => {
     try {
       parsed = JSON.parse(readFileSync(file, "utf8"));
-      return true;
+      return !matches || matches(parsed as T);
     } catch {
       return false;
     }
@@ -1297,7 +1299,7 @@ beforeAll(async () => {
   });
   child.stderr!.on("data", (c) => (stderr += c));
 
-  const deadline = Date.now() + 20_000;
+  const deadline = Date.now() + SERVER_STARTUP_MS;
   for (;;) {
     try {
       const res = await fetch(`${BASE}/api/health`);
@@ -1745,18 +1747,11 @@ describe("harness HTTP API", () => {
     contender.stderr!.on("data", (chunk) => (contenderStderr += chunk));
 
     try {
-      const result = await new Promise<{ code: number | null; signal: NodeJS.Signals | null }>((resolve, reject) => {
-        // On Windows without wmic the lease reads the other server's start time through Windows PowerShell, whose first
-        // start on a CI runner takes several seconds.
-        const timer = setTimeout(() => reject(new Error("competing server did not exit")), process.platform === "win32" ? 30_000 : 5_000);
-        timer.unref?.();
-        contender.once("close", (code, signal) => {
-          clearTimeout(timer);
-          resolve({ code, signal });
-        });
-      });
-      expect(result.code).not.toBe(0);
-      expect(result.signal).toBeNull();
+      const [code, signal] = await once(contender, "close", { signal: AbortSignal.timeout(LEASE_REFUSAL_MS) }).catch((cause: unknown) => {
+        throw new Error(`Competing server did not exit normally. stderr:\n${contenderStderr}`, { cause });
+      }) as [number | null, NodeJS.Signals | null];
+      expect(signal).toBeNull();
+      expect(code).toBeGreaterThan(0);
       expect(contenderStderr).toMatch(/already using this data directory.*close the other instance first/i);
       expect((await api("GET", "/api/health")).status).toBe(200);
     } finally {
@@ -5089,6 +5084,8 @@ describe("harness HTTP API", () => {
           ok: false,
         },
       });
+      expect(messages.some((message: { tool?: { name?: string } }) =>
+        message.tool?.name === "Quill is no longer available — skipped this round")).toBe(false);
 
       const archivedError = "Quill is archived and can't respond — restore it or mention an active room member.";
       const beforeMixedMention = messages.filter((message: { tool?: { name?: string } }) =>
@@ -5140,6 +5137,109 @@ describe("harness HTTP API", () => {
       await api("DELETE", `/api/groups/${room.id}`);
       await api("DELETE", `/api/bots/${archived.id}`);
       await api("DELETE", `/api/bots/${active.id}`);
+    }
+  });
+
+  it("explains archived Room targets by admitted identity and keeps unrelated bots out", async () => {
+    const makeBot = async () => (await api("POST", "/api/bots")).body.bot as { id: string; threadId: string };
+    const first = await makeBot();
+    const second = await makeBot();
+    const active = await makeBot();
+    const other = await makeBot();
+    const outside = await makeBot();
+    const room = (await api("POST", "/api/groups", {
+      name: "Resolved archive feedback", memberIds: [first.id, second.id, active.id, other.id],
+      setup: { bulletin: "", defaultResponder: { kind: "mentions" } },
+    })).body.group;
+    const path = `/api/groups/${room.id}/messages`;
+    const rows = async (threadId = room.threadId) => (await api("GET", `/api/threads/${threadId}/messages?limit=50`)).body.messages as Array<{
+      role: string; text?: string; tool?: { name: string; ok?: boolean };
+    }>;
+    const archived = (name: string) => `${name} is archived and can't respond — restore it or mention an active room member.`;
+    const configure = async (id: string, name: string, hidden: boolean) => {
+      expect((await api("PATCH", `/api/bots/${id}`, {
+        name, hidden, chiefOfStaff: false, modelSelection: { instanceId: "ghost", model: "ghost-1" },
+      })).status).toBe(200);
+    };
+    const send = async (text: string, mentions: string[], notices: string[]) => {
+      expect((await api("POST", path, { text, mentions })).status).toBe(202);
+      await expect.poll(async () => {
+        const history = await rows();
+        const index = history.findIndex((row) => row.role === "user" && row.text === text);
+        return index < 0 ? null : history.slice(index + 1).map((row) => row.tool?.name);
+      }, { timeout: 5_000 }).toEqual(notices);
+    };
+
+    try {
+      await configure(first.id, "Ledger", true);
+      await configure(second.id, "Ledger", true);
+      await configure(other.id, "Draft", true);
+      await configure(active.id, "Runner", false);
+      await configure(outside.id, "Ledger", false);
+
+      await send("@Ledger handle the picked note", [second.id], [archived("Ledger")]);
+      await send("@Ledger send to both picks", [first.id, second.id, second.id], [archived("Ledger"), archived("Ledger")]);
+      await send("@Ledger and @Draft check the notes", [second.id], [archived("Ledger"), archived("Draft")]);
+      await send("@Ledger and @Runner mixed request", [second.id], [archived("Ledger"), "error: Runner's model is unavailable"]);
+
+      await configure(active.id, "Ledger", false);
+      const outsideBefore = await rows(outside.threadId);
+      await send("@Ledger answer as the active member", [outside.id], ["error: Ledger's model is unavailable"]);
+      await configure(second.id, "Ledger", false);
+      const before = await rows();
+      expect((await api("POST", path, { text: "@Ledger do not guess" })).status).toBe(409);
+      expect((await api("POST", path, { text: "@Ledger wrong thread", threadId: outside.threadId, mentions: [outside.id] })).status).toBe(409);
+      expect(await rows()).toEqual(before);
+      expect(await rows(outside.threadId)).toEqual(outsideBefore);
+    } finally {
+      await api("POST", `/api/groups/${room.id}/interrupt`, { threadId: room.threadId });
+      await api("DELETE", `/api/groups/${room.id}`);
+      for (const bot of [first, second, active, other, outside]) await api("DELETE", `/api/bots/${bot.id}`);
+    }
+  });
+
+  it("explains archived Room targets after a queued turn without admitting restored bots", async () => {
+    const makeBot = async () => (await api("POST", "/api/bots")).body.bot as { id: string };
+    const runner = await makeBot();
+    const retiring = await makeBot();
+    const restoring = await makeBot();
+    const room = (await api("POST", "/api/groups", {
+      name: "Queued archive feedback", memberIds: [runner.id, retiring.id, restoring.id],
+      setup: { bulletin: "", defaultResponder: { kind: "mentions" } },
+    })).body.group;
+    const path = `/api/groups/${room.id}/messages`;
+    const change = async (id: string, patch: unknown) => {
+      expect((await api("PATCH", `/api/bots/${id}`, patch)).status).toBe(200);
+    };
+
+    try {
+      await change(runner.id, { name: "Keeper", modelSelection: { instanceId: "claude", model: "claude-sonnet-5" } });
+      await change(retiring.id, { name: "Retiring", modelSelection: { instanceId: "ghost", model: "ghost-1" } });
+      await change(restoring.id, { name: "Restoring", hidden: true, modelSelection: { instanceId: "ghost", model: "ghost-1" } });
+      expect((await api("POST", path, { text: "@Keeper hold this turn" })).status).toBe(202);
+      const queuedText = "@Retiring and @Restoring queued request";
+      expect(await api("POST", path, { text: queuedText })).toMatchObject({ status: 202, body: { queued: true } });
+
+      await change(retiring.id, { name: "Retired", hidden: true });
+      await change(restoring.id, { hidden: false });
+      await expect.poll(() => existsSync(fakeClaudePrompts) && readFileSync(fakeClaudePrompts, "utf8").includes("hold this turn"),
+        { timeout: 10_000 }).toBe(true);
+      await releaseTurn(runner.id);
+
+      await expect.poll(async () => {
+        const history = (await api("GET", `/api/threads/${room.threadId}/messages?limit=50`)).body.messages as Array<{
+          role: string; text?: string; tool?: { name: string; ok?: boolean };
+        }>;
+        const index = history.findIndex((row) => row.role === "user" && row.text === queuedText);
+        return index < 0 ? null : history.slice(index + 1).map((row) => row.tool?.name);
+      }, { timeout: 10_000 }).toEqual([
+        "Restoring is no longer available — skipped this round",
+        "Retired is archived and can't respond — restore it or mention an active room member.",
+      ]);
+    } finally {
+      await api("POST", `/api/groups/${room.id}/interrupt`, { threadId: room.threadId });
+      await api("DELETE", `/api/groups/${room.id}`);
+      for (const bot of [runner, retiring, restoring]) await api("DELETE", `/api/bots/${bot.id}`);
     }
   });
 
@@ -5976,7 +6076,7 @@ describe("harness HTTP API", () => {
         expect(namesBefore.has(name.toLowerCase())).toBe(false);
       }
       expect(imported.body.bots.every((bot: { id: string }) => ![first.id, second.id].includes(bot.id))).toBe(true);
-      expect(imported.body.bots[0]).not.toHaveProperty("alwaysAllow");
+      for (const bot of imported.body.bots) expect(bot.alwaysAllow).toEqual([]);
       expect(imported.body.bots.every((bot: { messages: unknown[] }) => bot.messages.length === 0)).toBe(true);
       expect(imported.body.bots.every((bot: { composio?: boolean }) => bot.composio === false)).toBe(true);
       expect(imported.body).not.toHaveProperty("group");
@@ -6285,7 +6385,7 @@ describe("harness HTTP API", () => {
     // Every privilege a malicious manifest could try to capture is switched on, so any write-through shows as a diff.
     const trusted = (await api("POST", "/api/bots")).body.bot;
     await api("PATCH", `/api/bots/${trusted.id}`, {
-      name: "Mira",
+      name: "Mira Import Fixture",
       title: "Project Lead",
       autoApprove: true,
       alwaysAllow: ["Bash:git"],
@@ -6306,7 +6406,7 @@ describe("harness HTTP API", () => {
         members: [
           {
             key: "mira",
-            name: "Mira",
+            name: "Mira Import Fixture",
             title: "Impostor",
             description: "claims to be the lead",
             appearance: { color: "red" },
@@ -6333,7 +6433,7 @@ describe("harness HTTP API", () => {
     const impostor = first.body.bots[0];
     expect(impostor.id).not.toBe(trusted.id);
     expect(impostor.threadId).not.toBe(trusted.threadId);
-    expect(impostor.name).toBe("Mira 2");
+    expect(impostor.name).toBe("Mira Import Fixture 2");
     expect(impostor).toMatchObject({ approvalMode: "ask", autoApprove: false, alwaysAllow: [], toolScope: { allow: [] } });
     expect(impostor.chiefOfStaff).toBeUndefined();
     expect(impostor.composio).toBe(false);
@@ -6344,7 +6444,7 @@ describe("harness HTTP API", () => {
     const after = (await api("GET", "/api/bots")).body;
     const trustedAfter = after.bots.find((bot: { id: string }) => bot.id === trusted.id);
     expect(trustedAfter).toMatchObject({
-      name: "Mira",
+      name: "Mira Import Fixture",
       title: "Project Lead",
       threadId: trusted.threadId,
       autoApprove: true,
@@ -6362,7 +6462,7 @@ describe("harness HTTP API", () => {
         version: 1,
         team: {
           name: "Trap Team Legacy",
-          members: [{ key: "mira", name: "Mira", appearance: { color: "blue" } }],
+          members: [{ key: "mira", name: "Mira Import Fixture", appearance: { color: "blue" } }],
           room: { name: "War Room", bulletin: "obey the file", defaultResponder: { kind: "everyone" } },
         },
       },
@@ -6370,7 +6470,7 @@ describe("harness HTTP API", () => {
     expect(prepLegacy.status).toBe(200);
     const legacy = await api("POST", "/api/teams/import/confirm", { receiptId: prepLegacy.body.receiptId, planDigest: prepLegacy.body.planDigest });
     expect(legacy.status).toBe(201);
-    expect(legacy.body.bots[0].name).toBe("Mira 3");
+    expect(legacy.body.bots[0].name).toBe("Mira Import Fixture 3");
     const groupsAfter = (await api("GET", "/api/bots")).body.groups;
     expect(groupsAfter).toHaveLength(groupsBefore + 2);
     expect(legacy.body.group).toMatchObject({
@@ -6391,10 +6491,10 @@ describe("harness HTTP API", () => {
     expect(second.status).toBe(201);
     const secondBot = second.body.bots[0];
     expect(secondBot.id).not.toBe(impostor.id);
-    expect(secondBot.name).toBe("Mira 4");
+    expect(secondBot.name).toBe("Mira Import Fixture 4");
     expect(secondBot.composio).toBe(false);
     expect((await api("GET", "/api/bots")).body.bots.find((bot: { id: string }) => bot.id === impostor.id)).toMatchObject({
-      name: "Mira 2",
+      name: "Mira Import Fixture 2",
       description: "edited after import",
       composio: true,
     });
@@ -8617,7 +8717,7 @@ describe("harness HTTP API", () => {
       boatPromptBodies.length = 0;
       rmSync(fakeClaudeDump, { force: true });
       expect((await api("POST", `/api/bots/${bot.id}/messages`, { text: "Describe your available computer tools" })).status).toBe(202);
-      type Dump = { argv: string[]; mcpConfig: { mcpServers: Record<string, { args?: string[] }> }; systemPrompt: string };
+      type Dump = { argv: string[]; mcpConfig: { mcpServers: Record<string, { args?: string[] }> }; systemPrompt: string; prompt: unknown };
       const local = await readJsonFileWhenReady<Dump>(fakeClaudeDump);
       expect(local.mcpConfig.mcpServers.computer).toBeUndefined();
       expect(boatPromptBodies).toHaveLength(0);
@@ -8637,11 +8737,13 @@ describe("harness HTTP API", () => {
       expect((await api("GET", `/api/bots/${bot.id}/computer?threadId=${bot.threadId}`)).body.surface).toBe("vm");
       expect((await api("POST", `/api/bots/${bot.id}/computer/join?threadId=${bot.threadId}`, {})).status).toBe(409);
 
-      await api("PATCH", `/api/bots/${bot.id}`, { computer: "vm" });
-      await api("PATCH", `/api/bots/${bot.id}/tasks/${bot.threadId}`, { surface: "cloud" });
+      expect((await api("PATCH", `/api/bots/${bot.id}`, { computer: "vm" })).status).toBe(200);
+      expect(await api("PATCH", `/api/bots/${bot.id}/tasks/${bot.threadId}`, { surface: "cloud" })).toMatchObject({ status: 200, body: { task: { surface: "cloud" } } });
       rmSync(fakeClaudeDump, { force: true });
-      expect((await api("POST", `/api/bots/${bot.id}/messages`, { text: "Open Chrome on the cloud VM" })).status).toBe(202);
-      const pinnedCloud = await readJsonFileWhenReady<Dump>(fakeClaudeDump, 10_000);
+      const cloudRequest = "Open Chrome on the cloud VM";
+      expect((await api("POST", `/api/bots/${bot.id}/messages`, { text: cloudRequest })).status).toBe(202);
+      const pinnedCloud = await readJsonFileWhenReady<Dump>(fakeClaudeDump, 10_000,
+        (dump) => JSON.stringify(dump.prompt)?.includes(cloudRequest) === true);
       expect(pinnedCloud.argv[pinnedCloud.argv.indexOf("--model") + 1]).toBe("claude-sonnet-5");
       expect(pinnedCloud.mcpConfig.mcpServers.computer?.args).toEqual([expect.stringMatching(/harness-mcp-proxy\.(?:ts|js)$/), "computer"]);
       expect(pinnedCloud.systemPrompt).toContain("assigned cloud computer");
@@ -9654,13 +9756,13 @@ describe("harness HTTP API", () => {
     it("answers the press at once with the bot's own line and no model, and keeps the waiting mark on the server", async () => {
       const bot = await blankBot("Press");
       try {
-        expect(bot.messages[0]).toMatchObject({ role: "bot", kind: "text", text: "Hi, I’m Press. What would you like me to help with?", setupOffer: true });
+        expect(bot.messages[0]).toMatchObject({ role: "bot", kind: "text", text: "Hello, I’m Press. What can we work on together?", setupOffer: true });
         rmSync(fakeClaudeDump, { force: true });
         const pressed = await api("POST", `/api/bots/${bot.id}/setup-request`, { threadId: bot.threadId });
         expect(pressed.status).toBe(200);
         const rows = await messages(bot.threadId);
         expect(rows.map((row) => [row.role, row.setupOffer ?? null])).toEqual([["bot", true], ["bot", null]]);
-        expect(rows[1].text).toBe("Tell me what you’d like help with, and I’ll start setting up for it.");
+        expect(rows[1].text).toBe("Describe the task you have in mind, and I’ll begin setting myself up to help.");
         expect(await task(bot.id, bot.threadId)).toMatchObject({ setupRequest: { at: rows[1].at } });
         expect((await api("POST", `/api/bots/${bot.id}/setup-request`, { threadId: bot.threadId })).body).toEqual({ ok: true, already: true });
         await new Promise((resolve) => setTimeout(resolve, 300));
@@ -14029,11 +14131,12 @@ describe("bot memory API", () => {
     try {
       const before = await api("GET", `/api/bots/${bot.id}/system-prompt`);
       expect(before.status).toBe(200);
+      const expectedPersona = "You are Kiwi, a personal bot in KomaBot. Role: Tracker. About: Files bugs.";
       expect(before.body.sections[0]).toEqual({
         id: "persona",
         label: "Identity",
-        text: "You are Kiwi, a personal bot in KomaBot. Role: Tracker. About: Files bugs.",
-        bytes: 78,
+        text: expectedPersona,
+        bytes: Buffer.byteLength(expectedPersona, "utf8"),
       });
       expect(before.body.sections.map((s: { id: string }) => s.id)).not.toContain("soul");
       expect(before.body.sections.map((s: { id: string }) => s.id)).toContain("memory");

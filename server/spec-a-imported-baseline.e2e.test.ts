@@ -41,8 +41,10 @@ it("enforces SPEC A baseline end-to-end across import, preflight refusal, Access
       expect(existsSync(join(fixture.info.dataDir, dot))).toBe(false);
     }
 
-    // 2. Community registry endpoints and known registry GitHub URLs refuse on the server
-    expect((await call("GET", "/api/team-library/catalog")).status).toBe(403);
+    // 2. Pinned catalog route stays read-only/failing-closed offline while unpinned community routes refuse on the server
+    const catalog = await call("GET", "/api/team-library/catalog");
+    if (catalog.status === 400) expect(catalog.body.code).toBe("registry_fetch_failed");
+    else expect(catalog.status).toBe(200);
     expect((await call("GET", "/api/team-library/teams/engineering")).status).toBe(403);
     for (const blockedUrl of [
       "https://github.com/laith-devlm/KomaBot-teams",

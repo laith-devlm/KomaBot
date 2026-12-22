@@ -93,7 +93,7 @@ it("adds the pasted command for the whole team, tests it through the gateway and
   expect((await as(ada, "POST", "/api/mcp/servers", { name: "mine", type: "http", url: gateway.url })).status).toBe(403);
 }, hostTimeout(60_000));
 
-type Engine = { env: Record<string, string>; argv: string[]; mcpConfig: { mcpServers: Record<string, unknown> } };
+type Engine = { env: Record<string, string>; argv: string[]; mcpConfig: { mcpServers: Record<string, { env?: Record<string, string> }> } };
 
 /** One turn in `token`'s own chat with Scout, with these scripted tool calls; what the engine was launched with. */
 async function turn(token: string, text: string, calls: unknown[], until: string): Promise<Engine> {
@@ -116,7 +116,7 @@ it("lets a member's turn list and call the gateway's tool, with both values sent
 
   expect(gateway.calls.slice(calledBefore)).toEqual([{ name: "lookup_order", arguments: { id: "1042" } }]);
   expect(gateway.toolsLists).toBeGreaterThan(0);
-  expect(engine.mcpConfig.mcpServers.orders).toEqual({ type: "http", url: gateway.url, headers: { "CF-Access-Client-Id": CLIENT_ID, "CF-Access-Client-Secret": CLIENT_SECRET } });
+  expect(JSON.parse(engine.mcpConfig.mcpServers.orders?.env?.KOMABOT_REMOTE_MCP_SERVER ?? "{}")).toEqual({ type: "http", url: gateway.url, headers: { "CF-Access-Client-Id": CLIENT_ID, "CF-Access-Client-Secret": CLIENT_SECRET } });
 
   for (const secret of [CLIENT_ID, CLIENT_SECRET]) {
     expect(JSON.stringify(engine.env), "the engine's environment").not.toContain(secret);
@@ -214,7 +214,7 @@ it("keeps a one-key server Only for me: the admin's own chat gets it with their 
     expect(saved().mcpServers.mail.headers).toEqual({ Authorization: "" });
 
     const bens = await turn(admin, "Check my inbox.", [{ name: "read_inbox", server: "mail", input: {} }], "remote execution recorded");
-    expect(bens.mcpConfig.mcpServers.mail).toMatchObject({ url: mail.url, headers: { Authorization: own } });
+    expect(JSON.parse(bens.mcpConfig.mcpServers.mail?.env?.KOMABOT_REMOTE_MCP_SERVER ?? "{}")).toMatchObject({ url: mail.url, headers: { Authorization: own } });
     expect(mail.calls).toHaveLength(1);
     const adas = await turn(ada, "Check the inbox.", [{ name: "read_inbox", server: "mail", input: {} }], "no mail MCP server was launched for this turn");
     expect(Object.keys(adas.mcpConfig.mcpServers)).not.toContain("mail");

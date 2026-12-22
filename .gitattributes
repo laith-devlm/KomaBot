@@ -13,6 +13,8 @@ connector/profiles/* text eol=lf
 # Vendor patch hashes and original notices must survive Windows checkout
 # byte-for-byte. Do not let core.autocrlf rewrite these reviewed inputs.
 third_party/browser/** text eol=lf
+# Git's unified diff format prefixes even empty context lines with a space.
+third_party/browser/agent-browser-windows-revision.patch whitespace=-blank-at-eol
 third_party/browser/LICENSE-RUST-NONSTANDARD.txt -text !eol
 third_party/browser/LICENSE-DASHBOARD-NONSTANDARD.txt -text !eol
 # The live-eval judge prompts are checksummed in their manifest, and the golden

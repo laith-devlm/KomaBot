@@ -48,15 +48,25 @@ function release(name: string) {
 
 describe("the organization library in the real renderer", () => {
   let child: ChildProcess | undefined;
-  afterAll(async () => { await waitForExit(child, { signal: "SIGINT", graceMs: 30_000 }); });
+  afterAll(async () => {
+    if (child?.connected) child.send("stop");
+    await waitForExit(child, { graceMs: 30_000 });
+  });
 
-  (enabled ? it : it.skip)("has no shelf without an organization, then adds a team and a skill with one click each", async () => {
+  (enabled ? it : it.skip)("has no shelf without an organization, then adds a team and a skill after review", async () => {
     const key = randomBytes(32).toString("hex");
     let stdout = "";
     let stderr = "";
     let info: { ui: string; url: string; botId: string; dataDir: string; logPath: string };
-    child = spawn(process.execPath, ["--experimental-strip-types", join(ROOT, "scripts/control-komabot.ts"), "ui", "launch"], {
-      cwd: ROOT, env: { ...process.env, KOMABOT_TEST_ORG_LIBRARY_KEY: key }, stdio: ["ignore", "pipe", "pipe"],
+    // Windows kill("SIGINT") terminates immediately instead of delivering a
+    // catchable signal, and its dynamic preview does not connect after the
+    // server is ready (WSAETIMEDOUT 10060). Linux still mounts that preview.
+    const launcher = new URL("./control-komabot-ui.ts", import.meta.url).href;
+    const bootstrap = `import { launchUi } from ${JSON.stringify(launcher)};
+      process.on('message', message => { if (message === 'stop') process.emit('SIGINT'); });
+      try { await launchUi([], process.env, process, { staticPreview: ${process.platform === "win32"} }); } finally { process.disconnect(); }`;
+    child = spawn(process.execPath, ["--experimental-strip-types", "--input-type=module", "-e", bootstrap], {
+      cwd: ROOT, env: { ...process.env, KOMABOT_TEST_ORG_LIBRARY_KEY: key }, stdio: ["ignore", "pipe", "pipe", "ipc"],
     });
     child.stdout!.on("data", (chunk: Buffer) => { stdout += String(chunk); });
     child.stderr!.on("data", (chunk: Buffer) => { stderr += String(chunk); });
@@ -74,6 +84,7 @@ describe("the organization library in the real renderer", () => {
 
     await click("New or share");
     await click("Templates");
+    await click("Explore");
     await expect.poll(snapshot, { timeout: 10_000 }).toContain("Community templates");
     expect(await snapshot()).not.toContain("From Customer Co");
     await press("Escape");
@@ -100,18 +111,33 @@ describe("the organization library in the real renderer", () => {
     await evidence("org-library-shelf.png");
 
     await click("Details of Sales desk");
-    await expect.poll(snapshot, { timeout: 10_000 }).toContain("Included skills (switched on)");
-    expect(await snapshot()).toContain("Skills arrive switched on and routines paused");
+    await expect.poll(snapshot, { timeout: 10_000 }).toContain("Included skills (added switched off)");
+    expect(await snapshot()).toContain("Skills arrive switched off and routines paused");
     await evidence("org-library-preview.png");
     await click("Back to templates");
 
+    const salesBots = async () => (await api("/api/bots")).bots.filter((bot: { section?: string }) => bot.section === "Sales desk");
+    await click("Add Sales desk");
+    await expect.poll(snapshot, { timeout: 20_000 }).toContain("Source & provenance");
+    let review = await snapshot();
+    expect(review).toContain('button "Add Sales desk"');
+    expect(review).toContain("Included skills (added switched off)");
+    expect(review).toContain("Skills arrive switched off and routines paused");
+    expect(await salesBots()).toHaveLength(0);
     await click("Add Sales desk");
     await expect.poll(snapshot, { timeout: 20_000 }).toContain('button "Sales desk"');
-    const bots = (await api("/api/bots")).bots.filter((bot: { section?: string }) => bot.section === "Sales desk");
-    expect(bots).toHaveLength(3);
+    const bots = await salesBots();
+    expect(bots.map((bot: { name: string }) => bot.name).sort()).toEqual(["Morgan", "Quill", "Scout"]);
+    const expectedSkills: Record<string, string[]> = {
+      Morgan: ["pricing-policy"],
+      Scout: ["pricing-policy", "research-brief"],
+      Quill: [],
+    };
     for (const bot of bots) {
-      const listed = (await api(`/api/bots/${bot.id}/skills`)).skills as Array<{ enabled: boolean }>;
-      expect(listed.every((skill) => skill.enabled)).toBe(true);
+      expect(bot.installedPackage).toMatchObject({ source: "org", ref: "acme/sales-desk", release: "1.3.0", publisher: { name: "Acme Partners" } });
+      const listed = (await api(`/api/bots/${bot.id}/skills`)).skills as Array<{ name: string; enabled: boolean }>;
+      expect(listed.map((skill) => skill.name).sort()).toEqual([...expectedSkills[bot.name]].sort());
+      expect(listed.every((skill) => !skill.enabled)).toBe(true);
     }
     expect((await api("/api/routines")).routines.every((routine: { enabled: boolean }) => !routine.enabled)).toBe(true);
 
@@ -121,6 +147,11 @@ describe("the organization library in the real renderer", () => {
     shelf = await snapshot();
     expect(shelf).toContain("Added");
     expect(shelf).not.toContain("Add Sales desk");
+    await click("Add Sales skills");
+    await expect.poll(snapshot, { timeout: 10_000 }).toContain("Nothing is added to your bots yet");
+    review = await snapshot();
+    expect(review).toContain('button "Add Sales skills"');
+    expect(await salesBots()).toHaveLength(3);
     await click("Add Sales skills");
     await expect.poll(snapshot, { timeout: 10_000 }).toContain("Sales skills is added. Its skills are offered under each bot's Skills.");
     await evidence("org-library-added.png");
@@ -142,7 +173,7 @@ describe("the organization library in the real renderer", () => {
     await click("Add follow-up to this bot");
     const selected = bots.find((bot: { name: string }) => profile![1].name.includes(bot.name));
     await expect.poll(async () => ((await api(`/api/bots/${selected.id}/skills`)).skills as Array<{ name: string; enabled: boolean }>)
-      .find((skill) => skill.name === "follow-up")?.enabled, { timeout: 10_000 }).toBe(true);
+      .find((skill) => skill.name === "follow-up"), { timeout: 10_000 }).toEqual(expect.objectContaining({ name: "follow-up", enabled: false }));
     process.stdout.write(`${JSON.stringify({ fixture: info!, addedSection: "Sales desk", offeredSkill: "follow-up" })}\n`);
   }, launchTimeout + 120_000);
 });

@@ -178,9 +178,7 @@ it("a Cloud of the person's own has no lending control here, since this computer
   config.value = { features: { sharedComputers: true } };
   const cloud = { id: "cloud", name: "My Cloud", origin: "https://komabot-u-1.fly.dev", home: true };
   const other = { id: "a", name: "Client A", origin: "https://komabot-c-a.fly.dev", cloud: { id: "c-a", role: "owner" } };
-  stub({ computerSharing: { state: vi.fn() } });
-  vi.mocked((globalThis.window as unknown as { desktopBridge: { environments: { state: ReturnType<typeof vi.fn> } } }).desktopBridge.environments.state)
-    .mockResolvedValue({ localOrigin: "http://127.0.0.1:1", remote: false, activeId: "local", environments: [VPS, cloud, other] });
+  stubEnvironments({ environments: [VPS, cloud, other] }, {}, { computerSharing: { state: vi.fn() } });
   await mount();
   const { html } = render();
   expect(html).toContain('aria-label="Computer access for VPS"');

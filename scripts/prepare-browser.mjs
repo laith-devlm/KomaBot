@@ -184,12 +184,13 @@ export async function stageBrowserTarget(root, target, { cacheDirectory = proces
     let manifestSpec = spec;
     if (candidateEngine) {
       if (target !== "win32-x64") throw new Error("Candidate browser staging is supported only for win32-x64");
-      const { WINDOWS_VENDOR_VERSION, verifyVendorCandidate, verifyVendorPatch } = await import("./build-windows-browser-vendor.mjs");
+      const { WINDOWS_VENDOR_VERSION, verifyVendorCandidate, verifyVendorPatch, verifyVendorRevisionPatch } = await import("./build-windows-browser-vendor.mjs");
       const candidateDir = dirname(candidateEngine);
       const provenance = JSON.parse(readFileSync(join(candidateDir, "provenance.json"), "utf8"));
       engine = readFileSync(candidateEngine);
       verifyVendorCandidate(provenance, engine);
       verifyVendorPatch(readFileSync(join(candidateDir, "agent-browser-windows-stdio.patch")));
+      verifyVendorRevisionPatch(readFileSync(join(candidateDir, "agent-browser-windows-revision.patch")));
       if (executableTarget(engine) !== target) throw new Error(`Candidate browser executable architecture does not match ${target}`);
       manifestSpec = {
         ...spec,

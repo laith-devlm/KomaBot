@@ -101,6 +101,7 @@ async function minutes(count: number) {
 
 it("sends events without any stored or current address, polls nothing, and sends nothing once switched off", async () => {
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"] });
+  vi.stubEnv("VITE_POSTHOG_TOKEN", "phc_test_wire_token");
   try {
     const { default: posthog } = await import("posthog-js");
     const init = posthog.init.bind(posthog);
@@ -139,7 +140,26 @@ it("sends events without any stored or current address, polls nothing, and sends
     await minutes(16);
     expect(sent.slice(before).map(({ url }) => url)).toEqual([]);
   } finally {
+    vi.unstubAllEnvs();
     vi.restoreAllMocks();
     vi.useRealTimers();
+  }
+});
+
+it("stays silent when no PostHog token is built in", async () => {
+  vi.stubEnv("VITE_POSTHOG_TOKEN", "");
+  vi.resetModules();
+  const before = sent.length;
+  try {
+    const { default: posthog } = await import("posthog-js");
+    const initSpy = vi.spyOn(posthog, "init");
+    const analytics = await import("./analytics");
+    await analytics.initAnalytics();
+    analytics.track("app_snapshot", { bots: 1 });
+    expect(initSpy).not.toHaveBeenCalled();
+    expect(sent.slice(before)).toEqual([]);
+  } finally {
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
   }
 });

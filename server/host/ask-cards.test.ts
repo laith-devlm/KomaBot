@@ -404,7 +404,7 @@ describe("askToolName", () => {
   it("names the engine's question tool as its model calls it, unless the bot's tool selection leaves it out", () => {
     expect(askToolName(bot(), claude)).toBe("mcp__komabot__ask_user");
     expect(askToolName(bot(), () => ({ kind: "native", name: "AskQuestion" }))).toBe("AskQuestion");
-    expect(askToolName(bot({ deny: ["mcp:kmb:ask_user"] }), claude)).toBeUndefined();
+    expect(askToolName(bot({ deny: ["mcp:komabot:ask_user"] }), claude)).toBeUndefined();
     expect(askToolName(bot({ allow: ["mcp:agents:*"] }), claude)).toBeUndefined();
     expect(askToolName(bot(), () => undefined)).toBeUndefined();
     expect(askToolName(null, claude)).toBeUndefined();

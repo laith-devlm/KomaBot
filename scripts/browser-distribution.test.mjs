@@ -12,11 +12,11 @@ describe("Windows browser recipient notices", () => {
   it("keeps the pinned engine identity and rejects invalid bytes", () => {
     const asset = resolveAgentBrowserReleaseAsset("win32", "x64");
     expect(asset).toMatchObject({
-      asset: "agent-browser-win32-x64-0.36.0-komabot.1.exe",
-      bytes: 13822464,
-      sha256: "b3e0ba535f9a9e25295bb71cd38d9b78f4a112f648debbf0ddca78ab510cb19a",
-      url: "https://github.com/laith-devlm/KomaBot/releases/download/browser-engine-v0.36.0-komabot.1/agent-browser-win32-x64-0.36.0-komabot.1.exe",
-      version: "0.36.0-komabot.1",
+      asset: "agent-browser-win32-x64-0.36.0-komabot.2.exe",
+      bytes: 13773312,
+      sha256: "2b44a60954d50da72a89a50e4d31da8e90987d72809b623ba3b25c325d0ce972",
+      url: "https://github.com/laith-devlm/KomaBot/releases/download/browser-engine-v0.36.0-komabot.2/agent-browser-win32-x64-0.36.0-komabot.2.exe",
+      version: "0.36.0-komabot.2",
     });
     const parsedUrl = new URL(asset.url);
     expect(parsedUrl.protocol).toBe("https:");

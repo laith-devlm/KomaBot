@@ -4,6 +4,7 @@ import { serverLine } from "../server-lines.ts";
 import type { BotRecord, Message, Store } from "../store.ts";
 import { failedTurnTool } from "../../shared/failed-turn.ts";
 import { archivedOnResult, finishHandedThread } from "./finished-work.ts";
+import { keptPrivate } from "./acting-person.ts";
 import { workOrigin } from "../peer-provenance.ts";
 import { teammateResultRow } from "./handoff-sent.ts";
 
@@ -39,13 +40,14 @@ export interface CoordinatorReportDeps {
   ownThreads(): { name(parent: HandoffView, child: HandoffView): string | undefined };
   coordinator(): { activeDirect(threadId: string): boolean };
   botWaits(): { list(botId: string): readonly { threadId: string }[] };
+  privateTo?(threadId: string): string | null;
 }
 
 export function createCoordinatorReport(deps: CoordinatorReportDeps) {
   const {
     askCards, stopCards, parkedSeats, followupEndedRoots, store, threadLanguage, teamMessages, roomHandoffProblem,
     directRequestOwners, directReplyViewer, turnRows, canReadDirectReply, markTaskContextExternallyUpdated,
-    ownThreads, coordinator, botWaits,
+    ownThreads, coordinator, botWaits, privateTo,
   } = deps;
   return (child: HandoffView, parent?: HandoffView): void => {
       askCards.closed(child); if (child.outcome === "expired" && child.cards?.length) stopCards(child.threadId, new Set(child.cards));
@@ -88,12 +90,13 @@ export function createCoordinatorReport(deps: CoordinatorReportDeps) {
       const sourceMessageId = currentOwner?.messageId ?? durableRequest;
       const viewer = sourceMessageId ? directReplyViewer(parent.threadId, sourceMessageId) : undefined;
       const ownedRequest = sourceMessageId && store.messagesFor(parent.threadId).find((message) => message.id === sourceMessageId);
-      const readable = !problem && !parent.groupId && !child.groupId && !parent.parentId && bot && child.botId !== parent.botId
+      const privateReceipt = Boolean(privateTo && keptPrivate({ child: privateTo(child.threadId), parent: privateTo(parent.threadId) }));
+      const readable = !problem && !privateReceipt && !parent.groupId && !child.groupId && !parent.parentId && bot && child.botId !== parent.botId
         && child.status === "completed" && ownedRequest
         && canReadDirectReply(viewer, parent.threadId) && canReadDirectReply(viewer, child.threadId);
-      const collaboration = Boolean(readable && parent.origin?.kind === "user" && ownedRequest && workOrigin(ownedRequest).kind === "user");
+      const collaboration = Boolean(readable && child.mode === "work" && parent.origin?.kind === "user" && ownedRequest && workOrigin(ownedRequest).kind === "user");
       const directConsult = readable && child.mode === "consult" && currentOwner?.directTeammateId === child.botId;
-      const roomContribution = Boolean(parent.groupId && child.threadId !== parent.threadId && !problem && bot
+      const roomContribution = Boolean(!privateReceipt && parent.groupId && child.threadId !== parent.threadId && !problem && bot
         && child.status === "completed");
       const rows = collaboration || directConsult || roomContribution ? turnRows(child) : [];
       const answer = child.statusOnly || !(collaboration || directConsult || roomContribution) ? undefined : rows.findLast((message) =>
@@ -102,6 +105,7 @@ export function createCoordinatorReport(deps: CoordinatorReportDeps) {
           && (!message.from || message.from.botId === child.botId)
           && (message.coordinatedAnswer === child.id || directConsult && message.coordinatedAnswer === undefined &&
             rows.some((request) => request.at <= message.at && request.roomRequest?.id === child.id && request.roomRequest.phase === "request")));
+      const childTask = !child.groupId ? store.taskByThread(child.botId, child.threadId) : undefined;
       store.appendMessage(parent.threadId, answer && bot ? {
         role: "bot", kind: "text",
         directReply: { sourceThreadId: parent.threadId, threadId: child.threadId, messageId: answer.id },
@@ -109,7 +113,7 @@ export function createCoordinatorReport(deps: CoordinatorReportDeps) {
         from: { botId: bot.id, name: bot.name, color: bot.color },
         requestMessageId: sourceMessageId,
         ...(child.groupId ? { comm: { groupId: child.groupId, threadId: child.threadId, withBotId: bot.id, withName: bot.name, withColor: bot.color } }
-          : { threadRef: { botId: bot.id, threadId: child.threadId, title: store.taskByThread(bot.id, child.threadId)?.title ?? bot.name } }),
+          : { threadRef: { botId: bot.id, threadId: child.threadId, title: childTask?.title ?? bot.name } }),
       } : {
         role: "bot", kind: "activity",
         roomRequest: { id: child.id, phase: "result" },
@@ -122,7 +126,8 @@ export function createCoordinatorReport(deps: CoordinatorReportDeps) {
         },
         ...(child.groupId ? { comm: { groupId: child.groupId, threadId: child.threadId, withBotId: child.botId,
           withName: bot?.name ?? "Teammate", withColor: bot?.color ?? "blue" } }
-          : { threadRef: { botId: child.botId, threadId: child.threadId, title: store.taskByThread(child.botId, child.threadId)?.title ?? "Teammate work" } }),
+          : privateReceipt || !childTask || (child.status === "cancelled" && child.result === "The source conversation was deleted") ? {}
+          : { threadRef: { botId: child.botId, threadId: child.threadId, title: childTask.title ?? "Teammate work" } }),
       });
       if (group) store.markGroupThreadUnread(group.id, parent.threadId, true);
       else {

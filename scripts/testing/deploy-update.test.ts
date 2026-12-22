@@ -393,11 +393,11 @@ describe.skipIf(!posix)("deploy/update.sh", () => {
     const oldCompose = `# Written by KomaBot's installer (deploy/install.sh), and written again each time it runs.
 name: komabot
 services:
-  kmb:
+  komabot:
     image: \${KOMABOT_IMAGE:?run the installer again}
   caddy:
     image: caddy:2
-    network_mode: "service:kmb"
+    network_mode: "service:komabot"
 `;
     const oldCaddyfile = "{$DOMAIN} {\n\treverse_proxy 127.0.0.1:8799\n}\n";
     writeFileSync(join(box.deploy, "compose.yaml"), oldCompose);
@@ -421,7 +421,7 @@ services:
 
   it("says how to move this repository's docker-compose.yml when it still has Caddy in the server's network", () => {
     const box = install();
-    writeFileSync(join(box.deploy, "docker-compose.yml"), 'services:\n  caddy:\n    network_mode: "service:kmb"\n');
+    writeFileSync(join(box.deploy, "docker-compose.yml"), 'services:\n  caddy:\n    network_mode: "service:komabot"\n');
     expect(box.run(["--check"]).stdout).toContain("git pull brings the current one");
     const done = box.run();
     expect(done.status).toBe(0);

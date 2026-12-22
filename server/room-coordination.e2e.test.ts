@@ -316,8 +316,9 @@ it.each([false, true])("retains reports behind compact receipts for later turns,
   f.plan[f.target.id].reply = report;
   await f.start(); expect((await f.wait()).status).toBe("settled");
   const receipt = (await f.messages(f.source.activeTaskId)).find((m: any) => m.roomRequest?.phase === "result");
-  expect(receipt.kind).toBe("activity");
-  expect(receipt.text).toBeUndefined();
+  expect(receipt.kind).toBe("text");
+  expect(receipt.from?.botId).toBe(f.target.id);
+  expect(receipt.text).toBe(report);
   if (revoked) await f.api(`/api/bots/${f.sender.id}`, { visibility: "admins" }, "PATCH");
   await f.cli("send-channel", "--channel", f.source.id, "--text", "Did the reviewer actually run tests? Do not start new work.");
   expect((await f.wait()).status).toBe("settled");

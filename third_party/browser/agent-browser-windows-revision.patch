@@ -1,0 +1,28 @@
+KomaBot Windows vendor revision 0.36.0-komabot.2.
+Apply after third_party/browser/agent-browser-windows-stdio.patch.
+Changes only the Cargo package version. Artwork is not in this patch.
+
+diff --git a/cli/Cargo.lock b/cli/Cargo.lock
+--- a/cli/Cargo.lock
++++ b/cli/Cargo.lock
+@@ -45,7 +45,7 @@
+ 
+ [[package]]
+ name = "agent-browser"
+-version = "0.36.0-komabot.1"
++version = "0.36.0-komabot.2"
+ dependencies = [
+  "aes-gcm",
+  "async-trait",
+diff --git a/cli/Cargo.toml b/cli/Cargo.toml
+--- a/cli/Cargo.toml
++++ b/cli/Cargo.toml
+@@ -1,7 +1,7 @@
+ # Modified by KomaBot: distinguish the patched Windows vendor build.
+ [package]
+ name = "agent-browser"
+-version = "0.36.0-komabot.1"
++version = "0.36.0-komabot.2"
+ edition = "2021"
+ description = "Fast browser automation CLI for AI agents"
+ license = "Apache-2.0"

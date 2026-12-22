@@ -83,7 +83,8 @@ async function configFrames(token: string, trigger: () => Promise<unknown>, unti
 }
 
 beforeAll(async () => {
-  fx = await launchCloudSendFixture({ onePasswordToken: `ops_fake-team-profile-${randomBytes(8).toString("hex")}`, team: { id: "team-acme-1", name: "Acme", engine: ENGINE } });
+  fx = await launchCloudSendFixture({ onePasswordToken: `ops_fake-team-profile-${randomBytes(8).toString("hex")}`,
+    team: { id: "team-acme-1", name: "Acme", engine: ENGINE, env: { KOMABOT_BOT_BOX: "0" } } });
   team = fx.team!;
   // A Team Cloud from before: its owner set Settings → Profile inside the team, into the server's one profile.
   const config = JSON.parse(readFileSync(configFile(), "utf8")) as Record<string, unknown>;

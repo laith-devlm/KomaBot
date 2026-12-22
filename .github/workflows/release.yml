@@ -426,7 +426,7 @@ jobs:
           KOMABOT_BROWSER_ARCHIVE_DIR: ${{ runner.temp }}/komabot-browser-archives
         run: |
           New-Item -ItemType Directory -Path $env:KOMABOT_BROWSER_ARCHIVE_DIR -Force | Out-Null
-          gh release download browser-engine-v0.36.0-komabot.1 --repo $env:GITHUB_REPOSITORY --pattern agent-browser-win32-x64-0.36.0-komabot.1.exe --dir $env:KOMABOT_BROWSER_ARCHIVE_DIR
+          gh release download browser-engine-v0.36.0-komabot.2 --repo $env:GITHUB_REPOSITORY --pattern agent-browser-win32-x64-0.36.0-komabot.2.exe --dir $env:KOMABOT_BROWSER_ARCHIVE_DIR
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: pnpm package:win
         env:
