@@ -43,9 +43,10 @@ export function waitForExit(
   });
 }
 
-/** A just-killed child lets go of its files a beat later, and rmSync's maxRetries misses EACCES/EPERM on
- * the directory itself: retry briefly, then warn and leave it. */
-export async function removeTempDir(dir: string): Promise<void> {
+/** Retry removal briefly, including EACCES/EPERM that rmSync's maxRetries misses on the directory itself. */
+export function removeTempDir(dir: string): Promise<void>;
+export function removeTempDir(dir: string, options: { throwOnFailure: boolean }): Promise<void>;
+export async function removeTempDir(dir: string, { throwOnFailure = false } = {}): Promise<void> {
   let lastError: unknown;
   for (let i = 0; i < 20; i++) {
     try {
@@ -56,6 +57,7 @@ export async function removeTempDir(dir: string): Promise<void> {
       await new Promise((r) => setTimeout(r, 100));
     }
   }
+  if (throwOnFailure) throw lastError;
   console.warn(
     `test cleanup could not remove ${dir}: ${lastError instanceof Error ? lastError.message : String(lastError)}`,
   );
