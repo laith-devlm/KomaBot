@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, constants, fstatSync, mkdirSync, openSync, readFileSync, readdirSync, readlinkSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 export const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -20,22 +20,31 @@ export function bundleInventory(directory) {
   const root = realpathSync(directory);
   const result = [];
   function visit(parent, prefix = "") {
-    for (const name of readdirSync(parent).sort()) {
+    const entries = readdirSync(parent, { withFileTypes: true })
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    for (const entry of entries) {
+      const name = entry.name;
       const path = prefix ? `${prefix}/${name}` : name;
       if (path === "manifest.json") continue;
       const file = join(parent, name);
-      const stat = lstatSync(file);
-      if (stat.isSymbolicLink()) {
+      if (entry.isSymbolicLink()) {
         const target = readlinkSync(file);
         if (isAbsolute(target) || !inside(root, resolve(parent, target)) || !inside(root, realpathSync(file))) {
           throw new Error(`Browser resource symlink escapes its bundle: ${path}`);
         }
         result.push({ path, kind: "symlink", target });
-      } else if (stat.isDirectory()) {
+      } else if (entry.isDirectory()) {
         result.push({ path, kind: "directory" });
         visit(file, path);
-      } else if (stat.isFile()) {
-        result.push({ path, kind: "file", bytes: stat.size, sha256: sha256(readFileSync(file)) });
+      } else if (entry.isFile()) {
+        const fd = openSync(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
+        try {
+          if (!fstatSync(fd).isFile()) throw new Error(`Unsupported browser resource type: ${path}`);
+          const bytes = readFileSync(fd);
+          result.push({ path, kind: "file", bytes: bytes.length, sha256: sha256(bytes) });
+        } finally {
+          closeSync(fd);
+        }
       } else throw new Error(`Unsupported browser resource type: ${path}`);
     }
   }
@@ -49,13 +58,13 @@ export function verifyBundleInventory(directory, files) {
 
 export async function releaseBytes(asset, cacheDirectory) {
   const cached = cacheDirectory && join(cacheDirectory, asset.asset);
-  if (cached && existsSync(cached)) {
+  if (cached) {
     try {
       const bytes = readFileSync(cached);
       verifyAssetBytes(bytes, asset);
       return bytes;
-    } catch {
-      rmSync(cached, { force: true });
+    } catch (error) {
+      if (error?.code !== "ENOENT") rmSync(cached, { force: true });
     }
   }
   const response = await fetch(asset.url, { signal: AbortSignal.timeout(600_000), redirect: "follow" });
