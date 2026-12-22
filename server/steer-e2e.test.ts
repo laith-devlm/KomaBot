@@ -1,10 +1,12 @@
 // POSIX-gated like the other CLI e2es: the fakes are shebang scripts.
-import { spawn, type ChildProcess } from "node:child_process";
+import type { ChildProcess } from "node:child_process";
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { killCliTree, spawnCli } from "./procs.ts";
+import { removeTempDir } from "./testing/cleanup.ts";
 import { splitLaunchNote } from "./testing/launch-note.ts";
 import { withoutTurnClock } from "./testing/turn-clock-text.ts";
 import { workerPort } from "./testing/worker-port.ts";
@@ -18,7 +20,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const posixOnly = describe.skipIf(process.platform === "win32");
 
 posixOnly("mid-turn steering e2e", () => {
-  let child: ChildProcess;
+  let child: ChildProcess | undefined;
   let home: string;
   let stderr = "";
   let steerGate: string;
@@ -130,33 +132,38 @@ posixOnly("mid-turn steering e2e", () => {
         },
       }),
     );
-    child = spawn(process.execPath, [join(SERVER_DIR, "index.ts")], {
+    const server = spawnCli(process.execPath, [join(SERVER_DIR, "index.ts")], {
       cwd: join(SERVER_DIR, ".."),
       env: { ...(process.env.PATH ? { PATH: process.env.PATH } : {}), HOME: home, USERPROFILE: home, KOMABOT_PORT: String(PORT) },
-      stdio: ["ignore", "pipe", "pipe"],
+      stdio: ["ignore", "ignore", "pipe"],
     });
-    child.stderr!.on("data", (c) => (stderr += c));
+    child = server;
+    server.stderr.on("data", (c) => (stderr += c));
+    let spawnError: Error | undefined;
+    server.once("error", (error) => { spawnError = error; });
     const deadline = Date.now() + 20_000;
     for (;;) {
+      if (spawnError) throw spawnError;
+      if (server.exitCode !== null || server.signalCode !== null) {
+        throw new Error(`server exited ${server.exitCode ?? server.signalCode}. stderr:\n${stderr}`);
+      }
+      const remainingMs = deadline - Date.now();
+      if (remainingMs <= 0) throw new Error(`server never came up. stderr:\n${stderr}`);
       try {
-        if ((await fetch(`${BASE}/api/health`)).ok) break;
+        const health = await fetch(`${BASE}/api/health`, { signal: AbortSignal.timeout(Math.min(1_000, remainingMs)) });
+        if (health.ok) break;
       } catch {
       }
-      if (Date.now() > deadline) throw new Error(`server never came up. stderr:\n${stderr}`);
-      if (child.exitCode !== null) throw new Error(`server exited ${child.exitCode}. stderr:\n${stderr}`);
       await new Promise((r) => setTimeout(r, 150));
     }
   }, 30_000);
 
   afterAll(async () => {
-    child?.kill("SIGTERM");
-    await new Promise<void>((resolve) => {
-      if (!child || child.exitCode !== null) return resolve();
-      child.on("close", () => resolve());
-      setTimeout(() => (child.kill("SIGKILL"), resolve()), 5_000).unref?.();
-    });
-    rmSync(home, { recursive: true, force: true });
-  });
+    if (child && !(await killCliTree(child, 10_000))) {
+      throw new Error(`server process tree did not exit; fixture retained at ${home}`);
+    }
+    if (home) await removeTempDir(home, { throwOnFailure: true });
+  }, 15_000);
 
   it(
     "a message during a Claude turn is steered into it: 202, in the transcript in order and marked, folded into the reply",
