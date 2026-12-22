@@ -1,5 +1,4 @@
-// Pins each workaround the "Other model providers" docs page gives to the code it depends on: when one fails, update the page.
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,16 +12,27 @@ import { OPENROUTER_FAILURES, freeLabel } from "./drivers/openrouter-free.ts";
 import { removeTempDir } from "./testing/cleanup.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const PAGE = readFileSync(join(ROOT, "apps", "docs", "content", "docs", "providers", "model-providers.mdx"), "utf8");
+const PUBLISHED = join(ROOT, "model-providers.md");
+const SOURCE = join(ROOT, "apps", "docs", "content", "docs", "providers", "model-providers.mdx");
+const PAGE = readFileSync(PUBLISHED, "utf8");
+const sourcePage = existsSync(SOURCE) ? readFileSync(SOURCE, "utf8") : null;
 const EN = JSON.parse(readFileSync(join(ROOT, "src", "locales", "en.json"), "utf8")) as Record<string, string>;
 
-function section(heading: string): string {
-  const lines = PAGE.split(/\r?\n/u);
+function sectionText(page: string, heading: string): string {
+  const lines = page.split(/\r?\n/u);
   const start = lines.findIndex((line) => line === heading);
   expect(start, `the page has no "${heading}" heading`).toBeGreaterThanOrEqual(0);
   const level = heading.indexOf(" ");
   const end = lines.findIndex((line, index) => index > start && /^#+ /u.test(line) && line.indexOf(" ") <= level);
   return flat(lines.slice(start + 1, end < 0 ? undefined : end).join("\n"));
+}
+
+function section(heading: string): string {
+  const text = sectionText(PAGE, heading);
+  if (sourcePage !== null) {
+    expect(sectionText(sourcePage, heading), `local docs source diverges from the public reference at "${heading}"`).toBe(text);
+  }
+  return text;
 }
 
 const flat = (text: string) => text.replace(/\s+/gu, " ");
