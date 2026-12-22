@@ -928,8 +928,16 @@ posixOnly("mid-turn steering e2e", () => {
     expect(foldedText.match(/The current message is a reply to/g)).toHaveLength(1);
     expect(foldedText).toContain("first room turn");
 
-    await api("POST", `/api/groups/${room.id}/interrupt`, {});
-    await waitFor(async () => (await getGroup())?.working === false, "the steered room turn to settle");
+    const firstCardId = (await getGroup())?.messages.find((m: any) => m.card)?.id;
+    expect(firstCardId).toBeTruthy();
+    expect((await api("POST", `/api/groups/${room.id}/interrupt`, {})).status).toBe(200);
+    await waitFor(async () => {
+      const messages = (await getGroup())?.messages ?? [];
+      return messages.some((m: any) => m.text === "and this plain line") &&
+        messages.some((m: any) => m.card && m.id !== firstCardId);
+    }, "the unsteered line to start its own turn");
+    expect((await api("POST", `/api/groups/${room.id}/interrupt`, {})).status).toBe(200);
+    await waitFor(async () => (await getGroup())?.working === false, "the drained room turn to settle");
   }, 40_000);
 
   it("a queued room attachment refuses the fold and waits for a real turn", async () => {

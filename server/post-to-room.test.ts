@@ -116,6 +116,21 @@ const messagesOf = async (threadId: string): Promise<StoredMessage[]> => {
   return Array.isArray(messages) ? (messages as StoredMessage[]) : [];
 };
 
+const pause = (ms: number) => new Promise((wake) => setTimeout(wake, ms));
+
+const setupBlockedByRunningBot = (body: Record<string, unknown>): boolean =>
+  body.errorKey === "serverError.department.stopBots" || str(body.error).includes("once every bot is idle");
+
+const patchSetup = async (id: string, body: Record<string, unknown>): Promise<void> => {
+  const deadline = Date.now() + 20_000;
+  let patched = await api("PATCH", `/api/bots/${id}`, body);
+  while (patched.status === 409 && setupBlockedByRunningBot(patched.body) && Date.now() < deadline) {
+    await pause(50);
+    patched = await api("PATCH", `/api/bots/${id}`, body);
+  }
+  expect(patched.status, JSON.stringify(patched.body)).toBe(200);
+};
+
 const makeBot = async (
   name: string,
   section: string,
@@ -123,12 +138,11 @@ const makeBot = async (
 ): Promise<{ id: string; threadId: string }> => {
   const created = await api("POST", "/api/bots");
   const id = str(field(created.body, "bot", "id"));
-  const patched = await api("PATCH", `/api/bots/${id}`, {
+  await patchSetup(id, {
     name,
     section,
     modelSelection: { instanceId, model: "claude-sonnet-5" },
   });
-  expect(patched.status).toBe(200);
   return { id, threadId: str(field(created.body, "bot", "threadId")) };
 };
 
@@ -140,7 +154,7 @@ const makeCoordinator = async (
 ): Promise<{ id: string; threadId: string }> => {
   const created = await api("POST", "/api/bots");
   const id = str(field(created.body, "bot", "id"));
-  const patched = await api("PATCH", `/api/bots/${id}`, {
+  await patchSetup(id, {
     name,
     section,
     chiefOfStaff: true,
@@ -148,7 +162,6 @@ const makeCoordinator = async (
     acknowledgePeerScope: true,
     modelSelection: { instanceId, model: "claude-sonnet-5" },
   });
-  expect(patched.status).toBe(200);
   return { id, threadId: str(field(created.body, "bot", "threadId")) };
 };
 
@@ -811,7 +824,6 @@ describe("limits counted per turn on a bearer that outlives the turn", () => {
   }, 40_000);
 });
 
-const pause = (ms: number) => new Promise((wake) => setTimeout(wake, ms));
 const handoff = (id: string) => readHandoffs(join(home, ".komabot")).find((node) => node.id === id);
 const slowGate = () => join(home, "slow-finish-gate");
 const holdSlow = () => rmSync(slowGate(), { force: true });
