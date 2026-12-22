@@ -147,11 +147,13 @@ posixOnly("mid-turn steering e2e", () => {
       if (server.exitCode !== null || server.signalCode !== null) {
         throw new Error(`server exited ${server.exitCode ?? server.signalCode}. stderr:\n${stderr}`);
       }
+      const remainingMs = deadline - Date.now();
+      if (remainingMs <= 0) throw new Error(`server never came up. stderr:\n${stderr}`);
       try {
-        if ((await fetch(`${BASE}/api/health`)).ok) break;
+        const health = await fetch(`${BASE}/api/health`, { signal: AbortSignal.timeout(Math.min(1_000, remainingMs)) });
+        if (health.ok) break;
       } catch {
       }
-      if (Date.now() > deadline) throw new Error(`server never came up. stderr:\n${stderr}`);
       await new Promise((r) => setTimeout(r, 150));
     }
   }, 30_000);
