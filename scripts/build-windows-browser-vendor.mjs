@@ -7,8 +7,8 @@ import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSyn
 import { tmpdir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { bundleInventory, releaseBytes } from "./browser-asset-integrity.mjs";
 import { executableTarget } from "./prepare-cloudflared.mjs";
-import { bundleInventory, releaseBytes } from "./prepare-browser.mjs";
 
 export const WINDOWS_VENDOR_VERSION = "0.36.0-komabot.2";
 export const WINDOWS_VENDOR_ASSET = `agent-browser-win32-x64-${WINDOWS_VENDOR_VERSION}.exe`;

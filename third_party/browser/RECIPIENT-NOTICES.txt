@@ -142,30 +142,62 @@ is 2300816 bytes and has 298 titled license blocks, including the Chromium BSD
 notice. ABOUT names Google LLC and points at the Chrome terms:
 https://www.google.com/chrome/terms/
 
-The ffmpeg block in that license says most FFmpeg files are LGPL-2.1 or later
-and that GPL parts are used only when configure is passed --enable-gpl. That
-is FFmpeg's own note. It is not this Chrome-for-Testing build's configure
-result, and no LGPL source or relink offer was assembled. Unresolved.
+Source references for the 153.0.8010.47 archives:
 
-hyphenation-patterns is present as hyphen-data/*.hyb. The license block shown
-for hyph-af.hyb is MIT, for Copyright (C) 2013 Tilla Fick and Chris Swanepoel.
-A preferred-form source offer for every pattern was not assembled. Unresolved.
+Chromium 153.0.8010.47 resolves to 73934a44f61e6b3878d1943064c141a5a820f5f7:
+https://chromium.googlesource.com/chromium/src/+/73934a44f61e6b3878d1943064c141a5a820f5f7/
+The headless target is //headless:headless_shell in headless/BUILD.gn.
 
-symphonia and its bundles are present as Mozilla Public License 2.0 text in
-LICENSE.headless_shell. The matching preferred-form source for the revisions
-in this archive was not identified here. Unresolved.
+FFmpeg: the Chromium revision's DEPS pins 53fa34a23be9054d25ac2500dbdae9a0e570bb5c:
+https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/53fa34a23be9054d25ac2500dbdae9a0e570bb5c/
+The pinned repository contains FFmpeg source, chromium/config/ (generated
+platform and branding configurations), ffmpeg_options.gni and BUILD.gn.
+The GN build selects a shared library when is_component_ffmpeg is true and
+otherwise uses a source set. No standalone FFmpeg library was found in the
+Windows x64, Linux x64, or either macOS archive.
+The FFmpeg notice describes LGPL-2.1-or-later and the optional --enable-gpl
+configuration; it does not establish the settings of these vendor binaries.
+The exact platform build settings and a verified way for recipients to
+relink or replace the FFmpeg used by each vendor binary remain unresolved.
+The source reference alone is not a complete corresponding-source or relink
+offer for the executable.
+
+Hyphenation: the following Chromium directory contains src/ (editable
+patterns and per-locale notices), hyb/ (compiled files), BUILD.gn (which
+copies the shipped patterns), and build-hyb.sh (the generator wrapper):
+https://chromium.googlesource.com/chromium/src/+/73934a44f61e6b3878d1943064c141a5a820f5f7/third_party/hyphenation-patterns/
+The vendored Android source revision recorded there is
+06ce8d348f9145e41e8f52ff9f83470fe3563084. Each of the 52 .hyb files in the
+Windows x64 and Linux x64 archives matches its Chromium hyb/ blob. The two
+macOS archives contain no standalone .hyb files. The wrapper refers to a
+moving Minikin branch, so this is not a claim of bit-for-bit regeneration. The
+license for hyph-af.hyb is MIT, for Copyright (C) 2013 Tilla Fick and Chris
+Swanepoel; see the retained notices for the other locales.
+
+Symphonia: the version in Chromium's GN targets and Cargo.lock is 0.6.0.
+The preferred-form source resides in the symphonia*-v0_6/ directories here:
+https://chromium.googlesource.com/chromium/src/+/73934a44f61e6b3878d1943064c141a5a820f5f7/third_party/rust/chromium_crates_io/vendor/
+These cover symphonia, bundle-flac, bundle-mp3, codec-pcm, codec-vorbis,
+common, core, and metadata, with the MPL-2.0 license files. These are the
+source locations for the components identified by the vendor notices, not
+an assertion about every MPL component in the archive.
 
 dav1d, opus, and OpenH264 have copyright and redistribution notices inside
-LICENSE.headless_shell, which is kept with the binaries. That does not clear
-the LGPL, MPL, hyphenation-source, or Chrome-terms items above.
+LICENSE.headless_shell, which is kept with the binaries. Including those
+notices does not establish coverage of LGPL, MPL, or other source obligations
+outside the specific references above, or a grant for the vendor binary.
 
 Unresolved — not cleared
 ------------------------
 The Chromium installer gate remains open.
 
-5. Chromium FFmpeg configuration and LGPL source or relink terms, Symphonia
-   and other MPL preferred-form source, hyphenation preferred-form source, and
-   confirmation of the Chrome terms for this headless Chrome-for-Testing build.
+5. Confirm the FFmpeg configuration and a corresponding-source and relink
+   or replacement path for each exact linked build. Confirm coverage for
+   any other MPL-covered files not identified above. The vendor ABOUT refers
+   to Chrome's terms, and Google's general terms restrict distribution
+   subject to applicable open-source terms. Obtain a grant for redistribution
+   of the exact Chrome-for-Testing binaries or establish that applicable
+   licenses cover the complete archives. No such coverage is established here.
 
 The sections below record the available engine notice coverage.
 LICENSE-RUST-TOOLCHAIN-STDLIB.html is COPYRIGHT-library.html from the rustc

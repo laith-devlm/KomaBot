@@ -64,6 +64,10 @@ describe("Windows browser recipient notices", () => {
     expect(recipient).toContain("option-ext 0.2.0 is MPL-2.0");
     expect(recipient).toContain("https://static.crates.io/crates/option-ext/option-ext-0.2.0.crate");
     expect(recipient).toContain("04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d");
+    expect(recipient).toContain("73934a44f61e6b3878d1943064c141a5a820f5f7/third_party/hyphenation-patterns/");
+    expect(recipient).toContain("73934a44f61e6b3878d1943064c141a5a820f5f7/third_party/rust/chromium_crates_io/vendor/");
+    expect(recipient).toContain("https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/53fa34a23be9054d25ac2500dbdae9a0e570bb5c/");
+    expect(recipient).toContain("not a complete corresponding-source or relink");
     expect(recipient).toContain("Unresolved — not cleared");
     expect(recipient).toContain("Chromium item remains open");
     expect(recipient).toContain(resolveAgentBrowserReleaseAsset("win32", "x64").url);
