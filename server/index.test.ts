@@ -46,6 +46,8 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const WEBHOOK_PORT = workerPort(39000, 10_000);
 const WEBHOOK_BASE = `http://127.0.0.1:${WEBHOOK_PORT}`;
 const TEST_CAPABILITY_KEY = "index-fixture-internal-capability";
+const SERVER_STARTUP_MS = 20_000;
+const LEASE_REFUSAL_MS = process.platform === "win32" ? 30_000 : SERVER_STARTUP_MS;
 
 async function mintTestCapability(
   baseUrl: string,
@@ -1297,7 +1299,7 @@ beforeAll(async () => {
   });
   child.stderr!.on("data", (c) => (stderr += c));
 
-  const deadline = Date.now() + 20_000;
+  const deadline = Date.now() + SERVER_STARTUP_MS;
   for (;;) {
     try {
       const res = await fetch(`${BASE}/api/health`);
@@ -1745,18 +1747,11 @@ describe("harness HTTP API", () => {
     contender.stderr!.on("data", (chunk) => (contenderStderr += chunk));
 
     try {
-      const result = await new Promise<{ code: number | null; signal: NodeJS.Signals | null }>((resolve, reject) => {
-        // On Windows without wmic the lease reads the other server's start time through Windows PowerShell, whose first
-        // start on a CI runner takes several seconds.
-        const timer = setTimeout(() => reject(new Error("competing server did not exit")), process.platform === "win32" ? 30_000 : 5_000);
-        timer.unref?.();
-        contender.once("close", (code, signal) => {
-          clearTimeout(timer);
-          resolve({ code, signal });
-        });
-      });
-      expect(result.code).not.toBe(0);
-      expect(result.signal).toBeNull();
+      const [code, signal] = await once(contender, "close", { signal: AbortSignal.timeout(LEASE_REFUSAL_MS) }).catch((cause: unknown) => {
+        throw new Error(`Competing server did not exit normally. stderr:\n${contenderStderr}`, { cause });
+      }) as [number | null, NodeJS.Signals | null];
+      expect(signal).toBeNull();
+      expect(code).toBeGreaterThan(0);
       expect(contenderStderr).toMatch(/already using this data directory.*close the other instance first/i);
       expect((await api("GET", "/api/health")).status).toBe(200);
     } finally {

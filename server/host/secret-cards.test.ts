@@ -39,7 +39,8 @@ function fixture(language?: string, linked?: (vaultStore: VaultStore) => SecretC
     onChange: () => () => {},
   };
   const bot = { id: "ledger", name: "Ledger" } as BotRecord;
-  const vaultStore = new VaultStore({ dataDir });
+  let vaultTime = 0;
+  const vaultStore = new VaultStore({ dataDir, now: () => ++vaultTime });
   const resumed: string[] = [];
   const cards = createSecretCards({
     store: store as never, cfg: {} as never, vaultStore, vaultReader: (threadId) => ({ person: privateTo[threadId] ?? null, team: true }),
@@ -230,7 +231,7 @@ describe("on a Team Cloud, a secret typed into a card in a member's private chat
     const one = team();
     const shared = one.vaultStore.saveSecret({ name: "Stripe secret key", value: "sk_test_fake-team", source: "settings", bots: ["ledger"] });
     const card = await ask(one, "ada-chat", { replace: true });
-    one.cards.saveCustomSecret("ledger", "ada-chat", String(card.body.messageId), KEY);
+    expect(one.cards.saveCustomSecret("ledger", "ada-chat", String(card.body.messageId), KEY).status).toBe(200);
     expect(one.vaultStore.secret(shared.id)?.value).toBe("sk_test_fake-team");
     expect(one.vaultStore.usableSecret("Stripe secret key", "ledger", "ref", { person: ADA, team: true })?.value).toBe(KEY);
     expect(one.vaultStore.usableSecret("Stripe secret key", "ledger", "ref", { person: BEN, team: true })?.id).toBe(shared.id);
