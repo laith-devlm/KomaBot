@@ -25,7 +25,7 @@
 # collect, and Chrome needs shared memory (docs/browser-packaging.md, "Process
 # hygiene"). On Fly Machines (the Cloud home) Fly's own init is PID 1.
 
-FROM caddy:2.10.2 AS edge
+FROM caddy:2.11.9 AS edge
 # Official Caddy carries a privileged-port file capability. The Cloud home's
 # edge uses the unprivileged 8080, and a plain copy to a fresh inode drops the
 # capability (and the build user's ownership).
@@ -34,14 +34,14 @@ RUN cp /usr/bin/caddy /caddy
 # The Cloudflare tunnel's connector, for a Cloud home on a server with no
 # inbound port: the release pinned in scripts/prepare-cloudflared.mjs, checked
 # against its digest and run once on the image's own CPU before it is copied.
-FROM node:24-bookworm-slim AS tunnel
+FROM node:25-bookworm-slim AS tunnel
 COPY scripts/prepare-cloudflared.mjs /stage/prepare-cloudflared.mjs
 RUN node /stage/prepare-cloudflared.mjs --current --root /stage \
  && cp /stage/dist-native/cloudflared/linux-*/cloudflared /cloudflared
 
 # The JavaScript build is the same for every CPU, so it runs once on the build
 # host's own; only the Data engine's native tree below follows the image's CPU.
-FROM --platform=$BUILDPLATFORM node:24-bookworm-slim AS build
+FROM --platform=$BUILDPLATFORM node:25-bookworm-slim AS build
 WORKDIR /src
 # pinned to package.json#packageManager; corepack is being removed from Node
 RUN npm install -g pnpm@10.33.0
@@ -69,7 +69,7 @@ RUN arch=x64 && if [ "$TARGETARCH" = arm64 ]; then arch=arm64; fi \
   && KOMABOT_DUCKDB_ARCH=$arch node scripts/prepare-duckdb.mjs \
   && mv "dist-native/duckdb/linux-$arch" dist-native/duckdb/target && chmod -R go-w dist-native/duckdb
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:25-bookworm-slim AS runtime
 # Install Chrome's Bookworm libraries directly: agent-browser --with-deps
 # invokes sudo even as root, and this image deliberately does not ship sudo.
 # git + curl: agent CLIs shell out to git; curl backs the healthcheck
