@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="72" viewBox="0 0 216 72" role="img" aria-labelledby="title">
+  <title id="title">Download for Linux — AppImage</title>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#221c32"/>
+      <stop offset="1" stop-color="#14121c"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="3.5" width="211" height="65" rx="12" fill="url(#surface)" stroke="#52466a"/>
+  <path fill="#8b5cf6" opacity=".19" transform="translate(169 8) scale(.13) translate(-150 -100)" d="M280 131C337 124 404 146 439 189C475 233 480 287 457 365C429 458 340 501 231 531C259 494 276 456 263 415C248 369 214 340 195 288C176 235 186 159 244 135C257 130 269 128 280 131Z"/>
+  <rect x="14" y="20" width="32" height="32" rx="8" fill="#352749"/>
+  <g transform="translate(18 24)">
+    <path fill="#181420" stroke="#ad99ca" stroke-width=".75" d="M12 1.5c-4.2 0-5.8 3.2-5.8 7.3C5 11 2.8 13.6 2.8 17c0 2.1 1.7 3 3.5 2.1C7.5 21 9.4 22 12 22s4.5-1 5.7-2.9c1.8.9 3.5 0 3.5-2.1 0-3.4-2.2-6-3.4-8.2 0-4.1-1.6-7.3-5.8-7.3Z"/>
+    <path fill="#faf7ff" d="M12 10c-2.9 0-5.2 3-5.2 6.3 0 2.9 2.1 4.7 5.2 4.7s5.2-1.8 5.2-4.7C17.2 13 14.9 10 12 10Zm-.5-2.7c0 1.3-.8 2.1-1.7 2.1S8.1 8.6 8.1 7.3s.8-2.2 1.7-2.2 1.7.9 1.7 2.2Zm4.4 0c0 1.3-.8 2.1-1.7 2.1s-1.7-.8-1.7-2.1.8-2.2 1.7-2.2 1.7.9 1.7 2.2Z"/>
+    <path fill="#181420" d="M10.9 7.6a.65.9 0 1 1-1.3 0 .65.9 0 1 1 1.3 0Zm3.5 0a.65.9 0 1 1-1.3 0 .65.9 0 1 1 1.3 0Z"/>
+    <path fill="#f2c57c" d="M8.6 10.1c1-.9 2.2-1.3 3.4-1.3s2.4.4 3.4 1.3L12 12Zm-2.4 8.3c1.5 0 3.6 1.9 3.6 3 0 .9-1.5 1.4-3.2 1.4-1.8 0-4.3-.4-4.3-1.5 0-1 2.4-2.9 3.9-2.9Zm11.6 0c1.5 0 3.9 1.9 3.9 2.9 0 1.1-2.5 1.5-4.3 1.5-1.7 0-3.2-.5-3.2-1.4 0-1.1 2.1-3 3.6-3Z"/>
+  </g>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="56" y="33" fill="#faf7ff" font-size="12.5" font-weight="600">Download for Linux</text>
+    <text x="56" y="50" fill="#bdb4ce" font-size="12">AppImage</text>
+  </g>
+  <path d="M195 39v10m-4-4 4 4 4-4m-9 7v2h10v-2" fill="none" stroke="#cfbbff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

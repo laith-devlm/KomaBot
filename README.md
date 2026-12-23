@@ -21,7 +21,24 @@ in a channel, and follow their work as it happens.
 
 KomaBot has no affiliation with xAI.
 
-[**Download for Windows**](https://github.com/laith-devlm/KomaBot/releases/latest/download/KomaBot-setup.exe) &nbsp;·&nbsp; [Build from source](#build-from-source) &nbsp;·&nbsp; [Changelog](https://github.com/laith-devlm/KomaBot/releases)
+<p align="center">
+  <a href="https://github.com/laith-devlm/KomaBot/releases/latest/download/KomaBot-setup.exe"><img src=".github/assets/readme/download-windows.svg" width="216" height="72" alt="Download for Windows — x64"></a>
+  <a href="https://github.com/laith-devlm/KomaBot/releases/latest/download/KomaBot.dmg"><img src=".github/assets/readme/download-macos-apple-silicon.svg" width="216" height="72" alt="Download for macOS — Apple Silicon"></a>
+  <a href="https://github.com/laith-devlm/KomaBot/releases/latest/download/KomaBot-intel.dmg"><img src=".github/assets/readme/download-macos-intel.svg" width="216" height="72" alt="Download for macOS — Intel"></a>
+  <br>
+  <a href="https://github.com/laith-devlm/KomaBot/releases/latest/download/KomaBot-amd64.deb"><img src=".github/assets/readme/download-linux-deb.svg" width="216" height="72" alt="Download for Linux — Ubuntu / Debian"></a>
+  <a href="https://github.com/laith-devlm/KomaBot/releases/latest/download/KomaBot.AppImage"><img src=".github/assets/readme/download-linux-appimage.svg" width="216" height="72" alt="Download for Linux — AppImage"></a>
+</p>
+
+<p align="center">Free to download · Open source · Cross-platform</p>
+
+[![Version](https://img.shields.io/github/v/release/laith-devlm/KomaBot?style=flat-square&label=version&color=6546a0)](https://github.com/laith-devlm/KomaBot/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/laith-devlm/KomaBot/total?style=flat-square&color=28646d)](https://github.com/laith-devlm/KomaBot/releases)
+[![License](https://img.shields.io/github/license/laith-devlm/KomaBot?style=flat-square&color=406549)](LICENSE)
+[![Official X account: @getkomabot](https://img.shields.io/badge/official-%40getkomabot-3e597e?style=flat-square&logo=x&logoColor=white)](https://x.com/getkomabot)
+[![Founder X account: @laith_devlm](https://img.shields.io/badge/founder-%40laith__devlm-795067?style=flat-square&logo=x&logoColor=white)](https://x.com/laith_devlm)
+
+[Build from source](#build-from-source) &nbsp;·&nbsp; [Changelog](https://github.com/laith-devlm/KomaBot/releases)
 
 <img src=".github/assets/screenshots/hero.png" alt="KomaBot showing three bots in the sidebar and Iris planning a neighborhood repair café" width="900">
 
@@ -181,6 +198,10 @@ analytics**. See [Security](SECURITY.md) for the trust model.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development and contribution guidance.
 Run `pnpm typecheck` for types, `pnpm test` for the test suites, and `pnpm build`
 for the production web build.
+
+## Repository History
+
+KomaBot started as a personal project developed privately before being made publicly available. This repository represents a clean snapshot marking the beginning of its public development history.
 
 ## License
 
