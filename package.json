@@ -110,7 +110,7 @@
     "@tanstack/react-virtual": "^3.14.13",
     "@trycua/cua-driver": "0.45.4",
     "ag-grid-community": "36.2.0",
-    "ag-grid-react": "36.2.0",
+    "ag-grid-react": "37.0.0",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "clsx": "^2.1.1",
