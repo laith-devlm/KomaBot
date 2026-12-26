@@ -1,0 +1,22 @@
+---
+title: "Back up workspace data"
+description: "Find the active data directory and take a consistent copy with the workspace stopped."
+publication: public
+---
+
+## Copy the data directory while the server is stopped
+
+Identify the data directory for the running workspace. The desktop default is `~/.komabot`. A standalone service can supply `KOMABOT_DATA_DIR` or `--data-dir`, and [Docker Compose](/docs/self-hosting/docker-compose) uses a named volume.
+
+1. Record the installed version and the workspace's storage location. Confirm which account owns the data.
+2. Stop the workspace before copying its data directory or volume. Include the full dataset for a full backup. A copy of one live database file can omit uncommitted or dependent data.
+3. Store the copy privately. It can contain conversations, attachments, configuration and secrets.
+4. Test a restore into an isolated workspace with a matching version and permissions before relying on it. Keep the original data separate and stop the test workspace before starting the main one.
+
+## Use the in-app backup when available
+
+As a workspace administrator, open **Settings → Import & export** and choose **Export full backup**. Keep the `.komabackup` file and its password private. This export does not include saved account credentials, live connections, remote desktop disks, or data tables. Review **Learn more** before relying on it for recovery.
+
+<ProductScreenshot id="workspace-backup" alt="Import and export settings with the backup import and export controls" />
+
+To test a restore, choose **Import backup** on an isolated installation, enter the backup password, and check the preview before confirming replacement. It replaces rather than merges the destination data and requires a restart. After restarting, verify the expected bots and conversations, and check any accounts that need to be reconnected.

@@ -1,0 +1,26 @@
+---
+title: Create your first bot
+description: Create a bot with a ready model, keep its permissions narrow, and check that it can answer.
+publication: public
+---
+
+Start in your local workspace with one [configured provider](/docs/providers). The first task will use only chat, so you can tell whether the model is working before troubleshooting files, apps, or browsers.
+
+## Create a bot for a small job
+
+1. From the sidebar's **New** menu, select **New bot**.
+2. Name the bot **Note editor** and select a ready model. If you use a starting role, check its instructions and access before proceeding.
+3. Review the bot's approval level. Use **Ask for approval** when available and leave external apps disconnected for this first task.
+4. Select **Create bot**, then open the bot's conversation.
+
+<ProductScreenshot id="first-bot" alt="Sample conversation with a short checklist reply from Atlas" caption="The displayed model label is fixture configuration. The reply was scripted locally." />
+
+## Send a text-only test
+
+Paste this into the conversation:
+
+> Turn this note into two checklist items: bring a notebook; choose a time for the meeting. Reply in chat only. Do not open files, browse, or use apps.
+
+A reply in the conversation is enough to confirm that the bot could answer that turn. It does not confirm browser access, command execution, or any app connection. If the bot asks to perform an unrelated action, deny it and restate the task. If no reply arrives, [check the selected model and sign-in](/docs/troubleshooting/no-reply) before creating another bot.
+
+Once the reply works, use a [separate conversation](/docs/features/conversations) for a new topic, or review [approval levels](/docs/security/approvals) before asking this bot to make a change.

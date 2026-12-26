@@ -1,0 +1,56 @@
+---
+title: النشر على خادم VPS
+description: شغّل مساحة عمل KomaBot مستقلة على Linux وعالج أخطاء مكتبات المتصفح أو العزل عبر AppArmor دون تعطيل الحماية.
+icon: Server
+publication: public
+---
+
+هذا الدليل لمسؤول يشغّل **خادم مساحة عمل KomaBot** على Linux. إذا أردت استضافة سطح المكتب البعيد للروبوت فقط على مضيف Linux يشغّل Docker، فراجع [استخدام خادم VPS خاص بك لسطح مكتب الروبوت](/ar/docs/computers/byo-vps). ولتشغيل مساحة العمل في حاويات، استخدم [Docker Compose](/ar/docs/self-hosting/docker-compose).
+
+## شغّل مساحة عمل مستقلة على العنوان المحلي
+
+استخدم نسخة الشيفرة المصدرية الرسمية وNode.js 24 أو إصدارًا أحدث وإصدار pnpm المذكور في `package.json`. نفّذ هذه الأوامر من جذر المستودع بحساب خدمة مخصّص. أبقِ مجلد البيانات خارج المستودع كي تُحفظ بيانات مساحة العمل عند استبدال الشيفرة.
+
+```bash
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 pnpm install --frozen-lockfile
+pnpm build:server
+pnpm exec vite build
+node dist-server/komabot.js serve --local --no-open --no-pair --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+من طرفية أخرى **على الخادم نفسه**، تحقّق من الاستجابة:
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+ابحث عن `"app":"komabot"`. ثم [أعدّ مزوّدًا](/ar/docs/providers) على المضيف وتحقّق من وصول رد نصي قبل إتاحة الخادم عبر HTTPS يتطلب المصادقة. للتشغيل المستمر كخدمة Linux، نفّذ `node dist-server/komabot.js service install --port 8799 --data-dir "$HOME/komabot-data"` من حساب الخدمة. راجع وحدة systemd الناتجة والحساب وإعدادات الوصول قبل تطبيق الأوامر المطبوعة. أوقف عملية التشغيل في الطرفية قبل بدء خدمة تستخدم مجلد البيانات نفسه.
+
+## إعداد المتصفح على خوادم Linux
+
+إذا أبلغ المتصفح المدمج عن مكتبات مشتركة ناقصة على مضيف من عائلة Debian، فاطلب من المسؤول تثبيت الحزم المناسبة لتوزيعة Linux التي تستخدمها. يسرد [ملف إعداد مضيف المتصفح](https://github.com/laith-devlm/KomaBot/blob/main/server/browser/chrome/host-setup.ts) الحزم تحت `DEBIAN_PACKAGES`. نفّذ أمر التثبيت وفحص الحالة من حساب الخدمة كي يستخدم المتصفح ذاكرة التخزين المؤقت ومجلد البيانات الخاصين بهذا الحساب.
+
+```bash
+node dist-server/komabot.js browser install --data-dir "$HOME/komabot-data"
+node dist-server/komabot.js browser status --data-dir "$HOME/komabot-data"
+```
+
+### عزل المتصفح على Ubuntu 24.04
+
+يقيّد Ubuntu 24.04 نطاقات أسماء المستخدم غير المميّزة افتراضيًا (`kernel.apparmor_restrict_unprivileged_userns = 1`). إذا أبلغ Chromium عن خطأ **No usable sandbox**، فلن يعطّل KomaBot العزل تلقائيًا. أبقِ القيد على مستوى النظام واطلب من المسؤول منح الإذن اللازم للعزل للملف التنفيذي الذي تشغّله الخدمة بالفعل فقط.
+
+1. حدّد الملف التنفيذي بدقة. تأكّد من أن الملف وكل المجلدات التي تحتويه مملوكة للمستخدم الجذر، وأن المستخدم العادي لا يستطيع تعديلها أو استبدالها. استخدم موقعًا ثابتًا تحت `/opt`، لا مجلد تخزين مؤقتًا في المجلد الشخصي أو نقطة تحميل AppImage أو رابطًا رمزيًا إلى موقع قابل للكتابة أو نمطًا عامًا للمسار.
+2. للمتصفح المستقل المدار، أنشئ ملف `/etc/apparmor.d/komabot-chrome` بملكية المستخدم الجذر. استخدم الصيغة التالية واستبدل مسار الملف التنفيذي بالمسار المطلق الذي تحقّقت منه. وإذا كانت حزمة KomaBot المثبّتة على Debian توفّر بالفعل ملف تعريف لمتصفحها، فاستخدمه بدلًا من إضافة ملف آخر للمتصفح نفسه.
+
+   ```text
+   abi <abi/4.0>,
+   include <tunables/global>
+
+   profile komabot-chrome /opt/komabot-browser/chrome flags=(unconfined) {
+     userns,
+   }
+   ```
+
+3. أعد تحميل AppArmor عبر `sudo systemctl reload apparmor`. تأكّد من نجاح إعادة التحميل ومن أن الخدمة تستخدم الملف التنفيذي المحدد في ملف التعريف. أعد تشغيل KomaBot وافتح صفحة اختبار عامة، وتحقّق من بدء المتصفح دون خطأ عزل ودون استخدام `KOMABOT_BROWSER_SANDBOX=0`.
+
+لا تفعّل نطاقات أسماء المستخدم غير المقيّدة على مستوى النظام، ولا تضبط `KOMABOT_BROWSER_SANDBOX=0` لمعالجة المشكلة على مضيف مشترك بين جهات متعددة أو مضيف غير موثوق. ملف التعريف هذا خاص بالمضيف، وليس آلية عزل Chromium داخل حاوية سطح المكتب المُدارة.

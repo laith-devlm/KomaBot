@@ -1,0 +1,19 @@
+---
+title: "Review a small code change"
+description: "Review a diff with a coding agent and separate findings from edits."
+publication: public
+---
+
+Set up a [coding agent on the workspace host](/docs/providers/engine-setup). Use a disposable checkout with one small change and no credentials.
+
+1. Open a new thread and select the coding agent. Give it the intended repository path and tell it to inspect the diff and identify one likely regression.
+2. Set an [approval level](/docs/security/approvals) suited to code review. Ask the agent to suggest a focused test and stop before editing files.
+3. Confirm every cited file and reproduce the finding in your own checkout. Review any request to execute a command before accepting it.
+
+<ProductScreenshot id="bot-approvals" alt="Bot settings with controls for action and outbound approval" />
+
+In [Advanced mode](/docs/getting-started/configuration), open the bot panel in the conversation and choose **Inspector**. Review the activity for the selected turn alongside the diff and your test results. The information shown depends on the engine and the work it reports.
+
+<ProductScreenshot id="inspector" alt="Inspector open beside a completed sample conversation" caption="A sample turn from the local test engine." />
+
+If the agent opens the wrong folder, check where the workspace runs and which project path was supplied. For a custom agent, check [ACP discovery](/docs/providers/custom-acp).

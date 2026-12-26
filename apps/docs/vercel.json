@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "pnpm install --frozen-lockfile --filter @komabot/docs...",
+  "buildCommand": "pnpm run build",
+  "outputDirectory": "out",
+  "ignoreCommand": "node scripts/ignore-build.mjs",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/llms.mdx/:path*",
+      "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/docs",
+      "permanent": false
+    },
+    {
+      "source": "/docs/byo-vps",
+      "destination": "/docs/computers/byo-vps",
+      "permanent": true
+    },
+    {
+      "source": "/ar/docs/byo-vps",
+      "destination": "/ar/docs/computers/byo-vps",
+      "permanent": true
+    }
+  ]
+}

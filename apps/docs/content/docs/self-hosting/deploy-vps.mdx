@@ -1,0 +1,56 @@
+---
+title: Deploy on a VPS
+description: Start a standalone KomaBot workspace on Linux and resolve browser library or AppArmor sandbox errors without disabling isolation.
+icon: Server
+publication: public
+---
+
+This is for an operator running the **KomaBot workspace server** on Linux. To host only a bot's remote desktop on a Linux Docker host, read [Use your own VPS for a bot desktop](/docs/computers/byo-vps). To run the workspace in containers, use [Docker Compose](/docs/self-hosting/docker-compose).
+
+## Bring up a standalone workspace on loopback
+
+Use the official source checkout, Node.js 24 or later, and the pnpm version listed in `package.json`. Run these commands from the repository root as a dedicated service user. Keep the data directory outside the checkout so replacing the source leaves workspace data in place.
+
+```bash
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 pnpm install --frozen-lockfile
+pnpm build:server
+pnpm exec vite build
+node dist-server/komabot.js serve --local --no-open --no-pair --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+From another shell **on the server**, check it answers:
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+Look for `"app":"komabot"`. Then [configure a provider](/docs/providers) on the host and verify a text-only reply before exposing the server through authenticated HTTPS. For a persistent Linux service, run `node dist-server/komabot.js service install --port 8799 --data-dir "$HOME/komabot-data"` as the service user. Review the generated unit, its account and its access settings before applying the printed commands. Stop the foreground process before starting a service with the same data directory.
+
+## Browser setup on Linux servers
+
+If the built-in browser reports missing shared libraries on a Debian-family host, have an administrator install the packages for that distribution. The [browser host setup source](https://github.com/laith-devlm/KomaBot/blob/main/server/browser/chrome/host-setup.ts) lists them under `DEBIAN_PACKAGES`. Run the installer and status check as the service user so the browser uses that user's cache and data directory.
+
+```bash
+node dist-server/komabot.js browser install --data-dir "$HOME/komabot-data"
+node dist-server/komabot.js browser status --data-dir "$HOME/komabot-data"
+```
+
+### Ubuntu 24.04 browser sandbox
+
+Ubuntu 24.04 restricts unprivileged user namespaces by default (`kernel.apparmor_restrict_unprivileged_userns = 1`). If Chromium reports **No usable sandbox**, KomaBot does not automatically disable isolation. Keep the system-wide restriction and have an administrator grant the sandbox only to the browser executable the service actually launches.
+
+1. Identify the exact executable. Make sure it and every containing directory are owned by root and cannot be replaced or modified by an unprivileged user. Use a fixed location under `/opt`, not a home-directory cache, an AppImage mount, a symlink to a writable location, or a glob pattern.
+2. For a managed standalone browser, create a root-owned `/etc/apparmor.d/komabot-chrome`. Use the following form, replacing the executable with the verified absolute path. If an installed KomaBot Debian package already supplies a profile for its browser, use that profile instead of adding a duplicate attachment.
+
+   ```text
+   abi <abi/4.0>,
+   include <tunables/global>
+
+   profile komabot-chrome /opt/komabot-browser/chrome flags=(unconfined) {
+     userns,
+   }
+   ```
+
+3. Reload AppArmor with `sudo systemctl reload apparmor`. Check that the reload succeeded and that the service is actually using the executable named in the profile. Restart KomaBot, open a public test page, and verify that the browser launches without a sandbox error and without `KOMABOT_BROWSER_SANDBOX=0`.
+
+Do not globally enable unrestricted user namespaces or set `KOMABOT_BROWSER_SANDBOX=0` as a remedy on a multi-tenant or untrusted host. This host profile is not the isolation mechanism for Chromium inside a managed desktop container.

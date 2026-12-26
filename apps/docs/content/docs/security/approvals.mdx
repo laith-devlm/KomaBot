@@ -1,0 +1,19 @@
+---
+title: "Review bot approvals"
+description: "Choose an approval level and know when it applies to an existing conversation."
+publication: public
+---
+
+Open the bot's details and go to its settings. Review the approval setting before you give the bot a sensitive task. In Simple mode, **Ask me first** requests a check before changes. Advanced choices depend on the provider and the controls the app exposes for that bot.
+
+1. In the intended conversation, ask the bot to describe the change before acting.
+2. If the app shows an approval, inspect the command or action, its target, and the data it can affect. Decline it if any part is unclear.
+3. Check the resulting message and the affected resource before assuming the action succeeded.
+
+A bot's default applies to new threads, routines and work assigned to it. If a thread already exists, use **Refresh permissions** where offered. Full access can apply immediately to existing threads. The separate outbound controls cover actions such as sending messages, posting, and making payments through connected apps. Review both controls if the bot can use an external account.
+
+<ProductScreenshot id="bot-approvals" alt="Bot settings panel with action and outbound approval controls" />
+
+<Callout type="warn">Review the available approval behavior for your model before unattended work. Approval preferences do not grant credentials or act as an operating-system sandbox.</Callout>
+
+See [App access](/docs/connected-apps/app-access) for account authorization and [Scheduled tasks](/docs/features/scheduled-tasks) for checks before repeating an action.

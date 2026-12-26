@@ -1,0 +1,56 @@
+---
+title: تحليلات الاستخدام
+description: تحكّم في تحليلات المنتج الاختيارية وتعرّف على الأحداث التي يمكن أن يرسلها KomaBot.
+publication: public
+---
+
+تحليلات الاستخدام اختيارية. لإيقافها، عطّل **تحليلات الاستخدام** في **الإعدادات ← عام**. يخص هذا الخيار تحليلات المنتج. تخضع معالجة مزوّد النموذج والتطبيقات المرتبطة لإعداداتها الخاصة.
+
+يرسل التطبيق أسماء أحداث محددة وخصائص مرتبطة بها، ويُعطّل الالتقاط التلقائي للنقرات ومشاهدات الصفحات. يحتوي الجدول على الأحداث التي يرسلها التطبيق صراحةً، وقد تظهر أحداث لميزات لا تتوفر في جميع مساحات العمل.
+
+## الأحداث
+
+| الحدث | الغرض |
+|---|---|
+| `advanced_back_notice` | عرض تنبيه عند الرجوع من الوضع المتقدم. |
+| `announcement` | التفاعل مع إعلان داخل التطبيق. |
+| `api_key_removed` | إزالة مفتاح API من الإعدادات. |
+| `api_key_saved` | حفظ مفتاح API من الإعدادات. |
+| `app_active` | إشارة دورية إلى نشاط الجلسة. |
+| `app_first_open` | فتح التطبيق لأول مرة في تثبيت جديد. |
+| `app_opened` | فتح التطبيق. |
+| `app_snapshot` | ملخص يومي لإعدادات الاستخدام. |
+| `bot_created` | إنشاء روبوت جديد. |
+| `call_started` | بدء مكالمة صوتية فردية. |
+| `cloud_add_another` | بدء إضافة بيئة أخرى في KomaBot Cloud. |
+| `cloud_card_action` | تنفيذ إجراء من بطاقة KomaBot Cloud. |
+| `cloud_card_shown` | عرض بطاقة KomaBot Cloud. |
+| `cloud_checkout_opened` | فتح خطوات الدفع في KomaBot Cloud. |
+| `cloud_dialog_shown` | عرض نافذة KomaBot Cloud. |
+| `cloud_dialog_view` | تغيير الصفحة المعروضة داخل نافذة KomaBot Cloud. |
+| `cloud_howto` | فتح إرشادات إعداد KomaBot Cloud. |
+| `cloud_intent_skipped` | تجاوز خطوة تحديد الغرض من إعداد البيئة السحابية. |
+| `cloud_intent_submitted` | إرسال الغرض من إعداد البيئة السحابية. |
+| `cloud_setup_started` | بدء إعداد KomaBot Cloud. |
+| `cloud_signin` | بدء تسجيل الدخول إلى KomaBot Cloud. |
+| `cloud_welcome_ended` | انتهاء خطوات الترحيب في KomaBot Cloud. |
+| `cloud_welcome_step` | التقدم في إحدى خطوات الترحيب السحابية. |
+| `connector_connect` | بدء ربط تطبيق خارجي. |
+| `engine_signed_in` | اكتمال تسجيل الدخول إلى محرّك الذكاء الاصطناعي. |
+| `grok_move_popup` | التفاعل مع نافذة النقل من Grok Bot. |
+| `group_call_started` | بدء مكالمة صوتية جماعية. |
+| `message_sent` | إرسال المستخدم رسالة في محادثة. |
+| `new_look_notice` | التفاعل مع تنبيه تحديث الواجهة. |
+| `onboarding_cloud` | التفاعل مع خيار KomaBot Cloud في الإعداد الأولي. |
+| `onboarding_completed` | اكتمال الإعداد عند أول تشغيل. |
+| `onboarding_step` | التقدم في إحدى خطوات الإعداد الأولي. |
+| `rail_add` | بدء إجراء إضافة من شريط مساحات العمل. |
+| `rail_place_opened` | فتح مساحة عمل من الشريط. |
+| `room_created` | إنشاء قناة جماعية. |
+| `room_members_changed` | تغيير أعضاء قناة جماعية. |
+| `setup_import_applied` | تطبيق إعدادات مستوردة. |
+| `simple_mode_prompt` | التفاعل مع اقتراح استخدام الوضع البسيط. |
+| `team_imported` | استيراد قالب فريق. |
+| `team_scouted` | عرض تفاصيل قالب فريق. |
+| `two_places_card` | التفاعل مع بطاقة التبديل بين المحلي وKomaBot Cloud. |
+| `whats_new` | التفاعل مع نافذة المستجدات. |

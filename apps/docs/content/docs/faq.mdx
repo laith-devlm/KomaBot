@@ -1,0 +1,20 @@
+---
+title: "Frequently asked questions"
+description: "Answers about local workspaces, models, permissions and scheduled work."
+publication: public
+---
+
+<Accordions>
+<Accordion title="Do I need Node.js to use the desktop app?">
+The packaged desktop app includes its local server. A standalone server, source checkout, or separately installed agent CLI may have its own requirements. See [Install KomaBot](/docs/getting-started/installation).
+</Accordion>
+<Accordion title="Why can my bot reply but not use a connected app?">
+A model reply establishes that the model can answer. Check authorization at the service and the [bot's app access](/docs/connected-apps/app-access) in the correct workspace.
+</Accordion>
+<Accordion title="Can a task run while my laptop is asleep?">
+A scheduled run needs its workspace host and the selected model to be available. If that host is your laptop, check its power and sleep settings before relying on the schedule. See [Scheduled tasks](/docs/features/scheduled-tasks).
+</Accordion>
+<Accordion title="Does a remote bot desktop move my conversations?">
+A [remote bot desktop](/docs/computers/byo-vps) provides a place for computer tools. Your workspace server still stores the workspace's data.
+</Accordion>
+</Accordions>

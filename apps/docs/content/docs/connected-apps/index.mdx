@@ -1,0 +1,19 @@
+---
+title: Connected apps
+description: Understand how service connections work, what self-hosting requires, and how to limit access to one bot.
+publication: public
+---
+
+Use **Apps** when a bot needs a service's own tools, such as listing issues or reading calendar events. A connection authorizes KomaBot to use the service through a connector; it is not a browser login and does not give the model provider a copy of your password.
+
+## Check what your workspace needs
+
+- A local workspace can answer chat prompts without any connected apps.
+- For self-hosted Composio connectors, the workspace operator adds a **Composio project key** in the host's **Settings → Integration & Providers**, under app and service settings. The project key enables the connection service; it does not sign in to each app.
+- App availability, the sign-in method, and the actions exposed to bots differ by service, account, and setup. Treat the catalog entry, the service's consent screen, and the tools shown for the bot as separate checks. Do not infer write access from a successful sign-in, or assume a catalog entry means an integration is available on your host.
+
+<ProductScreenshot id="apps-catalog" alt="Apps catalog with search, service cards, and the MCP servers option" caption="This workspace shows the catalog before authorizing a service." />
+
+## Connect only for a specific task
+
+Open the target workspace and inspect the app's connection card. Use the service's secure sign-in screen if offered; never paste passwords or tokens into chat. For a first task, pick a test account or resource, grant only the access it needs, and check a read-only action before letting a bot write or send anything. See [Review app access](/docs/connected-apps/app-access) for how to separate connection, bot grants, and outbound approval.

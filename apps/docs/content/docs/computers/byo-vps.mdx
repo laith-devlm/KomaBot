@@ -1,0 +1,34 @@
+---
+title: Use your own VPS for a bot desktop
+description: Check Docker-over-SSH from the workspace host and configure a Linux VPS as a bot's desktop backend.
+publication: public
+---
+
+This setup gives a bot a managed desktop container on a Linux server you own. It does **not** install KomaBot on that server or move your workspace data there. If you mean to run the KomaBot server itself on a VPS, see [Deploy on a VPS](/docs/self-hosting/deploy-vps) instead.
+
+## Prepare and check the SSH alias
+
+Use a dedicated Linux Docker host and an account that can reach its Docker daemon. From the **machine and account running the KomaBot workspace**, make sure both OpenSSH and the Docker CLI are available. The Docker daemon is on the remote host; you do not need to run a second daemon locally for this transport.
+
+Add a simple alias to that account's OpenSSH config. Replace the example hostname and user with your values:
+
+```ssh-config
+Host bot-desktop
+    HostName linux.example.net
+    User komabot
+```
+
+Verify the host key independently before trusting it. Use a key available to that account or to its SSH agent. The following checks should finish without prompting for a password or host-key confirmation:
+
+```bash
+ssh -o BatchMode=yes -T bot-desktop true
+docker -H ssh://bot-desktop version
+```
+
+The first command checks noninteractive SSH. The second should show **Client** and **Server** versions; it checks access to the remote daemon, not just the local CLI. If it fails, fix host reachability or the remote user's Docker permissions before changing bot settings. Do not expose the Docker API over TCP or disable SSH host-key checks to make this work.
+
+## Configure the backend
+
+Save `bot-desktop` as the **Self-hosted VPS** SSH alias under **Settings → Integration & Providers → Other services**. Use just the alias, not `ssh://…`, a username, or a shell command. In the bot's computer settings, choose **Self-hosted VPS** as the cloud backend if that choice is available. **Auto** normally reuses a ready desktop for interactive work; review **Start VPS automatically** separately before allowing automatic starts.
+
+The preflight does not create a desktop or verify a live viewer. KomaBot uses SSH for the desktop viewer instead of publishing a public noVNC port. Docker daemon access is powerful even when the bot's container is restricted. Keep this host dedicated to workloads you trust, and copy out anything you need before replacing or removing a desktop: files stored only inside it can be lost.

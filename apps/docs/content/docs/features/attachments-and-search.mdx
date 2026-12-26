@@ -1,0 +1,16 @@
+---
+title: "Attach a file and find a past message"
+description: "Send a single sample document, then find the conversation using a distinctive phrase."
+publication: public
+---
+
+1. Open the intended bot and thread. Use its attachment control to choose a small sample file that the selected engine can read.
+2. Wait for the attachment to appear in the composer. Send a precise request, such as asking for three points drawn from the file.
+3. Check the response against the sample. If the bot has no file, check the upload error, file type and size, and the workspace's attachment storage.
+4. To find a message later, open the conversation's **Find** action and enter a distinctive phrase from the message.
+
+Uploaded files can be processed by the selected model or tools. Verify the audience before attaching anything in a group conversation. For permissions and model setup, see [Security and privacy](/docs/security) and [Model providers](/docs/providers).
+
+<ProductScreenshot id="attachment" alt="The composer showing an uploaded sample text file" caption="The file is attached in the composer and has yet to be sent." />
+
+<ProductScreenshot id="attachment-sent" alt="The sent message with the reading list attached and a sample reply below it" caption="The attachment was still in the conversation after reload. The reply was scripted; this does not verify model processing of the file." />

@@ -1,0 +1,8 @@
+{
+  "title": "Model providers",
+  "icon": "Cpu",
+  "pages": [
+    "engine-setup",
+    "custom-acp"
+  ]
+}

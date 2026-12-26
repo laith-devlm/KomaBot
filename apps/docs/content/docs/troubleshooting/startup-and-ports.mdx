@@ -1,0 +1,15 @@
+---
+title: "Check a workspace address"
+description: "Test whether the workspace server responds before changing pairing or model settings."
+publication: public
+---
+
+Run the check on the workspace host first. Use the actual listening port shown by your setup. For a standalone workspace using port `8799`:
+
+```bash
+curl --fail --show-error http://127.0.0.1:8799/api/health
+```
+
+Look for the KomaBot app identifier in the JSON response. If the host returns a connection error, check that the intended process is running and verify its address and port. Avoid starting a second server against the same data directory.
+
+If the check succeeds on the host but the client cannot connect, confirm the client is using a reachable address. `127.0.0.1` refers to the computer running the command. For access across machines, use your administrator's approved private connection or authenticated HTTPS address. See [Self-hosting](/docs/self-hosting).

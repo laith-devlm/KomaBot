@@ -1,0 +1,18 @@
+---
+title: Check an engine on the host
+description: Find which user and machine run an agent CLI, and check which installation KomaBot is using.
+publication: public
+---
+
+An agent CLI runs where the KomaBot server runs. On a desktop workspace that is normally your current computer and user account. On a remote or containerized workspace it is the remote host or service container. Signing in to a CLI on your laptop does not sign in the remote copy.
+
+## Check the workspace's engine
+
+1. Identify the workspace and its host. If it runs in Docker Compose, inspect the tool from the `komabot` service rather than from the operating system outside it.
+2. In the provider settings, check the engine's detected version and readiness. If you have both a KomaBot-managed CLI and a copy on your shell's `PATH`, the UI may be reporting a different install from the one your terminal starts. OpenCode is one example.
+3. Finish required sign-in with the provider using its own flow for that engine and host. Do not paste a password, key, or device code into a bot conversation.
+4. Use **Check again** if available, select the model in the bot, and try a second text-only prompt. A provider's sign-in and the model picker are separate checks.
+
+<ProductScreenshot id="provider-settings" alt="Integration and provider settings with the available setup controls" caption="The sample workspace uses a local test engine. Provider sign-in and available models depend on your configuration." />
+
+If you use an API key instead of a CLI, check the key and model with the configured provider. A custom URL may send your input and key to a different operator; only use an endpoint you trust. Read [Security and privacy](/docs/security) before sharing environment variables with a service or bot.

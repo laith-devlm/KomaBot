@@ -1,0 +1,19 @@
+---
+title: Computers
+description: Choose between browser-only work and a desktop, and understand which host runs the tools.
+publication: public
+---
+
+Choose the smallest computer access that fits the task. If a bot only needs to write a reply, it does not need a browser or a desktop. If it needs an external service's data, check for a suitable [connected app](/docs/connected-apps) before granting screen access.
+
+| Task | Start with | What to check |
+|---|---|---|
+| Open a public web page | [Built-in browser](/docs/computers/built-in-browser) | The browser is enabled for this bot and supported by its model and workspace host. |
+| Use a Linux desktop on a server you own | [Your own VPS](/docs/computers/byo-vps) | The workspace host can reach the Linux Docker host through its SSH alias. This does not move the workspace itself. |
+| Use an available desktop or host computer | The **Computer** panel or bot access settings | Availability depends on the operating system, desktop session, setup, and permissions. Screen preview is not proof that input or automation works. |
+
+## Keep the locations straight
+
+Your **workspace host** stores chats, runs the KomaBot server, and invokes model engines. The **computer selected for a bot** is where its browser or desktop tools act. They can be different machines. If you want to run the workspace itself on a different host, read [Self-hosting](/docs/self-hosting).
+
+Review the target before asking a bot to interact with a signed-in account, file, or desktop. A visible preview does not grant access to another person's computer or approve actions on your behalf.

@@ -1,0 +1,26 @@
+---
+title: "Add an MCP server"
+description: "Make a reviewed MCP server available to a selected bot and check its first tool call."
+publication: public
+---
+
+Open the **MCP servers** tab in the connected apps area of the target workspace. A custom server can provide tools with access to local files, services or the network, so review its owner and setup instructions first.
+
+1. Add a server using the transport it provides. A local process starts on the workspace host, where its command and dependencies must be available. A remote endpoint must be reachable from that host.
+2. Provide credentials through the server's connection configuration and keep them out of chat. Start with one server and a dedicated test resource.
+3. Check the server's enabled state. Open the bot's app access settings and review its MCP switches.
+4. Ask the bot to use a single read-only tool. If the tool is missing, check the server's status, the bot's access, and whether the selected engine can mount MCP tools.
+
+For the reverse direction, where another client connects to KomaBot, use the [stdio adapter](/docs/cli-and-api/mcp-server).
+
+## Validate the configuration
+
+Choose **Add MCP server** and paste the service URL or a valid JSON configuration. If the editor shows an error, fix the JSON or use the HTTPS URL from the server’s instructions. Check connection status after saving. Input validation happens before the server is contacted.
+
+<ProductScreenshot id="mcp-list" alt="MCP tab before adding a custom server" />
+
+<ProductScreenshot id="mcp-editor" alt="Form for entering the URL or JSON for an MCP server" />
+
+<ProductScreenshot id="mcp-invalid" alt="The MCP editor shows a validation error for incomplete JSON" />
+
+<ProductScreenshot id="mcp-recovery" alt="The MCP editor recognizes a correctly formatted example URL" caption="The example was validated locally without connecting to the server." />

@@ -1,0 +1,16 @@
+---
+title: "Qualify a new workspace host"
+description: "Check local health, model readiness, and data preservation before onboarding users."
+publication: public
+---
+
+Start with [Docker Compose](/docs/self-hosting/docker-compose) or a [built standalone server](/docs/self-hosting/deploy-vps). Use a dedicated OS account and test workspace.
+
+1. Start the server with local access. Check [its health](/docs/troubleshooting/startup-and-ports) from the host before changing bind addresses.
+2. Configure one model and send a non-sensitive text prompt. Confirm that the reply persists after a browser reload.
+3. Record the listening address and data location. Test a [backup and restore](/docs/self-hosting/data-and-backups) into an isolated workspace.
+4. Review authentication and permissions before allowing anyone else to connect.
+
+<ProductScreenshot id="workspace-backup" alt="The administrator’s Import & export settings with backup controls" caption="The in-app controls are an alternative to copying a stopped server’s data directory. The two backups do not contain identical data." />
+
+If health succeeds and chat does not, check the provider on the host. If a local client works and a remote client cannot reach the server, check the approved connection and hostname before changing credentials.

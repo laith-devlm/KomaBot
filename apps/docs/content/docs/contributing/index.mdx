@@ -1,0 +1,14 @@
+---
+title: "Contributing"
+description: "Set up a source checkout and find the checks for product or documentation changes."
+publication: public
+---
+
+Read the repository's [contributor guide](https://github.com/laith-devlm/KomaBot/blob/main/CONTRIBUTING.md). Use Node.js 24 or later and the pnpm version declared in the root package manifest.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm typecheck
+```
+
+The app and server have separate development commands. Run them with a disposable workspace and a fake engine when checking UI or conversation behavior. See the repository's agent notes for its control fixture. Use the [documentation workflow](/docs/contributing/documentation) for changes under `apps/docs`.

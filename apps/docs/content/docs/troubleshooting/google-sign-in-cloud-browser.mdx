@@ -1,0 +1,13 @@
+---
+title: "Google sign-in and passkeys"
+description: "Handle a passkey prompt when the browser is running on another computer."
+publication: public
+---
+
+If KomaBot shows a passkey notice, first check which computer is running the browser. A browser on a remote host may be unable to access the passkey stored on your phone or local computer.
+
+- If the provider offers another sign-in method you can use, choose it in the provider's own sign-in screen.
+- If a passkey is required, use a browser on the computer that can access it. For a supported connected app, authorize the connection through its own account flow.
+- If neither option works, stop the sign-in attempt and check the service's sign-in policy with your administrator. Keep recovery codes, passwords, and passkey approvals in the service's own flow.
+
+For how KomaBot selects a browser host, see [Computers](/docs/computers).

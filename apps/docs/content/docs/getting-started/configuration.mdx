@@ -1,0 +1,26 @@
+---
+title: Configure a workspace
+description: Choose the correct workspace, understand where its settings live, and change one setting at a time.
+publication: public
+---
+
+Configure settings on the KomaBot workspace that actually runs your bots. When the desktop app is connected to a remote server, installing a model CLI or changing a file on the desktop computer does not configure that server.
+
+## Start with the controls in Settings
+
+1. Select the intended workspace. Inspect **Integration & Providers** to see which providers are ready and which services are configured.
+2. Set up one provider and try a [text-only turn](/docs/getting-started/first-bot). Add secondary providers or app connections only when there is a task that needs them.
+3. In each bot's settings, review its default model and access. A thread with its own model can keep that choice when you change the bot's default.
+4. To stop sending product analytics, turn off [Usage analytics](/docs/security/analytics). That switch does not stop requests to the model or apps you use.
+
+<ProductScreenshot id="workspace-settings" alt="The workspace settings panel with its navigation and general preferences" />
+
+In **Settings → General**, turn on **Advanced mode** to show controls such as Inspector and usage. The setting applies to this device. Turning it off returns to Simple mode and keeps your workspace data.
+
+<ProductScreenshot id="advanced-mode" alt="Workspace settings with Advanced mode enabled" />
+
+## Find the active data directory
+
+A regular local workspace uses `~/.komabot` by default. For a standalone server, the operating account and `KOMABOT_DATA_DIR` or `--data-dir` determine which directory applies. The repository's [local Docker Compose recipe](/docs/self-hosting/docker-compose) persists server data in a named volume instead of your desktop workspace folder.
+
+Prefer the UI for changes and for entering credentials. If your deployment requires editing its `config.json`, back up the active directory first and change only documented fields. Use plain JSON; do not copy another workspace's whole file over yours. Do not share `config.json`, credential files, or raw logs in support reports. See [how data and credentials are handled](/docs/security).

@@ -1,0 +1,11 @@
+{
+  "title": "Troubleshooting",
+  "icon": "LifeBuoy",
+  "pages": [
+    "no-reply",
+    "startup-and-ports",
+    "google-sign-in-cloud-browser",
+    "logs",
+    "updates"
+  ]
+}

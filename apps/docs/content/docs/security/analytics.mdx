@@ -1,0 +1,57 @@
+---
+title: Usage analytics
+description: Optional product analytics controls and the complete list of events KomaBot can send.
+icon: ShieldCheck
+publication: public
+---
+
+Usage analytics in KomaBot are optional. You can turn them off at any time in **Settings → General → Usage analytics**.
+
+The app sends named events with selected properties and disables automatic click and page-view capture. This setting applies to product analytics. Model requests and connected service activity follow the settings for those services.
+
+## Events
+
+| Event | Purpose |
+|---|---|
+| `advanced_back_notice` | Notice shown when returning from Advanced mode. |
+| `announcement` | Interaction with an in-app product announcement. |
+| `api_key_removed` | An API key was removed from settings. |
+| `api_key_saved` | An API key was saved in settings. |
+| `app_active` | Periodic active-session heartbeat. |
+| `app_first_open` | Recorded on the first launch of a new install. |
+| `app_opened` | Recorded when the application opens. |
+| `app_snapshot` | Daily aggregate configuration snapshot. |
+| `bot_created` | A new bot was created. |
+| `call_started` | A one-on-one voice call started. |
+| `cloud_add_another` | User started adding another KomaBot Cloud environment. |
+| `cloud_card_action` | Action taken on a KomaBot Cloud card. |
+| `cloud_card_shown` | A KomaBot Cloud card was displayed. |
+| `cloud_checkout_opened` | KomaBot Cloud checkout flow was opened. |
+| `cloud_dialog_shown` | KomaBot Cloud dialog was opened. |
+| `cloud_dialog_view` | View changed inside the KomaBot Cloud dialog. |
+| `cloud_howto` | KomaBot Cloud setup guidance was opened. |
+| `cloud_intent_skipped` | KomaBot Cloud onboarding intent step was skipped. |
+| `cloud_intent_submitted` | KomaBot Cloud onboarding intent step was submitted. |
+| `cloud_setup_started` | KomaBot Cloud setup flow started. |
+| `cloud_signin` | KomaBot Cloud sign-in initiated. |
+| `cloud_welcome_ended` | KomaBot Cloud welcome flow finished. |
+| `cloud_welcome_step` | Step progressed in the KomaBot Cloud welcome flow. |
+| `connector_connect` | A connected app integration flow was started. |
+| `engine_signed_in` | An AI engine completed sign-in. |
+| `grok_move_popup` | Grok Bot migration prompt interaction. |
+| `group_call_started` | A group voice call started. |
+| `message_sent` | A user message was sent in a conversation. |
+| `new_look_notice` | Interface update notice interaction. |
+| `onboarding_cloud` | KomaBot Cloud option interacted with during onboarding. |
+| `onboarding_completed` | First-run onboarding completed. |
+| `onboarding_step` | Step progressed during first-run onboarding. |
+| `rail_add` | Add action triggered from the workspace rail. |
+| `rail_place_opened` | A workspace place was opened from the rail. |
+| `room_created` | A group channel was created. |
+| `room_members_changed` | Group channel membership changed. |
+| `setup_import_applied` | Setup import was applied. |
+| `simple_mode_prompt` | Simple mode prompt interaction. |
+| `team_imported` | A team template was imported. |
+| `team_scouted` | A team template was inspected. |
+| `two_places_card` | Local and KomaBot Cloud switcher card interaction. |
+| `whats_new` | What's New dialog interaction. |

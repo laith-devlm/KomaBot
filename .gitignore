@@ -42,9 +42,8 @@ deploy/podman/.env
 deploy/podman/.env.*
 !deploy/podman/.env.example
 
-# Local documentation for the separate docs workspace
+# Local internal engineering documentation
 /docs/
-/apps/docs/
 
 # Local build output and scratch files
 /.pnpm-store/
