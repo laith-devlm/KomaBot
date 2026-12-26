@@ -1,0 +1,17 @@
+---
+title: "Update the docs"
+description: "Add a matched English and Arabic guide and verify its static output."
+publication: public
+---
+
+Add English pages under `apps/docs/content/docs` and use `.ar.mdx` for the Arabic version. Keep the same slug, command examples and configuration keys. Add both pages to the corresponding `meta.json` and `meta.ar.json` ordering. Use `publication: public` when both versions are accurate and complete.
+
+```bash
+pnpm --filter @komabot/docs validate:content
+pnpm --filter @komabot/docs types:check
+pnpm --filter @komabot/docs lint
+pnpm docs:build
+pnpm docs:preview
+```
+
+Open the address printed by preview. Verify links, mobile navigation and any changed screenshots in Midnight and Daylight. For a product screenshot, use sample data and include its capture method, locale, theme, product commit and SHA-256 in the manifest.

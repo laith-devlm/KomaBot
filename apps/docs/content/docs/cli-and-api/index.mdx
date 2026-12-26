@@ -1,0 +1,19 @@
+---
+title: "CLI and API"
+description: "Check the installed command and use the local health endpoint before automating a workspace."
+publication: public
+---
+
+Run `komabot --help` inside the [Docker Compose workspace](/docs/self-hosting/docker-compose), or `node dist-server/komabot.js --help` from a built checkout. See [Deploy on a VPS](/docs/self-hosting/deploy-vps) for the standalone service and data-directory setup.
+
+## Check the server from a script
+
+On the server host, send a GET request to the listening port. This example uses the default CLI port.
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+The successful response identifies the KomaBot server. It tells you the process answered, while model and bot operations have separate permissions and readiness checks. For a remote workspace, use its approved authenticated connection. Keep tokens out of URLs and shared command examples.
+
+To use a client that speaks Model Context Protocol, see [Connect an external MCP client](/docs/cli-and-api/mcp-server).

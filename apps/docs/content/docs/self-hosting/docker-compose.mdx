@@ -1,0 +1,28 @@
+---
+title: Run KomaBot with Docker Compose
+description: Start the repository's loopback-only Docker Compose workspace, check its health, and preserve its data volume.
+publication: public
+---
+
+You need a checkout of KomaBot and Docker Compose with Linux containers. This procedure uses the repository root's `compose.yaml`, not the separate Podman recipe. Commands run against the Docker context you have selected; check that it is the intended host before starting.
+
+## Start locally
+
+From the repository root:
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Open `http://localhost:8080` from the Docker host. A `.env` file is not required for these defaults. If the page is unavailable, check `docker compose ps` and `docker compose logs --tail=80 komabot caddy` on that host. The application health check and Caddy's host port test different things: the application can be up even when the published port is unreachable.
+
+If the workspace asks you to pair, run `docker compose exec komabot komabot pair` on the Docker host. Use the link privately in a browser that can reach the configured URL or in the desktop app under **＋ → Connect to a server**. The URL in the default link is for the Docker host; opening it on another computer would address that computer's own `localhost`.
+
+## Configure and keep the data
+
+For changes, copy the root `.env.example` to `.env`. `KOMABOT_HTTP_PORT` controls the host port; leave `KOMABOT_BIND_ADDRESS=127.0.0.1` for local access. If you use a trusted local HTTPS proxy such as Tailscale Serve, the repository's [Compose deployment notes](https://github.com/laith-devlm/KomaBot/blob/main/deploy/local/README.md) describe the matching `KOMABOT_HTTPS_HOST` and `KOMABOT_PUBLIC_URL` settings. Do not publish the KomaBot server or webhook ports directly.
+
+Workspace data and engine sign-ins persist in the named volume mounted at `/data`. Back it up while the application is stopped; copying a running SQLite database is not a reliable full workspace backup. `docker compose stop` stops the services without removing the volume. Avoid `docker compose down -v`: it deletes Compose-managed volumes.
+
+To update the images, take a backup, then run `docker compose build --pull` followed by `docker compose up -d`. Check the workspace and the selected provider after it restarts.

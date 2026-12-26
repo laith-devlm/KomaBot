@@ -1,0 +1,16 @@
+---
+title: Review app access
+description: Separate service authorization, a bot's tool grants, and approval to send on your behalf.
+publication: public
+---
+
+A connected account and a bot's permission to use it are different settings. Restricting a bot's tools does not change what the external account authorized, and disconnecting the account may affect other bots in the same workspace.
+
+## Give one bot the tools it needs
+
+1. In the workspace, check the connected account and its permissions. If there are several accounts, check the label before granting access or disconnecting one.
+2. Open the bot's settings and look for **Bot access → Connected apps**. In advanced settings, expand an app to inspect its **Per-app tools** when available.
+3. Grant the smallest set of tools that can complete the task. When you save the first explicit per-app grant, other connected apps get no tools for this bot until you grant them too. Review existing tasks before saving.
+4. For an account that can send mail, invitations, or posts, review **Sending on your behalf** separately. Drafting a message and sending it are different actions. Do not treat **Full access** as an approval checkpoint.
+
+If you only want to stop one bot from using a service, remove that bot's grant rather than disconnecting the workspace account. If a credential is no longer needed, remove the connection and use the service's own settings to review or revoke its authorization. [Approval levels](/docs/security/approvals) explain how tool permission requests differ from sharing account access.

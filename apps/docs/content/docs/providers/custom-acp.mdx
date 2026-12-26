@@ -1,0 +1,25 @@
+---
+title: "Set up a custom ACP agent"
+description: "Register a trusted local ACP command and check model discovery with a text prompt."
+publication: public
+---
+
+Use this when your agent exposes **Agent Client Protocol** over standard input and output and the workspace offers custom ACP providers. Install and sign in to the agent on the machine and account that run KomaBot.
+
+Stop the workspace and back up its `config.json`. Add an entry to the existing `instances` object, using a new instance ID. This example uses a placeholder command. Replace it with the vendor's actual ACP stdio command.
+
+```json
+{
+  "instances": {
+    "my-agent": {
+      "driver": "customAcp",
+      "displayName": "My Agent",
+      "config": { "cli": "my-agent acp" }
+    }
+  }
+}
+```
+
+Restart the workspace and look for the display name in the bot's model picker. Choose a discovered model or **Agent default**. Try a text-only prompt before enabling MCP tools, file edits or computer access.
+
+If no model is found, check that the command is on the workspace host, the service account can execute it, and the process starts ACP correctly. Capabilities and permission prompts are determined by the agent and the options it advertises.

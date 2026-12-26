@@ -1,0 +1,12 @@
+---
+title: "Troubleshoot a missing reply"
+description: "Check a stalled conversation, model selection and provider sign-in in order."
+publication: public
+---
+
+1. Check which workspace, bot, and model the conversation uses. Read any error or approval request shown beside the run.
+2. Try a short prompt in a new conversation on the same bot. Leave out attachments, links, apps, and computer actions.
+3. Open the provider settings. For an agent CLI, [check the engine on the workspace host](/docs/providers/engine-setup) using the account that runs KomaBot. For an API connection, check the configured model and the provider's account status.
+4. If the provider is ready but the workspace itself cannot be reached, [check the workspace address](/docs/troubleshooting/startup-and-ports).
+
+A successful text reply narrows the problem to what changed in the original task. Add the file, tool, or app back one at a time. If you share an error, redact account details and credentials first.

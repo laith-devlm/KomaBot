@@ -1,0 +1,19 @@
+---
+title: Start with the built-in browser
+description: Check browser access using a public page before using it for work that depends on signing in.
+publication: public
+---
+
+The built-in browser is the bot's browser, with its own session rather than your everyday browser's signed-in tabs. The bot's model, workspace settings, and computer selection can all affect availability.
+
+## Try a page that needs no account
+
+1. Start with a bot that [can answer in chat](/docs/getting-started/first-bot). Check its **Browser** access in bot settings and make sure its computer is not set to **Off**.
+2. Ask the bot to open `https://example.com/` in its browser and report only the page heading without signing in or submitting anything.
+3. If a browser preview is available, open the **Computer** panel to compare the page it shows with the bot's reply. A preview confirms what you can see, not that you can type or that account sign-in will work.
+
+If the bot cannot open the page, look at the error before changing permissions. On a standalone host, `komabot browser status` reports browser setup for the current service user and data directory. On Linux, missing libraries and **No usable sandbox** have different remedies; see [Browser setup on Linux servers](/docs/self-hosting/deploy-vps). Avoid disabling isolation or granting unrestricted computer access to fix a browser setup error.
+
+For a service that requires sign-in, consider [an app connection](/docs/connected-apps) first when the task only needs that service's supported tools. Keep passwords and verification codes out of chat.
+
+<ProductScreenshot id="computer-panel" alt="Computer panel asking to install the built-in browser" caption="This fixture shows the setup state on a host where the browser is unavailable." />

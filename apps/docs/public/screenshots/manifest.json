@@ -1,0 +1,1236 @@
+{
+  "scenarios": {
+    "helper-introduction": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "The local renderer displays this card after setup. The fixture does not cover the native installer or initial account and provider steps.",
+      "captures": [
+        {
+          "path": "/screenshots/helper-introduction-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "ecfeffbbe191de884a9aeffe3817f7456a974e36e4b66174f41976703f44d083",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "path": "/screenshots/helper-introduction-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "9c16819a32dd690ee6548f9f41cb989c04a5b706e5d502f72777d396124e8065",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "path": "/screenshots/helper-introduction-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "932212e42adac45b0572defbfd840bd73397805b8c4d45a75b677ec719941b03",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "path": "/screenshots/helper-introduction-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "44da1d44c7e1ed9014217255a690190d9df9ffa47631fbe7a38f063f31d5f5ff",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    "first-bot": {
+      "priority": "P0",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "The local server saved this conversation and completed the turn; the response is scripted by the repository fake engine, not a provider.",
+      "captures": [
+        {
+          "path": "/screenshots/first-bot-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "42d858dcd17e11afe65ba5b6e3e5e81253a9e1a4c293125a925b615c41af3640",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "path": "/screenshots/first-bot-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "45c961f04734e072b8d5dbe8a3d74ddd434e3bff95206150bb20134d411e6317",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "path": "/screenshots/first-bot-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "b0227573a8e9be5675512745772895f722e5dec5b257a4090456244b3becb7d8",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "path": "/screenshots/first-bot-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "151a003bfefed49c6dc8d16f030bd4e848d98e8c1fc9033cb1ed685e4847f659",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    "bot-approvals": {
+      "priority": "P0",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "Shows the approval setting; no external action or approval decision was exercised.",
+      "captures": [
+        {
+          "path": "/screenshots/bot-approvals-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "edbe2b574e4062a6d9663136d1aff9c7e0151d56bd87f312dd29737f71f4f26f",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800
+        },
+        {
+          "path": "/screenshots/bot-approvals-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "1f79adccf99363e8c1c2ddaf0c04af4439a4c62e3025e1fe3e702a54bf3b9bc2",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800
+        },
+        {
+          "path": "/screenshots/bot-approvals-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "1f3ce078a040d3f4936f4fbe251919bcb9fa9ea695815d99f18e722c47b2cbc3",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800
+        },
+        {
+          "path": "/screenshots/bot-approvals-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "50b574580314ba689043f846f5c43b9ca44a69a13334520e753019d3bf7f612f",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800
+        }
+      ]
+    },
+    "routine-editor": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "This screenshot shows an unsaved local routine. A separate fixture check covers saving and running a routine with the fake engine.",
+      "captures": [
+        {
+          "path": "/screenshots/routine-editor-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "b3b2d72370001e74795ac235fdd9e7d5b9760dc19c9f2a3b941f1785f5fd35f2",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 760,
+          "height": 752
+        },
+        {
+          "path": "/screenshots/routine-editor-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "724ab319ecf4cf6781aefdcc7cc33efc10365b6c50abf6fa18966e56c35b8aac",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 760,
+          "height": 752
+        },
+        {
+          "path": "/screenshots/routine-editor-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "7e11855ac469e7f9a5943777f6d0ce1fbb6692e708e09c90aa0d0941c5b523d0",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 760,
+          "height": 752
+        },
+        {
+          "path": "/screenshots/routine-editor-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "3c5ee2781dfcc9a99f732cf536646cfaacfec1f686261ae81bf870c98cf26d15",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 760,
+          "height": 752
+        }
+      ]
+    },
+    "apps-catalog": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "Catalog only. No external app was authorized or used; vendor names and descriptions may remain in English.",
+      "captures": [
+        {
+          "path": "/screenshots/apps-catalog-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "b2ac74155a9248d4e4152b61b8fef45b7ea400bbe257ac69812892502ede8a24",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752
+        },
+        {
+          "path": "/screenshots/apps-catalog-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "a6359634a8282c2ec02e0d6c1d10ebacfa71e5be375f3bb19edb3fcf0ae24840",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752
+        },
+        {
+          "path": "/screenshots/apps-catalog-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "10ebb339f4316c226c696bb705042d778263f43d2be7b5457fad6d3d07b178be",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752
+        },
+        {
+          "path": "/screenshots/apps-catalog-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "bd45ecac61d797a8fc053a858dc8aa8de5ca60dd757e994f2eaf146982c3e2a4",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752
+        }
+      ]
+    },
+    "model-selection": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "Shows the model picker and its current selection. No provider account was used.",
+      "captures": [
+        {
+          "path": "/screenshots/model-selection-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "9b4e8a87cf41a704665218536b4552a0d396be223d07a5233cc9f52d1481be80",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 596,
+          "height": 600,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/model-selection-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "76e5c82d68efebd0d46dce4a01fd7cecc88724af471ad826ef754c317d000186",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 596,
+          "height": 600,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/model-selection-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "47030afa2470e7602ce7e8ad36d94d5816a7edb7f9c9b4d19b40cebcf816619a",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 596,
+          "height": 600,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/model-selection-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "ba4004974db29502de8849b6cd92ee46bda0cbee009463e290d45312455a74fd",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 596,
+          "height": 600,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "mcp-list": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "Initial MCP list before adding a connection. The fixture contains no external MCP service.",
+      "captures": [
+        {
+          "path": "/screenshots/mcp-list-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "af6ce5134f6a9189257079b63e67a37cee7ad8e15895ca725749c14a17dd501f",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/mcp-list-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "a895e7b758e11e553a6d7b4cb33d3aacb39e1c25f4b1238097e454b535f725e0",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/mcp-list-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "a4feafae5fb2c02937249e79dd72bf51ae9ad885d28ae485f04454d739b5282a",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/mcp-list-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "025aadc447ee6a2614060fca41f157619ed20b84c6d04376d73771dbdb16c058",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "mcp-editor": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "Configuration form only. No MCP credentials or remote endpoint were used.",
+      "captures": [
+        {
+          "path": "/screenshots/mcp-editor-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "60ca2e193646a7e2786ea2b6174265218d5cf0e7d3e42e1c30a03de0709005db",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/mcp-editor-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "646d0f75a74ba2031e1f914a5759e7a29f70138b2b4bd2016930b2a0229149a8",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/mcp-editor-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "73092325d2d8fa2803f8492c217b8c042cb83e55c42a53b579b003baac072ca8",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/mcp-editor-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "5dbc2c80f795c8c599adc11df91d149ba0e4f37c634b50434ff9595d772ad242",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "mcp-invalid": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "Local validation rejects malformed JSON before any network request.",
+      "captures": [
+        {
+          "path": "/screenshots/mcp-invalid-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "dd6663c1c77a0085a6dcf0085a0b39e82d5c2755cf57d4d19f843da9ca57d8af",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/mcp-invalid-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "caf68474094e42d7df3b9dba76f0f40ab99623f76045e2fe20f58fcc5eadd069",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/mcp-invalid-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "5896e70d230fa6cd679c8c91a0aa0969ecbd0543b5f54ca40e5298fad3a8d779",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/mcp-invalid-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "fa1b530d10cc6d70712c0f1f848b633e50540393995d1b116f919880eac3679e",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "mcp-recovery": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "The editor recognizes the corrected example URL. The endpoint was not contacted.",
+      "captures": [
+        {
+          "path": "/screenshots/mcp-recovery-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "8bda1f26663a0fa40829f37012aa48bb2997c3ff145ff131ba1a259ba0682428",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/mcp-recovery-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "30eac36ba19091468baff7def6c8bd4dae8b117a7b9a464e4089a3c651bd6201",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/mcp-recovery-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "83fbb72f67609421534e4c754679e948cc8ec331b1407dc2ab79c65a27349309",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/mcp-recovery-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "9e1fe437b2d860db18962bb1163d570ba28a3329b066ecd8c006dbefabbbc02e",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 780,
+          "height": 752,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "memory": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "Local memory settings in the bot library.",
+      "captures": [
+        {
+          "path": "/screenshots/memory-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "4c9e74c43d460a623b8aa6a99881ea9fd5192340583cf24b662db93b8365017b",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/memory-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "c15f9f98f6e7513d8eac8b313114faa3b0075f8d333af49c2a46729aa80b002b",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/memory-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "60799d9a976f78e4e4b218566510615daac1af3c14a251521a3fb96cc57e86d6",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/memory-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "0697c4088fa96eda5b47507e0ef2cc340457da5860a04218c1ebdc52aab9d2f1",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "skills": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "The bot’s skills view before importing a skill.",
+      "captures": [
+        {
+          "path": "/screenshots/skills-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "f696b056ac528ae422cbf812236d2309399c026760e9b49c430bfc87076a421a",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/skills-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "f604cfb606dd5247c4ef94d2b88cb61bef41cee9253694262f020593935599bf",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/skills-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "d9cd49bbb90ae60d00876d3665908e0b03f8ed7265b1f9e6fc9c912722479323",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/skills-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "c62ebf3ed477d426cf4775ded36f9c7de4d0d162fad9b0996bf35906c3025e34",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "computer-panel": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "Computer panel in a fixture without a connected desktop. No screen or input control was exercised.",
+      "captures": [
+        {
+          "path": "/screenshots/computer-panel-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "f2651842bea6f06485fbde0804a3efa8d53bf9c6b6023bd96062b2b706f3d17a",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/computer-panel-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "de59eb48bb4a257da2b30416d6be38d34316f3d3e12b1803d68d668cf477e3b3",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/computer-panel-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "9ab798ecd6a23beccf720434a18feacd4e00338a048d25e866aa8105c5e0d7a5",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/computer-panel-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "0102532acde5aa61f626ca3cdca96f62b1904426ded09ec11ba087ea1dbc7733",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "attachment": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "A sample text file uploaded to the disposable composer. The file was not sent to a provider.",
+      "captures": [
+        {
+          "path": "/screenshots/attachment-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "7abade483dd14b2b715c17a828c9aabf93413cfc55b3bc1876517257499023a2",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/attachment-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "c43407b977902d36a7721073a386c32ad397497b1aaf94d5d7ceeb258c5c39d1",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/attachment-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "2e21cdacce2a9acaa648541713d350672e08158919865c26405f5d6818a58ede",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/attachment-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "f379b2ab6f2146caf04491b3e7178c0c5421190a4b481754127f17cc3e27b753",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "inspector": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "Inspector view of a completed turn in the fake-engine fixture.",
+      "captures": [
+        {
+          "path": "/screenshots/inspector-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "e713e7ed9ddb5e5f52df34e2d5fba3722e021d672923194c21d84301c75a362a",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/inspector-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "35f880daa599e32bbe62517920c566ec69e124009b91c41ea114c0e802efd7d2",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/inspector-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "50836dd5f76405601560af8b6bc799e48df08273214756ad0f582e142aad1274",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/inspector-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "94b9f5aeb8933dcc5949d2ce0b8029902197c7d85784cc16517249eff94b6471",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "local-group": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "A group conversation created on the local workspace. It does not represent a Cloud or organization.",
+      "captures": [
+        {
+          "path": "/screenshots/local-group-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "6a47db4f2d9f8ebd3b965e8d6a049a5c241804f1b895f6cd142d0fa761f345fa",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/local-group-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "6fc7be3dc55a73a2b6478f7755ac9200bca65ffb0770be90fd61edfeacb43ca3",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/local-group-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "ec497d1c9b0c070c65f8505340111408446af1d83e844db8a0cbb4bd936b016c",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/local-group-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "0b2045c309cd8282ffea98a84e4f4a8ef7e21645bef54eebc5c74b65ecfc7200",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "workspace-settings": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "Settings from a disposable local workspace.",
+      "captures": [
+        {
+          "path": "/screenshots/workspace-settings-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "f6a6513cec9b09a5cbb41ce95693baa0e400a0b50f7ba54397aa67387623b634",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/workspace-settings-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "d79268d5c1c66f4d40c0f61da79b875cdb01afb73ffa4fa52092ab72eab041af",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/workspace-settings-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "fbd5af7033a9f72a7deca746a6a546d094069641c3f6ad1d220e09b535a31d13",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/workspace-settings-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "5ac48b56f7743bb8aed2514b8405ed91c278cd4e58bdb0f768ad442174462553",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "provider-settings": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "Shows provider setup options with a fake local engine. No provider authentication was performed.",
+      "captures": [
+        {
+          "path": "/screenshots/provider-settings-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "7deb33fcced1a22d12febdfcba9480fa87b6e859f31142cf4b608ea9be92318b",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/provider-settings-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "a5864187900a284f39831936db4629f88d95350396401ada4596c68fd08701d6",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/provider-settings-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "77960b57069fe2a029b3a1e56e03ddf1dde6126cfdde70db4f32462dee7128ce",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/provider-settings-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "7ae129f9e0ecc0e551fa27b9e44005ae7b3e8a407c2dd33c79f8c2b600eeb699",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "vault-empty": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "An empty local Vault. No secrets or third-party accounts were added.",
+      "captures": [
+        {
+          "path": "/screenshots/vault-empty-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "0e222424fc6fe655563349791bf3e392875518b42f4e0844cdcdb6fc89b81a33",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/vault-empty-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "c92e11a399b9882689dcc8b2086a8ebc28c64814f528cc68574e3a012b1d65db",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/vault-empty-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "addc071a786b8f037f3c2e906debe649f5a86af316f52b182136c2dd97c9b167",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/vault-empty-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "bd247d4895889f3ab3fbfc58313f1c82d4c22e965a03d66e872dacd24872fc9f",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "advanced-mode": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "Settings in Advanced mode on the same disposable workspace.",
+      "captures": [
+        {
+          "path": "/screenshots/advanced-mode-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "ff57cba141eb33775c7539cde9db5b097c6917489484c3eaa6fd34ec1c25cc06",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/advanced-mode-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "73826a37818091449263694824d5364ed306a899857480906a5013f6c87f70e5",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/advanced-mode-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "bbe73d47d664d1d81f8dd5089b7889b10892c67ad1324b42bd80d14e5869ec76",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/advanced-mode-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "c94db6ba2c677caeca93e55a76bf58ae79e1bf97cb989c2034de0730ce8dcdbc",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "windows-desktop": {
+      "priority": "P0",
+      "method": "native-electron",
+      "verification": "runtime-verified",
+      "exception": "Unpackaged Windows Electron shell using the real built renderer against a disposable loopback server. The reply was scripted. This does not verify the Windows installer.",
+      "captures": [
+        {
+          "locale": "ar",
+          "theme": "dark",
+          "platform": "windows",
+          "electron": "43.7.9",
+          "width": 1302,
+          "height": 953,
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "path": "/screenshots/windows-electron-ar-midnight.webp",
+          "sha256": "0f78d903dca1bcc2f4b519554fe8f97519de2d3035ccc39ebe712e28a60e70da"
+        },
+        {
+          "locale": "ar",
+          "theme": "light",
+          "platform": "windows",
+          "electron": "43.7.9",
+          "width": 1302,
+          "height": 953,
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "path": "/screenshots/windows-electron-ar-daylight.webp",
+          "sha256": "eef237ae6e834ca989bffa7efc975ce6441c44035f3afdc6e7b516c61f5f1c86"
+        },
+        {
+          "locale": "en",
+          "theme": "dark",
+          "platform": "windows",
+          "electron": "43.7.9",
+          "width": 1302,
+          "height": 953,
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "path": "/screenshots/windows-electron-en-midnight.webp",
+          "sha256": "5986a49991101ffd0d689ad9d2d207c23523f219d2a445483b62aa693a80e207"
+        },
+        {
+          "locale": "en",
+          "theme": "light",
+          "platform": "windows",
+          "electron": "43.7.9",
+          "width": 1302,
+          "height": 953,
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "path": "/screenshots/windows-electron-en-daylight.webp",
+          "sha256": "ee844b2d53a2ebc6aa07ce1cd6b2c5037b7bf28f15d2cc33782eb74f0c0f3f55"
+        }
+      ]
+    },
+    "memory-saved": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "A sample memory note saved through the renderer and verified after reloading.",
+      "captures": [
+        {
+          "path": "/screenshots/memory-saved-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "e70e0633f2b47a101d70c835fb4eaec3cb95c18b4bb5b52377dc14a9f5b0b4e6",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/memory-saved-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "7ce04092b77bac3a4e7a6eeb535e42ddb4644b0085085f848ecf865ad7badb59",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/memory-saved-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "f5304fe5971e3c77e987463347c0b179ebe4d7bc62fe25d176ecf4b46265c14b",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/memory-saved-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "745a38fdb2aa840c749e9996a0228747ba36dca9c279cf698cc45b8397e2e731",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "attachment-sent": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "The sample file and message remain visible after reloading the fixture. No provider processed the file.",
+      "captures": [
+        {
+          "path": "/screenshots/attachment-sent-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "207aafc4cfb7479c72c34bb512b4634579d326b5278967535d564b07a0ca2d57",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/attachment-sent-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "7938920fd1c1215965fed8603d1092d07f9d813795245a0eb20aebfd7b7c5c9a",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/attachment-sent-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "4a210cf1532ec8dbd5218591997b07c00a2a97c3e8cfce422bf8e491c07a1507",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/attachment-sent-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "133db6756dd2b38819ec62019a9ea8dcd6b488d803e50d98e698dd0f2e5ce7f9",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "routine-run": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "The routine was saved and run manually in the renderer with the local fake engine. This does not exercise the scheduler.",
+      "captures": [
+        {
+          "path": "/screenshots/routine-run-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "9ff2d1f6f49cbbff5b754160643b33b086335a9fac017c23fbac04f802c17f87",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 380,
+          "height": 739,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/routine-run-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "140a04949639157d8f4cd4ffc7ae02aae50d70fdffb077ef04ee82c7072d4119",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 380,
+          "height": 739,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/routine-run-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "f185a1f83d463479da66568ecc5cdc210906a3154d321e564b74c18a3c2a78b5",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 380,
+          "height": 739,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/routine-run-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "1c90f203ef569f941623cedbe8795c92ab9b8c9958562787b37b005137282ff3",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 380,
+          "height": 739,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "skill-assigned": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "A sample skill was imported, reviewed, enabled, and assigned in a fixture with the conditional Skills library enabled.",
+      "captures": [
+        {
+          "path": "/screenshots/skill-assigned-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "02d09b8b7c472e578f11317745dd27882864b75c5445b2ee42252f45b3a04d2b",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/skill-assigned-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "7a0b45e0a2bce7bd5302833d7c1a23e5f1f4d25cc91c6030b06b0a89cc214d70",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/skill-assigned-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "2e855795313fef558a850daad4a2f59410efcb93f4c15f449e5c72a4c9b36ad9",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/skill-assigned-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "5c0de8c2c9b2d2712c1cf8c1ab251b23e2771fe3ade5e7884a82587460dcb221",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        }
+      ]
+    },
+    "workspace-backup": {
+      "priority": "P1",
+      "method": "renderer-fixture",
+      "verification": "fixture-ui",
+      "exception": "Import and export controls from an admin fixture. No backup password or file was entered.",
+      "captures": [
+        {
+          "path": "/screenshots/workspace-backup-en-dark.webp",
+          "locale": "en",
+          "theme": "dark",
+          "sha256": "72f6ed91f96bcfb656549ce5385c409480f5c62c424d60243ab386964778bd83",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/workspace-backup-en-light.webp",
+          "locale": "en",
+          "theme": "light",
+          "sha256": "20ec88deb84cefa0d5c9b7a9c5fa48f1770ebbcd2a7f62a1141cd1138b753639",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/workspace-backup-ar-dark.webp",
+          "locale": "ar",
+          "theme": "dark",
+          "sha256": "bb8cb216026580d3b56264d789a3765b4fb849ac4bd574882acdaa2784549eb9",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/workspace-backup-ar-light.webp",
+          "locale": "ar",
+          "theme": "light",
+          "sha256": "efb9fc9113d5fc93b76181942ad091175f0eea56fc89cd3f01160e3358ab461b",
+          "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
+          "width": 920,
+          "height": 720,
+          "platform": "windows-chromium"
+        }
+      ]
+    }
+  }
+}

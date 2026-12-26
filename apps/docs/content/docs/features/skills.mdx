@@ -1,0 +1,17 @@
+---
+title: "Assign a skill to a bot"
+description: "Review a skill locally and try it in one conversation before assigning it more broadly."
+publication: public
+---
+
+A skill supplies instructions and can include files used by an agent. Review its source, instructions, and any references to commands or external services before using it.
+
+1. Open the bot’s library and find its **Skills** page. If **Skills library** is available under **Settings → You and your bots**, open it to review a skill or paste the contents of a local `SKILL.md`. Pasted skills start off so you can review the instructions before enabling them.
+2. Select one bot and choose **Assign**. Leave **Every bot** off for the first test and keep the bot’s app access and approvals limited to the task.
+3. Use a new conversation and an example with disposable data. Ask the bot to apply the skill and review the result. Assignment alone does not verify that a particular model used the instructions.
+
+If a skill is absent, check the workspace's library availability, the assignment and whether the skill is enabled. A skill can describe a tool but cannot grant a credential or permission by itself.
+
+<ProductScreenshot id="skills" alt="The bot’s skills page in its library" />
+
+<ProductScreenshot id="skill-assigned" alt="The Skills library with the reading-notes skill enabled for Atlas and Every bot turned off" caption="The Skills library was enabled in this test workspace. Availability can vary by workspace." />

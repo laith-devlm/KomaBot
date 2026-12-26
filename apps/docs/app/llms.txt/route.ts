@@ -1,0 +1,16 @@
+import { copy, locales } from '@/lib/i18n';
+import { siteUrl } from '@/lib/shared';
+import { source } from '@/lib/source';
+
+export const revalidate = false;
+
+export function GET() {
+  const groups = locales.map((locale) => {
+    const entries = source.getPages(locale).map(({ url, data }) => {
+      const title = data.title.replace(/[[\]]/g, '\\$&');
+      return `- [${title}](${siteUrl}/llms.mdx${url}.md): ${data.description ?? ''}`;
+    });
+    return [`## ${copy[locale].siteTitle}`, ...entries].join('\n');
+  });
+  return new Response(['# KomaBot Docs', ...groups].join('\n\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

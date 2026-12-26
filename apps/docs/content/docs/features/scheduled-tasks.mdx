@@ -1,0 +1,23 @@
+---
+title: Plan a scheduled task
+description: Turn a proven manual prompt into a schedule, then review its time, permissions, and run history.
+publication: public
+---
+
+Start with a task you can already run manually. A schedule repeats the work with the choices you save; it does not make the provider available when the host is off or grant tools the bot does not have.
+
+## Prepare the task
+
+1. In chat, try a short, read-only prompt on a non-sensitive example. Specify what the result should look like and where it should appear.
+2. Open the bot's **Routines** or the workspace's **Automations** area. When scheduling the task, review the bot, instruction, time zone, and result destination shown in the editor.
+3. Keep write or send permissions narrow. If the routine makes a draft, say explicitly that it should not send or publish it. A routine can run while you are not watching the conversation.
+
+<ProductScreenshot id="routine-editor" alt="Routine editor with a title, a weekday schedule, a bot, and instructions" caption="The routine is still open in the editor before saving." />
+
+## Check a run before depending on the schedule
+
+If the saved task offers **Run now**, use it with your test input and check the result and history. This checks the task you ran; it does not check that the next scheduled run will start. For that, leave the workspace host running and look for a new history entry after the scheduled time. If a run was blocked, check provider readiness, pending approvals, and any connection the task needs.
+
+<ProductScreenshot id="routine-run" alt="A completed manual run in the automation’s Recent runs list" caption="Run now completed with the local test engine. The scheduled trigger was not used." />
+
+Use **Pause** to stop future scheduled runs while keeping history. A history entry is not a substitute for independently checking a file or external change the bot says it made. This guide does not cover webhook or app-event triggers, which depend on external setup.

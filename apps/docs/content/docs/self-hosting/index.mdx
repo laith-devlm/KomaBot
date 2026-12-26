@@ -1,0 +1,21 @@
+---
+title: Self-hosting
+description: Choose a way to run the KomaBot workspace on your own machine and keep remote access private.
+publication: public
+---
+
+Self-host the workspace when you want your bots and conversations to live on a machine you operate rather than inside the desktop app on your current computer. You are responsible for the server's data, updates, provider credentials, and network access.
+
+## Choose the deployment
+
+| Option | Use it when… | Start here |
+|---|---|---|
+| Local Docker Compose | You want a containerized workspace with a loopback web address and a named data volume. | [Run the Docker Compose workspace](/docs/self-hosting/docker-compose) |
+| Standalone server | You want a process running under a dedicated account on Linux and will manage the service yourself. | [Deploy on a VPS](/docs/self-hosting/deploy-vps) |
+| Rootless Podman | You want to evaluate the repository's separate server-and-desktop stack. | [Rootless Podman recipe](https://github.com/laith-devlm/KomaBot/blob/main/deploy/podman/README.md); read its platform and socket-access limits before starting. |
+
+A [bot desktop on your VPS](/docs/computers/byo-vps) is a different setup: KomaBot can run on one machine while Docker hosts a bot's desktop on another.
+
+## Before anyone connects remotely
+
+Start on loopback and check the workspace locally. Use a dedicated account, keep the app server and Docker API private, and plan an authenticated access path before you enable remote access. Use HTTPS outside private-network scenarios and treat pairing links like credentials. Do not give a shared workspace unreviewed access to your personal folders, logged-in browser, or provider keys. See [Security and privacy](/docs/security).

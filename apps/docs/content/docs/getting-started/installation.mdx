@@ -1,0 +1,67 @@
+---
+title: Install KomaBot
+description: Pick the desktop package for your computer and prepare the local workspace for its first model.
+publication: public
+---
+
+Use the [official GitHub releases](/docs/changelog) to pick a package for your operating system and processor. The desktop app includes the local KomaBot server. You do not need to install Node.js to use the packaged app; an agent CLI you install separately may have its own requirements.
+
+## Choose your package
+
+| Computer | Release asset | What to do |
+|---|---|---|
+| Windows x64 | `KomaBot-setup.exe` | Run the installer, then open KomaBot from Start. |
+| Mac with Apple silicon | `KomaBot.dmg` | Open the disk image and move KomaBot to Applications. |
+| Mac with an Intel processor | `KomaBot-intel.dmg` | Use the separate Intel image and move KomaBot to Applications. |
+| Ubuntu 24.04 x64 (desktop beta) | `KomaBot-amd64.deb` or `KomaBot.AppImage` | Install the Debian package or mark the AppImage executable and run it as your regular user. |
+
+On Ubuntu, choose one package. Run the relevant commands from the directory where you saved the download:
+
+```bash
+sudo apt install ./KomaBot-amd64.deb
+```
+
+```bash
+chmod +x KomaBot.AppImage
+./KomaBot.AppImage
+```
+
+The Linux desktop installer and its automation features have different requirements. A package that opens successfully does not by itself establish that screen or input control works in your desktop session. See [Computers](/docs/computers) before relying on either capability.
+
+## Verify the download
+
+If the release includes `SHA256SUMS.txt`, compare the digest for the exact filename against the hash of your download.
+
+<Tabs items={['Windows', 'macOS', 'Linux']}>
+<Tab value="Windows">
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\KomaBot-setup.exe
+```
+
+</Tab>
+<Tab value="macOS">
+
+```bash
+shasum -a 256 KomaBot.dmg
+```
+
+</Tab>
+<Tab value="Linux">
+
+```bash
+sha256sum KomaBot-amd64.deb
+```
+
+</Tab>
+</Tabs>
+
+Use the name of the file you downloaded. If the digest differs, download the asset again from the same official release before running it.
+
+## Open the local workspace
+
+Start KomaBot as your regular user. Use your local workspace to keep KomaBot's workspace data on this computer; a model or app you connect may still receive data to do its job. You can [change usage analytics](/docs/security/analytics) independently of model setup.
+
+<ProductScreenshot id="windows-desktop" alt="KomaBot running in a Windows desktop window with a sample conversation" caption="Windows desktop app launched from source with a disposable local workspace and a sample reply." />
+
+Next, [choose a model provider](/docs/providers) and [create your first bot](/docs/getting-started/first-bot). If you plan to run your workspace on an always-on computer, start with [Self-hosting](/docs/self-hosting).

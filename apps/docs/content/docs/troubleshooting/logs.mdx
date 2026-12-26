@@ -1,0 +1,11 @@
+---
+title: "Find and share useful diagnostics"
+description: "Collect the few details needed to report a desktop or server problem."
+publication: public
+---
+
+For a desktop problem, open Settings and search for **Open logs folder**. Where that control is available, use it to locate the desktop logs. For a standalone or containerized server, use the service manager or `docker compose logs komabot` from the directory containing the Compose configuration.
+
+Reproduce the issue once using sample data. Record the time, version, workspace type, and the action that failed. Read the relevant entries locally and paste only a redacted excerpt. Remove tokens, personal paths, email addresses, pairing links, prompts and replies.
+
+If the app cannot reach the server, try [checking its health](/docs/troubleshooting/startup-and-ports) independently before collecting model errors.

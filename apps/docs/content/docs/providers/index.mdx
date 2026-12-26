@@ -1,0 +1,25 @@
+---
+title: Model providers
+description: Choose between an agent CLI and an API connection, then select a ready model for your bot.
+publication: public
+---
+
+A **provider** supplies the model or agent runtime a bot uses. An **engine** is KomaBot's integration with that runtime. A model in the picker is not necessarily ready until its engine can sign in or use a configured key.
+
+## Choose how to connect
+
+| If you have… | Use… | Where setup happens |
+|---|---|---|
+| An agent CLI account, for example Claude Code or Codex | The matching engine | Install and sign in on the computer running the workspace, as the user running KomaBot. |
+| An API key | The matching provider's key field | Enter it in **Settings → Integration & Providers**, not in chat. Review the destination and billing policy before using it. |
+| A provider configured in OpenCode | The OpenCode engine | Use the OpenCode installation and sign-in that KomaBot will actually run. See the [repository's provider notes](https://github.com/laith-devlm/KomaBot/blob/main/model-providers.md) for version differences. |
+
+A provider account is separate from a KomaBot account. The exact models, tool support, authentication methods, and usage limits depend on that provider and the installed engine. Do not assume that a plan or key for one provider grants access to another.
+
+## Select and check a model
+
+In **Settings → Integration & Providers → Providers**, open the relevant provider and follow the setup displayed for it. If you installed or signed in to a CLI outside KomaBot, use **Check again** where offered. Then select a ready model in the bot's picker and send a [text-only test](/docs/getting-started/first-bot). A reachable API or a model name in a list does not prove that your account can run that model.
+
+If you are setting up a remote workspace or the model does not answer, see [Check an engine on the host](/docs/providers/engine-setup) and [Troubleshoot a missing reply](/docs/troubleshooting/no-reply).
+
+<ProductScreenshot id="model-selection" alt="The model picker showing the scope of a model change" caption="The example lists a fake verification engine. Use the models available from your provider." />
