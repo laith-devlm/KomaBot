@@ -1,10 +1,11 @@
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { readFile, realpath, stat } from 'node:fs/promises';
-import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { extname, isAbsolute, join, relative, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { files } from './docs-paths.mjs';
 
 const docsRoot = new URL('../', import.meta.url);
 const defaultOutDir = fileURLToPath(new URL('out/', docsRoot));
@@ -28,9 +29,10 @@ function safeRequestPath(requestTarget) {
   return { path, query: hasQuery ? requestTarget.slice(queryAt + 1) : null };
 }
 
-async function exportedFile(root, name) {
+async function exportedFile(root, entry) {
+  if (entry === undefined) return null;
   try {
-    const file = await realpath(resolve(root, name));
+    const file = await realpath(entry);
     const fromRoot = relative(root, file);
     if (fromRoot === '..' || fromRoot.startsWith(`..${sep}`) || isAbsolute(fromRoot)) return null;
     const info = await stat(file);
@@ -48,7 +50,10 @@ function redirect(path, redirects) {
 
 export async function startPreview({ outDir = defaultOutDir, port = 0 } = {}) {
   const root = await realpath(outDir);
-  const notFound = await exportedFile(root, '404.html');
+  const exportEntries = new Map();
+  for await (const name of files(root)) exportEntries.set(name, join(root, name));
+  const lookup = (name) => exportedFile(root, exportEntries.get(name));
+  const notFound = await lookup('404.html');
   if (!notFound) throw new Error(`${outDir} is not a Next static export (missing 404.html)`);
   const { redirects } = JSON.parse(await readFile(new URL('vercel.json', docsRoot), 'utf8'));
 
@@ -77,9 +82,9 @@ export async function startPreview({ outDir = defaultOutDir, port = 0 } = {}) {
       return;
     }
     const name = cleanPath.slice(1);
-    let found = await exportedFile(root, name);
+    let found = await lookup(name);
     if (!found && !extname(name)) {
-      found = await exportedFile(root, `${name}.html`) ?? await exportedFile(root, `${name}/index.html`);
+      found = await lookup(`${name}.html`) ?? await lookup(`${name}/index.html`);
     }
     if (response.destroyed) return;
     const asset = found ?? notFound;

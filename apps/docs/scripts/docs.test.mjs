@@ -61,6 +61,8 @@ test('static preview serves clean URLs, noindex, Markdown, redirects and 404s', 
       assert.match(markdown.headers.get('Content-Type'), /^text\/markdown/);
       assert.equal(await markdown.text(), '# Guide');
       assert.equal(await (await check('/not-a-page', 404)).text(), 'Missing');
+      await writeFile(join(root, 'added-later.txt'), 'Not in the preview catalog');
+      assert.equal(await (await check('/added-later.txt', 404)).text(), 'Missing');
     } finally {
       server.close();
       await once(server, 'close');

@@ -15,7 +15,7 @@ pnpm docs:build
 pnpm docs:preview
 ```
 
-The build runs content validation before Next.js and export validation afterward. The preview prints a loopback URL and emulates the configured redirects and noindex header.
+The build runs content validation before Next.js and export validation afterward. The preview prints a loopback URL and emulates the configured redirects and noindex header. It catalogs the export at startup, so restart it after rebuilding.
 
 Use the same slug for both languages. English uses `.mdx` and Arabic uses `.ar.mdx`. Update both navigation files when adding a public page. Use `publication: draft` while writing or `publication: gated` while verifying an availability claim. A public page requires its public counterpart. Keep code, configuration keys, and paths as written.
 
