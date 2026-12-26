@@ -4,6 +4,7 @@ import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { escapeMarkdownLinkLabel } from '../lib/markdown.ts';
 import { docsBuildDecision } from './ignore-build.mjs';
 import { normalizePrefetchFiles } from './normalize-prefetch.mjs';
 import { startPreview } from './preview-docs.mjs';
@@ -29,6 +30,11 @@ test('public docs require an explicitly published translation', async () => {
   }
 });
 
+test('Markdown link labels escape backslashes as well as brackets', () => {
+  assert.equal(escapeMarkdownLinkLabel(String.raw`Guide [Windows] C:\KomaBot\[data]`), String.raw`Guide \[Windows\] C:\\KomaBot\\\[data\]`);
+  assert.equal(escapeMarkdownLinkLabel('دليل KomaBot'), 'دليل KomaBot');
+});
+
 test('static preview serves clean URLs, noindex, Markdown, redirects and 404s', async () => {
   const root = await mkdtemp(join(tmpdir(), 'komabot-docs-preview-'));
   try {
@@ -48,6 +54,9 @@ test('static preview serves clean URLs, noindex, Markdown, redirects and 404s', 
       assert.equal((await check('/docs/byo-vps', 308)).headers.get('Location'), '/docs/computers/byo-vps');
       assert.equal((await check('/ar/docs/byo-vps', 308)).headers.get('Location'), '/ar/docs/computers/byo-vps');
       assert.equal(await (await check('/docs', 200)).text(), 'Guide');
+      const trailingSlash = await check('/docs/?src=smoke', 200);
+      assert.equal(trailingSlash.headers.get('Location'), null);
+      assert.equal(await trailingSlash.text(), 'Guide');
       const markdown = await check('/llms.mdx/docs.md', 200);
       assert.match(markdown.headers.get('Content-Type'), /^text\/markdown/);
       assert.equal(await markdown.text(), '# Guide');

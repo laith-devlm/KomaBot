@@ -25,7 +25,7 @@ function safeRequestPath(requestTarget) {
   if (path.includes('\\') || [...path].some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127) ||
       path.split('/').some((part) => part.startsWith('.'))) return null;
   if (process.platform === 'win32' && /[:*?"<>|]/.test(path)) return null;
-  return { path, encoded, query: hasQuery ? requestTarget.slice(queryAt) : '' };
+  return { path, query: hasQuery ? requestTarget.slice(queryAt + 1) : null };
 }
 
 async function exportedFile(root, name) {
@@ -71,9 +71,9 @@ export async function startPreview({ outDir = defaultOutDir, port = 0 } = {}) {
     }
     const cleanPath = target.path.replace(/\/+$/, '') || '/';
     const rule = redirect(cleanPath, redirects);
-    if (rule || target.path !== cleanPath) {
-      const destination = rule?.destination ?? target.encoded.replace(/\/+$/, '');
-      response.writeHead(rule?.status ?? 308, { Location: `${destination}${target.query}` }).end();
+    if (rule) {
+      const location = target.query === null ? rule.destination : `${rule.destination}?${target.query}`;
+      response.writeHead(rule.status, { Location: location }).end();
       return;
     }
     const name = cleanPath.slice(1);
