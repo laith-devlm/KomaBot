@@ -1,6 +1,6 @@
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
-import { DocsFolder, DocsHeader, SidebarActions, SidebarTitle } from '@/components/docs-header';
+import { DocsFolder, DocsHeader, SidebarTitle } from '@/components/docs-header';
 import { copyFor, type Locale } from './i18n';
 import { source } from './source';
 
@@ -18,7 +18,6 @@ export function DocsShell({ children, locale }: { children: ReactNode; locale: L
         i18n={false}
         tabs={false}
         sidebar={{
-          footer: <SidebarActions locale={locale} />,
           collapsible: false,
           defaultOpenLevel: 0,
           prefetch: false,

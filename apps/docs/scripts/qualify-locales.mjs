@@ -170,16 +170,8 @@ async function qualify(browser, name, locale, theme, width) {
     await hide(input);
     const indexes = [...new Set(row.requests.filter((path) => path.startsWith('/api/search/')))];
     assert.deepEqual(indexes, [`/api/search/${locale}.json`]);
-    const screenshot = fixture('.product-screenshot-trigger').first();
-    await screenshot.click();
-    const zoom = fixture('.product-screenshot-dialog[open]');
-    await open(zoom);
-    await audit('zoom');
-    await zoom.locator('footer button').click();
-    assert.equal(await zoom.locator('[data-full-size="true"]').count(), 1);
-    await page.keyboard.press('Escape');
-    await hide(zoom);
-    await page.waitForFunction(() => document.activeElement?.matches('.product-screenshot-trigger'));
+    assert.ok(await fixture('.product-screenshot img:visible').count());
+    assert.equal(await fixture('.product-screenshot-dialog,.product-screenshot-trigger').count(), 0);
     if (status === 'preview') {
       await visit('index');
       const fallback = fixture('.docs-prose a[href="/docs/self-hosting"]');

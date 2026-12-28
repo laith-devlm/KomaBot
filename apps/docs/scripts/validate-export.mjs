@@ -138,7 +138,13 @@ export async function validateExport(appDir, { publicRoutes, captures }, { repor
     for (const { href, hreflang, lang } of info.links) {
       try {
         const link = localUrl(href, route);
-        if (!link || !isDocsPath(link.pathname)) continue;
+        if (!link) continue;
+        if (link.pathname.startsWith('/llms.mdx/')) {
+          const target = link.pathname.slice('/llms.mdx'.length, -3);
+          if (!link.pathname.endsWith('.md') || !publicRoutes.has(target) || !markdownBodies.has(target)) report(route, `broken rendered Markdown link ${href}`);
+          continue;
+        }
+        if (!isDocsPath(link.pathname)) continue;
         const targetPage = publicRoutes.get(link.pathname);
         if (targetPage && targetPage.locale !== publicRoutes.get(route).locale && hreflang !== localeRegistry[targetPage.locale].tag && lang !== localeRegistry[targetPage.locale].tag) report(route, `cross-locale link lacks language tag ${href}`);
         const target = rendered.get(link.pathname);

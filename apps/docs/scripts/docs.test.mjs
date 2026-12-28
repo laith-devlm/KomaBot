@@ -275,7 +275,7 @@ test('export validation rejects broken Markdown references, changed fences and u
   try {
     await mkdir(join(root, 'out', 'llms.mdx', 'de'), { recursive: true });
     await mkdir(join(root, 'out', 'de'), { recursive: true });
-    await writeFile(join(root, 'out', 'docs.html'), '<html lang="en" dir="ltr"><a href="/de/docs">Deutsch</a></html>');
+    await writeFile(join(root, 'out', 'docs.html'), '<html lang="en" dir="ltr"><a href="/de/docs">Deutsch</a><a href="/llms.mdx/docs/missing.md">Missing</a></html>');
     await writeFile(join(root, 'out', 'de', 'docs.html'), '<html lang="de" dir="ltr"></html>');
     await writeFile(join(root, 'out', 'llms.mdx', 'docs.md'), '# English (/docs)\n\nLanguage: en\n\n[bad][ref]\n\n[missing asset](/assets/nope.png)\n\n[invalid relative](missing.png)\n\n[ref]: /docs/missing\n\n```sh\nwrong\n```\n');
     await writeFile(join(root, 'out', 'llms.mdx', 'de', 'docs.md'), '# Deutsch (/de/docs)\n\nLanguage: de\n');
@@ -285,6 +285,7 @@ test('export validation rejects broken Markdown references, changed fences and u
     ]);
     const errors = [];
     await validateExport(root, { publicRoutes: pages, captures: new Map() }, { report: (_file, message) => errors.push(message) });
+    assert.ok(errors.some((error) => error.includes('broken rendered Markdown link')));
     assert.ok(errors.some((error) => error.includes('broken Markdown link')));
     assert.ok(errors.some((error) => error.includes('missing local Markdown target /assets/nope.png')));
     assert.ok(errors.some((error) => error.includes('broken Markdown link missing.png')));

@@ -4,6 +4,8 @@ import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layo
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/components/mdx';
 import { PageActions } from '@/components/docs-header';
+import { PageTools } from '@/components/page-tools';
+import { editSourceUrl } from './edit-url.mjs';
 import { copyFor, defaultLocale, localeDetails, locales, type Locale } from './i18n';
 import { localeRegistry, publishedLocales, splitDocsRoute } from './locales.mjs';
 import { siteUrl } from './shared';
@@ -38,6 +40,8 @@ export function renderDoc(locale: Locale, slug: string[] | undefined) {
     }),
   }));
   const RelativeLink = createRelativeLink(source, page);
+  const editUrl = editSourceUrl(page.path, locale);
+  const tools = <PageTools locale={locale} markdownUrl={`/llms.mdx${page.url}.md`} editUrl={editUrl} />;
   const tocPopover = { render: <nav />, 'aria-label': outline };
   const tocTrigger = { title: outline, 'data-outline-label': outline };
   return (
@@ -48,8 +52,8 @@ export function renderDoc(locale: Locale, slug: string[] | undefined) {
       toc={page.data.toc}
       full={page.data.full}
       footer={{ children: <PageActions locale={locale} languages={languages} /> }}
-      tableOfContent={{ container: { role: 'navigation', 'aria-labelledby': 'toc-title' } }}
-      tableOfContentPopover={{ container: tocPopover, trigger: tocTrigger }}
+      tableOfContent={{ container: { role: 'navigation', 'aria-labelledby': 'toc-title' }, footer: tools }}
+      tableOfContentPopover={{ container: tocPopover, trigger: tocTrigger, footer: tools }}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
       <DocsTitle>{page.data.title}</DocsTitle>
