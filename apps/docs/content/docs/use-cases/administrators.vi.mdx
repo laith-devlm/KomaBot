@@ -1,0 +1,16 @@
+---
+title: "Kiểm định máy chủ không gian làm việc mới"
+description: "Kiểm tra sức khỏe cục bộ, mô hình sẵn sàng và việc giữ dữ liệu trước khi cho người khác vào."
+publication: public
+---
+
+Bắt đầu với [Docker Compose](/vi/docs/self-hosting/docker-compose) hoặc [máy chủ độc lập đã dựng](/vi/docs/self-hosting/deploy-vps). Dùng tài khoản hệ điều hành riêng và không gian làm việc thử.
+
+1. Khởi động máy chủ với truy cập cục bộ. [Kiểm tra sức khỏe](/vi/docs/troubleshooting/startup-and-ports) từ máy chủ trước khi đổi địa chỉ gắn.
+2. Cấu hình một mô hình và gửi chỉ dẫn văn bản không nhạy cảm. Xác nhận câu trả lời còn sau khi tải lại trình duyệt.
+3. Ghi địa chỉ lắng nghe và vị trí dữ liệu. Thử [sao lưu và khôi phục](/vi/docs/self-hosting/data-and-backups) trong không gian làm việc tách biệt.
+4. Xem xác thực và quyền trước khi cho người khác kết nối.
+
+<ProductScreenshot id="workspace-backup" alt="Cài đặt nhập và xuất của quản trị viên với các điều khiển sao lưu" caption="Điều khiển trong ứng dụng là cách khác thay vì sao chép thư mục dữ liệu của máy chủ đã dừng. Hai bản sao lưu không chứa cùng dữ liệu." />
+
+Nếu kiểm tra sức khỏe thành công mà trò chuyện thì không, hãy kiểm nhà cung cấp trên máy chủ. Nếu máy khách cục bộ chạy được mà máy khách từ xa không tới được máy chủ, hãy kiểm kết nối đã duyệt và tên máy trước khi đổi thông tin đăng nhập.

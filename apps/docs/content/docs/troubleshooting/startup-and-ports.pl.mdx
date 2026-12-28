@@ -1,0 +1,23 @@
+---
+title: "Sprawdzenie adresu obszaru roboczego"
+description: "Sprawdź, czy serwer obszaru roboczego odpowiada, zanim zmienisz parowanie lub ustawienia modelu."
+publication: public
+---
+
+Wykonaj sprawdzenie najpierw na hoście obszaru roboczego. Użyj rzeczywistego portu nasłuchu pokazanego przez twoją konfigurację. Dla samodzielnego obszaru na porcie `8799`:
+
+```bash
+curl --fail --show-error http://127.0.0.1:8799/api/health
+```
+
+Szukaj identyfikatora aplikacji KomaBot w odpowiedzi JSON. Jeśli host zwraca błąd połączenia, sprawdź, czy zamierzony proces działa, oraz adres i port. Nie uruchamiaj drugiego serwera na tym samym katalogu danych.
+
+Jeśli sprawdzenie udaje się na hoście, a klient nie łączy się, potwierdź, że klient używa osiągalnego adresu. `127.0.0.1` oznacza komputer, na którym działa polecenie. Do dostępu między maszynami użyj prywatnego połączenia zatwierdzonego przez administratora albo uwierzytelnionego adresu HTTPS. Zobacz [Hosting własny](/pl/docs/self-hosting).
+
+## Połączenie zainstalowanej aplikacji z zatwierdzonym serwerem [#connect-approved-server]
+
+1. Poproś administratora obszaru roboczego o zatwierdzony adres i metodę logowania. Do parowania poproś o świeży link jednorazowy albo pasujący adres i kod. Traktuj link i kod jak poświadczenia; nie publikuj ich na czacie ani w dziennikach.
+2. W aplikacji na komputerze użyj **Server → Connect to a server…**, gdy ta pozycja menu istnieje. Pakiet polski jej nie ma, więc etykieta zostaje po angielsku. Wklej pełny link parowania albo wpisz adres i kod. Jeśli instalacja używa logowania organizacji zamiast parowania, wykonaj instrukcje administratora.
+3. Sprawdź nazwę obszaru roboczego i czy pojawiają się oczekiwane boty, zanim wyślesz polecenie. Połączenie zmienia obszar roboczy, który pokazuje aplikacja; nie przenosi rozmów i nie daje botowi zdalnego pulpitu.
+
+Jeśli link wygasł, poproś o nowy. Jeśli adres jest nieosiągalny, sprawdź zatwierdzone połączenie prywatne, zanim zmienisz ustawienia serwera. Komputer, którego może użyć *bot*, opisuje [Własny VPS](/pl/docs/computers/byo-vps).

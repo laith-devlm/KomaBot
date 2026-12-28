@@ -1,0 +1,16 @@
+---
+title: "Đính kèm tệp và tìm tin nhắn cũ"
+description: "Gửi một tài liệu mẫu, rồi tìm hội thoại bằng một cụm đặc trưng."
+publication: public
+---
+
+1. Mở bot và luồng định dùng. Dùng điều khiển đính kèm để chọn tệp mẫu nhỏ mà engine đã chọn đọc được.
+2. Đợi tệp đính kèm hiện trong ô soạn. Gửi yêu cầu chính xác, chẳng hạn ba điểm rút từ tệp.
+3. Đối chiếu câu trả lời với mẫu. Nếu bot không có tệp, hãy kiểm lỗi tải lên, loại và kích thước, cùng nơi lưu đính kèm của không gian làm việc.
+4. Để tìm tin nhắn sau này, mở hành động **Find** của hội thoại và nhập một cụm đặc trưng trong tin nhắn. Nếu gói tiếng Việt không có nhãn này, nó vẫn bằng tiếng Anh.
+
+Tệp đã tải lên có thể được mô hình đã chọn hoặc công cụ xử lý. Xác nhận đối tượng trước khi đính kèm bất cứ thứ gì trong hội thoại nhóm. Quyền và cấu hình mô hình nằm ở [Bảo mật và quyền riêng tư](/vi/docs/security) và [Nhà cung cấp mô hình](/vi/docs/providers).
+
+<ProductScreenshot id="attachment" alt="Ô soạn hiện tệp văn bản mẫu đã tải lên" caption="Tệp đã đính kèm trong ô soạn và chưa được gửi." />
+
+<ProductScreenshot id="attachment-sent" alt="Tin nhắn đã gửi kèm danh sách đọc và câu trả lời mẫu bên dưới" caption="Tệp đính kèm vẫn còn trong hội thoại sau khi tải lại. Câu trả lời được soạn sẵn; điều này không xác minh mô hình đã xử lý tệp." />

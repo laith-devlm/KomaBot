@@ -1,0 +1,57 @@
+---
+title: "Kullanım analitiği"
+description: "İsteğe bağlı ürün analitiği denetimleri ve KomaBot’un gönderebileceği olayların tam listesi."
+icon: ShieldCheck
+publication: public
+---
+
+KomaBot’ta kullanım analitiği isteğe bağlıdır. **Ayarlar → Genel → Kullanım analitiği** altında istediğiniz zaman kapatabilirsiniz.
+
+Uygulama, seçilmiş özelliklerle adlandırılmış olaylar gönderir ve otomatik tıklama ile sayfa görüntüleme yakalamayı kapatır. Bu ayar ürün analitiği için geçerlidir. Model istekleri ve bağlı hizmet etkinliği o hizmetlerin ayarlarını izler.
+
+## Olaylar
+
+| Olay | Amaç |
+|---|---|
+| `advanced_back_notice` | Gelişmiş moddan dönülünce gösterilen uyarı. |
+| `announcement` | Uygulama içi ürün duyurusuyla etkileşim. |
+| `api_key_removed` | Ayarlardan bir API anahtarı kaldırıldı. |
+| `api_key_saved` | Ayarlara bir API anahtarı kaydedildi. |
+| `app_active` | Etkin oturumun dönemsel kalp atışı. |
+| `app_first_open` | Yeni bir kurulumun ilk açılışında kaydedildi. |
+| `app_opened` | Uygulama açıldığında kaydedildi. |
+| `app_snapshot` | Yapılandırmanın günlük toplu anlık görüntüsü. |
+| `bot_created` | Yeni bir bot oluşturuldu. |
+| `call_started` | Bire bir sesli arama başladı. |
+| `cloud_add_another` | Kullanıcı başka bir KomaBot Cloud ortamı eklemeye başladı. |
+| `cloud_card_action` | Bir KomaBot Cloud kartında yapılan eylem. |
+| `cloud_card_shown` | Bir KomaBot Cloud kartı gösterildi. |
+| `cloud_checkout_opened` | KomaBot Cloud ödeme akışı açıldı. |
+| `cloud_dialog_shown` | KomaBot Cloud iletişim kutusu açıldı. |
+| `cloud_dialog_view` | KomaBot Cloud iletişim kutusunun içindeki görünüm değişti. |
+| `cloud_howto` | KomaBot Cloud kurulum rehberi açıldı. |
+| `cloud_intent_skipped` | KomaBot Cloud katılımının niyet adımı atlandı. |
+| `cloud_intent_submitted` | KomaBot Cloud katılımının niyet adımı gönderildi. |
+| `cloud_setup_started` | KomaBot Cloud kurulum akışı başladı. |
+| `cloud_signin` | KomaBot Cloud oturumu başlatıldı. |
+| `cloud_welcome_ended` | KomaBot Cloud karşılama akışı bitti. |
+| `cloud_welcome_step` | KomaBot Cloud karşılama akışında bir adım ilerledi. |
+| `connector_connect` | Bağlı bir uygulama entegrasyon akışı başladı. |
+| `engine_signed_in` | Bir yapay zekâ motoru oturumu tamamladı. |
+| `grok_move_popup` | Grok Bot taşıma istemiyle etkileşim. |
+| `group_call_started` | Bir grup sesli araması başladı. |
+| `message_sent` | Bir konuşmada kullanıcı iletisi gönderildi. |
+| `new_look_notice` | Arayüz güncelleme uyarısıyla etkileşim. |
+| `onboarding_cloud` | Katılım sırasında KomaBot Cloud seçeneğiyle etkileşim. |
+| `onboarding_completed` | İlk çalıştırma katılımı tamamlandı. |
+| `onboarding_step` | İlk çalıştırma katılımında bir adım ilerledi. |
+| `rail_add` | Çalışma alanı rayından ekleme eylemi tetiklendi. |
+| `rail_place_opened` | Raydan bir çalışma alanı yeri açıldı. |
+| `room_created` | Bir grup kanalı oluşturuldu. |
+| `room_members_changed` | Grup kanalı üyeliği değişti. |
+| `setup_import_applied` | Kurulum içe aktarması uygulandı. |
+| `simple_mode_prompt` | Basit kip istemiyle etkileşim. |
+| `team_imported` | Bir ekip şablonu içe aktarıldı. |
+| `team_scouted` | Bir ekip şablonu incelendi. |
+| `two_places_card` | Yerel ve KomaBot Cloud arasında geçiş kartıyla etkileşim. |
+| `whats_new` | Yenilikler iletişim kutusuyla etkileşim. |

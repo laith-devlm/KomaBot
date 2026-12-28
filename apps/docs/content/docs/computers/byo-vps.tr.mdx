@@ -1,0 +1,34 @@
+---
+title: "Bot masaüstü için kendi VPS’niz"
+description: "Çalışma alanı ana bilgisayarından SSH üzerinden Docker’ı kontrol edin ve bir Linux VPS’yi botun masaüstü arka ucu olarak yapılandırın."
+publication: public
+---
+
+Bu kurulum, size ait bir Linux sunucusunda bota yönetilen bir masaüstü kapsayıcı verir. KomaBot’u o sunucuya **kurmaz** ve çalışma alanı verisini oraya taşımaz. KomaBot sunucusunun kendisini bir VPS’te çalıştırmak istiyorsanız [Bir VPS’te dağıtın](/tr/docs/self-hosting/deploy-vps) sayfasına bakın.
+
+## SSH takma adını hazırlayıp kontrol edin
+
+Ayrılmış bir Linux Docker ana bilgisayarı ve onun Docker daemon’una ulaşan bir hesap kullanın. **KomaBot çalışma alanını çalıştıran makine ve hesapta** OpenSSH ile Docker CLI’nin mevcut olduğunu doğrulayın. Docker daemon uzak ana bilgisayardadır; bu taşıma için yerelde ikinci bir daemon gerekmez.
+
+O hesabın OpenSSH yapılandırmasına basit bir takma ad ekleyin. Örnek ana bilgisayar adını ve kullanıcıyı kendi değerlerinizle değiştirin:
+
+```ssh-config
+Host bot-desktop
+    HostName linux.example.net
+    User komabot
+```
+
+Güvenmeden önce ana bilgisayar anahtarını bağımsız doğrulayın. O hesabın veya SSH aracısının kullanabildiği bir anahtar kullanın. Şu kontroller parola veya ana bilgisayar anahtarı onayı istemeden bitmelidir:
+
+```bash
+ssh -o BatchMode=yes -T bot-desktop true
+docker -H ssh://bot-desktop version
+```
+
+İlk komut etkileşimsiz SSH’yi kontrol eder. İkincisi **Client** ve **Server** sürümlerini göstermelidir; uzak daemon erişimini kontrol eder, yalnızca yerel CLI’yi değil. Başarısız olursa bot ayarlarını değiştirmeden önce ana bilgisayar erişimini veya uzak kullanıcının Docker izinlerini düzeltin. Bunun çalışması için Docker API’sini TCP üzerinden açmayın veya ana bilgisayar anahtarı denetimlerini kapatmayın.
+
+## Arka ucu yapılandırın
+
+`bot-desktop` değerini **Settings → Integration & Providers → Other services** altında **Self-hosted VPS** SSH takma adı olarak kaydedin. Yalnızca takma adı kullanın; `ssh://…`, kullanıcı adı veya kabuk komutu değil. Türkçe pakette bu etiketler yoksa İngilizce kalır. Botun bilgisayar ayarlarında, seçenek varsa bulut arka ucu olarak **Self-hosted VPS** seçin. **Auto** normalde etkileşimli iş için hazır bir masaüstünü yeniden kullanır; otomatik başlatmaya izin vermeden önce **Start VPS automatically** seçeneğini ayrıca gözden geçirin.
+
+Ön kontrol masaüstü oluşturmaz ve canlı bir görüntüleyiciyi doğrulamaz. KomaBot, genel bir noVNC bağlantı noktası yayımlamak yerine masaüstü görüntüleyici için SSH kullanır. Botun kapsayıcısı kısıtlı olsa bile Docker daemon erişimi güçlüdür. Bu ana bilgisayarı güvendiğiniz iş yüklerine ayırın ve bir masaüstünü değiştirmeden veya kaldırmadan önce gerekenleri kopyalayın: yalnızca içinde duran dosyalar kaybolabilir.

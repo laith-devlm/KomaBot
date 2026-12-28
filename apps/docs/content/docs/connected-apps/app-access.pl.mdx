@@ -1,0 +1,29 @@
+---
+title: "Przegląd dostępu do aplikacji"
+description: "Oddziel autoryzację usługi, uprawnienia narzędzi bota i zatwierdzenie wysyłania w twoim imieniu."
+publication: public
+---
+
+Połączone konto i pozwolenie bota, by z niego korzystał, to różne ustawienia. Ograniczenie narzędzi bota nie zmienia tego, co autoryzowało konto zewnętrzne, a odłączenie konta może wpłynąć na inne boty w tym samym obszarze roboczym.
+
+## Daj jednemu botowi potrzebne narzędzia
+
+1. W obszarze roboczym sprawdź połączone konto i jego uprawnienia. Jeśli kont jest kilka, sprawdź etykietę, zanim przyznasz dostęp lub jedno odłączysz.
+2. Otwórz ustawienia bota i szukaj **Bot access → Connected apps**. W ustawieniach zaawansowanych rozwiń aplikację, aby zobaczyć **Per-app tools**, gdy są dostępne. Wysyłanie w twoim imieniu to **Wysyłanie w twoim imieniu**. Jeśli inna etykieta zostaje po angielsku, użyj tekstu z ekranu.
+3. Przyznaj najmniejszy zestaw narzędzi, który może wykonać zadanie. Gdy zapiszesz pierwsze jawne przyznanie dla aplikacji, inne połączone aplikacje nie mają narzędzi dla tego bota, dopóki ich też nie przyznasz. Sprawdź istniejące zadania przed zapisem.
+4. Dla konta, które może wysyłać pocztę, zaproszenia lub wpisy, sprawdź **Wysyłanie w twoim imieniu** osobno. Szkic wiadomości i jej wysłanie to różne czynności. Nie traktuj **Full access** jako punktu kontroli zatwierdzenia.
+
+Jeśli chcesz tylko powstrzymać jednego bota przed użyciem usługi, usuń przyznanie tego bota zamiast odłączać konto obszaru roboczego. Gdy poświadczenie nie jest już potrzebne, usuń połączenie i w ustawieniach samej usługi przejrzyj lub cofnij autoryzację. [Poziomy zatwierdzenia](/pl/docs/security/approvals) wyjaśniają, czym prośby o narzędzia różnią się od udostępniania dostępu do konta.
+
+## Ograniczanie narzędzi przez Wybór narzędzi [#tool-selection]
+
+Niezależnie od uprawnień połączonych aplikacji, tryb zaawansowany udostępnia sekcję **Wybór narzędzi** (`toolScope`) w ustawieniach dostępu bota, aby zawęzić narzędzia natywne i MCP. Istniejące zatwierdzenia nadal obowiązują. Przed zapisaniem poczekaj, aż bot zakończy aktywne zadania.
+
+- Wybierz **Wszystkie bieżące narzędzia** lub **Wybór niestandardowy**.
+- Wpisuj po jednej regule w wierszu, używając oryginalnych nazw: `native:NAME`, `mcp:SERVER:NAME`, `native:*` lub `mcp:SERVER:*`.
+- **Wyklucz** ma pierwszeństwo przed **Zezwalaj**. Gdy zaznaczysz **Zezwalaj tylko na wymienione narzędzia** przy pustej liście, żadne narzędzie nie będzie wybrane.
+
+Obsługa zależy od silnika bota:
+
+- **Narzędzia natywne i MCP:** `grok`, `grokAgent`, `piAgent`, `openai-compat`, `mistral`, `minimax`, `cerebras`, `groq`, `greenference`, `modelgo` i `meta`. W `grokAgent` (Grok CLI) natywny wybór wymaga wersji `1.0.41`; dla narzędzi MCP zezwól też na `native:search_tool` i `native:use_tool` albo użyj `piAgent`.
+- **Tylko MCP (bez filtrowania natywnych):** `claudeAgent`, `codex`, `geminiAgent`, `kimiAgent`, `droidAgent`, `cursorAgent`, `opencodeGo`, `qwenAgent`, `hermesAgent`, `clineAgent`, `copilotAgent`, `commandCodeAgent`, `kiroAgent`, `ompAgent`, `deepseekAgent`, `customAcp`, `antigravityAgent` i `museCode`. Pozostaw `native:*` na liście Zezwalaj bez natywnych wykluczeń, inaczej wysłanie zostanie zatrzymane.

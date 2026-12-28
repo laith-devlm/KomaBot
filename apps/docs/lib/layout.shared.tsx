@@ -1,11 +1,11 @@
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
-import { DocsHeader, SidebarTitle } from '@/components/docs-header';
-import { copy, type Locale } from './i18n';
+import { DocsFolder, DocsHeader, SidebarActions, SidebarTitle } from '@/components/docs-header';
+import { copyFor, type Locale } from './i18n';
 import { source } from './source';
 
 export function DocsShell({ children, locale }: { children: ReactNode; locale: Locale }) {
-  const t = copy[locale];
+  const t = copyFor(locale);
   return (
     <>
       <a className="docs-skip" href="#doc-content">{t.skip}</a>
@@ -18,8 +18,11 @@ export function DocsShell({ children, locale }: { children: ReactNode; locale: L
         i18n={false}
         tabs={false}
         sidebar={{
+          footer: <SidebarActions locale={locale} />,
           collapsible: false,
-          defaultOpenLevel: 1,
+          defaultOpenLevel: 0,
+          prefetch: false,
+          components: { Folder: DocsFolder },
         }}
         containerProps={{ className: 'docs-shell' }}
       >

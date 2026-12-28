@@ -1,0 +1,26 @@
+---
+title: "Einen MCP-Server hinzufügen"
+description: "Stelle einen geprüften MCP-Server einem ausgewählten Bot zur Verfügung und prüfe seinen ersten Werkzeugaufruf."
+publication: public
+---
+
+Öffne im Bereich verbundener Apps des Ziel-Arbeitsbereichs die Registerkarte **MCP-Server**. Ein eigener Server kann Werkzeuge mit Zugriff auf lokale Dateien, Dienste oder das Netzwerk bereitstellen. Prüfe deshalb zuerst Eigentümer und Einrichtungsanleitung.
+
+1. Füge einen Server mit dem Transport hinzu, den er bereitstellt. Ein lokaler Prozess startet auf dem Host des Arbeitsbereichs; Befehl und Abhängigkeiten müssen dort verfügbar sein. Ein entfernter Endpunkt muss von diesem Host erreichbar sein.
+2. Gib Zugangsdaten über die Verbindungskonfiguration des Servers an und halte sie aus dem Chat heraus. Beginne mit einem Server und einer eigenen Testressource.
+3. Prüfe den aktivierten Zustand des Servers. Öffne die App-Zugriffseinstellungen des Bots und prüfe seine MCP-Schalter.
+4. Bitte den Bot, ein einzelnes schreibgeschütztes Werkzeug zu nutzen. Fehlt das Werkzeug, prüfe den Status des Servers, den Zugriff des Bots und ob die gewählte Engine MCP-Werkzeuge einbinden kann.
+
+Für die umgekehrte Richtung, in der ein anderer Client sich mit KomaBot verbindet, nutze den [stdio-Adapter](/de/docs/cli-and-api/mcp-server).
+
+## Konfiguration prüfen
+
+Wähle **Server hinzufügen** und füge die Dienst-URL oder eine gültige JSON-Konfiguration ein. Zeigt der Editor einen Fehler, korrigiere das JSON oder nutze die HTTPS-URL aus der Anleitung des Servers. Prüfe den Verbindungsstatus nach dem Speichern. Die Eingabeprüfung geschieht, bevor der Server kontaktiert wird.
+
+<ProductScreenshot id="mcp-list" alt="MCP-Registerkarte vor dem Hinzufügen eines eigenen Servers" />
+
+<ProductScreenshot id="mcp-editor" alt="Formular für die URL oder das JSON eines MCP-Servers" />
+
+<ProductScreenshot id="mcp-invalid" alt="Der MCP-Editor zeigt einen Validierungsfehler für unvollständiges JSON" />
+
+<ProductScreenshot id="mcp-recovery" alt="Der MCP-Editor erkennt eine korrekt formatierte Beispiel-URL" caption="Das Beispiel wurde lokal geprüft, ohne sich mit dem Server zu verbinden." />

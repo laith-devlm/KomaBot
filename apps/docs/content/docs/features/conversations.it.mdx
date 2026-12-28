@@ -1,0 +1,29 @@
+---
+title: "Conversazioni e chat di gruppo"
+description: "Scegli una chat diretta, un thread separato o una chat di gruppo e tieni ogni compito al posto giusto."
+publication: public
+---
+
+Una chat diretta serve a un bot e a un risultato. Avvia un thread nuovo quando ti serve lo stesso bot per un altro argomento. Usa una chat di gruppo quando più bot hanno bisogno della stessa conversazione e di un brief condiviso.
+
+## Avviare un thread nuovo con lo stesso bot
+
+1. Apri il menu del bot nella barra laterale e scegli **Nuovo thread**, se il pacchetto italiano mostra questa etichetta; altrimenti resta **New thread**.
+2. Invia un brief breve con il nuovo obiettivo e il contesto necessario. Non dare per scontato che un’istruzione di un altro thread entri nella cronologia di questo.
+3. Se scegli un altro modello, controlla se il selettore cambia **questo thread** o il **predefinito** del bot. I thread che seguono il predefinito possono cambiare con esso; quelli con una selezione propria la conservano.
+
+Un thread nuovo organizza la cronologia della conversazione. Non è uno spazio di lavoro distinto né un confine di permessi. Controlla l’[accesso](/it/docs/security/approvals) del bot prima di introdurre file o account sensibili.
+
+## Avviare una chat di gruppo
+
+Usa **Nuovo** nella barra laterale per creare una chat di gruppo, dagli il nome del progetto e scegli i bot necessari. Dai un primo incarico concreto a un bot nominato, per esempio: «Prepara una lista di lancio in tre punti. Fermati dopo aver pubblicato la bozza qui.» Aggiungi altri membri solo quando hanno un ruolo preciso nel lavoro condiviso.
+
+Tieni i compiti non correlati in thread separati. Se la richiesta non ha bisogno di contesto condiviso, usa una chat diretta invece di mettere note private nel gruppo.
+
+## Voce e dettatura [#voice-and-dictation]
+
+Le opzioni vocali dipendono dal sistema operativo, dall'uso di uno spazio locale o remoto e dal provider vocale configurato sull'host.
+
+- **Dettatura nel compositore (voce in testo):** Sull'app desktop macOS, la dettatura usa il riconoscimento locale Apple (`apple-speech`) e richiede i permessi **Microfono** e **Riconoscimento vocale** più la dettatura attiva in Impostazioni di Sistema. Su Windows e Linux, l'ascolto usa `fish-audio` e invia gli audio a un servizio configurato invece di trascrivere localmente; salva prima una chiave API **Fish Audio** o la tua chiave **ElevenLabs** (la voce inclusa nel piano non copre l'ascolto). La dettatura non è disponibile nel browser né quando sei connesso a un server remoto.
+- **Risposte vocali (testo in voce):** Apri **Voce** nelle impostazioni del bot per scegliere il provider sull'host: **ElevenLabs**, **Fish Audio** (`s2.1-pro` o `s2.1-pro-free`), **Gemini** (chiave Google AI Studio), **Grok (xAI)** (riusa la chiave xAI) o un server locale **Chatterbox** compatibile con OpenAI (`chatterbox-turbo` predefinito, senza chiave). Le voci di sistema integrate sono disponibili solo su macOS, anche quando un client Mac è collegato a un server remoto.
+- **Scorciatoia globale tieni premuto per parlare:** Disponibile solo nell'app desktop macOS in **Impostazioni → Generali**.

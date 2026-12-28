@@ -1,0 +1,29 @@
+---
+title: "Uygulama erişimini gözden geçirmek"
+description: "Hizmet yetkilendirmesini, bir botun araç izinlerini ve sizin adınıza gönderme onayını ayırın."
+publication: public
+---
+
+Bağlı bir hesap ile botun onu kullanma izni farklı ayarlardır. Botun araçlarını kısıtlamak dış hesabın yetkilendirdiğini değiştirmez ve hesabı kesmek aynı çalışma alanındaki diğer botları etkileyebilir.
+
+## Bir bota gereken araçları verin
+
+1. Çalışma alanında bağlı hesabı ve izinlerini kontrol edin. Birden çok hesap varsa erişim vermeden veya birini kesmeden önce etiketi kontrol edin.
+2. Bot ayarlarını açın ve **Bot access → Connected apps** arayın. Gelişmiş ayarlarda, varsa **Per-app tools** görmek için bir uygulamayı genişletin. **Sending on your behalf** Türkçe pakette yoksa ekranda İngilizce kalır. Ekranın gösterdiği metni kullanın.
+3. Görevi tamamlayabilecek en küçük araç kümesini verin. İlk açık uygulama bazlı izni kaydettiğinizde, diğer bağlı uygulamalar siz de verene kadar bu bot için araçsız kalır. Kaydetmeden önce mevcut görevleri gözden geçirin.
+4. Posta, davet veya gönderi gönderebilen bir hesap için **Sending on your behalf** denetimini ayrıca gözden geçirin. İleti taslağı yazmak ile göndermek farklı eylemlerdir. **Full access** bir onay denetim noktası değildir.
+
+Yalnızca bir botun hizmeti kullanmasını engellemek istiyorsanız çalışma alanı hesabını kesmeyin, o botun iznini kaldırın. Kimlik bilgisi artık gerekmiyorsa bağlantıyı kaldırın ve hizmetin kendi ayarlarında yetkilendirmeyi gözden geçirin veya iptal edin. [Onay düzeyleri](/tr/docs/security/approvals), araç izin isteklerinin hesap erişimini paylaşmaktan nasıl ayrıldığını açıklar.
+
+## Araç seçimi ile araçları daraltma [#tool-selection]
+
+Bağlı uygulama izinlerinden ayrı olarak gelişmiş mod, bir botun erişim ayarlarında yerel ve MCP araçlarını sınırlamak için **Araç seçimi** (`toolScope`) sunar. Mevcut onaylar geçerliliğini korur. Değişiklikleri kaydetmeden önce botun etkin görevlerini bitirmesini bekleyin.
+
+- **Tüm mevcut araçlar** veya **Özel seçim** seçin.
+- Orijinal adları kullanarak satır başına bir kural girin: `native:NAME`, `mcp:SERVER:NAME`, `native:*` veya `mcp:SERVER:*`.
+- **Hariç tut**, **İzin ver**'den önceliklidir. **Yalnızca listelenen araçlara izin ver** işaretliyken liste boşsa hiçbir araç seçilmez.
+
+Destek, botun motoruna bağlıdır:
+
+- **Yerel ve MCP araçları:** `grok`, `grokAgent`, `piAgent`, `openai-compat`, `mistral`, `minimax`, `cerebras`, `groq`, `greenference`, `modelgo` ve `meta`. `grokAgent` (Grok CLI) üzerinde yerel seçim `1.0.41` sürümünü gerektirir; MCP araçları için `native:search_tool` ve `native:use_tool` izinlerini de ekleyin veya `piAgent` kullanın.
+- **Yalnızca MCP (yerel araçlar kısıtlanamaz):** `claudeAgent`, `codex`, `geminiAgent`, `kimiAgent`, `droidAgent`, `cursorAgent`, `opencodeGo`, `qwenAgent`, `hermesAgent`, `clineAgent`, `copilotAgent`, `commandCodeAgent`, `kiroAgent`, `ompAgent`, `deepseekAgent`, `customAcp`, `antigravityAgent` ve `museCode`. Yerel dışlama olmadan `native:*` iznini koruyun, aksi halde istek gönderilmeden durur.

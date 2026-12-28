@@ -1,0 +1,19 @@
+---
+title: "Ứng dụng đã kết nối"
+description: "Hiểu kết nối dịch vụ hoạt động thế nào, tự lưu trữ cần gì và cách giới hạn quyền cho một bot."
+publication: public
+---
+
+Dùng **Ứng dụng** khi bot cần công cụ riêng của một dịch vụ, chẳng hạn liệt kê issue hoặc đọc sự kiện lịch. Một kết nối ủy quyền cho KomaBot dùng dịch vụ qua bộ kết nối; đó không phải đăng nhập trình duyệt và không đưa bản sao mật khẩu cho nhà cung cấp mô hình.
+
+## Kiểm không gian làm việc cần gì
+
+- Không gian làm việc cục bộ có thể trả lời chỉ dẫn trò chuyện mà không cần ứng dụng đã kết nối.
+- Với bộ kết nối Composio tự lưu trữ, người vận hành không gian thêm **Khóa dự án Composio** trong **Tích hợp và nhà cung cấp** trên máy chủ, dưới cài đặt ứng dụng và dịch vụ. Khóa dự án bật dịch vụ kết nối; nó không đăng nhập từng ứng dụng.
+- Khả dụng, cách đăng nhập và hành động hiện cho bot khác nhau theo dịch vụ, tài khoản và cách thiết lập. Hãy coi mục danh mục, màn hình đồng ý của dịch vụ và công cụ hiện cho bot là các kiểm tra riêng. Đừng suy ra quyền ghi từ đăng nhập thành công, cũng đừng cho rằng một mục danh mục nghĩa là tích hợp có sẵn trên máy chủ của bạn.
+
+<ProductScreenshot id="apps-catalog" alt="Danh mục ứng dụng với tìm kiếm, thẻ dịch vụ và tùy chọn máy chủ MCP" caption="Không gian làm việc này hiện danh mục trước khi ủy quyền một dịch vụ." />
+
+## Chỉ kết nối cho một nhiệm vụ cụ thể
+
+Mở không gian làm việc đích và xem thẻ kết nối của ứng dụng. Nếu có, hãy dùng màn hình đăng nhập an toàn của dịch vụ; không bao giờ dán mật khẩu hoặc token vào trò chuyện. Với nhiệm vụ đầu, chọn tài khoản hoặc tài nguyên thử, chỉ cấp quyền cần thiết và kiểm một hành động chỉ đọc trước khi để bot ghi hoặc gửi gì đó. Xem [Rà soát quyền ứng dụng](/vi/docs/connected-apps/app-access) để tách kết nối, quyền của bot và phê duyệt gửi đi.

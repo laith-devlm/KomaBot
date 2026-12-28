@@ -1,0 +1,23 @@
+---
+title: "Zaplanować zadanie"
+description: "Zamień sprawdzone ręczne polecenie w harmonogram, a potem przejrzyj czas, uprawnienia i historię uruchomień."
+publication: public
+---
+
+Zacznij od zadania, które już potrafisz uruchomić ręcznie. Harmonogram powtarza pracę z zapisanymi wyborami; nie udostępnia dostawcy, gdy host jest wyłączony, i nie przyznaje narzędzi, których bot nie ma.
+
+## Przygotować zadanie
+
+1. Na czacie wypróbuj krótkie polecenie tylko do odczytu na niewrażliwym przykładzie. Określ, jak wynik ma wyglądać i gdzie ma się pojawić.
+2. Otwórz **Rutyny** bota albo obszar **Automatyzacje** obszaru roboczego. Przy planowaniu przejrzyj bota, polecenie, strefę czasową i miejsce wyniku pokazane w edytorze.
+3. Trzymaj uprawnienia zapisu i wysyłki wąsko. Jeśli rutyna robi szkic, powiedz wprost, że nie ma go wysyłać ani publikować. Rutyna może działać, gdy nie patrzysz na rozmowę.
+
+<ProductScreenshot id="routine-editor" alt="Edytor rutyny z tytułem, harmonogramem w dni robocze, botem i poleceniami" caption="Rutyna jest jeszcze otwarta w edytorze przed zapisaniem." />
+
+## Sprawdzić uruchomienie, zanim polegasz na harmonogramie
+
+Jeśli zapisane zadanie oferuje **Uruchom teraz**, użyj go z danymi testowymi i sprawdź wynik oraz historię. To sprawdza uruchomienie, które zacząłeś; nie sprawdza, że następne zaplanowane uruchomienie wystartuje. W tym celu zostaw host obszaru roboczego włączony i po zaplanowanej godzinie szukaj nowego wpisu historii. Jeśli uruchomienie zostało zablokowane, sprawdź gotowość dostawcy, oczekujące zatwierdzenia i każde połączenie, którego zadanie potrzebuje.
+
+<ProductScreenshot id="routine-run" alt="Zakończone ręczne uruchomienie na liście ostatnich uruchomień" caption="Uruchom teraz zakończyło się lokalnym silnikiem testowym. Zaplanowany wyzwalacz nie został użyty." />
+
+Użyj **Wstrzymaj**, aby zatrzymać przyszłe zaplanowane uruchomienia i zachować historię. Wpis historii nie zastępuje samodzielnego sprawdzenia pliku lub zewnętrznej zmiany, którą bot twierdzi, że zrobił. Ten przewodnik nie obejmuje wyzwalaczy webhook ani zdarzeń aplikacji; zależą one od zewnętrznej konfiguracji.

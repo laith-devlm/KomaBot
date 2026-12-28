@@ -1,0 +1,30 @@
+---
+title: Computer
+description: "Wähle zwischen reiner Browserarbeit und einem Desktop und verstehe, welcher Host die Werkzeuge ausführt."
+publication: public
+---
+
+Wähle den kleinsten Computerzugriff, der zur Aufgabe passt. Wenn ein Bot nur eine Antwort schreiben soll, braucht er weder Browser noch Desktop. Braucht er Daten eines externen Dienstes, prüfe zuerst eine passende [verbundene App](/de/docs/connected-apps), bevor du Zugriff auf den Bildschirm gewährst.
+
+| Aufgabe | Beginne mit | Was zu prüfen ist |
+|---|---|---|
+| Eine öffentliche Webseite öffnen | [Eingebauter Browser](/de/docs/computers/built-in-browser) | Der Browser ist für diesen Bot aktiviert und wird von seinem Modell und dem Host des Arbeitsbereichs unterstützt. |
+| Einen Linux-Desktop auf einem eigenen Server nutzen | [Eigener VPS](/de/docs/computers/byo-vps) | Der Host des Arbeitsbereichs erreicht den Linux-Docker-Host über dessen SSH-Alias. Der Arbeitsbereich selbst wird dadurch nicht verschoben. |
+| Einen verfügbaren Desktop oder Host-Computer nutzen | Das Panel **Computer** oder die Zugriffseinstellungen des Bots | Die Verfügbarkeit hängt von Betriebssystem, Desktop-Sitzung, Einrichtung und Berechtigungen ab. Eine Bildvorschau beweist nicht, dass Eingabe oder Automatisierung funktionieren. |
+
+## Die Orte auseinanderhalten
+
+Der **Host des Arbeitsbereichs** speichert Chats, führt den KomaBot-Server aus und ruft Modell-Engines auf. Der **für einen Bot gewählte Computer** ist der Ort, an dem Browser- oder Desktop-Werkzeuge handeln. Das können verschiedene Maschinen sein. Wenn der Arbeitsbereich selbst auf einem anderen Host laufen soll, lies [Selbst hosten](/de/docs/self-hosting).
+
+Prüfe das Ziel, bevor du einen Bot bittest, mit einem angemeldeten Konto, einer Datei oder einem Desktop zu interagieren. Eine sichtbare Vorschau gewährt keinen Zugriff auf den Computer einer anderen Person und gibt keine Handlungen in deinem Namen frei.
+
+## Lokale Steuerung unter Linux [#linux-local-control]
+
+Die lokale Desktop-Steuerung unter Linux ist eine optionale x64-Beta (`cua-local-control.json`, Schemaversion `2`) mit einem fest eingebundenen `cua-driver` (`0.41.3`), der mit `--no-overlay --permission-mode standard` läuft. Sie ist getrennt von der Bildschirmvorschau (`direct` unter X11, `portal-picker` unter Wayland, `none` ohne grafische Sitzung).
+
+- **X11 / Xorg:** Unterstützt als `linux-x11-supervised`, sofern ein aktives `DISPLAY` vorhanden ist.
+- **Allgemeine Wayland-Sitzungen (einschließlich GNOME):** In der Fähigkeitenprüfung blockiert (`linux-wayland-seat-safety-blocked`), da für geteilte Zeiger-/Tastatursitzungen keine Seat-Isolation aktiviert ist. Melde dich ab und wähle eine Xorg-Sitzung wie Ubuntu on Xorg.
+- **Omarchy (Arch + Hyprland):** Die einzige unterstützte Wayland-Ausnahme (`linux-wayland-hyprland-supervised`). Benötigt das Input-Build von `cua-hyprland-plugin` im aktiven Compositor (`abi.match === true`, `protocol >= 3`) und prüft den Status bei jedem Start erneut.
+- **Andere Architekturen und Headless-Hosts:** Nicht unterstützt (`unsupported-architecture` außerhalb von `x64`, `headless-session` ohne Desktop-Sitzung).
+
+Wenn deine Linux-Sitzung keine lokale Steuerung unterstützt, nutze stattdessen den [integrierten Browser](/de/docs/computers/built-in-browser) oder einen [entfernten VPS-Desktop](/de/docs/computers/byo-vps).

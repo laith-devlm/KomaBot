@@ -17,3 +17,14 @@ Choose the smallest computer access that fits the task. If a bot only needs to w
 Your **workspace host** stores chats, runs the KomaBot server, and invokes model engines. The **computer selected for a bot** is where its browser or desktop tools act. They can be different machines. If you want to run the workspace itself on a different host, read [Self-hosting](/docs/self-hosting).
 
 Review the target before asking a bot to interact with a signed-in account, file, or desktop. A visible preview does not grant access to another person's computer or approve actions on your behalf.
+
+## Linux local control [#linux-local-control]
+
+Local desktop control on Linux is an opt-in x64 beta (`cua-local-control.json`, schema version `2`) backed by a pinned `cua-driver` `0.41.3` process running with `--no-overlay --permission-mode standard`. It is separate from screen preview (`direct` on X11, `portal-picker` on Wayland, `none` when headless).
+
+- **X11 / Xorg:** Supported as `linux-x11-supervised` when an active `DISPLAY` is available.
+- **General Wayland sessions (including GNOME):** Blocked by the capabilities layer (`linux-wayland-seat-safety-blocked`) because seat isolation is not enabled for shared pointer/keyboard sessions. Sign out and select an Xorg session such as Ubuntu on Xorg to use local control.
+- **Omarchy (Arch + Hyprland):** The one supported Wayland exception (`linux-wayland-hyprland-supervised`). It requires the `cua-hyprland-plugin` input build loaded into the active compositor (`abi.match === true`, `protocol >= 3`) and checks status again on every start.
+- **Other architectures and headless hosts:** Unsupported (`unsupported-architecture` outside `x64`, `headless-session` without a desktop session).
+
+When your Linux desktop session does not support local control, use the [built-in browser](/docs/computers/built-in-browser) or a [remote VPS desktop](/docs/computers/byo-vps) instead.

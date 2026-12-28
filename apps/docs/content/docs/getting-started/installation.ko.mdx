@@ -1,0 +1,69 @@
+---
+title: "KomaBot 설치하기"
+description: "컴퓨터에 맞는 데스크톱 패키지를 고르고 첫 모델을 위해 로컬 작업 공간을 준비하세요."
+publication: public
+---
+
+[GitHub의 최신 안정 릴리스](https://github.com/laith-devlm/KomaBot/releases/latest)를 열고 Assets 목록에서 운영 체제와 프로세서에 맞는 패키지를 고르세요. 데스크톱 앱에는 로컬 KomaBot 서버가 포함돼요. 패키지 앱을 쓰려면 Node.js를 설치할 필요가 없어요. 따로 설치하는 에이전트 CLI는 자체 요구 사항이 있을 수 있어요.
+
+## 패키지 고르기
+
+| 컴퓨터 | 릴리스 자산 | 할 일 |
+|---|---|---|
+| Windows x64 | `KomaBot-setup.exe` | 설치 프로그램을 실행한 다음 시작에서 KomaBot을 여세요. |
+| Apple silicon Mac | `KomaBot.dmg` | 디스크 이미지를 열고 KomaBot을 응용 프로그램으로 옮기세요. |
+| Intel 프로세서 Mac | `KomaBot-intel.dmg` | 별도의 Intel 이미지를 쓰고 KomaBot을 응용 프로그램으로 옮기세요. |
+| Ubuntu 24.04 x64(데스크톱 베타) | `KomaBot-amd64.deb` 또는 `KomaBot.AppImage` | Debian 패키지를 설치하거나 AppImage를 실행 가능하게 표시한 뒤 일반 사용자로 실행하세요. |
+
+Ubuntu에서는 패키지 하나를 고르세요. 다운로드를 저장한 디렉터리에서 해당 명령을 실행하세요:
+
+```bash
+sudo apt install ./KomaBot-amd64.deb
+```
+
+```bash
+chmod +x KomaBot.AppImage
+./KomaBot.AppImage
+```
+
+Linux 데스크톱 설치 프로그램과 자동화 기능의 요구 사항은 달라요. 패키지가 열린다고 해서 데스크톱 세션에서 화면이나 입력 제어가 동작한다는 뜻이 아니에요. 어느 쪽에도 기대기 전에 [컴퓨터](/ko/docs/computers)를 보세요.
+
+## 다운로드 검증하기
+
+릴리스에 `SHA256SUMS.txt`가 있으면 정확한 파일 이름의 다이제스트를 다운로드 해시와 비교하세요.
+
+<Tabs items={['Windows', 'macOS', 'Linux']}>
+<Tab value="Windows">
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\KomaBot-setup.exe
+```
+
+</Tab>
+<Tab value="macOS">
+
+```bash
+shasum -a 256 KomaBot.dmg
+```
+
+</Tab>
+<Tab value="Linux">
+
+```bash
+sha256sum KomaBot-amd64.deb
+```
+
+</Tab>
+</Tabs>
+
+다운로드한 파일 이름을 쓰세요. 예를 들어 Intel 패키지는 `KomaBot.dmg` 대신 `KomaBot-intel.dmg`, AppImage는 `KomaBot-amd64.deb` 대신 `KomaBot.AppImage`입니다. 다이제스트가 다르면 실행하기 전에 같은 공식 릴리스에서 자산을 다시 받으세요.
+
+패키지를 열기 전에 릴리스 노트의 서명과 공증 상태를 확인하세요. 서명되지 않은 Windows 설치 프로그램은 SmartScreen 경고를 낼 수 있어요. 서명·공증되지 않은 Mac 빌드는 Gatekeeper 경고를 낼 수 있고 앱 안 업데이트를 지원하지 않아요. 다음 릴리스는 수동으로 받으세요.
+
+## 로컬 작업 공간 열기
+
+일반 사용자로 KomaBot을 시작하세요. 이 컴퓨터에 KomaBot 작업 공간 데이터를 두려면 로컬 작업 공간을 쓰세요. 연결하는 모델이나 앱은 일을 하기 위해 데이터를 받을 수 있어요. 모델 설정과 별개로 [사용 분석을 바꿀 수 있어요](/ko/docs/security/analytics).
+
+<ProductScreenshot id="windows-desktop" alt="샘플 대화가 있는 Windows 데스크톱 창에서 실행 중인 KomaBot" caption="Windows 데스크톱 앱을 소스에서, 일회용 로컬 작업 공간과 샘플 답장으로 실행했어요." />
+
+다음은 [모델 제공자 고르기](/ko/docs/providers)와 [첫 봇 만들기](/ko/docs/getting-started/first-bot)예요. 항상 켜진 컴퓨터에서 작업 공간을 실행하려면 [셀프 호스팅](/ko/docs/self-hosting)부터 시작하세요.

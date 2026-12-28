@@ -1,0 +1,57 @@
+---
+title: "उपयोग विश्लेषण"
+description: "वैकल्पिक उत्पाद विश्लेषण नियंत्रण और वे घटनाएँ जिनकी पूरी सूची KomaBot भेज सकता है।"
+icon: ShieldCheck
+publication: public
+---
+
+KomaBot में उपयोग विश्लेषण वैकल्पिक है। आप इसे कभी भी **सेटिंग → सामान्य → उपयोग विश्लेषण** में बंद कर सकते हैं।
+
+ऐप नामित घटनाएँ चुने गुणों के साथ भेजता है और क्लिक तथा पृष्ठ-दृश्य का स्वतः संग्रह बंद करता है। यह सेटिंग उत्पाद विश्लेषण पर लागू होती है। मॉडल अनुरोध और कनेक्टेड सेवा गतिविधि उन सेवाओं की सेटिंग का पालन करती है।
+
+## घटनाएँ
+
+| घटना | उद्देश्य |
+|---|---|
+| `advanced_back_notice` | एडवांस्ड मोड से लौटने पर दिखा नोटिस। |
+| `announcement` | ऐप के अंदर उत्पाद घोषणा से इंटरैक्शन। |
+| `api_key_removed` | सेटिंग से API कुंजी हटाई गई। |
+| `api_key_saved` | सेटिंग में API कुंजी सहेजी गई। |
+| `app_active` | सक्रिय सत्र की आवधिक धड़कन। |
+| `app_first_open` | नई इंस्टॉलेशन के पहले लॉन्च पर दर्ज। |
+| `app_opened` | अनुप्रयोग खुलने पर दर्ज। |
+| `app_snapshot` | कॉन्फ़िगरेशन का दैनिक समेकित स्नैपशॉट। |
+| `bot_created` | नया बॉट बनाया गया। |
+| `call_started` | आमने-सामने वॉइस कॉल शुरू हुई। |
+| `cloud_add_another` | उपयोगकर्ता ने दूसरा KomaBot Cloud वातावरण जोड़ना शुरू किया। |
+| `cloud_card_action` | KomaBot Cloud कार्ड पर की गई कार्रवाई। |
+| `cloud_card_shown` | KomaBot Cloud कार्ड दिखाया गया। |
+| `cloud_checkout_opened` | KomaBot Cloud चेकआउट प्रवाह खोला गया। |
+| `cloud_dialog_shown` | KomaBot Cloud संवाद खोला गया। |
+| `cloud_dialog_view` | KomaBot Cloud संवाद के अंदर दृश्य बदला। |
+| `cloud_howto` | KomaBot Cloud सेटअप मार्गदर्शन खोला गया। |
+| `cloud_intent_skipped` | KomaBot Cloud ऑनबोर्डिंग का इरादा चरण छोड़ा गया। |
+| `cloud_intent_submitted` | KomaBot Cloud ऑनबोर्डिंग का इरादा चरण भेजा गया। |
+| `cloud_setup_started` | KomaBot Cloud सेटअप प्रवाह शुरू हुआ। |
+| `cloud_signin` | KomaBot Cloud साइन-इन शुरू हुआ। |
+| `cloud_welcome_ended` | KomaBot Cloud स्वागत प्रवाह समाप्त हुआ। |
+| `cloud_welcome_step` | KomaBot Cloud स्वागत प्रवाह में चरण आगे बढ़ा। |
+| `connector_connect` | कनेक्टेड ऐप एकीकरण प्रवाह शुरू हुआ। |
+| `engine_signed_in` | AI इंजन ने साइन-इन पूरा किया। |
+| `grok_move_popup` | Grok Bot स्थानांतरण संकेत से इंटरैक्शन। |
+| `group_call_started` | समूह वॉइस कॉल शुरू हुई। |
+| `message_sent` | बातचीत में उपयोगकर्ता संदेश भेजा गया। |
+| `new_look_notice` | इंटरफ़ेस अपडेट नोटिस से इंटरैक्शन। |
+| `onboarding_cloud` | ऑनबोर्डिंग के दौरान KomaBot Cloud विकल्प से इंटरैक्शन। |
+| `onboarding_completed` | पहली बार की ऑनबोर्डिंग पूरी हुई। |
+| `onboarding_step` | पहली बार की ऑनबोर्डिंग में चरण आगे बढ़ा। |
+| `rail_add` | कार्यक्षेत्र रेल से जोड़ने की कार्रवाई चली। |
+| `rail_place_opened` | रेल से कार्यक्षेत्र स्थान खोला गया। |
+| `room_created` | समूह चैनल बनाया गया। |
+| `room_members_changed` | समूह चैनल की सदस्यता बदली। |
+| `setup_import_applied` | सेटअप आयात लागू हुआ। |
+| `simple_mode_prompt` | सरल मोड संकेत से इंटरैक्शन। |
+| `team_imported` | टीम टेम्पलेट आयात हुआ। |
+| `team_scouted` | टीम टेम्पलेट देखा गया। |
+| `two_places_card` | स्थानीय और KomaBot Cloud स्विचर कार्ड से इंटरैक्शन। |
+| `whats_new` | नया क्या है संवाद से इंटरैक्शन। |

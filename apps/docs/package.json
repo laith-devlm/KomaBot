@@ -16,7 +16,7 @@
     "validate:content": "node scripts/validate-docs.mjs content",
     "validate:export": "node scripts/validate-docs.mjs export",
     "test": "node --test scripts/*.test.mjs",
-    "postbuild": "node scripts/normalize-prefetch.mjs && pnpm validate:export"
+    "postbuild": "node scripts/normalize-prefetch.mjs && node scripts/delay-scripts.mjs && pnpm validate:export"
   },
   "dependencies": {
     "@orama/orama": "3.1.18",

@@ -1,0 +1,25 @@
+---
+title: "Nhà cung cấp mô hình"
+description: "Chọn giữa CLI tác nhân và kết nối API, rồi chọn mô hình sẵn sàng cho bot."
+publication: public
+---
+
+Một **nhà cung cấp** cung cấp mô hình hoặc môi trường tác nhân mà bot dùng. Một **engine** là tích hợp của KomaBot với môi trường đó. Một mô hình trong bộ chọn chưa chắc sẵn sàng cho đến khi engine của nó đăng nhập được hoặc dùng khóa đã cấu hình.
+
+## Chọn cách kết nối
+
+| Nếu bạn có… | Dùng… | Thiết lập xảy ra ở đâu |
+|---|---|---|
+| Tài khoản CLI tác nhân, ví dụ Claude Code hoặc Codex | Engine tương ứng | Cài và đăng nhập trên máy đang chạy không gian làm việc, với người dùng đang chạy KomaBot. |
+| Khóa API | Trường khóa của nhà cung cấp tương ứng | Nhập trong **Tích hợp và nhà cung cấp**, không trong trò chuyện. Rà soát đích và chính sách tính phí trước khi dùng. |
+| Nhà cung cấp đã cấu hình trong OpenCode | Engine OpenCode | Dùng bản cài và đăng nhập OpenCode mà KomaBot sẽ thực sự chạy. Khác biệt phiên bản nằm ở [ghi chú nhà cung cấp của kho](https://github.com/laith-devlm/KomaBot/blob/main/model-providers.md). |
+
+Tài khoản nhà cung cấp khác tài khoản KomaBot. Mô hình chính xác, hỗ trợ công cụ, cách xác thực và giới hạn sử dụng phụ thuộc nhà cung cấp đó và engine đã cài. Đừng cho rằng gói hoặc khóa của một nhà cung cấp cấp quyền cho nhà cung cấp khác.
+
+## Chọn và kiểm một mô hình
+
+Trong **Tích hợp và nhà cung cấp → Nhà cung cấp**, mở nhà cung cấp liên quan và làm theo thiết lập hiện ra. Nếu bạn đã cài hoặc đăng nhập CLI bên ngoài KomaBot, hãy dùng **Kiểm tra lại** ở nơi được cung cấp. Rồi chọn mô hình sẵn sàng trong bộ chọn của bot và gửi [thử chỉ văn bản](/vi/docs/getting-started/first-bot). API tới được hoặc tên mô hình trong danh sách không chứng minh tài khoản của bạn chạy được mô hình đó.
+
+Nếu bạn đang thiết lập không gian từ xa hoặc mô hình không trả lời, xem [Kiểm engine trên máy chủ](/vi/docs/providers/engine-setup) và [Khi không có phản hồi](/vi/docs/troubleshooting/no-reply).
+
+<ProductScreenshot id="model-selection" alt="Bộ chọn mô hình hiện phạm vi của một thay đổi mô hình" caption="Ví dụ liệt kê engine xác minh giả. Hãy dùng mô hình có sẵn từ nhà cung cấp của bạn." />

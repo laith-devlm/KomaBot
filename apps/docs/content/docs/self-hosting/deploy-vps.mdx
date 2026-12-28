@@ -26,6 +26,21 @@ curl -fsS http://127.0.0.1:8799/api/health
 
 Look for `"app":"komabot"`. Then [configure a provider](/docs/providers) on the host and verify a text-only reply before exposing the server through authenticated HTTPS. For a persistent Linux service, run `node dist-server/komabot.js service install --port 8799 --data-dir "$HOME/komabot-data"` as the service user. Review the generated unit, its account and its access settings before applying the printed commands. Stop the foreground process before starting a service with the same data directory.
 
+## Use a custom domain with HTTPS [#custom-domain]
+
+On Linux and macOS, `komabot serve --domain` starts a managed Caddy `2.11.4` child process alongside the loopback server, obtains and renews Let's Encrypt certificates, proxies `/` to the app port (with streaming enabled), and proxies `/hooks/*` to the webhook port. It resolves `KOMABOT_CADDY_PATH` first, then a SHA-512-verified download inside the data directory, then `caddy` on `PATH`.
+
+```bash
+node dist-server/komabot.js serve --domain komabot.example.com --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+Prerequisites and limits:
+
+- Pass a bare public hostname (no scheme, path, `localhost`, `.local`, `.internal`, or `.invalid`).
+- Point DNS at this host and allow inbound ports `80` and `443`. On Linux, a non-root service user may need `sudo setcap 'cap_net_bind_service=+ep' /path/to/caddy`.
+- Do not combine `--domain` with `--tailscale`, `--tunnel`, or `--public-url`.
+- `--domain` is not available on Windows yet. On Windows, or when you already terminate TLS with nginx, Caddy, or `cloudflared`, put your own HTTPS reverse proxy in front of loopback and pass `--public-url https://komabot.example.com`.
+
 ## Browser setup on Linux servers
 
 If the built-in browser reports missing shared libraries on a Debian-family host, have an administrator install the packages for that distribution. The [browser host setup source](https://github.com/laith-devlm/KomaBot/blob/main/server/browser/chrome/host-setup.ts) lists them under `DEBIAN_PACKAGES`. Run the installer and status check as the service user so the browser uses that user's cache and data directory.

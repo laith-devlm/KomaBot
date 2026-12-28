@@ -1,0 +1,19 @@
+---
+title: "Przegląd małej zmiany w kodzie"
+description: "Przejrzyj diff z agentem kodującym i oddziel ustalenia od edycji."
+publication: public
+---
+
+Skonfiguruj [agenta kodującego na hoście obszaru roboczego](/pl/docs/providers/engine-setup). Użyj jednorazowej kopii z jedną małą zmianą i bez poświadczeń.
+
+1. Otwórz nowy wątek i wybierz agenta kodującego. Podaj zamierzony katalog repozytorium i poproś o przejrzenie diffu oraz wskazanie jednej prawdopodobnej regresji.
+2. Ustaw [poziom zatwierdzenia](/pl/docs/security/approvals) odpowiedni do przeglądu kodu. Poproś agenta o skupiony test i o zatrzymanie się przed edycją plików.
+3. Potwierdź każdy cytowany plik i odtwórz ustalenie we własnej kopii. Każdą prośbę o wykonanie polecenia sprawdź, zanim ją przyjmiesz.
+
+<ProductScreenshot id="bot-approvals" alt="Ustawienia bota z kontrolkami zatwierdzenia działania i wysyłki" />
+
+W [trybie zaawansowanym](/pl/docs/getting-started/configuration) otwórz panel bota w rozmowie i wybierz **Inspector**. Przejrzyj aktywność wybranej tury obok diffu i wyników testu. To, co widać, zależy od silnika i od tego, co raportuje.
+
+<ProductScreenshot id="inspector" alt="Inspector otwarty obok ukończonej rozmowy przykładowej" caption="Przykładowa tura lokalnego silnika testowego." />
+
+Jeśli agent otworzy zły folder, sprawdź, gdzie działa obszar roboczy i jaką ścieżkę projektu podano. Dla własnego agenta zobacz [wykrywanie ACP](/pl/docs/providers/custom-acp).

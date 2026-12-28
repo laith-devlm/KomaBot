@@ -1,0 +1,32 @@
+---
+title: Arbeitsbereich konfigurieren
+description: Wähle den richtigen Arbeitsbereich, verstehe, wo seine Einstellungen liegen, und ändere jeweils nur eine Einstellung.
+publication: public
+---
+
+Konfiguriere die Einstellungen in dem KomaBot-Arbeitsbereich, der deine Bots tatsächlich ausführt. Wenn die Desktop-App mit einem entfernten Server verbunden ist, richtet das Installieren einer Modell-CLI oder das Ändern einer Datei auf dem Desktop-Computer diesen Server nicht ein.
+
+## Mit den Optionen in den Einstellungen beginnen
+
+1. Wähle den gewünschten Arbeitsbereich. Sieh unter **Integration und Anbieter** nach, welche Anbieter bereit sind und welche Dienste eingerichtet sind.
+2. Richte einen Anbieter ein und probiere einen [reinen Text-Test](/de/docs/getting-started/first-bot). Füge weitere Anbieter oder App-Verbindungen erst hinzu, wenn eine Aufgabe sie braucht.
+3. Prüfe in den Einstellungen jedes Bots sein Standardmodell und seinen Zugriff. Ein Thread mit eigenem Modell kann diese Wahl behalten, wenn du das Standardmodell des Bots änderst.
+4. Um keine Produktstatistik mehr zu senden, schalte [Nutzungsstatistik ](/de/docs/security/analytics) aus. Dieser Schalter stoppt keine Anfragen an die Modelle oder Apps, die du nutzt.
+
+<ProductScreenshot id="workspace-settings" alt="Das Einstellungsfenster des Arbeitsbereichs mit Navigation und allgemeinen Einstellungen" />
+
+Schalte unter **Einstellungen → Allgemein** den **Erweiterten Modus** ein, um Optionen wie Inspektor und Nutzung anzuzeigen. Die Einstellung gilt für dieses Gerät. Wenn du ihn ausschaltest, kehrst du zu **Simple mode** (englische Beschriftung) zurück, und deine Arbeitsbereichsdaten bleiben erhalten.
+
+<ProductScreenshot id="advanced-mode" alt="Arbeitsbereichseinstellungen mit eingeschaltetem erweitertem Modus" />
+
+## Die Sprache der App ändern [#change-app-language]
+
+Öffne in den Einstellungen **Diese App**, wenn **Simple mode** (englische Beschriftung) aktiv ist, oder **Allgemein** im erweiterten Modus. Wähle unter **Sprache** eine Sprache oder **Systemsprache verwenden**. Text, der noch nicht übersetzt ist, kann weiter auf Englisch erscheinen.
+
+Das ändert die Oberfläche der App, nicht die Sprache dieser Dokumentation und nicht die Antworten eines Bots. Nutze die Sprachsteuerung der Dokumentation, um diese Seiten zu wechseln. Sag dem Bot in deiner Anweisung, welche Sprache er nutzen soll.
+
+## Das aktive Datenverzeichnis finden
+
+Ein normaler lokaler Arbeitsbereich nutzt standardmäßig `~/.komabot`. Bei einem eigenständigen Server entscheiden das Betriebskonto und `KOMABOT_DATA_DIR` oder `--data-dir`, welches Verzeichnis gilt. Das [lokale Docker-Compose-Rezept ](/de/docs/self-hosting/docker-compose) im Repository speichert Serverdaten in einem benannten Volume statt im Desktop-Ordner deines Arbeitsbereichs.
+
+Änderungen und Zugangsdaten trägst du besser in der Oberfläche ein. Wenn deine Bereitstellung verlangt, dass du ihre `config.json` bearbeitest, sichere zuerst das aktive Verzeichnis und ändere nur dokumentierte Felder. Nutze einfaches JSON. Kopiere nicht die ganze Datei eines anderen Arbeitsbereichs über deine. Teile `config.json`, Dateien mit Zugangsdaten oder rohe Logs nicht in Support-Berichten. Siehe [wie mit Daten und Zugangsdaten umgegangen wird](/de/docs/security).

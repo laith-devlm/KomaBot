@@ -1,0 +1,16 @@
+---
+title: "Sprawdzenie nowego hosta obszaru roboczego"
+description: "Sprawdź lokalny stan, gotowość modelu i zachowanie danych, zanim dopuścisz innych."
+publication: public
+---
+
+Zacznij od [Docker Compose](/pl/docs/self-hosting/docker-compose) albo [samodzielnego serwera](/pl/docs/self-hosting/deploy-vps). Użyj dedykowanego konta systemu i testowego obszaru roboczego.
+
+1. Uruchom serwer z dostępem lokalnym. Sprawdź [jego stan](/pl/docs/troubleshooting/startup-and-ports) z hosta, zanim zmienisz adresy nasłuchu.
+2. Skonfiguruj jeden model i wyślij niewrażliwe polecenie tekstowe. Potwierdź, że odpowiedź zostaje po odświeżeniu przeglądarki.
+3. Zapisz adres nasłuchu i lokalizację danych. Przetestuj [kopię i przywracanie](/pl/docs/self-hosting/data-and-backups) w odizolowanym obszarze roboczym.
+4. Sprawdź uwierzytelnianie i uprawnienia, zanim pozwoli się połączyć komuś innemu.
+
+<ProductScreenshot id="workspace-backup" alt="Ustawienia importu i eksportu administratora z kontrolkami kopii" caption="Kontrolki w aplikacji są alternatywą dla kopiowania katalogu danych zatrzymanego serwera. Te dwie kopie nie zawierają tych samych danych." />
+
+Jeśli stan odpowiada, a czat nie, sprawdź dostawcę na hoście. Jeśli klient lokalny działa, a zdalny nie sięga serwera, sprawdź zatwierdzone połączenie i nazwę hosta, zanim zmienisz poświadczenia.

@@ -1,0 +1,18 @@
+---
+title: "Sprawdzić silnik na hoście"
+description: "Ustal, który użytkownik i która maszyna uruchamiają CLI agenta, oraz której instalacji używa KomaBot."
+publication: public
+---
+
+CLI agenta działa tam, gdzie działa serwer KomaBot. W obszarze na komputerze zwykle jest to bieżący komputer i konto. W obszarze zdalnym lub kontenerowym jest to zdalny host albo kontener usługi. Logowanie do CLI na laptopie nie loguje kopii zdalnej.
+
+## Sprawdzić silnik obszaru roboczego
+
+1. Wskaż obszar roboczy i jego hosta. Jeśli działa w Docker Compose, sprawdź narzędzie z usługi `komabot`, a nie z systemu operacyjnego na zewnątrz.
+2. W ustawieniach dostawcy sprawdź wykrytą wersję i gotowość silnika. Jeśli masz CLI zarządzane przez KomaBot i inną kopię na `PATH` powłoki, interfejs może zgłaszać inną instalację niż ta, którą startuje terminal. OpenCode jest przykładem.
+3. Dokończ wymagane logowanie u dostawcy jego własnym przepływem dla tego silnika i hosta. Nie wklejaj hasła, klucza ani kodu urządzenia do rozmowy bota.
+4. Użyj **Sprawdź ponownie**, jeśli jest dostępne, wybierz model w bocie i wypróbuj drugie polecenie tylko tekstowe. Logowanie dostawcy i wybór modelu to osobne sprawdzenia.
+
+<ProductScreenshot id="provider-settings" alt="Ustawienia integracji i dostawców z dostępnymi kontrolkami konfiguracji" caption="Przykładowy obszar używa lokalnego silnika testowego. Logowanie dostawcy i dostępne modele zależą od twojej konfiguracji." />
+
+Jeśli używasz klucza API zamiast CLI, sprawdź klucz i model u skonfigurowanego dostawcy. Własny adres URL może wysłać dane i klucz do innego operatora; używaj tylko punktu końcowego, któremu ufasz. Przeczytaj [Bezpieczeństwo i prywatność](/pl/docs/security), zanim udostępnisz zmienne środowiskowe usłudze lub botowi.

@@ -1,0 +1,19 @@
+---
+title: "Iniziare con il browser integrato"
+description: "Controlla l’accesso al browser con una pagina pubblica prima di usarlo per un lavoro che dipende dall’accesso."
+publication: public
+---
+
+Il browser integrato è quello del bot, con una sessione propria e non le schede già connesse del browser di tutti i giorni. Il modello del bot, le impostazioni dello spazio di lavoro e la scelta del computer possono influire sulla disponibilità.
+
+## Provare una pagina che non richiede un account
+
+1. Inizia con un bot che [può rispondere in chat](/it/docs/getting-started/first-bot). Controlla l’accesso **Browser** nelle impostazioni del bot e assicurati che il computer non sia impostato su **Off**. Queste etichette restano in inglese se il pacchetto italiano non le traduce.
+2. Chiedi al bot di aprire `https://example.com/` nel suo browser e di riferire solo il titolo della pagina, senza accedere né inviare nulla.
+3. Se è disponibile un’anteprima del browser, apri il pannello **Computer** per confrontare la pagina mostrata con la risposta del bot. Un’anteprima conferma ciò che puoi vedere, non che puoi digitare né che l’accesso a un account funzionerà.
+
+Se il bot non può aprire la pagina, guarda l’errore prima di cambiare i permessi. Su un host autonomo, `komabot browser status` riporta la configurazione del browser per l’utente di servizio corrente e la directory dati. Su Linux, librerie mancanti e **No usable sandbox** hanno rimedi diversi; vedi [Configurazione del browser sui server Linux](/it/docs/self-hosting/deploy-vps). Non disattivare l’isolamento né concedere accesso illimitato al computer per correggere un errore di configurazione del browser.
+
+Per un servizio che richiede l’accesso, considera prima [una connessione app](/it/docs/connected-apps) quando il compito ha bisogno solo degli strumenti supportati di quel servizio. Tieni password e codici di verifica fuori dalla chat.
+
+<ProductScreenshot id="computer-panel" alt="Pannello Computer che chiede di installare il browser integrato" caption="Questo fixture mostra lo stato di configurazione su un host in cui il browser non è disponibile." />

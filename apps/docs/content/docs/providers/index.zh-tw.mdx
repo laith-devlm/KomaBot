@@ -1,0 +1,25 @@
+---
+title: "模型供應商"
+description: "在代理 CLI 和 API 連線之間選擇，然後為機器人選擇已就緒的模型。"
+publication: public
+---
+
+**供應商**提供機器人使用的模型或代理執行環境。**引擎**是 KomaBot 與該執行環境的整合。選擇器中的模型在其引擎能夠登入或使用已設定的金鑰之前，不一定就緒。
+
+## 選擇連線方式
+
+| 如果你有… | 使用… | 設定發生在哪裡 |
+|---|---|---|
+| 代理 CLI 帳戶，例如 Claude Code 或 Codex | 相符的引擎 | 在執行工作區的電腦上，以執行 KomaBot 的使用者身分安裝並登入。 |
+| API 金鑰 | 相符供應商的金鑰欄位 | 在 **整合與提供者** 中輸入，不要在聊天中輸入。使用前複查目的地和計費政策。 |
+| 在 OpenCode 中設定的供應商 | OpenCode 引擎 | 使用 KomaBot 實際會執行的 OpenCode 安裝和登入。版本差異見[存放庫的供應商說明](https://github.com/laith-devlm/KomaBot/blob/main/model-providers.md)。 |
+
+供應商帳戶與 KomaBot 帳戶是分開的。具體模型、工具支援、驗證方法和使用限制取決於該供應商和已安裝的引擎。不要假定一個供應商的方案或金鑰能存取另一個供應商。
+
+## 選擇並檢查模型
+
+在 **整合與提供者 → 供應商** 中開啟相關供應商並按照顯示的設定操作。如果你在 KomaBot 之外安裝或登入了 CLI，請在提供的地方使用 **重新檢查**。然後在機器人的選擇器中選擇已就緒的模型，並傳送一次[純文字測試](/zh-tw/docs/getting-started/first-bot)。可到達的 API 或清單中的模型名稱並不能證明你的帳戶可以執行該模型。
+
+如果你正在設定遠端工作區，或模型沒有回覆，請參閱[檢查主機上的引擎](/zh-tw/docs/providers/engine-setup)和[沒有回覆時](/zh-tw/docs/troubleshooting/no-reply)。
+
+<ProductScreenshot id="model-selection" alt="顯示模型變更範圍的模型選擇器" caption="範例列出一個虛假的驗證引擎。請使用你的供應商可用的模型。" />

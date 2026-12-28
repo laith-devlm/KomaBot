@@ -1,0 +1,30 @@
+---
+title: "Máy tính"
+description: "Chọn giữa việc chỉ dùng trình duyệt và máy tính để bàn, và hiểu máy chủ nào chạy công cụ."
+publication: public
+---
+
+Chọn quyền máy tính nhỏ nhất phù hợp nhiệm vụ. Nếu bot chỉ cần viết phản hồi, nó không cần trình duyệt hay máy tính để bàn. Nếu cần dữ liệu của dịch vụ bên ngoài, hãy kiểm [ứng dụng đã kết nối](/vi/docs/connected-apps) phù hợp trước khi cấp quyền màn hình.
+
+| Nhiệm vụ | Bắt đầu với | Cần kiểm |
+|---|---|---|
+| Mở trang web công khai | [Trình duyệt tích hợp](/vi/docs/computers/built-in-browser) | Trình duyệt được bật cho bot này và được mô hình cùng máy chủ không gian làm việc hỗ trợ. |
+| Dùng máy tính để bàn Linux trên máy chủ bạn sở hữu | [VPS của bạn](/vi/docs/computers/byo-vps) | Máy chủ không gian làm việc có thể tới máy chủ Docker Linux qua bí danh SSH. Việc này không chuyển chính không gian làm việc. |
+| Dùng máy tính để bàn hoặc máy chủ có sẵn | Bảng **Computer** hoặc cài đặt quyền bot. Gói không có `botPanel.tab.computer`. | Khả dụng phụ thuộc hệ điều hành, phiên máy tính để bàn, thiết lập và quyền. Xem trước màn hình không chứng minh nhập liệu hoặc tự động hóa chạy. |
+
+## Giữ đúng vị trí
+
+**Máy chủ không gian làm việc** lưu trò chuyện, chạy máy chủ KomaBot và gọi engine mô hình. **Máy tính được chọn cho bot** là nơi công cụ trình duyệt hoặc máy tính để bàn của nó hành động. Chúng có thể là máy khác nhau. Nếu muốn chạy chính không gian làm việc trên máy chủ khác, hãy đọc [Tự lưu trữ](/vi/docs/self-hosting).
+
+Hãy rà soát đích trước khi bảo bot tương tác với tài khoản đã đăng nhập, tệp hoặc máy tính để bàn. Bản xem trước nhìn thấy không cấp quyền máy tính của người khác và không phê duyệt hành động thay bạn.
+
+## Điều khiển cục bộ trên Linux [#linux-local-control]
+
+Điều khiển màn hình cục bộ trên Linux là bản beta x64 tùy chọn (`cua-local-control.json`, schema `2`) dựa trên tiến trình `cua-driver` ghim phiên bản (`0.41.3`) chạy với `--no-overlay --permission-mode standard`. Nó tách biệt với xem trước màn hình (`direct` trên X11, `portal-picker` trên Wayland, `none` khi không có phiên đồ họa).
+
+- **X11 / Xorg:** Hỗ trợ dưới dạng `linux-x11-supervised` khi có `DISPLAY` hoạt động.
+- **Phiên Wayland thông thường (gồm cả GNOME):** Bị chặn ở lớp khả năng (`linux-wayland-seat-safety-blocked`) vì chưa bật cô lập phiên trỏ/phím. Hãy đăng xuất và chọn phiên Xorg như Ubuntu on Xorg.
+- **Omarchy (Arch + Hyprland):** Ngoại lệ Wayland duy nhất được hỗ trợ (`linux-wayland-hyprland-supervised`). Cần bản dựng input của `cua-hyprland-plugin` đang nạp trong compositor (`abi.match === true`, `protocol >= 3`) và kiểm tra lại mỗi lần khởi động.
+- **Kiến trúc khác và máy chủ headless:** Không hỗ trợ (`unsupported-architecture` ngoài `x64`, `headless-session` khi không có phiên desktop).
+
+Khi phiên Linux không hỗ trợ điều khiển cục bộ, hãy dùng [trình duyệt tích hợp](/vi/docs/computers/built-in-browser) hoặc [desktop VPS từ xa](/vi/docs/computers/byo-vps).

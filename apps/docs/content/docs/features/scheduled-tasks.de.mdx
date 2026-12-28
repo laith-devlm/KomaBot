@@ -1,0 +1,23 @@
+---
+title: "Eine geplante Aufgabe planen"
+description: "Mach aus einer bewährten manuellen Anweisung einen Zeitplan und prüfe Zeit, Berechtigungen und Verlauf."
+publication: public
+---
+
+Beginne mit einer Aufgabe, die du schon manuell ausführen kannst. Ein Zeitplan wiederholt die Arbeit mit den gespeicherten Entscheidungen; er macht den Anbieter nicht verfügbar, wenn der Host aus ist, und gewährt keine Werkzeuge, die der Bot nicht hat.
+
+## Aufgabe vorbereiten
+
+1. Probiere im Chat eine kurze, schreibgeschützte Anweisung an einem unkritischen Beispiel. Lege fest, wie das Ergebnis aussehen und wo es erscheinen soll.
+2. Öffne die **Routines** des Bots oder den Bereich **Automations** des Arbeitsbereichs. Diese beiden Bezeichnungen fehlen im deutschen Paket und erscheinen auf Englisch. Prüfe beim Planen Bot, Anweisung, Zeitzone und das im Editor gezeigte Ziel des Ergebnisses.
+3. Halte Schreib- oder Senderechte eng. Wenn die Routine einen Entwurf erzeugt, sage ausdrücklich, dass sie ihn nicht senden oder veröffentlichen soll. Eine Routine kann laufen, während du die Unterhaltung nicht beobachtest.
+
+<ProductScreenshot id="routine-editor" alt="Routine-Editor mit Titel, Wochentagsplan, Bot und Anweisungen" caption="Die Routine ist vor dem Speichern noch im Editor geöffnet." />
+
+## Einen Lauf prüfen, bevor du dich auf den Zeitplan verlässt
+
+Wenn die gespeicherte Aufgabe **Run now** anbietet, nutze es mit deiner Testeingabe und prüfe Ergebnis und Verlauf. Auch diese Bezeichnung fehlt im deutschen Paket. Das prüft den Lauf, den du gestartet hast; es prüft nicht, dass der nächste geplante Lauf startet. Dafür lass den Host des Arbeitsbereichs laufen und suche nach der geplanten Zeit einen neuen Verlaufseintrag. Wurde ein Lauf blockiert, prüfe die Bereitschaft des Anbieters, ausstehende Freigaben und jede Verbindung, die die Aufgabe braucht.
+
+<ProductScreenshot id="routine-run" alt="Ein abgeschlossener manueller Lauf in der Liste der letzten Läufe" caption="Run now wurde mit der lokalen Test-Engine abgeschlossen. Der geplante Auslöser wurde nicht verwendet." />
+
+Nutze **Pause**, ebenfalls eine englische Bezeichnung in diesem Paket, um künftige geplante Läufe zu stoppen und den Verlauf zu behalten. Ein Verlaufseintrag ersetzt nicht die eigene Prüfung einer Datei oder einer externen Änderung, die der Bot behauptet zu haben. Dieser Leitfaden behandelt keine Webhook- oder App-Ereignisauslöser; die hängen von externer Einrichtung ab.

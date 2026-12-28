@@ -1,0 +1,30 @@
+---
+title: "Komputery"
+description: "Wybierz między pracą tylko w przeglądarce a pulpitem i zrozum, który host uruchamia narzędzia."
+publication: public
+---
+
+Wybierz najmniejszy dostęp do komputera, który pasuje do zadania. Jeśli bot ma tylko napisać odpowiedź, nie potrzebuje przeglądarki ani pulpitu. Jeśli potrzebuje danych usługi zewnętrznej, sprawdź odpowiednią [połączoną aplikację](/pl/docs/connected-apps), zanim przyznasz dostęp do ekranu.
+
+| Zadanie | Zacznij od | Co sprawdzić |
+|---|---|---|
+| Otworzyć publiczną stronę | [Wbudowana przeglądarka](/pl/docs/computers/built-in-browser) | Przeglądarka jest włączona dla tego bota i obsługiwana przez jego model oraz host obszaru roboczego. |
+| Użyć pulpitu Linux na własnym serwerze | [Własny VPS](/pl/docs/computers/byo-vps) | Host obszaru może osiągnąć host Docker Linux przez alias SSH. To nie przenosi samego obszaru. |
+| Użyć dostępnego pulpitu lub komputera hosta | Panel **Komputer** albo ustawienia dostępu bota | Dostępność zależy od systemu, sesji pulpitu, konfiguracji i uprawnień. Podgląd ekranu nie dowodzi, że wejście albo automatyzacja działa. |
+
+## Trzymać miejsca prosto
+
+**Host obszaru roboczego** przechowuje czaty, uruchamia serwer KomaBot i wywołuje silniki modeli. **Komputer wybrany dla bota** to miejsce, gdzie działają jego narzędzia przeglądarki lub pulpitu. Mogą to być różne maszyny. Jeśli chcesz uruchomić sam obszar na innym hoście, przeczytaj [Hosting własny](/pl/docs/self-hosting).
+
+Przejrzyj cel, zanim poprosisz bota o interakcję z zalogowanym kontem, plikiem albo pulpitem. Widoczny podgląd nie daje dostępu do komputera innej osoby i nie zatwierdza działań w twoim imieniu.
+
+## Lokalne sterowanie na Linux [#linux-local-control]
+
+Lokalne sterowanie pulpitem na Linux to opcjonalna beta x64 (`cua-local-control.json`, schemat `2`) oparta na przypiętym procesie `cua-driver` (`0.41.3`) uruchamianym z `--no-overlay --permission-mode standard`. Jest ono oddzielone od podglądu ekranu (`direct` w X11, `portal-picker` w Wayland, `none` bez sesji graficznej).
+
+- **X11 / Xorg:** Obsługiwane jako `linux-x11-supervised`, gdy dostępne jest aktywne `DISPLAY`.
+- **Ogólne sesje Wayland (w tym GNOME):** Zablokowane w warstwie możliwości (`linux-wayland-seat-safety-blocked`), ponieważ izolacja stanowiska nie jest włączona. Wyloguj się i wybierz sesję Xorg, np. Ubuntu on Xorg.
+- **Omarchy (Arch + Hyprland):** Jedyny obsługiwany wyjątek Wayland (`linux-wayland-hyprland-supervised`). Wymaga załadowanej wersji wejściowej `cua-hyprland-plugin` w aktywnym kompozytorze (`abi.match === true`, `protocol >= 3`) i sprawdza status przy każdym uruchomieniu.
+- **Inne architektury i hosty bez ekranu:** Nieobsługiwane (`unsupported-architecture` poza `x64`, `headless-session` bez sesji pulpitu).
+
+Jeśli Twoja sesja Linux nie obsługuje lokalnego sterowania, skorzystaj z [wbudowanej przeglądarki](/pl/docs/computers/built-in-browser) lub [zdalnego pulpitu VPS](/pl/docs/computers/byo-vps).

@@ -1,0 +1,23 @@
+---
+title: "Comprobar una dirección de espacio de trabajo"
+description: "Prueba si el servidor del espacio de trabajo responde antes de cambiar el emparejamiento o los ajustes del modelo."
+publication: public
+---
+
+Ejecuta la comprobación primero en el host del espacio de trabajo. Usa el puerto de escucha real que muestra tu configuración. Para un espacio de trabajo independiente en el puerto `8799`:
+
+```bash
+curl --fail --show-error http://127.0.0.1:8799/api/health
+```
+
+Busca el identificador de la app KomaBot en la respuesta JSON. Si el host devuelve un error de conexión, comprueba que el proceso previsto está en marcha y verifica su dirección y puerto. Evita iniciar un segundo servidor contra el mismo directorio de datos.
+
+Si la comprobación funciona en el host pero el cliente no puede conectar, confirma que el cliente usa una dirección alcanzable. `127.0.0.1` se refiere al ordenador que ejecuta el comando. Para acceso entre máquinas, usa la conexión privada aprobada por tu administrador o una dirección HTTPS autenticada. Consulta [Autoalojamiento](/es/docs/self-hosting).
+
+## Conectar la app instalada a un servidor aprobado [#connect-approved-server]
+
+1. Pide al administrador del espacio de trabajo la dirección aprobada y el método de inicio de sesión. Para emparejar, solicita un enlace de un solo uso nuevo o la dirección y el código correspondientes. Trata el enlace y el código como credenciales; no los publiques en chats ni en registros.
+2. En la app de escritorio, usa **Server → Connect to a server…** cuando ese menú exista. El paquete español no tiene esta etiqueta, así que permanece en inglés. Pega el enlace de emparejamiento completo o introduce la dirección y el código. Si la instalación usa el inicio de sesión de la organización en lugar del emparejamiento, sigue las instrucciones del administrador.
+3. Comprueba el nombre del espacio de trabajo y que aparecen los bots esperados antes de enviar una instrucción. Conectar cambia el espacio de trabajo que muestra la app; no mueve tus conversaciones ni da a un bot un escritorio remoto.
+
+Si el enlace caducó, pide uno nuevo. Si la dirección es inalcanzable, comprueba la conexión privada aprobada antes de cambiar los ajustes del servidor. Para un ordenador que pueda usar un *bot*, consulta [Trae tu propio VPS](/es/docs/computers/byo-vps).

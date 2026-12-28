@@ -1,9 +1,8 @@
-import { getLLMText, source } from '@/lib/source';
-import { locales } from '@/lib/i18n';
+import { getLLMText, publication } from '@/lib/source';
 
 export const revalidate = false;
 
 export async function GET() {
-  const scanned = await Promise.all(locales.flatMap((locale) => source.getPages(locale)).map(getLLMText));
+  const scanned = await Promise.all(publication.map(({ page }) => getLLMText(page)));
   return new Response(scanned.join('\n\n'));
 }

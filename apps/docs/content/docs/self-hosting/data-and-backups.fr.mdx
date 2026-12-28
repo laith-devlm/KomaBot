@@ -1,0 +1,22 @@
+---
+title: "Sauvegarder les données de l’espace de travail"
+description: "Trouvez le répertoire de données actif et faites une copie cohérente espace de travail arrêté."
+publication: public
+---
+
+## Copier le répertoire de données serveur arrêté
+
+Identifiez le répertoire de données de l’espace de travail en cours. La valeur bureau est `~/.komabot`. Un service autonome peut fournir `KOMABOT_DATA_DIR` ou `--data-dir`, et [Docker Compose](/fr/docs/self-hosting/docker-compose) utilise un volume nommé.
+
+1. Notez la version installée et l’emplacement de stockage. Confirmez quel compte possède les données.
+2. Arrêtez l’espace de travail avant de copier son répertoire ou son volume. Une sauvegarde complète inclut l’ensemble des données. La copie d’un seul fichier de base en cours d’exécution peut omettre des données non validées ou dépendantes.
+3. Conservez la copie en privé. Elle peut contenir des conversations, des pièces jointes, la configuration et des secrets.
+4. Testez une restauration dans un espace de travail isolé, avec une version et des droits correspondants, avant de vous y fier. Gardez les données d’origine à part et arrêtez l’espace de test avant de démarrer le principal.
+
+## Utiliser la sauvegarde dans l’app lorsqu’elle est disponible
+
+En tant qu’administrateur de l’espace de travail, ouvrez **Settings → Import & export** et choisissez **Export full backup**. Ces libellés restent en anglais si le paquet français ne les traduit pas. Gardez privés le fichier `.komabackup` et son mot de passe. Cet export n’inclut pas les identifiants de compte enregistrés, les connexions actives, les disques de bureau distant ni les tables de données. Lisez **Learn more** avant de vous y fier pour une récupération.
+
+<ProductScreenshot id="workspace-backup" alt="Réglages d’import et d’export avec les commandes de sauvegarde et d’import" />
+
+Pour tester une restauration, choisissez **Import backup** sur une installation isolée, saisissez le mot de passe de la sauvegarde et vérifiez l’aperçu avant de confirmer le remplacement. Cela remplace les données de destination au lieu de les fusionner et exige un redémarrage. Après le redémarrage, vérifiez les bots et conversations attendus, ainsi que les comptes à reconnecter.

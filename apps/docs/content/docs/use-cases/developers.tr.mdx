@@ -1,0 +1,19 @@
+---
+title: "Küçük bir kod değişikliğini gözden geçirmek"
+description: "Bir kod aracısıyla diff’i gözden geçirin ve bulguları düzenlemelerden ayırın."
+publication: public
+---
+
+[Çalışma alanı ana bilgisayarında bir kod aracısı kurun](/tr/docs/providers/engine-setup). Kimlik bilgisi olmayan, tek küçük değişiklikli tek kullanımlık bir kopya kullanın.
+
+1. Yeni bir konu açın ve kod aracısını seçin. Amaçlanan depo yolunu verin ve diff’i inceleyip olası bir gerilemeyi göstermesini isteyin.
+2. Kod incelemesine uygun bir [onay düzeyi](/tr/docs/security/approvals) ayarlayın. Aracıdan odaklı bir test önermesini ve dosyaları düzenlemeden önce durmasını isteyin.
+3. Anılan her dosyayı doğrulayın ve bulguyu kendi kopyanızda yeniden oluşturun. Bir komut çalıştırma isteğini kabul etmeden önce gözden geçirin.
+
+<ProductScreenshot id="bot-approvals" alt="Eylem ve sizin adınıza gönderme onay denetimleri olan bot ayarları" />
+
+[Gelişmiş modda](/tr/docs/getting-started/configuration) konuşmadaki bot panelini açın ve **Inspector**’ı seçin. Seçilen turun etkinliğini diff ve test sonuçlarının yanında inceleyin. Görünenler motora ve onun bildirdiğine bağlıdır.
+
+<ProductScreenshot id="inspector" alt="Tamamlanmış örnek bir konuşmanın yanında açık Inspector" caption="Yerel test motorundan örnek bir tur." />
+
+Aracı yanlış klasörü açarsa çalışma alanının nerede çalıştığını ve hangi proje yolunun verildiğini kontrol edin. Özel bir aracı için [ACP keşfine](/tr/docs/providers/custom-acp) bakın.

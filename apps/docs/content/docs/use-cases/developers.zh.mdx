@@ -1,0 +1,19 @@
+---
+title: "复查一处小的代码改动"
+description: "用编程代理复查 diff，并把发现与编辑分开。"
+publication: public
+---
+
+在[工作区主机上设置编程代理](/zh/docs/providers/engine-setup)。使用一份没有凭据、只有一处小改动的一次性检出。
+
+1. 打开新对话并选择编程代理。给出预期的仓库路径，让它检查 diff 并指出一处可能的回归。
+2. 设置适合代码复查的[批准级别](/zh/docs/security/approvals)。让代理提出一项针对性测试，并在编辑文件前停下。
+3. 确认每一个被引用的文件，并在你自己的检出中再现该发现。接受执行命令的请求之前先复查。
+
+<ProductScreenshot id="bot-approvals" alt="带有操作批准和代发批准控件的机器人设置" />
+
+在[高级模式](/zh/docs/getting-started/configuration)中，打开对话里的机器人面板并选择 **Inspector**。把所选回合的活动与 diff 和测试结果放在一起看。显示的内容取决于引擎及其报告。
+
+<ProductScreenshot id="inspector" alt="在已完成的示例对话旁打开的 Inspector" caption="来自本地测试引擎的示例回合。" />
+
+如果代理打开了错误的文件夹，请检查工作区在哪里运行，以及提供了哪条项目路径。自定义代理见 [ACP 发现](/zh/docs/providers/custom-acp)。

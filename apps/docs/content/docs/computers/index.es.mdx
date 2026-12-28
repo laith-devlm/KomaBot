@@ -1,0 +1,30 @@
+---
+title: Ordenadores
+description: "Elige entre un trabajo solo con navegador y un escritorio, y entiende qué host ejecuta las herramientas."
+publication: public
+---
+
+Elige el acceso al ordenador más pequeño que encaje con la tarea. Si un bot solo necesita escribir una respuesta, no necesita un navegador ni un escritorio. Si necesita datos de un servicio externo, busca una [app conectada](/es/docs/connected-apps) adecuada antes de conceder acceso a la pantalla.
+
+| Tarea | Empieza por | Qué comprobar |
+|---|---|---|
+| Abrir una página web pública | [Navegador integrado](/es/docs/computers/built-in-browser) | El navegador está activado para este bot y lo admiten su modelo y el host del espacio de trabajo. |
+| Usar un escritorio Linux en un servidor propio | [Tu propio VPS](/es/docs/computers/byo-vps) | El host del espacio de trabajo puede alcanzar el host Docker de Linux mediante su alias SSH. Esto no mueve el propio espacio de trabajo. |
+| Usar un escritorio o el ordenador host disponible | El panel **Ordenador** o los ajustes de acceso del bot | La disponibilidad depende del sistema operativo, la sesión de escritorio, la configuración y los permisos. Una vista previa de la pantalla no demuestra que la entrada o la automatización funcionen. |
+
+## No mezcles las ubicaciones
+
+El **host del espacio de trabajo** guarda los chats, ejecuta el servidor de KomaBot e invoca los motores de modelos. El **ordenador seleccionado para un bot** es donde actúan su navegador o sus herramientas de escritorio. Pueden ser máquinas distintas. Si quieres ejecutar el propio espacio de trabajo en otro host, lee [Autoalojamiento](/es/docs/self-hosting).
+
+Revisa el destino antes de pedir a un bot que interactúe con una cuenta con sesión iniciada, un archivo o un escritorio. Una vista previa visible no concede acceso al ordenador de otra persona ni aprueba acciones en tu nombre.
+
+## Control local en Linux [#linux-local-control]
+
+El control local de escritorio en Linux es una beta opcional para x64 (`cua-local-control.json`, versión de esquema `2`) respaldada por un `cua-driver` fijo (`0.41.3`) ejecutado con `--no-overlay --permission-mode standard`. Es independiente de la vista previa de pantalla (`direct` en X11, `portal-picker` en Wayland y `none` sin sesión gráfica).
+
+- **X11 / Xorg:** Compatible como `linux-x11-supervised` cuando hay un `DISPLAY` activo.
+- **Sesiones Wayland generales (incluido GNOME):** Bloqueadas en la capa de capacidades (`linux-wayland-seat-safety-blocked`) porque no hay aislamiento de asiento para sesiones compartidas de puntero y teclado. Cierra sesión e inicia Ubuntu on Xorg para usar control local.
+- **Omarchy (Arch + Hyprland):** La única excepción compatible en Wayland (`linux-wayland-hyprland-supervised`). Requiere la compilación de entrada de `cua-hyprland-plugin` cargada en el compositor activo (`abi.match === true`, `protocol >= 3`) y vuelve a comprobar el estado en cada inicio.
+- **Otras arquitecturas y hosts sin pantalla:** No compatibles (`unsupported-architecture` fuera de `x64`, `headless-session` sin sesión de escritorio).
+
+Cuando tu sesión de Linux no admita control local, usa el [navegador integrado](/es/docs/computers/built-in-browser) o un [escritorio VPS remoto](/es/docs/computers/byo-vps).

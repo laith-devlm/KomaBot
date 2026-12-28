@@ -1,0 +1,9 @@
+{
+  "title": "Kendi sunucunda barındırma",
+  "icon": "Server",
+  "pages": [
+    "deploy-vps",
+    "docker-compose",
+    "data-and-backups"
+  ]
+}

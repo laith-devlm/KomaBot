@@ -43,7 +43,10 @@ async function exportedFile(root, entry) {
   }
 }
 
-function redirect(path, redirects) {
+function redirect(path, { cleanUrls, trailingSlash, redirects }) {
+  const cleanPath = trailingSlash === false ? path.replace(/\/+$/, '') || '/' : path;
+  const canonical = cleanUrls ? cleanPath.replace(/\.html$/, '') || '/' : cleanPath;
+  if (canonical !== path) return { status: 308, destination: canonical.split('/').map(encodeURIComponent).join('/') };
   const rule = redirects.find(({ source }) => source === path);
   return rule && { status: rule.permanent ? 308 : 307, destination: rule.destination };
 }
@@ -55,10 +58,9 @@ export async function startPreview({ outDir = defaultOutDir, port = 0 } = {}) {
   const lookup = (name) => exportedFile(root, exportEntries.get(name));
   const notFound = await lookup('404.html');
   if (!notFound) throw new Error(`${outDir} is not a Next static export (missing 404.html)`);
-  const { redirects } = JSON.parse(await readFile(new URL('vercel.json', docsRoot), 'utf8'));
+  const config = JSON.parse(await readFile(new URL('vercel.json', docsRoot), 'utf8'));
 
   async function serve(request, response) {
-    response.setHeader('X-Robots-Tag', 'noindex, nofollow');
     response.setHeader('X-Content-Type-Options', 'nosniff');
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       response.writeHead(405, { Allow: 'GET, HEAD' }).end();
@@ -74,14 +76,14 @@ export async function startPreview({ outDir = defaultOutDir, port = 0 } = {}) {
       response.writeHead(400).end();
       return;
     }
-    const cleanPath = target.path.replace(/\/+$/, '') || '/';
-    const rule = redirect(cleanPath, redirects);
+    const rule = redirect(target.path, config);
     if (rule) {
       const location = target.query === null ? rule.destination : `${rule.destination}?${target.query}`;
       response.writeHead(rule.status, { Location: location }).end();
       return;
     }
-    const name = cleanPath.slice(1);
+    response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    const name = target.path.slice(1);
     let found = await lookup(name);
     if (!found && !extname(name)) {
       found = await lookup(`${name}.html`) ?? await lookup(`${name}/index.html`);
@@ -89,7 +91,7 @@ export async function startPreview({ outDir = defaultOutDir, port = 0 } = {}) {
     if (response.destroyed) return;
     const asset = found ?? notFound;
     const extension = extname(asset.file).toLowerCase();
-    const type = cleanPath.startsWith('/llms.mdx/') && found ? 'text/markdown' : contentTypes.get(extension);
+    const type = target.path.startsWith('/llms.mdx/') && found ? 'text/markdown' : contentTypes.get(extension);
     const contentType = type && /^(?:text\/|application\/(?:json|xml))/.test(type) ? `${type}; charset=utf-8` : type;
     response.writeHead(found ? 200 : 404, { 'Content-Type': contentType ?? 'application/octet-stream', 'Content-Length': asset.size });
     if (request.method === 'HEAD') response.end();

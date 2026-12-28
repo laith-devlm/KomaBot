@@ -1,0 +1,16 @@
+---
+title: "驗收新的工作區主機"
+description: "在讓其他人加入之前，檢查本機健康狀態、模型是否就緒，以及資料能否保留。"
+publication: public
+---
+
+從 [Docker Compose](/zh-tw/docs/self-hosting/docker-compose) 或[已建置的獨立伺服器](/zh-tw/docs/self-hosting/deploy-vps)開始。使用專用作業系統帳戶和測試工作區。
+
+1. 以本機存取啟動伺服器。變更繫結位址之前，先從主機[檢查健康狀態](/zh-tw/docs/troubleshooting/startup-and-ports)。
+2. 設定一個模型，傳送一則不敏感的文字提示。確認重新載入瀏覽器後回覆仍在。
+3. 記下聆聽位址和資料位置。在隔離的工作區中測試[備份與還原](/zh-tw/docs/self-hosting/data-and-backups)。
+4. 允許其他人連線之前，复查驗證和權限。
+
+<ProductScreenshot id="workspace-backup" alt="管理員的匯入與匯出設定，其中有備份控制項" caption="應用程式內的控制項是複製已停止伺服器資料目錄的替代做法。兩種備份包含的資料並不相同。" />
+
+如果健康檢查成功而聊天失敗，請檢查主機上的供應商。如果本機用戶端可用而遠端用戶端無法到達伺服器，請在變更憑證之前檢查已核准的連線和主機名稱。

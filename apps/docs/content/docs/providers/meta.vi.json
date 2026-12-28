@@ -1,0 +1,8 @@
+{
+  "title": "Nhà cung cấp mô hình",
+  "icon": "Cpu",
+  "pages": [
+    "engine-setup",
+    "custom-acp"
+  ]
+}

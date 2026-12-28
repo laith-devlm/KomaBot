@@ -1,0 +1,8 @@
+{
+  "title": "Sicherheit und Datenschutz",
+  "icon": "ShieldCheck",
+  "pages": [
+    "approvals",
+    "analytics"
+  ]
+}

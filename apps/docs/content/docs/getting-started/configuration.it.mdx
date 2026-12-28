@@ -1,0 +1,32 @@
+---
+title: "Configurare uno spazio di lavoro"
+description: "Scegli lo spazio di lavoro giusto, capisci dove stanno le sue impostazioni e cambia un’impostazione alla volta."
+publication: public
+---
+
+Configura le impostazioni sullo spazio di lavoro KomaBot che esegue davvero i tuoi bot. Quando l’app desktop è connessa a un server remoto, installare un CLI di modello o cambiare un file sul computer desktop non configura quel server.
+
+## Inizia dai controlli in Impostazioni
+
+1. Seleziona lo spazio di lavoro previsto. Ispeziona **Integrazione e provider** per vedere quali provider sono pronti e quali servizi sono configurati.
+2. Configura un provider e prova un [turno solo testo](/it/docs/getting-started/first-bot). Aggiungi provider secondari o connessioni app solo quando c’è un compito che li richiede.
+3. Nelle impostazioni di ogni bot, rivedi il modello predefinito e l’accesso. Un thread con un proprio modello può tenere quella scelta quando cambi il predefinito del bot.
+4. Per smettere di inviare statistiche di prodotto, disattiva le [Statistiche di utilizzo](/it/docs/security/analytics). Quell’interruttore non ferma le richieste al modello né alle app che usi.
+
+<ProductScreenshot id="workspace-settings" alt="Pannello impostazioni dello spazio di lavoro con navigazione e preferenze generali" />
+
+In **Impostazioni → Generale**, attiva la **Modalità avanzata** per mostrare controlli come Inspector e utilizzo. L’impostazione si applica a questo dispositivo. Disattivarla torna alla modalità semplice e conserva i dati dello spazio di lavoro.
+
+<ProductScreenshot id="advanced-mode" alt="Impostazioni dello spazio di lavoro con la modalità avanzata attiva" />
+
+## Cambiare la lingua dell’app [#change-app-language]
+
+In Impostazioni, apri **Questa app** in modalità semplice o **Generale** in modalità avanzata. Sotto **Lingua**, scegli una lingua o **Segui il sistema**. Il testo non tradotto può ancora apparire in inglese.
+
+Questo cambia l’interfaccia dell’app, non la lingua di questi documenti né le risposte di un bot. Usa il controllo lingua della documentazione per cambiare queste pagine. Di’ al bot quale lingua usare nel prompt.
+
+## Trovare la directory dati attiva
+
+Uno spazio di lavoro locale normale usa `~/.komabot` per impostazione predefinita. Per un server autonomo, l’account di sistema e `KOMABOT_DATA_DIR` o `--data-dir` determinano quale directory si applica. La [ricetta Docker Compose locale](/it/docs/self-hosting/docker-compose) del repository conserva i dati del server in un volume con nome, non nella cartella dello spazio di lavoro desktop.
+
+Preferisci l’interfaccia per le modifiche e per inserire credenziali. Se la distribuzione richiede di modificare il suo `config.json`, fai prima una copia della directory attiva e cambia solo campi documentati. Usa JSON semplice; non copiare sopra l’intero file di un altro spazio di lavoro. Non condividere `config.json`, file di credenziali o log grezzi nei rapporti di supporto. Vedi [come vengono trattati dati e credenziali](/it/docs/security).

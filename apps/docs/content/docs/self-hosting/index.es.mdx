@@ -1,0 +1,21 @@
+---
+title: "Autoalojamiento"
+description: "Elige una forma de ejecutar el espacio de trabajo de KomaBot en tu propia máquina y mantén privado el acceso remoto."
+publication: public
+---
+
+Autoaloja el espacio de trabajo cuando quieres que los bots y las conversaciones vivan en una máquina que tú operas, y no dentro de la app de escritorio del ordenador actual. Tú eres responsable de los datos del servidor, las actualizaciones, las credenciales de los proveedores y el acceso de red.
+
+## Elige el despliegue
+
+| Opción | Úsala cuando… | Empieza aquí |
+|---|---|---|
+| Docker Compose local | Quieres un espacio de trabajo en contenedores, con una dirección web de loopback y un volumen de datos con nombre. | [Ejecutar el espacio de trabajo con Docker Compose](/es/docs/self-hosting/docker-compose) |
+| Servidor independiente | Quieres un proceso bajo una cuenta dedicada en Linux y administrarás el servicio tú mismo. | [Desplegar en un VPS](/es/docs/self-hosting/deploy-vps) |
+| Podman sin raíz | Quieres evaluar la pila aparte de servidor y escritorio del repositorio. | [Receta de Podman sin raíz](https://github.com/laith-devlm/KomaBot/blob/main/deploy/podman/README.md); lee sus límites de plataforma y de acceso al socket antes de empezar. |
+
+Un [escritorio de bot en tu VPS](/es/docs/computers/byo-vps) es otra configuración: KomaBot puede ejecutarse en una máquina mientras Docker aloja el escritorio de un bot en otra.
+
+## Antes de que alguien se conecte en remoto
+
+Empieza en loopback y comprueba el espacio de trabajo en local. Usa una cuenta dedicada, mantén privados el servidor de la app y la API de Docker, y planifica una ruta de acceso autenticada antes de habilitar el acceso remoto. Usa HTTPS fuera de los escenarios de red privada y trata los enlaces de emparejamiento como credenciales. No des a un espacio de trabajo compartido acceso no revisado a tus carpetas personales, al navegador con sesión iniciada ni a las claves de proveedores. Consulta [Seguridad y privacidad](/es/docs/security).

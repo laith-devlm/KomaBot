@@ -2,17 +2,14 @@ import { readdir, realpath, stat } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 
 export const siteOrigin = 'https://docs.komabot.com';
-export const locales = ['en', 'ar'];
+import { docsRoute, publishedLocales as locales, splitDocsRoute } from '../lib/locales.mjs';
+
+export { docsRoute, locales };
 export const slugSegment = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-export const docsPath = /^\/(?:ar\/)?docs(?:\/|$)/;
+export const isDocsPath = (path) => splitDocsRoute(path) !== null || /^\/[^/]+\/docs(?:\/|$)/.test(path);
 export const searchRoute = (locale) => `/api/search/${locale}.json`;
 export const llmRoute = (route) => `/llms.mdx${route}.md`;
 export const servicePaths = new Set([...locales.map(searchRoute), '/robots.txt', '/sitemap.xml', '/llms.txt', '/llms-full.txt']);
-
-export function docsRoute(locale, id) {
-  const path = id === 'index' ? '' : `/${id.replace(/\/index$/, '')}`;
-  return `${locale === 'ar' ? '/ar' : ''}/docs${path}`;
-}
 
 export async function* files(root, directory = '') {
   const entries = await readdir(join(root, directory), { withFileTypes: true });

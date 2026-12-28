@@ -1,0 +1,26 @@
+---
+title: "Añadir un servidor MCP"
+description: "Pon un servidor MCP revisado a disposición de un bot seleccionado y comprueba su primera llamada a una herramienta."
+publication: public
+---
+
+Abre la pestaña **Servidores MCP** en el área de apps conectadas del espacio de trabajo de destino. Un servidor personalizado puede ofrecer herramientas con acceso a archivos locales, servicios o la red, así que revisa primero a su propietario y las instrucciones de configuración.
+
+1. Añade un servidor con el transporte que proporciona. Un proceso local se inicia en el host del espacio de trabajo, donde su comando y sus dependencias deben estar disponibles. Un extremo remoto debe ser accesible desde ese host.
+2. Proporciona las credenciales en la configuración de conexión del servidor y mantenlas fuera del chat. Empieza con un servidor y un recurso de prueba dedicado.
+3. Comprueba el estado habilitado del servidor. Abre los ajustes de acceso a apps del bot y revisa sus interruptores MCP.
+4. Pide al bot que use una sola herramienta de solo lectura. Si falta la herramienta, comprueba el estado del servidor, el acceso del bot y si el motor seleccionado puede montar herramientas MCP.
+
+Para la dirección inversa, en la que otro cliente se conecta a KomaBot, usa el [adaptador stdio](/es/docs/cli-and-api/mcp-server).
+
+## Validar la configuración
+
+Elige **Añadir servidor** y pega la URL del servicio o una configuración JSON válida. Si el editor muestra un error, corrige el JSON o usa la URL HTTPS de las instrucciones del servidor. Comprueba el estado de la conexión después de guardar. La validación de la entrada ocurre antes de contactar con el servidor.
+
+<ProductScreenshot id="mcp-list" alt="Pestaña MCP antes de añadir un servidor personalizado" />
+
+<ProductScreenshot id="mcp-editor" alt="Formulario para introducir la URL o el JSON de un servidor MCP" />
+
+<ProductScreenshot id="mcp-invalid" alt="El editor MCP muestra un error de validación para JSON incompleto" />
+
+<ProductScreenshot id="mcp-recovery" alt="El editor MCP reconoce una URL de ejemplo con el formato correcto" caption="El ejemplo se validó localmente sin conectar con el servidor." />

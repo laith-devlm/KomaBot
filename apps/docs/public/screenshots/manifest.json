@@ -85,6 +85,66 @@
           "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
           "width": 1280,
           "height": 800
+        },
+        {
+          "path": "/screenshots/first-bot-de-dark.webp",
+          "locale": "de",
+          "theme": "dark",
+          "sha256": "4b4e6f2102e901c8e9c0b5781c9741f76ea939ecbcfccc3a4721559dee0a1792",
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/first-bot-de-light.webp",
+          "locale": "de",
+          "theme": "light",
+          "sha256": "ded5537db13bade5f1ece21d0201c90cb152443e4b82789be2ed2fc59779b704",
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/first-bot-pt-br-dark.webp",
+          "locale": "pt-br",
+          "theme": "dark",
+          "sha256": "880052feb754731dbe519b4a21b3d2ee9ae3297662029dbd6557496a5f761432",
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/first-bot-pt-br-light.webp",
+          "locale": "pt-br",
+          "theme": "light",
+          "sha256": "3059472c1d7b7c643ae1c1aa96f0c0fb4f25fed04c38a10b26ae9355a4196d07",
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/first-bot-ja-dark.webp",
+          "locale": "ja",
+          "theme": "dark",
+          "sha256": "914be460a6bfb6dbb835708df65b130022b779db2b470ef36464115f2ea445cf",
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/first-bot-ja-light.webp",
+          "locale": "ja",
+          "theme": "light",
+          "sha256": "2cc9f9f4b4bea23373d51329654f58798515dd85536d45b8dcb5ef21b4097318",
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "width": 1280,
+          "height": 800,
+          "platform": "windows-chromium"
         }
       ]
     },
@@ -129,6 +189,46 @@
           "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
           "width": 320,
           "height": 800
+        },
+        {
+          "path": "/screenshots/bot-approvals-pt-br-dark.webp",
+          "locale": "pt-br",
+          "theme": "dark",
+          "sha256": "700a29f999fd8d80cadfa2d3024273cb57bd5022b086180ff409fb16e9d82f67",
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/bot-approvals-pt-br-light.webp",
+          "locale": "pt-br",
+          "theme": "light",
+          "sha256": "ed47ce41a3de7387cd3095bfa477cdc48e8563145c31ded1dc63c34e07fc40ea",
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/bot-approvals-ja-dark.webp",
+          "locale": "ja",
+          "theme": "dark",
+          "sha256": "2b510a01ceed77edd38a3bf3a958dc90594792526f169c352cd31d5c67ab6c8f",
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
+        },
+        {
+          "path": "/screenshots/bot-approvals-ja-light.webp",
+          "locale": "ja",
+          "theme": "light",
+          "sha256": "3eb5362e5b3b610f53c73bf39e601bc94871dd626d83cde153cb1caf1c2db935",
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "width": 320,
+          "height": 800,
+          "platform": "windows-chromium"
         }
       ]
     },
@@ -989,6 +1089,72 @@
           "productRevision": "e70e9fe016d9e917193ea7cc4cf02d37671d46f8",
           "path": "/screenshots/windows-electron-en-daylight.webp",
           "sha256": "ee844b2d53a2ebc6aa07ce1cd6b2c5037b7bf28f15d2cc33782eb74f0c0f3f55"
+        },
+        {
+          "locale": "de",
+          "theme": "dark",
+          "platform": "windows",
+          "electron": "43.7.9",
+          "width": 1303,
+          "height": 953,
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "path": "/screenshots/windows-electron-de-midnight.webp",
+          "sha256": "bb80fbdc5efa5315ab92bed2644049e9a964cf12a5947effc0cd9f840a88332c"
+        },
+        {
+          "locale": "de",
+          "theme": "light",
+          "platform": "windows",
+          "electron": "43.7.9",
+          "width": 1303,
+          "height": 953,
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "path": "/screenshots/windows-electron-de-daylight.webp",
+          "sha256": "3487755a66b0671b712a97336637ecf260974799921a58888501ef17585c9032"
+        },
+        {
+          "locale": "pt-br",
+          "theme": "dark",
+          "platform": "windows",
+          "electron": "43.7.9",
+          "width": 1303,
+          "height": 953,
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "path": "/screenshots/windows-electron-pt-br-midnight.webp",
+          "sha256": "3990d258a11dee1316aa669c587bbc0ca5dfa72798ad0518ca74e50fabd0e71e"
+        },
+        {
+          "locale": "pt-br",
+          "theme": "light",
+          "platform": "windows",
+          "electron": "43.7.9",
+          "width": 1303,
+          "height": 953,
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "path": "/screenshots/windows-electron-pt-br-daylight.webp",
+          "sha256": "8dd86b087ed2eb8551f6309b48a2f777e5f4dc3427106cfa379f133e18f43e8a"
+        },
+        {
+          "locale": "ja",
+          "theme": "dark",
+          "platform": "windows",
+          "electron": "43.7.9",
+          "width": 1303,
+          "height": 953,
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "path": "/screenshots/windows-electron-ja-midnight.webp",
+          "sha256": "f58440b539ec33253cbcc86a0ab3ab81396abfff8b8a99e7e7c200c1d62d90e9"
+        },
+        {
+          "locale": "ja",
+          "theme": "light",
+          "platform": "windows",
+          "electron": "43.7.9",
+          "width": 1303,
+          "height": 953,
+          "productRevision": "79a87a047e58de7304e3ee8eb285608d480f308e",
+          "path": "/screenshots/windows-electron-ja-daylight.webp",
+          "sha256": "95572dd0be3416d823ba4c8c5795a27d81c2d2bbbaef10285c00bf55e9740a4f"
         }
       ]
     },

@@ -4,7 +4,7 @@ description: Pick the desktop package for your computer and prepare the local wo
 publication: public
 ---
 
-Use the [official GitHub releases](/docs/changelog) to pick a package for your operating system and processor. The desktop app includes the local KomaBot server. You do not need to install Node.js to use the packaged app; an agent CLI you install separately may have its own requirements.
+Open the [latest stable release on GitHub](https://github.com/laith-devlm/KomaBot/releases/latest) and choose a package for your operating system and processor from its Assets list. The desktop app includes the local KomaBot server. You do not need to install Node.js to use the packaged app; an agent CLI you install separately may have its own requirements.
 
 ## Choose your package
 
@@ -56,7 +56,9 @@ sha256sum KomaBot-amd64.deb
 </Tab>
 </Tabs>
 
-Use the name of the file you downloaded. If the digest differs, download the asset again from the same official release before running it.
+Use the name of the file you downloaded. For example, replace `KomaBot.dmg` with `KomaBot-intel.dmg` for the Intel package, or replace `KomaBot-amd64.deb` with `KomaBot.AppImage` for the AppImage. If the digest differs, download the asset again from the same official release before running it.
+
+Check the release notes for signing and notarization status before opening the package. An unsigned Windows installer can trigger a SmartScreen warning. An unsigned, unnotarized Mac build can trigger a Gatekeeper warning and does not support in-app updates; download the next release manually.
 
 ## Open the local workspace
 

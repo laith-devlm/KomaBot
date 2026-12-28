@@ -1,0 +1,26 @@
+---
+title: "Docker Compose ile KomaBot çalıştırmak"
+description: "Deponun yalnızca geri döngü Docker Compose çalışma alanını başlatın, sağlığını kontrol edin ve veri birimini koruyun."
+publication: public
+---
+
+KomaBot kopyası ve Linux kapsayıcıları olan Docker Compose gerekir. Bu işlem depo kökündeki `compose.yaml` dosyasını kullanır, ayrı Podman tarifini değil. Komutlar seçili Docker bağlamına uygulanır; başlamadan önce bunun amaçlanan ana bilgisayar olduğunu doğrulayın.
+
+## Yerelde başlatın
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Docker ana bilgisayarından `http://localhost:8080` açın. Bu varsayılanlar için `.env` dosyası gerekmez. Sayfa yoksa o ana bilgisayarda `docker compose ps` ve `docker compose logs --tail=80 komabot caddy` kontrol edin. Uygulama sağlık denetimi ile Caddy’nin ana bilgisayar bağlantı noktası farklı şeyleri sınar: uygulama ayakta olabilir, yayımlanan bağlantı noktası erişilemez olabilir.
+
+Çalışma alanı eşleştirme isterse Docker ana bilgisayarında `docker compose exec komabot komabot pair` çalıştırın. Bağlantıyı, yapılandırılmış URL’ye ulaşan bir tarayıcıda özel olarak veya masaüstü uygulamada **＋ → Connect to a server…** altında kullanın (İngilizce menü etiketi; Türkçe pakette bu anahtar yok). Varsayılan bağlantıdaki URL Docker ana bilgisayarınadır; başka bir bilgisayarda açmak o bilgisayarın kendi `localhost` adresine gider.
+
+## Yapılandırın ve veriyi tutun
+
+Değişiklik için kökteki `.env.example` dosyasını `.env` olarak kopyalayın. `KOMABOT_HTTP_PORT` ana bilgisayar bağlantı noktasını belirler; yerel erişim için `KOMABOT_BIND_ADDRESS=127.0.0.1` bırakın. Tailscale Serve gibi güvenilir bir yerel HTTPS vekili kullanırsanız, deponun [Compose dağıtım notları](https://github.com/laith-devlm/KomaBot/blob/main/deploy/local/README.md) karşılık gelen `KOMABOT_HTTPS_HOST` ve `KOMABOT_PUBLIC_URL` ayarlarını anlatır. KomaBot sunucusunu veya webhook bağlantı noktalarını doğrudan yayımlamayın.
+
+Çalışma alanı verisi ve motor oturumları `/data` üzerine bağlı adlı birimde durur. Uygulama durmuşken yedekleyin; çalışan bir SQLite veritabanını kopyalamak güvenilir tam yedek değildir. `docker compose stop` birimi silmeden hizmetleri durdurur. `docker compose down -v` kullanmayın: Compose’un yönettiği birimleri siler.
+
+Görüntüleri güncellemek için yedek alın, sonra `docker compose build --pull` ve ardından `docker compose up -d` çalıştırın. Yeniden başladıktan sonra çalışma alanını ve seçilen sağlayıcıyı kontrol edin.

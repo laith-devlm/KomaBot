@@ -1,0 +1,19 @@
+---
+title: "Rà soát một thay đổi mã nhỏ"
+description: "Rà soát diff bằng tác nhân lập trình và tách phát hiện khỏi chỉnh sửa."
+publication: public
+---
+
+Thiết lập [tác nhân lập trình trên máy chủ không gian làm việc](/vi/docs/providers/engine-setup). Dùng bản lấy mã dùng một lần, chỉ một thay đổi nhỏ, không có thông tin đăng nhập.
+
+1. Mở luồng mới và chọn tác nhân lập trình. Đưa đường dẫn kho định dùng và bảo nó xem diff rồi chỉ một hồi quy có thể xảy ra.
+2. Đặt [mức phê duyệt](/vi/docs/security/approvals) phù hợp với rà soát mã. Bảo tác nhân đề xuất một kiểm thử tập trung và dừng trước khi sửa tệp.
+3. Xác nhận từng tệp được nêu và tái hiện phát hiện trong bản của bạn. Xem mọi yêu cầu chạy lệnh trước khi chấp nhận.
+
+<ProductScreenshot id="bot-approvals" alt="Cài đặt bot với điều khiển phê duyệt hành động và gửi thay bạn" />
+
+Trong [chế độ nâng cao](/vi/docs/getting-started/configuration), mở bảng bot trong hội thoại và chọn **Inspector**. Xem hoạt động của lượt đã chọn cạnh diff và kết quả kiểm thử. Nội dung hiện ra phụ thuộc engine và những gì nó báo cáo.
+
+<ProductScreenshot id="inspector" alt="Inspector mở cạnh hội thoại mẫu đã hoàn tất" caption="Một lượt mẫu từ engine kiểm thử cục bộ." />
+
+Nếu tác nhân mở sai thư mục, hãy kiểm nơi không gian làm việc chạy và đường dẫn dự án đã đưa. Với tác nhân tùy chỉnh, xem [khám phá ACP](/vi/docs/providers/custom-acp).

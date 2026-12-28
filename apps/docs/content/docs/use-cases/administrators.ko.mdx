@@ -1,0 +1,16 @@
+---
+title: "새 작업 공간 호스트를 확인하기"
+description: "다른 사람을 들이기 전에 로컬 상태, 모델 준비, 데이터 보존을 확인해요."
+publication: public
+---
+
+[Docker Compose](/ko/docs/self-hosting/docker-compose) 또는 [독립 서버](/ko/docs/self-hosting/deploy-vps)로 시작하세요. 전용 OS 계정과 테스트 작업 공간을 쓰세요.
+
+1. 로컬 접근으로 서버를 시작하세요. 바인드 주소를 바꾸기 전에 호스트에서 [상태를 확인](/ko/docs/troubleshooting/startup-and-ports)하세요.
+2. 모델 하나를 구성하고 민감하지 않은 텍스트 지시를 보내세요. 브라우저를 새로고침해도 답장이 남는지 확인하세요.
+3. 수신 주소와 데이터 위치를 적으세요. 격리된 작업 공간에서 [백업과 복원](/ko/docs/self-hosting/data-and-backups)을 시험하세요.
+4. 다른 사람이 연결하기 전에 인증과 권한을 검토하세요.
+
+<ProductScreenshot id="workspace-backup" alt="백업 제어가 있는 관리자의 가져오기 및 내보내기 설정" caption="앱 안의 제어는 멈춘 서버의 데이터 디렉터리를 복사하는 대안이에요. 두 백업의 내용은 같지 않아요." />
+
+상태는 되는데 채팅이 안 되면 호스트의 제공자를 확인하세요. 로컬 클라이언트는 되고 원격 클라이언트가 서버에 닿지 못하면, 자격 증명을 바꾸기 전에 승인된 연결과 호스트 이름을 확인하세요.

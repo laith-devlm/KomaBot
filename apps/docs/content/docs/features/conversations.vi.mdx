@@ -1,0 +1,29 @@
+---
+title: "Hội thoại và trò chuyện nhóm"
+description: "Chọn trò chuyện trực tiếp, luồng riêng hoặc trò chuyện nhóm và giữ mỗi nhiệm vụ đúng chỗ."
+publication: public
+---
+
+Trò chuyện trực tiếp phù hợp một bot và một kết quả. Bắt đầu luồng mới khi cần cùng bot cho chủ đề khác. Dùng trò chuyện nhóm khi nhiều bot cần cùng hội thoại và một yêu cầu chung.
+
+## Bắt đầu luồng mới với cùng bot
+
+1. Mở menu bot trên thanh bên và chọn luồng mới. Nếu điều khiển vẫn hiện **New thread**, hãy dùng chữ trên màn hình.
+2. Gửi yêu cầu ngắn với mục tiêu mới và ngữ cảnh cần thiết. Đừng cho rằng chỉ dẫn từ luồng khác trở thành lịch sử của luồng này.
+3. Nếu chọn mô hình khác, hãy xem bộ chọn đổi **luồng này** hay **mặc định** của bot. Luồng theo mặc định có thể đổi theo nó; luồng có lựa chọn riêng giữ lựa chọn đó.
+
+Luồng mới sắp xếp lịch sử hội thoại. Nó không phải không gian làm việc riêng hay ranh giới quyền. Xem [quyền truy cập](/vi/docs/security/approvals) của bot trước khi đưa tệp hoặc tài khoản nhạy cảm.
+
+## Bắt đầu trò chuyện nhóm
+
+Dùng **Tạo mới** trên thanh bên để tạo trò chuyện nhóm, đặt tên theo dự án và chọn bot cần thiết. Giao nhiệm vụ đầu cụ thể cho một bot được nêu tên, ví dụ: «Soạn danh sách ra mắt ba điểm. Dừng sau khi đăng bản nháp tại đây.» Chỉ thêm thành viên khi họ có vai trò cụ thể trong việc chung.
+
+Giữ nhiệm vụ không liên quan trong luồng riêng. Nếu yêu cầu không cần ngữ cảnh chung, dùng trò chuyện trực tiếp thay vì đặt ghi chú riêng vào nhóm.
+
+## Giọng nói và đọc chính tả [#voice-and-dictation]
+
+Tùy chọn giọng nói phụ thuộc vào hệ điều hành, không gian làm việc cục bộ hay từ xa và nhà cung cấp giọng nói đã cấu hình trên máy chủ.
+
+- **Đọc chính tả trong ô soạn (giọng nói thành văn bản):** Trên ứng dụng macOS, tính năng dùng nhận dạng cục bộ của Apple (`apple-speech`) và cần quyền **Micrô**, **Nhận dạng giọng nói** cùng chế độ Đọc chính tả trong Cài đặt Hệ thống. Trên Windows và Linux, việc nghe dùng `fish-audio` và gửi đoạn âm thanh đến dịch vụ đã cấu hình thay vì chép lời cục bộ; hãy lưu khóa API **Fish Audio** hoặc khóa **ElevenLabs** của riêng bạn trước (giọng đi kèm gói không bao gồm khả năng nghe). Đọc chính tả không khả dụng trong trình duyệt hoặc khi kết nối máy chủ từ xa.
+- **Trả lời bằng giọng nói (văn bản thành giọng nói):** Mở **Voice** (nhãn tiếng Anh nếu gói tiếng Việt chưa dịch) trong cài đặt bot để chọn nhà cung cấp trên máy chủ: **ElevenLabs**, **Fish Audio** (`s2.1-pro` hoặc `s2.1-pro-free`), **Gemini** (khóa Google AI Studio), **Grok (xAI)** (dùng lại khóa xAI đã lưu) hoặc máy chủ **Chatterbox** cục bộ tương thích OpenAI (mặc định `chatterbox-turbo`, không cần khóa). Giọng hệ thống tích hợp chỉ có trên macOS, kể cả khi máy khách Mac kết nối máy chủ từ xa.
+- **Phím tắt giữ để nói toàn hệ thống:** Chỉ có trên ứng dụng desktop macOS trong **Cài đặt → Chung**.

@@ -1,0 +1,21 @@
+---
+title: "Hospedagem própria"
+description: "Escolha uma forma de executar o espaço de trabalho do KomaBot na sua máquina e mantenha o acesso remoto privado."
+publication: public
+---
+
+Hospede o espaço de trabalho quando quiser que os bots e as conversas fiquem em uma máquina que você opera, e não dentro do app para computador atual. Você é responsável pelos dados do servidor, pelas atualizações, pelas credenciais dos provedores e pelo acesso à rede.
+
+## Escolha a implantação
+
+| Opção | Use quando… | Comece aqui |
+|---|---|---|
+| Docker Compose local | Você quer um espaço de trabalho em contêiner, com um endereço web de loopback e um volume de dados nomeado. | [Executar o espaço de trabalho Docker Compose](/pt-br/docs/self-hosting/docker-compose) |
+| Servidor independente | Você quer um processo sob uma conta dedicada no Linux e vai administrar o serviço. | [Implantar em um VPS](/pt-br/docs/self-hosting/deploy-vps) |
+| Podman sem root | Você quer avaliar a pilha separada de servidor e desktop do repositório. | [Receita Podman sem root](https://github.com/laith-devlm/KomaBot/blob/main/deploy/podman/README.md); leia os limites de plataforma e de acesso ao socket antes de começar. |
+
+Um [desktop de bot no seu VPS](/pt-br/docs/computers/byo-vps) é outra configuração: o KomaBot pode rodar em uma máquina enquanto o Docker hospeda o desktop de um bot em outra.
+
+## Antes de alguém conectar remotamente
+
+Comece em loopback e verifique o espaço de trabalho localmente. Use uma conta dedicada, mantenha privados o servidor do app e a API do Docker, e planeje um caminho autenticado antes de habilitar o acesso remoto. Use HTTPS fora de redes privadas e trate links de pareamento como credenciais. Não dê a um espaço de trabalho compartilhado acesso não revisado às suas pastas pessoais, a um navegador conectado ou a chaves de provedor. Veja [Segurança e privacidade](/pt-br/docs/security).

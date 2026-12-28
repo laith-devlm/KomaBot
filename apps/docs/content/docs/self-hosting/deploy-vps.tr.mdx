@@ -1,0 +1,74 @@
+---
+title: "Bir VPS’ye dağıtmak"
+description: "Linux’ta bağımsız bir KomaBot çalışma alanı başlatın ve yalıtımı kapatmadan tarayıcı kitaplığı veya AppArmor kum havuzu hatalarını giderin."
+icon: Server
+publication: public
+---
+
+Bu, Linux’ta **KomaBot çalışma alanı sunucusunu** çalıştıran bir işletmeci içindir. Yalnızca bir botun uzak masaüstünü bir Linux Docker ana bilgisayarında barındırmak için [Bot masaüstü için kendi VPS’niz](/tr/docs/computers/byo-vps) sayfasını okuyun. Çalışma alanını kapsayıcılarda çalıştırmak için [Docker Compose](/tr/docs/self-hosting/docker-compose) kullanın.
+
+## Geri döngüde bağımsız bir çalışma alanı ayağa kaldırmak
+
+Resmi kaynak checkout’unu, Node.js 24 veya üzerini ve `package.json` içindeki pnpm sürümünü kullanın. Bu komutları depo kökünden ayrı bir hizmet kullanıcısı olarak çalıştırın. Kaynağı değiştirmek çalışma alanı verisini yerinde bıraksın diye veri dizinini checkout’un dışında tutun.
+
+```bash
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 pnpm install --frozen-lockfile
+pnpm build:server
+pnpm exec vite build
+node dist-server/komabot.js serve --local --no-open --no-pair --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+**Sunucudaki** başka bir kabuktan yanıt verdiğini kontrol edin.
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+
+`"app":"komabot"` arayın. Sonra sunucuyu kimliği doğrulanmış HTTPS ile açmadan önce ana bilgisayarda [bir sağlayıcı yapılandırın](/tr/docs/providers) ve yalnızca metin bir yanıtı doğrulayın. Kalıcı bir Linux hizmeti için hizmet kullanıcısı olarak `node dist-server/komabot.js service install --port 8799 --data-dir "$HOME/komabot-data"` çalıştırın. Yazdırılan komutları uygulamadan önce üretilen birimi, hesabını ve erişim ayarlarını gözden geçirin. Aynı veri diziniyle bir hizmet başlatmadan önce ön plan sürecini durdurun.
+
+## HTTPS ile özel alan adı kullanma [#custom-domain]
+
+Linux ve macOS'ta `komabot serve --domain`, geri döngü sunucusunun yanında yönetilen bir Caddy `2.11.4` alt süreci başlatır, Let's Encrypt sertifikalarını alır ve yeniler, `/` trafiğini uygulama portuna (akış açık) ve `/hooks/*` trafiğini webhook portuna yönlendirir. Önce `KOMABOT_CADDY_PATH`, ardından veri dizinindeki SHA-512 doğrulamalı indirme, sonra `PATH` üzerindeki `caddy` denenir.
+
+```bash
+node dist-server/komabot.js serve --domain komabot.example.com --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+Önkoşullar ve sınırlar:
+
+- Yalın bir genel ana bilgisayar adı verin (şema, yol, `localhost`, `.local`, `.internal` veya `.invalid` olmadan).
+- DNS kaydını bu sunucuya yönlendirin ve gelen `80` ile `443` portlarına izin verin. Linux'ta root olmayan kullanıcı için `sudo setcap 'cap_net_bind_service=+ep' /path/to/caddy` gerekebilir.
+- `--domain` seçeneğini `--tailscale`, `--tunnel` veya `--public-url` ile birlikte kullanmayın.
+- `--domain` henüz Windows'ta kullanılamaz. Windows'ta veya TLS'i zaten nginx, Caddy ya da `cloudflared` ile sonlandırıyorsanız geri döngü önüne kendi HTTPS ters vekilinizi koyun ve `--public-url https://komabot.example.com` geçin.
+
+## Linux sunucularında tarayıcı kurulumu
+
+Yerleşik tarayıcı bir Debian ailesi ana bilgisayarında eksik paylaşılan kitaplık bildirirse, bir yöneticinin o dağıtımın paketlerini kurmasını sağlayın. [Tarayıcı ana bilgisayar kurulum kaynağı](https://github.com/laith-devlm/KomaBot/blob/main/server/browser/chrome/host-setup.ts) bunları `DEBIAN_PACKAGES` altında listeler. Tarayıcı o kullanıcının önbelleğini ve veri dizinini kullansın diye yükleyiciyi ve durum denetimini hizmet kullanıcısı olarak çalıştırın.
+
+```bash
+node dist-server/komabot.js browser install --data-dir "$HOME/komabot-data"
+node dist-server/komabot.js browser status --data-dir "$HOME/komabot-data"
+```
+
+
+### Ubuntu 24.04 tarayıcı kum havuzu
+
+Ubuntu 24.04 ayrıcalıksız kullanıcı ad alanlarını varsayılan olarak kısıtlar (`kernel.apparmor_restrict_unprivileged_userns = 1`). Chromium **No usable sandbox** bildirirse KomaBot yalıtımı otomatik kapatmaz. Sistem genelindeki kısıtlamayı koruyun ve bir yöneticinin kum havuzunu yalnızca hizmetin gerçekten başlattığı tarayıcı yürütülebilir dosyasına vermesini sağlayın.
+
+1. Tam yürütülebilir dosyayı belirleyin. Onun ve onu içeren her dizinin root’a ait olduğundan ve ayrıcalıksız bir kullanıcının değiştiremeyeceğinden emin olun. Ev dizini önbelleği, AppImage bağlaması, yazılabilir bir yere sembolik bağlantı veya bir glob yerine `/opt` altında sabit bir konum kullanın.
+2. Yönetilen bağımsız bir tarayıcı için root’a ait `/etc/apparmor.d/komabot-chrome` oluşturun. Aşağıdaki biçimi kullanın ve yürütülebilir dosyayı doğrulanmış mutlak yolla değiştirin. Kurulu bir KomaBot Debian paketi tarayıcısı için zaten bir profil sağlıyorsa yinelenen bir ekleme yerine o profili kullanın.
+
+   ```text
+   abi <abi/4.0>,
+   include <tunables/global>
+
+   profile komabot-chrome /opt/komabot-browser/chrome flags=(unconfined) {
+     userns,
+   }
+   ```
+
+
+3. AppArmor’u `sudo systemctl reload apparmor` ile yeniden yükleyin. Yeniden yüklemenin başarılı olduğunu ve hizmetin profilde adlandırılan yürütülebilir dosyayı gerçekten kullandığını kontrol edin. KomaBot’u yeniden başlatın, genel bir deneme sayfası açın ve tarayıcının kum havuzu hatası olmadan ve `KOMABOT_BROWSER_SANDBOX=0` olmadan başladığını doğrulayın.
+
+Çok kiracılı veya güvenilmeyen bir ana bilgisayarda kısıtsız kullanıcı ad alanlarını genel olarak etkinleştirmeyin ve çare olarak `KOMABOT_BROWSER_SANDBOX=0` ayarlamayın. Bu ana bilgisayar profili, yönetilen bir masaüstü kapsayıcısının içindeki Chromium için yalıtım düzeneği değildir.

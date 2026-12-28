@@ -1,0 +1,69 @@
+---
+title: "KomaBot kurun"
+description: "Bilgisayarınız için masaüstü paketini seçin ve ilk model için yerel çalışma alanını hazırlayın."
+publication: public
+---
+
+[GitHub’daki en son kararlı yayını](https://github.com/laith-devlm/KomaBot/releases/latest) açın ve Assets listesinden işletim sisteminiz ve işlemciniz için bir paket seçin. Masaüstü uygulama yerel KomaBot sunucusunu içerir. Paketlenmiş uygulamayı kullanmak için Node.js kurmanız gerekmez; ayrı kurduğunuz bir aracı CLI’nin kendi gereksinimleri olabilir.
+
+## Paketinizi seçin
+
+| Bilgisayar | Yayın varlığı | Ne yapmalı |
+|---|---|---|
+| Windows x64 | `KomaBot-setup.exe` | Yükleyiciyi çalıştırın, sonra Başlat’tan KomaBot’u açın. |
+| Mac with Apple silicon | `KomaBot.dmg` | Disk görüntüsünü açın ve KomaBot’u Applications klasörüne taşıyın. |
+| Mac with an Intel processor | `KomaBot-intel.dmg` | Ayrı Intel görüntüsünü kullanın ve KomaBot’u Applications klasörüne taşıyın. |
+| Ubuntu 24.04 x64 (desktop beta) | `KomaBot-amd64.deb` or `KomaBot.AppImage` | Debian paketini kurun veya AppImage’ı yürütülebilir işaretleyip normal kullanıcınız olarak çalıştırın. |
+
+Ubuntu’da bir paket seçin. İndirmeyi kaydettiğiniz dizinden ilgili komutları çalıştırın:
+
+```bash
+sudo apt install ./KomaBot-amd64.deb
+```
+
+```bash
+chmod +x KomaBot.AppImage
+./KomaBot.AppImage
+```
+
+Linux masaüstü yükleyicisi ile otomasyon özelliklerinin gereksinimleri farklıdır. Başarıyla açılan bir paket, masaüstü oturumunuzda ekran veya girdi denetiminin çalıştığını tek başına kurmaz. Her iki yeteneğe de güvenmeden önce [Bilgisayarlar](/tr/docs/computers) sayfasına bakın.
+
+## İndirmeyi doğrulayın
+
+Yayın `SHA256SUMS.txt` içeriyorsa tam dosya adının özetini indirdiğiniz dosyanın karmasıyla karşılaştırın.
+
+<Tabs items={['Windows', 'macOS', 'Linux']}>
+<Tab value="Windows">
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\KomaBot-setup.exe
+```
+
+</Tab>
+<Tab value="macOS">
+
+```bash
+shasum -a 256 KomaBot.dmg
+```
+
+</Tab>
+<Tab value="Linux">
+
+```bash
+sha256sum KomaBot-amd64.deb
+```
+
+</Tab>
+</Tabs>
+
+İndirdiğiniz dosyanın adını kullanın. Örneğin Intel paketi için `KomaBot.dmg` yerine `KomaBot-intel.dmg`, AppImage için `KomaBot-amd64.deb` yerine `KomaBot.AppImage` yazın. Özet farklıysa çalıştırmadan önce varlığı aynı resmi yayından yeniden indirin.
+
+Paketi açmadan önce yayın notlarında imza ve noter durumunu kontrol edin. İmzalanmamış bir Windows yükleyicisi SmartScreen uyarısı verebilir. İmzalanmamış, noterlenmemiş bir Mac derlemesi Gatekeeper uyarısı verebilir ve uygulama içi güncellemeleri desteklemez; sonraki yayını elle indirin.
+
+## Yerel çalışma alanını açın
+
+KomaBot’u normal kullanıcınız olarak başlatın. KomaBot’un çalışma alanı verisini bu bilgisayarda tutmak için yerel çalışma alanını kullanın; bağladığınız bir model veya uygulama işini yapmak için yine veri alabilir. Model kurulumundan bağımsız olarak [kullanım analitiğini değiştirebilirsiniz](/tr/docs/security/analytics).
+
+<ProductScreenshot id="windows-desktop" alt="Örnek bir konuşmayla Windows masaüstü penceresinde çalışan KomaBot" caption="Windows masaüstü uygulaması kaynaktan, tek kullanımlık yerel bir çalışma alanı ve örnek bir yanıtla başlatıldı." />
+
+Sonra [bir model sağlayıcısı seçin](/tr/docs/providers) ve [ilk botunuzu oluşturun](/tr/docs/getting-started/first-bot). Çalışma alanını sürekli açık bir bilgisayarda çalıştırmayı planlıyorsanız [Kendi sunucunda barındırma](/tr/docs/self-hosting) ile başlayın.

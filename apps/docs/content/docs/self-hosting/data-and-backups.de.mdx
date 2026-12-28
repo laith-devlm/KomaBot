@@ -1,0 +1,22 @@
+---
+title: "Arbeitsbereichsdaten sichern"
+description: "Finde das aktive Datenverzeichnis und erstelle eine konsistente Kopie bei gestopptem Arbeitsbereich."
+publication: public
+---
+
+## Datenverzeichnis kopieren, während der Server gestoppt ist
+
+Bestimme das Datenverzeichnis des laufenden Arbeitsbereichs. Der Desktop-Standard ist `~/.komabot`. Ein eigenständiger Dienst kann `KOMABOT_DATA_DIR` oder `--data-dir` setzen, und [Docker Compose](/de/docs/self-hosting/docker-compose) nutzt ein benanntes Volume.
+
+1. Notiere die installierte Version und den Speicherort des Arbeitsbereichs. Bestätige, welches Konto die Daten besitzt.
+2. Stoppe den Arbeitsbereich, bevor du Datenverzeichnis oder Volume kopierst. Für eine volle Sicherung gehört der gesamte Datenbestand dazu. Die Kopie einer einzelnen laufenden Datenbankdatei kann ungesicherte oder abhängige Daten auslassen.
+3. Bewahre die Kopie privat auf. Sie kann Unterhaltungen, Anhänge, Konfiguration und Geheimnisse enthalten.
+4. Teste eine Wiederherstellung in einen isolierten Arbeitsbereich mit passender Version und passenden Rechten, bevor du dich darauf verlässt. Halte die Originaldaten getrennt und stoppe den Test-Arbeitsbereich, bevor du den Hauptarbeitsbereich startest.
+
+## In-App-Sicherung nutzen, wenn sie verfügbar ist
+
+Als Administrator des Arbeitsbereichs öffne **Settings → Import & export** und wähle **Export full backup**. Diese englischen Beschriftungen bleiben, wenn das deutsche Paket sie nicht übersetzt. Bewahre die Datei `.komabackup` und ihr Passwort privat auf. Dieser Export enthält keine gespeicherten Kontodaten, laufenden Verbindungen, entfernten Desktop-Datenträger oder Datentabellen. Lies **Learn more**, bevor du dich für die Wiederherstellung darauf verlässt.
+
+<ProductScreenshot id="workspace-backup" alt="Import- und Export-Einstellungen mit den Kontrollen für Sicherung und Import" />
+
+Zum Testen einer Wiederherstellung wähle **Import backup** auf einer isolierten Installation, gib das Sicherungspasswort ein und prüfe die Vorschau, bevor du das Ersetzen bestätigst. Es ersetzt die Zieldaten, es führt sie nicht zusammen, und verlangt einen Neustart. Nach dem Neustart prüfe die erwarteten Bots und Unterhaltungen sowie Konten, die neu verbunden werden müssen.

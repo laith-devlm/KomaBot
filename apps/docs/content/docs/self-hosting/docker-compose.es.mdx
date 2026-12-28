@@ -1,0 +1,28 @@
+---
+title: "Ejecutar KomaBot con Docker Compose"
+description: "Inicia el espacio de trabajo Docker Compose del repositorio, solo en loopback, comprueba su estado y conserva el volumen de datos."
+publication: public
+---
+
+Necesitas una copia de KomaBot y Docker Compose con contenedores Linux. Este procedimiento usa el `compose.yaml` de la raíz del repositorio, no la receta aparte de Podman. Los comandos actúan sobre el contexto de Docker que tengas seleccionado; comprueba que es el host previsto antes de empezar.
+
+## Arrancar en local
+
+Desde la raíz del repositorio:
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Abre `http://localhost:8080` desde el host de Docker. No hace falta un archivo `.env` para estos valores. Si la página no está disponible, comprueba en ese host `docker compose ps` y `docker compose logs --tail=80 komabot caddy`. La comprobación de la aplicación y el puerto de host de Caddy prueban cosas distintas: la aplicación puede estar en marcha aunque el puerto publicado sea inalcanzable.
+
+Si el espacio de trabajo pide emparejar, ejecuta `docker compose exec komabot komabot pair` en el host de Docker. Usa el enlace en privado en un navegador que alcance la URL configurada o en la app de escritorio en **＋ → Connect to a server…** (etiqueta inglesa: la clave del menú falta en el paquete español). La URL del enlace predeterminado es la del host de Docker; abrirla en otro ordenador apunta al `localhost` de ese ordenador.
+
+## Configurar y conservar los datos
+
+Para cambios, copia `.env.example` de la raíz a `.env`. `KOMABOT_HTTP_PORT` controla el puerto del host; deja `KOMABOT_BIND_ADDRESS=127.0.0.1` para acceso local. Si usas un proxy HTTPS local de confianza, como Tailscale Serve, las [notas de despliegue de Compose](https://github.com/laith-devlm/KomaBot/blob/main/deploy/local/README.md) del repositorio describen los ajustes correspondientes `KOMABOT_HTTPS_HOST` y `KOMABOT_PUBLIC_URL`. No publiques directamente el servidor de KomaBot ni los puertos de webhook.
+
+Los datos del espacio de trabajo y los inicios de sesión del motor persisten en el volumen con nombre montado en `/data`. Haz la copia con la aplicación detenida; copiar una base SQLite en ejecución no es una copia completa fiable. `docker compose stop` detiene los servicios sin quitar el volumen. Evita `docker compose down -v`: borra los volúmenes que gestiona Compose.
+
+Para actualizar las imágenes, haz una copia y luego ejecuta `docker compose build --pull` seguido de `docker compose up -d`. Después del reinicio, comprueba el espacio de trabajo y el proveedor seleccionado.

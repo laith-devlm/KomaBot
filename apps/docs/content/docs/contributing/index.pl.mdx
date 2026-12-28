@@ -1,0 +1,14 @@
+---
+title: "Współtworzenie"
+description: "Przygotuj kopię źródeł i znajdź sprawdzenia zmian produktu lub dokumentacji."
+publication: public
+---
+
+Przeczytaj [przewodnik dla współtwórców](https://github.com/laith-devlm/KomaBot/blob/main/CONTRIBUTING.md) repozytorium. Użyj Node.js 24 lub nowszego oraz wersji pnpm zadeklarowanej w manifeście pakietów korzenia.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm typecheck
+```
+
+Aplikacja i serwer mają osobne polecenia rozwojowe. Uruchamiaj je z jednorazowym obszarem roboczym i fałszywym silnikiem, gdy sprawdzasz interfejs lub zachowanie rozmów. Notatki dla agentów repozytorium opisują fixture kontrolne. Do zmian w `apps/docs` użyj [przepływu dokumentacji](/pl/docs/contributing/documentation).

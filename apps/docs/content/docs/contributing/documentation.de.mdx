@@ -1,0 +1,17 @@
+---
+title: "Die Dokumentation aktualisieren"
+description: "Füge eine zusammengehörige englische und arabische Anleitung hinzu und prüfe die statische Ausgabe."
+publication: public
+---
+
+Füge englische Seiten unter `apps/docs/content/docs` hinzu und nutze `.ar.mdx` für die arabische Fassung. Behalte denselben Slug, dieselben Befehlsbeispiele und Konfigurationsschlüssel. Nimm beide Seiten in die Reihenfolge der zugehörigen `meta.json` und `meta.ar.json` auf. Nutze `publication: public`, wenn beide Fassungen genau und vollständig sind.
+
+```bash
+pnpm --filter @komabot/docs validate:content
+pnpm --filter @komabot/docs types:check
+pnpm --filter @komabot/docs lint
+pnpm docs:build
+pnpm docs:preview
+```
+
+Öffne die von der Vorschau ausgegebene Adresse. Prüfe Links, mobile Navigation und geänderte Screenshots in Mitternacht und Tageslicht. Für einen Produkt-Screenshot nutze Beispieldaten und nimm Aufnahmemethode, Gebietsschema, Thema, Produkt-Commit und SHA-256 ins Manifest auf.

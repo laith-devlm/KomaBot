@@ -1,0 +1,74 @@
+---
+title: "Розгортання на VPS"
+description: "Запустіть окремий простір KomaBot на Linux і усуньте помилки бібліотек браузера або пісочниці AppArmor, не вимикаючи ізоляцію."
+icon: Server
+publication: public
+---
+
+Це для оператора, який запускає **сервер простору KomaBot** на Linux. Щоб розмістити лише віддалений робочий стіл бота на хості Docker Linux, прочитайте [Власний VPS для робочого стола бота](/uk/docs/computers/byo-vps). Щоб запустити простір у контейнерах, використайте [Docker Compose](/uk/docs/self-hosting/docker-compose).
+
+## Підняти окремий простір на loopback
+
+Використовуйте офіційний вихідний checkout, Node.js 24 або новіший і версію pnpm з `package.json`. Запустіть ці команди з кореня репозиторію як окремий користувач служби. Тримайте каталог даних поза checkout, щоб заміна джерел лишила дані простору на місці.
+
+```bash
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 pnpm install --frozen-lockfile
+pnpm build:server
+pnpm exec vite build
+node dist-server/komabot.js serve --local --no-open --no-pair --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+З іншої оболонки **на сервері** перевірте, що він відповідає.
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+
+Шукайте `"app":"komabot"`. Потім [налаштуйте провайдера](/uk/docs/providers) на хості й перевірте текстову відповідь, перш ніж відкривати сервер через автентифікований HTTPS. Для постійної служби Linux запустіть від користувача служби `node dist-server/komabot.js service install --port 8799 --data-dir "$HOME/komabot-data"`. Перш ніж застосовувати надруковані команди, перегляньте створений модуль, його обліковий запис і параметри доступу. Зупиніть процес переднього плану, перш ніж запускати службу з тим самим каталогом даних.
+
+## Власний домен з HTTPS [#custom-domain]
+
+У Linux і macOS команда `komabot serve --domain` запускає керований дочірній процес Caddy `2.11.4` поруч із loopback-сервером, отримує та поновлює сертифікати Let's Encrypt, проксує `/` на порт додатку (зі streaming) і `/hooks/*` на порт вебхуків. Спершу перевіряється `KOMABOT_CADDY_PATH`, потім завантаження з перевіркою SHA-512 у каталозі даних, а потім `caddy` у `PATH`.
+
+```bash
+node dist-server/komabot.js serve --domain komabot.example.com --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+Вимоги та обмеження:
+
+- Передайте просте публічне ім'я хоста (без схеми, шляху, `localhost`, `.local`, `.internal` або `.invalid`).
+- Спрямуйте DNS на цей хост і відкрийте вхідні порти `80` і `443`. У Linux користувачу без прав root може знадобитися `sudo setcap 'cap_net_bind_service=+ep' /path/to/caddy`.
+- Не поєднуйте `--domain` із `--tailscale`, `--tunnel` або `--public-url`.
+- `--domain` ще недоступний у Windows. У Windows або якщо TLS уже завершується через nginx, Caddy чи `cloudflared`, розмістіть власний зворотний проксі HTTPS перед loopback і передайте `--public-url https://komabot.example.com`.
+
+## Налаштування браузера на серверах Linux
+
+Якщо вбудований браузер повідомляє про відсутні спільні бібліотеки на хості родини Debian, адміністратор має встановити пакети цього дистрибутива. [Вихідник налаштування хоста браузера](https://github.com/laith-devlm/KomaBot/blob/main/server/browser/chrome/host-setup.ts) перелічує їх під `DEBIAN_PACKAGES`. Запустіть встановлення й перевірку стану від користувача служби, щоб браузер використав його кеш і каталог даних.
+
+```bash
+node dist-server/komabot.js browser install --data-dir "$HOME/komabot-data"
+node dist-server/komabot.js browser status --data-dir "$HOME/komabot-data"
+```
+
+
+### Пісочниця браузера в Ubuntu 24.04
+
+Ubuntu 24.04 типово обмежує непривілейовані простори імен користувача (`kernel.apparmor_restrict_unprivileged_userns = 1`). Якщо Chromium повідомляє **No usable sandbox**, KomaBot не вимикає ізоляцію автоматично. Залиште загальносистемне обмеження й нехай адміністратор надасть пісочницю лише виконуваному файлу браузера, який служба справді запускає.
+
+1. Визначте точний виконуваний файл. Переконайтеся, що він і кожен каталог, який його містить, належать root і не можуть бути замінені чи змінені непривілейованим користувачем. Використовуйте фіксоване місце під `/opt`, а не кеш домашнього каталогу, монтування AppImage, символічне посилання на записуване місце чи шаблон glob.
+2. Для керованого окремого браузера створіть належний root `/etc/apparmor.d/komabot-chrome`. Використайте форму нижче, замінивши виконуваний файл перевіреним абсолютним шляхом. Якщо встановлений пакет Debian KomaBot уже дає профіль свого браузера, використайте цей профіль, а не додавайте дубльоване вкладення.
+
+   ```text
+   abi <abi/4.0>,
+   include <tunables/global>
+
+   profile komabot-chrome /opt/komabot-browser/chrome flags=(unconfined) {
+     userns,
+   }
+   ```
+
+
+3. Перезавантажте AppArmor командою `sudo systemctl reload apparmor`. Перевірте, що перезавантаження вдалося і служба справді використовує файл, названий у профілі. Перезапустіть KomaBot, відкрийте публічну тестову сторінку й переконайтеся, що браузер запускається без помилки пісочниці й без `KOMABOT_BROWSER_SANDBOX=0`.
+
+Не вмикайте глобально необмежені простори імен користувача й не задавайте `KOMABOT_BROWSER_SANDBOX=0` як засіб на багатокористувацькому або недовіреному хості. Цей профіль хоста не є механізмом ізоляції Chromium усередині керованого контейнера робочого стола.

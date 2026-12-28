@@ -1,0 +1,71 @@
+---
+title: "Auf einem VPS bereitstellen"
+description: "Starte einen eigenständigen KomaBot-Arbeitsbereich unter Linux und behebe Browser-Bibliotheks- oder AppArmor-Sandbox-Fehler, ohne die Isolation abzuschalten."
+icon: Server
+publication: public
+---
+
+Dies gilt für eine Person, die den **KomaBot-Arbeitsbereichsserver** unter Linux betreibt. Um nur den entfernten Desktop eines Bots auf einem Linux-Docker-Host bereitzustellen, lies [Eigenen VPS als Bot-Desktop nutzen](/de/docs/computers/byo-vps). Um den Arbeitsbereich in Containern zu betreiben, nutze [Docker Compose](/de/docs/self-hosting/docker-compose).
+
+## Eigenständigen Arbeitsbereich auf Loopback hochfahren
+
+Nutze den offiziellen Quell-Checkout, Node.js 24 oder neuer und die in `package.json` genannte pnpm-Version. Führe diese Befehle aus dem Repository-Wurzelverzeichnis als eigener Dienstbenutzer aus. Halte das Datenverzeichnis außerhalb des Checkouts, damit ein Austausch der Quellen die Arbeitsbereichsdaten an ihrem Ort lässt.
+
+```bash
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 pnpm install --frozen-lockfile
+pnpm build:server
+pnpm exec vite build
+node dist-server/komabot.js serve --local --no-open --no-pair --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+Prüfe aus einer anderen Shell **auf dem Server**, dass er antwortet:
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+Suche nach `"app":"komabot"`. Richte dann [einen Anbieter auf dem Host ein](/de/docs/providers) und prüfe eine reine Textantwort, bevor du den Server über authentifiziertes HTTPS erreichbar machst. Für einen dauerhaften Linux-Dienst führe `node dist-server/komabot.js service install --port 8799 --data-dir "$HOME/komabot-data"` als Dienstbenutzer aus. Prüfe die erzeugte Unit, ihr Konto und ihre Zugriffsrechte, bevor du die ausgegebenen Befehle anwendest. Stoppe den Vordergrundprozess, bevor du einen Dienst mit demselben Datenverzeichnis startest.
+
+## Eigene Domain mit HTTPS nutzen [#custom-domain]
+
+Unter Linux und macOS startet `komabot serve --domain` einen verwalteten Caddy-Prozess (`2.11.4`) neben dem Loopback-Server, bezieht und erneuert Let's-Encrypt-Zertifikate, leitet `/` an den App-Port (mit aktiviertem Streaming) und `/hooks/*` an den Webhook-Port weiter. Geprüft werden zuerst `KOMABOT_CADDY_PATH`, dann ein per SHA-512 geprüfter Download im Datenverzeichnis und zuletzt `caddy` in `PATH`.
+
+```bash
+node dist-server/komabot.js serve --domain komabot.example.com --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+Voraussetzungen und Grenzen:
+
+- Übergib einen reinen öffentlichen Hostnamen (ohne Schema, Pfad, `localhost`, `.local`, `.internal` oder `.invalid`).
+- Richte DNS auf diesen Host aus und öffne eingehend die Ports `80` und `443`. Unter Linux benötigt ein Nicht-Root-Benutzer ggf. `sudo setcap 'cap_net_bind_service=+ep' /path/to/caddy`.
+- Kombiniere `--domain` nicht mit `--tailscale`, `--tunnel` oder `--public-url`.
+- `--domain` ist unter Windows noch nicht verfügbar. Stelle unter Windows – oder wenn TLS bereits durch nginx, Caddy oder `cloudflared` terminiert wird – einen eigenen HTTPS-Reverse-Proxy vor Loopback und nutze `--public-url https://komabot.example.com`.
+
+## Browsereinrichtung auf Linux-Servern
+
+Meldet der eingebaute Browser auf einem Debian-ähnlichen Host fehlende gemeinsame Bibliotheken, lässt eine Administration die Pakete für diese Distribution installieren. Die [Quelle der Browser-Host-Einrichtung](https://github.com/laith-devlm/KomaBot/blob/main/server/browser/chrome/host-setup.ts) listet sie unter `DEBIAN_PACKAGES`. Führe Installer und Statusprüfung als Dienstbenutzer aus, damit der Browser Cache und Datenverzeichnis dieses Benutzers nutzt.
+
+```bash
+node dist-server/komabot.js browser install --data-dir "$HOME/komabot-data"
+node dist-server/komabot.js browser status --data-dir "$HOME/komabot-data"
+```
+
+### Browser-Sandbox unter Ubuntu 24.04
+
+Ubuntu 24.04 beschränkt unprivilegierte User-Namespaces standardmäßig (`kernel.apparmor_restrict_unprivileged_userns = 1`). Meldet Chromium **No usable sandbox**, schaltet KomaBot die Isolation nicht automatisch ab. Behalte die systemweite Beschränkung und lass eine Administration die Sandbox nur für die Browser-Programmdatei gewähren, die der Dienst tatsächlich startet.
+
+1. Bestimme die genaue Programmdatei. Sie und jedes enthaltende Verzeichnis müssen root gehören und dürfen von einem unprivilegierten Benutzer nicht ersetzt oder geändert werden. Nutze einen festen Ort unter `/opt`, nicht einen Cache im Home-Verzeichnis, ein AppImage-Mount, einen Symlink auf einen beschreibbaren Ort oder ein Glob-Muster.
+2. Für einen verwalteten eigenständigen Browser lege eine root-eigene Datei `/etc/apparmor.d/komabot-chrome` an. Nutze die folgende Form und ersetze die Programmdatei durch den geprüften absoluten Pfad. Liefert ein installiertes KomaBot-Debian-Paket bereits ein Profil für seinen Browser, nutze dieses Profil statt eines zweiten Anhangs.
+
+   ```text
+   abi <abi/4.0>,
+   include <tunables/global>
+
+   profile komabot-chrome /opt/komabot-browser/chrome flags=(unconfined) {
+     userns,
+   }
+   ```
+
+3. Lade AppArmor mit `sudo systemctl reload apparmor` neu. Prüfe, dass das Neuladen gelang und der Dienst tatsächlich die im Profil genannte Programmdatei nutzt. Starte KomaBot neu, öffne eine öffentliche Testseite und prüfe, dass der Browser ohne Sandbox-Fehler und ohne `KOMABOT_BROWSER_SANDBOX=0` startet.
+
+Aktiviere uneingeschränkte User-Namespaces nicht global und setze `KOMABOT_BROWSER_SANDBOX=0` nicht als Abhilfe auf einem Host mit mehreren Mandanten oder nicht vertrauenswürdigen Nutzern. Dieses Host-Profil ist nicht der Isolationsmechanismus für Chromium in einem verwalteten Desktop-Container.

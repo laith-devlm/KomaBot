@@ -1,0 +1,23 @@
+---
+title: "Bir çalışma alanı adresini kontrol etmek"
+description: "Eşleştirmeyi veya model ayarlarını değiştirmeden önce çalışma alanı sunucusunun yanıt verip vermediğini sınayın."
+publication: public
+---
+
+Kontrolü önce çalışma alanı ana bilgisayarında çalıştırın. Kurulumunuzun gösterdiği gerçek dinleme bağlantı noktasını kullanın. `8799` bağlantı noktalı bağımsız bir çalışma alanı için:
+
+```bash
+curl --fail --show-error http://127.0.0.1:8799/api/health
+```
+
+JSON yanıtında KomaBot uygulama tanımlayıcısını arayın. Ana bilgisayar bağlantı hatası verirse amaçlanan işlemin çalıştığını ve adres ile bağlantı noktasını doğrulayın. Aynı veri dizinine karşı ikinci bir sunucu başlatmayın.
+
+Kontrol ana bilgisayarda başarılı olup istemci bağlanamıyorsa, istemcinin erişilebilir bir adres kullandığını doğrulayın. `127.0.0.1` komutu çalıştıran bilgisayarı belirtir. Makineler arası erişim için yöneticinizin onayladığı özel bağlantıyı veya kimliği doğrulanmış bir HTTPS adresini kullanın. [Kendi sunucunda barındırma](/tr/docs/self-hosting) sayfasına bakın.
+
+## Kurulu uygulamayı onaylı bir sunucuya bağlamak [#connect-approved-server]
+
+1. Çalışma alanı yöneticisinden onaylı adresi ve oturum yöntemini isteyin. Eşleştirme için yeni tek kullanımlık bir bağlantı ya da eşleşen adres ve kod isteyin. Bağlantıyı ve kodu kimlik bilgisi gibi tutun; sohbetlere veya günlüklere koymayın.
+2. Masaüstü uygulamada, menü varsa **Server → Connect to a server…** kullanın. Türkçe pakette bu etiket yoktur, bu yüzden İngilizce kalır. Tam eşleştirme bağlantısını yapıştırın veya adres ile kodu girin. Kurulum eşleştirme yerine kuruluş oturumu kullanıyorsa yöneticinin yönergelerini izleyin.
+3. Bir istem göndermeden önce çalışma alanı adını ve beklenen botların göründüğünü kontrol edin. Bağlanmak uygulamanın baktığı çalışma alanını değiştirir; konuşmalarınızı taşımaz ve bir bota uzak masaüstü vermez.
+
+Bağlantının süresi dolduysa yenisini isteyin. Adres erişilemiyorsa sunucu ayarlarını değiştirmeden önce onaylı özel bağlantıyı kontrol edin. Bir *botun* kullanabileceği bilgisayar için [Kendi VPS’nizi getirin](/tr/docs/computers/byo-vps) sayfasına bakın.

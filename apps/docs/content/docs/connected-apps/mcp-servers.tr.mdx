@@ -1,0 +1,26 @@
+---
+title: "Bir MCP sunucusu eklemek"
+description: "Gözden geçirilmiş bir MCP sunucusunu seçilen bir bota kullanılabilir yapın ve ilk araç çağrısını kontrol edin."
+publication: public
+---
+
+Hedef çalışma alanının bağlı uygulamalar bölümünde **MCP sunucuları** sekmesini açın. Özel bir sunucu yerel dosyalara, hizmetlere veya ağa erişen araçlar sağlayabilir; önce sahibini ve kurulum yönergelerini gözden geçirin.
+
+1. Sağladığı aktarımla bir sunucu ekleyin. Yerel bir süreç çalışma alanı ana bilgisayarında başlar; komutu ve bağımlılıkları orada bulunmalıdır. Uzak bir uç nokta o ana bilgisayardan erişilebilir olmalıdır.
+2. Kimlik bilgilerini sunucunun bağlantı yapılandırmasıyla verin ve sohbetin dışında tutun. Bir sunucu ve ayrı bir deneme kaynağıyla başlayın.
+3. Sunucunun etkin durumunu kontrol edin. Botun uygulama erişimi ayarlarını açın ve MCP anahtarlarını gözden geçirin.
+4. Bottan tek bir salt okunur araç kullanmasını isteyin. Araç yoksa sunucunun durumunu, botun erişimini ve seçilen motorun MCP araçlarını bağlayıp bağlayamadığını kontrol edin.
+
+Ters yönde, başka bir istemci KomaBot’a bağlandığında [stdio bağdaştırıcısını](/tr/docs/cli-and-api/mcp-server) kullanın.
+
+## Yapılandırmayı doğrulamak
+
+**Sunucu ekle** seçin ve hizmet URL’sini veya geçerli bir JSON yapılandırmasını yapıştırın. Düzenleyici bir hata gösterirse JSON’u düzeltin veya sunucunun yönergelerindeki HTTPS URL’sini kullanın. Kaydettikten sonra bağlantı durumunu kontrol edin. Girdi doğrulaması sunucuyla iletişimden önce olur.
+
+<ProductScreenshot id="mcp-list" alt="Özel bir sunucu eklemeden önceki MCP sekmesi" />
+
+<ProductScreenshot id="mcp-editor" alt="Bir MCP sunucusunun URL’sini veya JSON’unu girmek için form" />
+
+<ProductScreenshot id="mcp-invalid" alt="MCP düzenleyicisi eksik JSON için bir doğrulama hatası gösteriyor" />
+
+<ProductScreenshot id="mcp-recovery" alt="MCP düzenleyicisi doğru biçimlendirilmiş bir örnek URL’yi tanıyor" caption="Örnek, sunucuya bağlanmadan yerel olarak doğrulandı." />

@@ -1,0 +1,19 @@
+---
+title: "Bağlı uygulamalar"
+description: "Hizmet bağlantılarının nasıl çalıştığını, kendi sunucunda barındırmanın ne gerektirdiğini ve erişimi bir bota nasıl sınırlayacağınızı anlayın."
+publication: public
+---
+
+Bir botun hizmetin kendi araçlarına ihtiyacı olduğunda **Uygulamalar** kullanın; örneğin sorunları listelemek veya takvim etkinliklerini okumak. Bir bağlantı, KomaBot’un hizmeti bir bağlayıcı üzerinden kullanmasına izin verir; tarayıcı oturumu değildir ve model sağlayıcısına parolanızın bir kopyasını vermez.
+
+## Çalışma alanının neye ihtiyacı olduğunu kontrol edin
+
+- Yerel bir çalışma alanı bağlı uygulama olmadan sohbet yönergelerine yanıt verebilir.
+- Kendi sunucunuzdaki Composio bağlayıcıları için çalışma alanı işletmecisi, ana bilgisayarın **Entegrasyon ve sağlayıcılar** bölümüne, uygulama ve hizmet ayarlarının altına bir **Composio proje anahtarı** ekler. Proje anahtarı bağlantı hizmetini etkinleştirir; her uygulamada oturum açmaz.
+- Kullanılabilirlik, oturum yöntemi ve botlara gösterilen eylemler hizmete, hesaba ve kuruluma göre değişir. Katalog girişini, hizmetin onay ekranını ve bot için gösterilen araçları ayrı kontroller olarak ele alın. Başarılı bir oturumdan yazma erişimi çıkarmayın ve bir katalog girişinin entegrasyonun ana bilgisayarınızda kullanılabilir olduğu anlamına geldiğini varsaymayın.
+
+<ProductScreenshot id="apps-catalog" alt="Arama, hizmet kartları ve MCP sunucuları seçeneği olan uygulama kataloğu" caption="Bu çalışma alanı, bir hizmeti yetkilendirmeden önceki kataloğu gösterir." />
+
+## Yalnızca belirli bir görev için bağlayın
+
+Hedef çalışma alanını açın ve uygulamanın bağlantı kartını inceleyin. Sunuluyorsa hizmetin güvenli oturum ekranını kullanın; parolaları veya belirteçleri sohbete asla yapıştırmayın. İlk görev için bir deneme hesabı veya kaynağı seçin, yalnızca gereken erişimi verin ve botun bir şey yazmasına veya göndermesine izin vermeden önce salt okunur bir eylemi kontrol edin. Bağlantıyı, bot izinlerini ve giden onayı ayırmak için [Uygulama erişimini gözden geçirmek](/tr/docs/connected-apps/app-access) sayfasına bakın.

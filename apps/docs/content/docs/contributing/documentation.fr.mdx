@@ -1,0 +1,17 @@
+---
+title: "Mettre à jour la documentation"
+description: "Ajoutez un guide apparié en anglais et en arabe et vérifiez sa sortie statique."
+publication: public
+---
+
+Ajoutez des pages en anglais sous `apps/docs/content/docs` et utilisez `.ar.mdx` pour la version arabe. Conservez le même slug, les mêmes exemples de commandes et clés de configuration. Ajoutez les deux pages à l’ordre des `meta.json` et `meta.ar.json` correspondants. Utilisez `publication: public` lorsque les deux versions sont exactes et complètes.
+
+```bash
+pnpm --filter @komabot/docs validate:content
+pnpm --filter @komabot/docs types:check
+pnpm --filter @komabot/docs lint
+pnpm docs:build
+pnpm docs:preview
+```
+
+Ouvrez l’adresse affichée par l’aperçu. Vérifiez les liens, la navigation mobile et les captures modifiées en Minuit et Lumière du jour. Pour une capture du produit, utilisez des données d’exemple et incluez dans le manifeste la méthode de capture, la locale, le thème, le commit du produit et le SHA-256.

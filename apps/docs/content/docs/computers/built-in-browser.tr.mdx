@@ -1,0 +1,19 @@
+---
+title: "Yerleşik tarayıcıyla başlamak"
+description: "Oturum açmaya bağlı bir iş için kullanmadan önce genel bir sayfayla tarayıcı erişimini kontrol edin."
+publication: public
+---
+
+Yerleşik tarayıcı botun tarayıcısıdır; günlük tarayıcınızın oturum açmış sekmeleri değil, kendi oturumudur. Botun modeli, çalışma alanı ayarları ve bilgisayar seçimi kullanılabilirliği etkileyebilir.
+
+## Hesap gerektirmeyen bir sayfa deneyin
+
+1. [Sohbette yanıt verebilen](/tr/docs/getting-started/first-bot) bir botla başlayın. Bot ayarlarında **Browser** erişimini kontrol edin ve bilgisayarının **Off** olmadığını doğrulayın. Türkçe pakette bu etiketler yoksa İngilizce kalır.
+2. Bottan tarayıcısında `https://example.com/` açmasını ve oturum açmadan veya bir şey göndermeden yalnızca sayfa başlığını bildirmesini isteyin.
+3. Tarayıcı önizlemesi varsa, gösterilen sayfayı botun yanıtıyla karşılaştırmak için **Bilgisayar** panelini açın. Önizleme görebildiğinizi doğrular; yazabildiğinizi veya hesap oturumunun çalışacağını doğrulamaz.
+
+Bot sayfayı açamazsa izinleri değiştirmeden önce hataya bakın. Bağımsız bir ana bilgisayarda `komabot browser status`, geçerli hizmet kullanıcısı ve veri dizini için tarayıcı kurulumunu bildirir. Linux’ta eksik kitaplıklar ile **No usable sandbox** farklı çarelere sahiptir; [Linux sunucularında tarayıcı kurulumu](/tr/docs/self-hosting/deploy-vps) sayfasına bakın. Tarayıcı kurulum hatasını düzeltmek için yalıtımı kapatmayın veya sınırsız bilgisayar erişimi vermeyin.
+
+Oturum açma gerektiren bir hizmette, görev yalnızca o hizmetin desteklenen araçlarına ihtiyaç duyuyorsa önce [bir uygulama bağlantısını](/tr/docs/connected-apps) düşünün. Parolaları ve doğrulama kodlarını sohbetin dışında tutun.
+
+<ProductScreenshot id="computer-panel" alt="Yerleşik tarayıcıyı kurmayı isteyen Bilgisayar paneli" caption="Bu fikstür, tarayıcının kullanılamadığı bir ana bilgisayardaki kurulum durumunu gösterir." />

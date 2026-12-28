@@ -14,3 +14,16 @@ A connected account and a bot's permission to use it are different settings. Res
 4. For an account that can send mail, invitations, or posts, review **Sending on your behalf** separately. Drafting a message and sending it are different actions. Do not treat **Full access** as an approval checkpoint.
 
 If you only want to stop one bot from using a service, remove that bot's grant rather than disconnecting the workspace account. If a credential is no longer needed, remove the connection and use the service's own settings to review or revoke its authorization. [Approval levels](/docs/security/approvals) explain how tool permission requests differ from sharing account access.
+
+## Limit tools with Tool selection [#tool-selection]
+
+Separate from connected-app grants, Advanced mode offers **Tool selection** (`toolScope`) inside a bot's access settings to narrow the native and MCP tools offered to that bot. Existing approvals still apply. Wait until the bot finishes active tasks before saving changes.
+
+- Choose **All current tools** or **Custom selection**.
+- List one rule per line using original tool names: `native:NAME`, `mcp:SERVER:NAME`, `native:*`, or `mcp:SERVER:*`.
+- **Exclude** wins over **Allow**. If **Only allow listed tools** is checked with an empty Allow list, no tools are selected.
+
+Support depends on the bot's engine:
+
+- **Native and MCP tool selection:** `grok`, `grokAgent`, `piAgent`, `openai-compat`, `mistral`, `minimax`, `cerebras`, `groq`, `greenference`, `modelgo`, and `meta`. On `grokAgent` (Grok CLI), native selection requires version `1.0.41`; to keep MCP tools working, also allow `native:search_tool` and `native:use_tool`, or use `piAgent`.
+- **MCP only (cannot narrow native tools):** `claudeAgent`, `codex`, `geminiAgent`, `kimiAgent`, `droidAgent`, `cursorAgent`, `opencodeGo`, `qwenAgent`, `hermesAgent`, `clineAgent`, `copilotAgent`, `commandCodeAgent`, `kiroAgent`, `ompAgent`, `deepseekAgent`, `customAcp`, `antigravityAgent`, and `museCode`. Keep `native:*` in Allow with no native exclusions, or the prompt stops before sending.

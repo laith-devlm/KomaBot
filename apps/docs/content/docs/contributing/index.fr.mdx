@@ -1,0 +1,14 @@
+---
+title: "Contribuer"
+description: "Préparez une copie des sources et trouvez les vérifications pour les changements du produit ou de la documentation."
+publication: public
+---
+
+Lisez le [guide des contributeurs](https://github.com/laith-devlm/KomaBot/blob/main/CONTRIBUTING.md) du dépôt. Utilisez Node.js 24 ou ultérieur et la version de pnpm déclarée dans le manifeste de paquets à la racine.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm typecheck
+```
+
+L’app et le serveur ont des commandes de développement distinctes. Exécutez-les avec un espace de travail jetable et un moteur fictif lorsque vous vérifiez l’interface ou le comportement des conversations. Les notes pour agents du dépôt décrivent son fixture de contrôle. Pour les changements sous `apps/docs`, utilisez le [flux de documentation](/fr/docs/contributing/documentation).

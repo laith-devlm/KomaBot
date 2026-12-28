@@ -1,0 +1,19 @@
+---
+title: "Phê duyệt của bot"
+description: "Chọn mức phê duyệt và biết khi nào nó áp dụng cho hội thoại đã mở."
+publication: public
+---
+
+Mở chi tiết bot và vào cài đặt của nó. Rà soát cài đặt phê duyệt trước khi giao nhiệm vụ nhạy cảm. Ở chế độ đơn giản, **Hỏi tôi trước** yêu cầu kiểm trước khi thay đổi. Lựa chọn nâng cao phụ thuộc nhà cung cấp và các điều khiển ứng dụng hiện cho bot đó.
+
+1. Trong hội thoại định dùng, bảo bot mô tả thay đổi trước khi hành động.
+2. Nếu ứng dụng hiện phê duyệt, hãy xem lệnh hoặc hành động, đích của nó và dữ liệu nó có thể ảnh hưởng. Từ chối nếu một phần không rõ.
+3. Kiểm tin nhắn kết quả và tài nguyên bị ảnh hưởng trước khi cho rằng hành động đã thành công.
+
+Mặc định của bot áp dụng cho luồng mới, quy trình và việc được giao cho nó. Nếu luồng đã có, dùng **Làm mới quyền** ở nơi được cung cấp. Toàn quyền có thể áp dụng ngay cho luồng hiện có. Điều khiển gửi đi là riêng và bao gồm gửi tin, đăng bài và thanh toán qua ứng dụng đã kết nối. Nếu bot có thể dùng tài khoản bên ngoài, hãy rà soát cả hai điều khiển.
+
+<ProductScreenshot id="bot-approvals" alt="Bảng cài đặt bot với điều khiển phê duyệt hành động và gửi thay bạn" />
+
+<Callout type="warn">Trước công việc không giám sát, hãy rà soát hành vi phê duyệt có sẵn cho mô hình của bạn. Tùy chọn phê duyệt không cấp thông tin đăng nhập và không phải hộp cát hệ điều hành.</Callout>
+
+Xem [Quyền ứng dụng](/vi/docs/connected-apps/app-access) cho ủy quyền tài khoản và [Nhiệm vụ đã lên lịch](/vi/docs/features/scheduled-tasks) cho việc kiểm trước khi lặp một hành động.

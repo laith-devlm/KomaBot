@@ -1,0 +1,57 @@
+---
+title: "Phân tích sử dụng"
+description: "Điều khiển phân tích sản phẩm tùy chọn và danh sách đầy đủ sự kiện KomaBot có thể gửi."
+icon: ShieldCheck
+publication: public
+---
+
+Phân tích sử dụng trong KomaBot là tùy chọn. Bạn có thể tắt bất cứ lúc nào trong **Cài đặt → Chung → Phân tích sử dụng**.
+
+Ứng dụng gửi sự kiện có tên với thuộc tính đã chọn và tắt thu thập tự động cú nhấp cùng lượt xem trang. Cài đặt này áp dụng cho phân tích sản phẩm. Yêu cầu mô hình và hoạt động dịch vụ đã kết nối theo cài đặt của các dịch vụ đó.
+
+## Sự kiện
+
+| Sự kiện | Mục đích |
+|---|---|
+| `advanced_back_notice` | Thông báo hiện khi quay lại từ chế độ nâng cao. |
+| `announcement` | Tương tác với thông báo sản phẩm trong ứng dụng. |
+| `api_key_removed` | Một khóa API đã bị gỡ khỏi cài đặt. |
+| `api_key_saved` | Một khóa API đã được lưu trong cài đặt. |
+| `app_active` | Nhịp tim định kỳ của phiên đang hoạt động. |
+| `app_first_open` | Ghi khi lần mở đầu của bản cài mới. |
+| `app_opened` | Ghi khi ứng dụng mở. |
+| `app_snapshot` | Ảnh chụp tổng hợp cấu hình hằng ngày. |
+| `bot_created` | Đã tạo bot mới. |
+| `call_started` | Cuộc gọi thoại một-một đã bắt đầu. |
+| `cloud_add_another` | Người dùng bắt đầu thêm môi trường KomaBot Cloud khác. |
+| `cloud_card_action` | Hành động trên thẻ KomaBot Cloud. |
+| `cloud_card_shown` | Một thẻ KomaBot Cloud đã được hiện. |
+| `cloud_checkout_opened` | Luồng thanh toán KomaBot Cloud đã mở. |
+| `cloud_dialog_shown` | Hộp thoại KomaBot Cloud đã mở. |
+| `cloud_dialog_view` | Khung nhìn trong hộp thoại KomaBot Cloud đã đổi. |
+| `cloud_howto` | Hướng dẫn thiết lập KomaBot Cloud đã mở. |
+| `cloud_intent_skipped` | Bước ý định nhập môn KomaBot Cloud đã bị bỏ qua. |
+| `cloud_intent_submitted` | Bước ý định nhập môn KomaBot Cloud đã được gửi. |
+| `cloud_setup_started` | Luồng thiết lập KomaBot Cloud đã bắt đầu. |
+| `cloud_signin` | Đăng nhập KomaBot Cloud đã được khởi động. |
+| `cloud_welcome_ended` | Luồng chào mừng KomaBot Cloud đã kết thúc. |
+| `cloud_welcome_step` | Một bước tiến trong luồng chào mừng KomaBot Cloud. |
+| `connector_connect` | Luồng tích hợp ứng dụng đã kết nối đã bắt đầu. |
+| `engine_signed_in` | Một engine AI đã hoàn tất đăng nhập. |
+| `grok_move_popup` | Tương tác với lời nhắc chuyển Grok Bot. |
+| `group_call_started` | Cuộc gọi thoại nhóm đã bắt đầu. |
+| `message_sent` | Một tin nhắn người dùng đã được gửi trong hội thoại. |
+| `new_look_notice` | Tương tác với thông báo cập nhật giao diện. |
+| `onboarding_cloud` | Tương tác với tùy chọn KomaBot Cloud trong lúc nhập môn. |
+| `onboarding_completed` | Nhập môn lần chạy đầu đã hoàn tất. |
+| `onboarding_step` | Một bước tiến trong nhập môn lần chạy đầu. |
+| `rail_add` | Hành động thêm được kích từ thanh không gian làm việc. |
+| `rail_place_opened` | Một nơi của không gian làm việc được mở từ thanh. |
+| `room_created` | Một kênh nhóm đã được tạo. |
+| `room_members_changed` | Thành viên kênh nhóm đã thay đổi. |
+| `setup_import_applied` | Đã áp dụng nhập cấu hình. |
+| `simple_mode_prompt` | Tương tác với lời nhắc chế độ đơn giản. |
+| `team_imported` | Một mẫu nhóm đã được nhập. |
+| `team_scouted` | Một mẫu nhóm đã được xem. |
+| `two_places_card` | Tương tác với thẻ chuyển giữa cục bộ và KomaBot Cloud. |
+| `whats_new` | Tương tác với hộp thoại Có gì mới. |

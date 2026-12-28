@@ -1,0 +1,14 @@
+---
+title: "Contribuire"
+description: "Prepara una copia dei sorgenti e trova i controlli per le modifiche al prodotto o alla documentazione."
+publication: public
+---
+
+Leggi la [guida per chi contribuisce](https://github.com/laith-devlm/KomaBot/blob/main/CONTRIBUTING.md) del repository. Usa Node.js 24 o successivo e la versione di pnpm dichiarata nel manifesto dei pacchetti della radice.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm typecheck
+```
+
+L’app e il server hanno comandi di sviluppo distinti. Eseguili con uno spazio di lavoro temporaneo e un motore finto quando controlli l’interfaccia o il comportamento delle conversazioni. Le note per gli agenti del repository descrivono il fixture di controllo. Per le modifiche sotto `apps/docs`, usa il [flusso di documentazione](/it/docs/contributing/documentation).

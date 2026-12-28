@@ -1,0 +1,26 @@
+---
+title: "新增 MCP 伺服器"
+description: "讓選定的機器人可以使用經過複查的 MCP 伺服器，並檢查它的第一次工具呼叫。"
+publication: public
+---
+
+在目標工作區的已連線應用程式區域開啟 **MCP 伺服器** 分頁。自訂伺服器可以提供能存取本機檔案、服務或網路的工具，因此請先複查其擁有者和設定說明。
+
+1. 使用它提供的傳輸方式新增伺服器。本機處理程序在工作區主機上啟動，其命令和相依必須在那裡可用。遠端端點必須能從該主機到達。
+2. 透過伺服器的連線設定提供憑證，不要放進聊天。從一個伺服器和一個專用測試資源開始。
+3. 檢查伺服器的啟用狀態。開啟機器人的應用程式存取設定並複查其 MCP 開關。
+4. 讓機器人使用一個唯讀工具。如果工具缺失，請檢查伺服器狀態、機器人的存取，以及所選引擎能否掛載 MCP 工具。
+
+相反方向，即另一個用戶端連線到 KomaBot，請使用 [stdio 配接器](/zh-tw/docs/cli-and-api/mcp-server)。
+
+## 驗證設定
+
+選擇 **新增伺服器**，貼上服務 URL 或有效的 JSON 設定。如果編輯器顯示錯誤，請修正 JSON，或使用伺服器說明中的 HTTPS URL。儲存後檢查連線狀態。輸入驗證發生在聯絡伺服器之前。
+
+<ProductScreenshot id="mcp-list" alt="新增自訂伺服器之前的 MCP 分頁" />
+
+<ProductScreenshot id="mcp-editor" alt="輸入 MCP 伺服器 URL 或 JSON 的表單" />
+
+<ProductScreenshot id="mcp-invalid" alt="MCP 編輯器對不完整的 JSON 顯示驗證錯誤" />
+
+<ProductScreenshot id="mcp-recovery" alt="MCP 編輯器辨識出格式正確的範例 URL" caption="該範例在本機驗證，沒有連線到伺服器。" />

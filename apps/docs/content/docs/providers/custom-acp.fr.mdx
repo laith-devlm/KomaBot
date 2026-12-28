@@ -1,0 +1,25 @@
+---
+title: "Configurer un agent ACP personnalisé"
+description: "Enregistrez une commande ACP locale de confiance et vérifiez la découverte des modèles avec une instruction texte."
+publication: public
+---
+
+Utilisez ceci lorsque votre agent expose **Agent Client Protocol** sur l’entrée et la sortie standard et que l’espace de travail propose des fournisseurs ACP personnalisés. Installez l’agent et connectez-vous sur la machine et avec le compte qui exécutent KomaBot.
+
+Arrêtez l’espace de travail et sauvegardez son `config.json`. Ajoutez une entrée à l’objet `instances` existant, avec un nouvel identifiant d’instance. Cet exemple utilise une commande fictive. Remplacez-la par la commande stdio ACP réelle du fournisseur.
+
+```json
+{
+  "instances": {
+    "my-agent": {
+      "driver": "customAcp",
+      "displayName": "My Agent",
+      "config": { "cli": "my-agent acp" }
+    }
+  }
+}
+```
+
+Redémarrez l’espace de travail et cherchez le nom affiché dans le sélecteur de modèles du bot. Choisissez un modèle découvert ou **Agent default**. Essayez une instruction texte seul avant d’activer les outils MCP, les modifications de fichiers ou l’accès à l’ordinateur.
+
+Si aucun modèle n’est trouvé, vérifiez que la commande est sur l’hôte de l’espace de travail, que le compte de service peut l’exécuter et que le processus démarre ACP correctement. Les capacités et les demandes d’autorisation sont déterminées par l’agent et les options qu’il annonce.

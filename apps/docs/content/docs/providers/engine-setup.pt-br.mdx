@@ -1,0 +1,18 @@
+---
+title: Verifique o mecanismo no host
+description: Identifique o usuário, o computador e a instalação da CLI de agente usada pelo KomaBot.
+publication: public
+---
+
+Uma CLI de agente é executada onde o servidor do KomaBot roda. Em um espaço de trabalho no app para computador, normalmente é o seu computador atual e sua conta de usuário. Em um espaço remoto ou em contêiner, é o servidor remoto ou o contêiner do serviço. Fazer login na CLI no seu notebook não conecta a instalação remota.
+
+## Confira o mecanismo do espaço de trabalho
+
+1. Identifique o espaço de trabalho e onde ele roda. Se usar Docker Compose, verifique a ferramenta no serviço `komabot`, não no sistema operacional fora dele.
+2. Nas configurações do provedor, confira a versão detectada e se o mecanismo está pronto para uso. Se houver uma CLI gerenciada pelo KomaBot e outra no `PATH` do seu shell, a interface pode indicar uma instalação diferente da que seu terminal inicia. O OpenCode é um exemplo.
+3. Conclua o login pelo fluxo do provedor para esse mecanismo e esse host. Não cole senhas, chaves ou códigos de dispositivo em uma conversa com um bot.
+4. Use **Verificar novamente**, se disponível, selecione o modelo no bot e envie uma segunda solicitação só com texto. O login no provedor e a seleção do modelo são verificações separadas.
+
+<ProductScreenshot id="provider-settings" alt="Configurações de integração e provedores com os controles de configuração disponíveis" caption="O espaço de trabalho de exemplo usa um mecanismo de teste local. O login e os modelos disponíveis dependem da sua configuração." />
+
+Se usar uma chave de API em vez de uma CLI, confira a chave e o modelo com o provedor configurado. Uma URL personalizada pode enviar sua solicitação e sua chave a outro operador. Use apenas um endereço em que confia. Leia [Segurança e privacidade](/pt-br/docs/security) antes de compartilhar variáveis de ambiente com um serviço ou bot.

@@ -1,0 +1,16 @@
+---
+title: "Qualificare un nuovo host dello spazio di lavoro"
+description: "Controlla lo stato locale, la prontezza del modello e la conservazione dei dati prima di far entrare altre persone."
+publication: public
+---
+
+Inizia con [Docker Compose](/it/docs/self-hosting/docker-compose) o un [server autonomo](/it/docs/self-hosting/deploy-vps). Usa un account di sistema dedicato e uno spazio di lavoro di prova.
+
+1. Avvia il server con accesso locale. Controlla [lo stato](/it/docs/troubleshooting/startup-and-ports) dall’host prima di cambiare gli indirizzi di bind.
+2. Configura un modello e invia un prompt di testo non sensibile. Conferma che la risposta resti dopo un ricaricamento del browser.
+3. Annota l’indirizzo in ascolto e la posizione dei dati. Prova un [backup e un ripristino](/it/docs/self-hosting/data-and-backups) in uno spazio di lavoro isolato.
+4. Rivedi autenticazione e permessi prima di consentire ad altri di connettersi.
+
+<ProductScreenshot id="workspace-backup" alt="Impostazioni di importazione ed esportazione dell’amministratore con i controlli di backup" caption="I controlli nell’app sono un’alternativa alla copia della directory dati di un server fermo. I due backup non contengono gli stessi dati." />
+
+Se lo stato risponde e la chat no, controlla il provider sull’host. Se un client locale funziona e un client remoto non raggiunge il server, controlla la connessione approvata e il nome host prima di cambiare le credenziali.

@@ -1,0 +1,69 @@
+---
+title: Instalar KomaBot
+description: Elige el paquete de escritorio para tu ordenador y prepara el espacio de trabajo local para su primer modelo.
+publication: public
+---
+
+Abre la [última versión estable en GitHub](https://github.com/laith-devlm/KomaBot/releases/latest) y elige en la lista Assets un paquete para tu sistema operativo y procesador. La app de escritorio incluye el servidor local de KomaBot. No necesitas instalar Node.js para usar la app empaquetada; un CLI de agente que instales aparte puede tener sus propios requisitos.
+
+## Elige el paquete
+
+| Ordenador | Activo de la versión | Qué hacer |
+|---|---|---|
+| Windows x64 | `KomaBot-setup.exe` | Ejecuta el instalador y abre KomaBot desde Inicio. |
+| Mac con Apple silicon | `KomaBot.dmg` | Abre la imagen de disco y mueve KomaBot a Aplicaciones. |
+| Mac con procesador Intel | `KomaBot-intel.dmg` | Usa la imagen Intel aparte y mueve KomaBot a Aplicaciones. |
+| Ubuntu 24.04 x64 (beta de escritorio) | `KomaBot-amd64.deb` o `KomaBot.AppImage` | Instala el paquete Debian o marca el AppImage como ejecutable y ejecútalo con tu usuario habitual. |
+
+En Ubuntu, elige un solo paquete. Ejecuta los comandos correspondientes desde el directorio donde guardaste la descarga:
+
+```bash
+sudo apt install ./KomaBot-amd64.deb
+```
+
+```bash
+chmod +x KomaBot.AppImage
+./KomaBot.AppImage
+```
+
+El instalador de escritorio para Linux y sus funciones de automatización tienen requisitos distintos. Que un paquete se abra no demuestra por sí solo que el control de pantalla o de entrada funcione en tu sesión de escritorio. Consulta [Ordenadores](/es/docs/computers) antes de depender de cualquiera de esas capacidades.
+
+## Verifica la descarga
+
+Si la versión incluye `SHA256SUMS.txt`, compara el resumen del nombre de archivo exacto con el hash de tu descarga.
+
+<Tabs items={['Windows', 'macOS', 'Linux']}>
+<Tab value="Windows">
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\KomaBot-setup.exe
+```
+
+</Tab>
+<Tab value="macOS">
+
+```bash
+shasum -a 256 KomaBot.dmg
+```
+
+</Tab>
+<Tab value="Linux">
+
+```bash
+sha256sum KomaBot-amd64.deb
+```
+
+</Tab>
+</Tabs>
+
+Usa el nombre del archivo que descargaste. Por ejemplo, sustituye `KomaBot.dmg` por `KomaBot-intel.dmg` para el paquete Intel, o sustituye `KomaBot-amd64.deb` por `KomaBot.AppImage` para el AppImage. Si el resumen no coincide, vuelve a descargar el activo de la misma versión oficial antes de ejecutarlo.
+
+Revisa las notas de la versión sobre firma y notarización antes de abrir el paquete. Un instalador de Windows sin firmar puede provocar un aviso de SmartScreen. Una compilación de Mac sin firmar y sin notarizar puede provocar un aviso de Gatekeeper y no admite actualizaciones dentro de la app; descarga la siguiente versión manualmente.
+
+## Abre el espacio de trabajo local
+
+Inicia KomaBot con tu usuario habitual. Usa el espacio de trabajo local para que los datos de KomaBot permanezcan en este ordenador; un modelo o una app que conectes puede seguir recibiendo datos para hacer su trabajo. Puedes [cambiar la analítica de uso](/es/docs/security/analytics) con independencia de la configuración del modelo.
+
+<ProductScreenshot id="windows-desktop" alt="KomaBot en una ventana de escritorio de Windows con una conversación de ejemplo" caption="App de escritorio de Windows iniciada desde el código fuente con un espacio de trabajo local desechable y una respuesta de ejemplo." />
+
+A continuación, [elige un proveedor de modelos](/es/docs/providers) y [crea tu primer bot](/es/docs/getting-started/first-bot). Si quieres ejecutar el espacio de trabajo en un ordenador que esté siempre encendido, empieza por [Autoalojamiento](/es/docs/self-hosting).

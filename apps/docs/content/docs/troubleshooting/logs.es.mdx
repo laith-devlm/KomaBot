@@ -1,0 +1,11 @@
+---
+title: "Encontrar y compartir diagnósticos útiles"
+description: "Reúne los pocos datos necesarios para informar de un problema de escritorio o de servidor."
+publication: public
+---
+
+Para un problema de escritorio, abre Ajustes y busca **Abrir la carpeta de registros**. Donde exista ese control, úsalo para localizar los registros del escritorio. En un servidor independiente o en contenedores, usa el gestor del servicio o `docker compose logs komabot` desde el directorio que contiene la configuración de Compose.
+
+Reproduce el problema una vez con datos de ejemplo. Anota la hora, la versión, el tipo de espacio de trabajo y la acción que falló. Lee las entradas pertinentes en local y pega solo un extracto censurado. Quita tokens, rutas personales, direcciones de correo, enlaces de emparejamiento, instrucciones y respuestas.
+
+Si la app no alcanza el servidor, prueba [comprobar su estado](/es/docs/troubleshooting/startup-and-ports) por separado antes de recoger errores del modelo.

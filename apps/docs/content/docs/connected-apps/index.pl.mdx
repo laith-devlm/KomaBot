@@ -1,0 +1,19 @@
+---
+title: "Połączone aplikacje"
+description: "Zrozum, jak działają połączenia z usługami, czego wymaga hosting własny i jak ograniczyć dostęp do jednego bota."
+publication: public
+---
+
+Użyj **Aplikacje**, gdy bot potrzebuje własnych narzędzi usługi, na przykład listy zgłoszeń albo odczytu wydarzeń kalendarza. Połączenie upoważnia KomaBot do korzystania z usługi przez łącznik; nie jest logowaniem w przeglądarce i nie przekazuje dostawcy modelu kopii hasła.
+
+## Sprawdź, czego potrzebuje obszar roboczy
+
+- Lokalny obszar roboczy może odpowiadać na polecenia czatu bez połączonych aplikacji.
+- Dla samodzielnie hostowanych łączników Composio operator obszaru dodaje **Klucz projektu Composio** w **Integracja i dostawcy** na hoście, w ustawieniach aplikacji i usług. Klucz projektu włącza usługę połączeń; nie loguje do każdej aplikacji.
+- Dostępność, metoda logowania i działania pokazywane botom różnią się zależnie od usługi, konta i konfiguracji. Traktuj wpis katalogu, ekran zgody usługi i narzędzia pokazane dla bota jako osobne sprawdzenia. Nie wyciągaj prawa zapisu z udanego logowania i nie zakładaj, że wpis katalogu oznacza dostępność integracji na twoim hoście.
+
+<ProductScreenshot id="apps-catalog" alt="Katalog aplikacji z wyszukiwaniem, kartami usług i opcją serwerów MCP" caption="Ten obszar roboczy pokazuje katalog przed autoryzacją usługi." />
+
+## Łącz tylko dla konkretnego zadania
+
+Otwórz docelowy obszar roboczy i sprawdź kartę połączenia aplikacji. Użyj bezpiecznego ekranu logowania usługi, jeśli jest oferowany; nigdy nie wklejaj haseł ani tokenów na czacie. Na pierwsze zadanie wybierz konto lub zasób testowy, przyznaj tylko potrzebny dostęp i sprawdź działanie tylko do odczytu, zanim bot coś zapisze lub wyśle. Zobacz [Przegląd dostępu do aplikacji](/pl/docs/connected-apps/app-access), jak oddzielić połączenie, uprawnienia bota i zatwierdzenie wychodzące.

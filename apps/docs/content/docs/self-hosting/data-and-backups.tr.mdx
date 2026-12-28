@@ -1,0 +1,22 @@
+---
+title: "Çalışma alanı verisini yedeklemek"
+description: "Etkin veri dizinini bulun ve çalışma alanı durmuşken tutarlı bir kopya alın."
+publication: public
+---
+
+## Sunucu durmuşken veri dizinini kopyalayın
+
+Çalışan çalışma alanının veri dizinini belirleyin. Masaüstü varsayılanı `~/.komabot`tur. Bağımsız bir hizmet `KOMABOT_DATA_DIR` veya `--data-dir` verebilir; [Docker Compose](/tr/docs/self-hosting/docker-compose) adlı bir birim kullanır.
+
+1. Kurulu sürümü ve depolama konumunu kaydedin. Verinin hangi hesaba ait olduğunu doğrulayın.
+2. Veri dizinini veya birimi kopyalamadan önce çalışma alanını durdurun. Tam yedek tüm veri kümesini içerir. Çalışan tek bir veritabanı dosyasının kopyası onaylanmamış veya bağımlı veriyi atlayabilir.
+3. Kopyayı özel tutun. Konuşmalar, ekler, yapılandırma ve sırlar içerebilir.
+4. Buna güvenmeden önce, eşleşen sürüm ve izinlerle yalıtılmış bir çalışma alanına geri yüklemeyi deneyin. Özgün veriyi ayrı tutun ve ana çalışma alanını başlatmadan önce deneme alanını durdurun.
+
+## Varsa uygulama içi yedeği kullanın
+
+Çalışma alanı yöneticisi olarak **Settings → Import & export** açın ve **Export full backup** seçin. Türkçe pakette bu etiketler yoksa ekranda İngilizce kalır. `.komabackup` dosyasını ve parolasını özel tutun. Bu dışa aktarma kayıtlı hesap kimlik bilgilerini, canlı bağlantıları, uzak masaüstü disklerini veya veri tablolarını içermez. Kurtarma için güvenmeden önce **Learn more** okuyun.
+
+<ProductScreenshot id="workspace-backup" alt="Yedek içe ve dışa aktarma denetimleri olan içe ve dışa aktarma ayarları" />
+
+Geri yüklemeyi denemek için yalıtılmış bir kurulumda **Import backup** seçin, yedek parolasını girin ve değiştirmeyi onaylamadan önce önizlemeyi kontrol edin. Hedef veriyi birleştirmez, değiştirir ve yeniden başlatma ister. Yeniden başladıktan sonra beklenen botları, konuşmaları ve yeniden bağlanması gereken hesapları doğrulayın.

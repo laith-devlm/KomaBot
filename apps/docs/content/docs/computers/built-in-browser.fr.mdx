@@ -1,0 +1,19 @@
+---
+title: "Commencer par le navigateur intégré"
+description: "Vérifiez l’accès au navigateur avec une page publique avant de l’utiliser pour un travail qui dépend d’une connexion."
+publication: public
+---
+
+Le navigateur intégré est celui du bot, avec sa propre session et non les onglets connectés de votre navigateur habituel. Le modèle du bot, les réglages de l’espace de travail et le choix d’ordinateur peuvent tous affecter la disponibilité.
+
+## Essayer une page sans compte
+
+1. Commencez avec un bot qui [peut répondre dans le chat](/fr/docs/getting-started/first-bot). Vérifiez son accès **Browser** dans les réglages du bot et assurez-vous que son ordinateur n’est pas réglé sur **Off**. Ces libellés restent en anglais si le paquet français ne les traduit pas.
+2. Demandez au bot d’ouvrir `https://example.com/` dans son navigateur et de rapporter seulement le titre de la page, sans se connecter ni envoyer quoi que ce soit.
+3. Si un aperçu du navigateur est disponible, ouvrez le panneau **Ordinateur** pour comparer la page affichée à la réponse du bot. Un aperçu confirme ce que vous voyez, pas que vous puissiez saisir ni qu’une connexion de compte fonctionnera.
+
+Si le bot ne peut pas ouvrir la page, regardez l’erreur avant de changer les autorisations. Sur un hôte autonome, `komabot browser status` indique la configuration du navigateur pour l’utilisateur de service actuel et le répertoire de données. Sous Linux, les bibliothèques manquantes et **No usable sandbox** ont des remèdes différents ; voir [Configuration du navigateur sur les serveurs Linux](/fr/docs/self-hosting/deploy-vps). Ne désactivez pas l’isolation et n’accordez pas un accès illimité à l’ordinateur pour corriger une erreur de configuration du navigateur.
+
+Pour un service qui exige une connexion, envisagez d’abord [une connexion d’app](/fr/docs/connected-apps) lorsque la tâche n’a besoin que des outils pris en charge de ce service. Gardez mots de passe et codes de vérification hors du chat.
+
+<ProductScreenshot id="computer-panel" alt="Panneau Ordinateur demandant d’installer le navigateur intégré" caption="Ce fixture montre l’état de configuration sur un hôte où le navigateur est indisponible." />

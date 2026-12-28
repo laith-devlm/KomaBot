@@ -1,0 +1,29 @@
+---
+title: "앱 접근 검토하기"
+description: "서비스 승인, 봇의 도구 권한, 대신 보내기 승인을 나눠요."
+publication: public
+---
+
+연결된 계정과 봇이 그것을 쓸 권한은 다른 설정이에요. 봇의 도구를 제한해도 외부 계정이 승인한 내용은 바뀌지 않고, 계정을 끊으면 같은 작업 공간의 다른 봇에 영향을 줄 수 있어요.
+
+## 한 봇에게 필요한 도구 주기
+
+1. 작업 공간에서 연결된 계정과 권한을 확인하세요. 계정이 여러 개면 접근을 주거나 끊기 전에 라벨을 확인하세요.
+2. 봇 설정을 열고 **Bot access → Connected apps**를 찾으세요. 고급 설정에서는 앱을 펼쳐 **Per-app tools**를 볼 수 있어요. 화면 문구가 영어면 그 문자열을 쓰세요. 대신 보내기는 **대신 보내기**예요.
+3. 작업을 끝낼 수 있는 가장 작은 도구 집합만 주세요. 첫 명시적 앱별 권한을 저장하면, 다른 연결된 앱은 당신이 줄 때까지 이 봇에 도구가 없어요. 저장하기 전에 기존 작업을 검토하세요.
+4. 메일, 초대, 게시물을 보낼 수 있는 계정은 **대신 보내기**를 따로 검토하세요. 메시지를 초안으로 쓰는 것과 보내는 것은 다른 동작이에요. **Full access**를 승인 관문으로 다루지 마세요.
+
+한 봇만 서비스를 쓰지 못하게 하려면 작업 공간 계정을 끊지 말고 그 봇의 권한을 제거하세요. 자격 증명이 더 필요 없으면 연결을 제거하고 서비스 자신의 설정에서 승인을 검토하거나 취소하세요. [승인 수준](/ko/docs/security/approvals)은 도구 권한 요청과 계정 접근 공유가 어떻게 다른지 설명해요.
+
+## 도구 선택으로 도구 제한하기 [#tool-selection]
+
+연결된 앱 권한과는 별도로, 고급 모드는 봇 접근 설정의 **도구 선택**(`toolScope`)에서 기본 도구와 MCP 도구를 줄일 수 있습니다. 기존 승인 규칙은 그대로 적용됩니다. 저장하기 전에 봇의 진행 중인 작업이 끝날 때까지 기다리세요.
+
+- **현재 모든 도구** 또는 **사용자 지정 선택**을 고르세요.
+- 원래 이름으로 한 줄에 하나씩 규칙을 적습니다: `native:NAME`, `mcp:SERVER:NAME`, `native:*`, `mcp:SERVER:*`.
+- **제외**가 **허용**보다 우선합니다. **나열된 도구만 허용**을 체크하고 허용 목록이 비어 있으면 아무 도구도 선택되지 않습니다.
+
+지원 범위는 봇의 엔진에 따라 다릅니다:
+
+- **기본 및 MCP 도구:** `grok`, `grokAgent`, `piAgent`, `openai-compat`, `mistral`, `minimax`, `cerebras`, `groq`, `greenference`, `modelgo`, `meta`. `grokAgent`(Grok CLI)의 기본 도구 선택은 `1.0.41` 버전이 필요하며, MCP 도구를 쓰려면 `native:search_tool`과 `native:use_tool`도 허용하거나 `piAgent`를 사용하세요.
+- **MCP 전용(기본 도구 제한 불가):** `claudeAgent`, `codex`, `geminiAgent`, `kimiAgent`, `droidAgent`, `cursorAgent`, `opencodeGo`, `qwenAgent`, `hermesAgent`, `clineAgent`, `copilotAgent`, `commandCodeAgent`, `kiroAgent`, `ompAgent`, `deepseekAgent`, `customAcp`, `antigravityAgent`, `museCode`. 기본 제외 없이 허용 목록에 `native:*`를 유지해야 전송 전에 중단되지 않습니다.

@@ -1,0 +1,14 @@
+---
+title: "Einen externen MCP-Client verbinden"
+description: "Starte den stdio-Adapter des Repositorys und beginne mit einer schreibgeschützten Gesundheitsprüfung."
+publication: public
+---
+
+Das Quell-Checkout enthält einen stdio-MCP-Adapter für Clients, die KomaBot erreichen müssen. Nutze Node.js 24 oder neuer und ein Checkout, das zum beabsichtigten Server passt.
+
+1. Setze im MCP-Client den Befehl auf `node` und verwende `--experimental-strip-types` sowie den absoluten Pfad zu `scripts/mcp-server.ts` als Argumente.
+2. Setze `KOMABOT_URL` auf den Ursprung des Arbeitsbereichs, ohne Pfad oder Abfrage. Für einen lokalen Prozess nutze die ausgegebene Loopback-URL. Für eine öffentliche Netzwerkadresse nutze HTTPS.
+3. Beginne mit `get_system_health`. Wenn Arbeitsbereichsoperationen eine Kopplung verlangen, gib ein gekoppeltes Sitzungs-Credential über die sichere Umgebungskonfiguration des Clients als `KOMABOT_TOKEN` an.
+4. Prüfe den Ursprung und die MCP-Protokolle des Clients, wenn die Gesundheitsprüfung scheitert. Wenn sie gelingt und eine Operation 403 zurückgibt, prüfe Sitzung und Berechtigungen.
+
+Verhindere unbeabsichtigte Schreibvorgänge, indem du einen eigenen Arbeitsbereich nutzt und den Werkzeugzugriff des Clients begrenzst. Wenn ein KomaBot-Bot Werkzeuge eines externen MCP-Servers nutzen soll, siehe [Einen MCP-Server hinzufügen](/de/docs/connected-apps/mcp-servers).

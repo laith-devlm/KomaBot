@@ -1,0 +1,19 @@
+---
+title: "Verbundene Apps"
+description: "Verstehe, wie Dienstverbindungen funktionieren, was Selbsthosting verlangt, und wie du den Zugriff auf einen Bot begrenzst."
+publication: public
+---
+
+Nutze **Apps**, wenn ein Bot die eigenen Werkzeuge eines Dienstes braucht, etwa Issues auflisten oder Kalenderereignisse lesen. Eine Verbindung autorisiert KomaBot, den Dienst über einen Connector zu nutzen; sie ist kein Browser-Login und gibt dem Modellanbieter keine Kopie deines Passworts.
+
+## Prüfen, was dein Arbeitsbereich braucht
+
+- Ein lokaler Arbeitsbereich kann Chat-Anweisungen ohne verbundene Apps beantworten.
+- Für selbst gehostete Composio-Connectors fügt der Betreiber des Arbeitsbereichs einen **Composio-Projektschlüssel** unter **Integration und Anbieter** in den Einstellungen des Hosts ein, bei den App- und Diensteinstellungen. Der Projektschlüssel aktiviert den Verbindungsdienst; er meldet nicht jede App an.
+- Verfügbarkeit, Anmeldemethode und die dem Bot gezeigten Handlungen unterscheiden sich nach Dienst, Konto und Einrichtung. Behandle den Katalogeintrag, den Zustimmungsbildschirm des Dienstes und die für den Bot gezeigten Werkzeuge als getrennte Prüfungen. Leite aus einer erfolgreichen Anmeldung kein Schreibrecht ab und nimm nicht an, ein Katalogeintrag bedeute, dass die Integration auf deinem Host verfügbar ist.
+
+<ProductScreenshot id="apps-catalog" alt="App-Katalog mit Suche, Dienstkarten und der Option MCP-Server" caption="Dieser Arbeitsbereich zeigt den Katalog, bevor ein Dienst autorisiert wird." />
+
+## Nur für eine bestimmte Aufgabe verbinden
+
+Öffne den Ziel-Arbeitsbereich und prüfe die Verbindungskarte der App. Nutze den sicheren Anmeldebildschirm des Dienstes, wenn er angeboten wird; füge niemals Passwörter oder Token in den Chat ein. Für eine erste Aufgabe wähle ein Testkonto oder eine Testressource, gewähre nur den nötigen Zugriff und prüfe eine schreibgeschützte Handlung, bevor ein Bot etwas schreibt oder sendet. Siehe [App-Zugriff prüfen](/de/docs/connected-apps/app-access), wie Verbindung, Bot-Freigaben und ausgehende Freigabe getrennt werden.

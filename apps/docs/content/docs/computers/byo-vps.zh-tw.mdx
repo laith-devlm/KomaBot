@@ -1,0 +1,34 @@
+---
+title: "用自己的 VPS 作為機器人桌面"
+description: "從工作區主機檢查透過 SSH 的 Docker，並把 Linux VPS 設定為機器人的桌面後端。"
+publication: public
+---
+
+此設定在你擁有的 Linux 伺服器上為機器人提供一個受管理的桌面容器。它**不會**在該伺服器上安裝 KomaBot，也不會把工作區資料移到那裡。如果你想在 VPS 上執行 KomaBot 伺服器本身，請改看[在 VPS 上部署](/zh-tw/docs/self-hosting/deploy-vps)。
+
+## 準備並檢查 SSH 別名
+
+使用專用的 Linux Docker 主機，以及能夠到達其 Docker 常駐程式的帳戶。在**執行 KomaBot 工作區的機器和帳戶**上，確認 OpenSSH 和 Docker CLI 可用。Docker 常駐程式在遠端主機上；這種傳輸不需要在本機再執行一個常駐程式。
+
+在該帳戶的 OpenSSH 設定中新增一個簡單別名。把範例主機名稱和使用者換成你的值：
+
+```ssh-config
+Host bot-desktop
+    HostName linux.example.net
+    User komabot
+```
+
+在信任主機金鑰之前，請獨立核驗它。使用該帳戶或其 SSH 代理可用的金鑰。以下檢查應在不提示密碼或主機金鑰確認的情況下結束：
+
+```bash
+ssh -o BatchMode=yes -T bot-desktop true
+docker -H ssh://bot-desktop version
+```
+
+第一條指令檢查非互動 SSH。第二條應顯示 **Client** 和 **Server** 版本；它檢查的是對遠端常駐程式的存取，而不只是本機 CLI。如果失敗，請在變更機器人設定之前修復主機可達性或遠端使用者的 Docker 權限。不要為了讓它工作而透過 TCP 暴露 Docker API，或關閉主機金鑰檢查。
+
+## 設定後端
+
+把 `bot-desktop` 儲存為 **Settings → Integration & Providers → Other services** 下的 **Self-hosted VPS** SSH 別名。只使用別名，不要使用 `ssh://…`、使用者名稱或 shell 指令。如果繁體中文套件沒有這些標籤，介面上仍是英文。在機器人的電腦設定中，如果有該選項，選擇 **Self-hosted VPS** 作為雲端後端。**Auto** 通常會為互動工作重複使用已就緒的桌面；在允許自動啟動之前，請單獨複查 **Start VPS automatically**。
+
+預檢不會建立桌面，也不會驗證正在執行的檢視器。KomaBot 使用 SSH 作為桌面檢視器，而不是發布公用 noVNC 連接埠。即使機器人的容器受到限制，對 Docker 常駐程式的存取仍然很強。把此主機專用於你信任的工作負載，並在替換或移除桌面之前把需要的內容複製出來：只存放在其中的檔案可能會遺失。

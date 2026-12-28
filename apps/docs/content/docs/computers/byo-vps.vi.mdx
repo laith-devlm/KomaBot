@@ -1,0 +1,34 @@
+---
+title: "Dùng VPS của bạn làm máy tính của bot"
+description: "Kiểm Docker qua SSH từ máy chủ không gian làm việc và cấu hình VPS Linux làm hậu phương máy tính của bot."
+publication: public
+---
+
+Cấu hình này cho bot một vùng chứa máy tính được quản lý trên máy chủ Linux bạn sở hữu. Nó **không** cài KomaBot trên máy chủ đó và không chuyển dữ liệu không gian làm việc đến đó. Nếu bạn muốn chạy chính máy chủ KomaBot trên VPS, xem [Triển khai trên VPS](/vi/docs/self-hosting/deploy-vps).
+
+## Chuẩn bị và kiểm bí danh SSH
+
+Dùng máy chủ Docker Linux riêng và tài khoản tới được daemon Docker của nó. Trên **máy và tài khoản đang chạy không gian làm việc KomaBot**, hãy chắc OpenSSH và Docker CLI có sẵn. Daemon Docker ở máy chủ từ xa; bạn không cần daemon thứ hai tại chỗ cho cách truyền này.
+
+Thêm bí danh đơn giản vào cấu hình OpenSSH của tài khoản đó. Thay tên máy và người dùng ví dụ bằng giá trị của bạn:
+
+```ssh-config
+Host bot-desktop
+    HostName linux.example.net
+    User komabot
+```
+
+Xác minh khóa máy chủ độc lập trước khi tin nó. Dùng khóa mà tài khoản đó hoặc tác nhân SSH của nó dùng được. Các kiểm tra sau phải kết thúc mà không hỏi mật khẩu hay xác nhận khóa máy chủ:
+
+```bash
+ssh -o BatchMode=yes -T bot-desktop true
+docker -H ssh://bot-desktop version
+```
+
+Lệnh đầu kiểm SSH không tương tác. Lệnh thứ hai phải hiện phiên bản **Client** và **Server**; nó kiểm quyền tới daemon từ xa, không chỉ CLI cục bộ. Nếu thất bại, hãy sửa khả năng tới máy chủ hoặc quyền Docker của người dùng từ xa trước khi đổi cài đặt bot. Đừng mở API Docker qua TCP hoặc tắt kiểm khóa máy chủ để làm cho việc này chạy.
+
+## Cấu hình hậu phương
+
+Lưu `bot-desktop` làm bí danh SSH **Self-hosted VPS** trong **Settings → Integration & Providers → Other services**. Chỉ dùng bí danh, không dùng `ssh://…`, tên người dùng hay lệnh shell. Nếu gói tiếng Việt không có các nhãn này, chúng vẫn bằng tiếng Anh. Trong cài đặt máy tính của bot, chọn **Self-hosted VPS** làm hậu phương đám mây nếu có lựa chọn đó. **Auto** thường dùng lại máy tính sẵn sàng cho việc tương tác; hãy xem **Start VPS automatically** riêng trước khi cho phép khởi động tự động.
+
+Bước kiểm trước không tạo máy tính và không xác minh trình xem đang chạy. KomaBot dùng SSH cho trình xem máy tính thay vì công bố cổng noVNC công khai. Quyền daemon Docker mạnh dù vùng chứa của bot bị hạn chế. Giữ máy chủ này cho tải bạn tin tưởng, và sao chép những gì cần trước khi thay hoặc xóa máy tính: tệp chỉ nằm trong đó có thể mất.

@@ -6,7 +6,7 @@ const sha = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i;
 const inputs = [
   'apps/docs', 'public/app-icon.svg', 'package.json', 'pnpm-workspace.yaml', 'pnpm-lock.yaml',
   '.npmrc', '.node-version', '.nvmrc', '.gitmodules', '.gitattributes', '.github/workflows/docs.yml',
-  'patches', 'vercel.json',
+  'scripts/install-git-hooks.mjs', 'patches', 'vercel.json',
 ];
 
 function git(cwd, args) {

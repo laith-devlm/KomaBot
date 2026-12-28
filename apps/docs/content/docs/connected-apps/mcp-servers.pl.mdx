@@ -1,0 +1,26 @@
+---
+title: "Dodać serwer MCP"
+description: "Udostępnij przejrzany serwer MCP wybranemu botowi i sprawdź jego pierwsze wywołanie narzędzia."
+publication: public
+---
+
+Otwórz kartę **Serwery MCP** w obszarze połączonych aplikacji docelowego obszaru roboczego. Własny serwer może udostępniać narzędzia z dostępem do lokalnych plików, usług lub sieci, więc najpierw sprawdź właściciela i instrukcję konfiguracji.
+
+1. Dodaj serwer transportem, który udostępnia. Proces lokalny startuje na hoście obszaru roboczego, gdzie polecenie i zależności muszą być dostępne. Zdalny punkt końcowy musi być osiągalny z tego hosta.
+2. Podaj poświadczenia w konfiguracji połączenia serwera i trzymaj je poza czatem. Zacznij od jednego serwera i dedykowanego zasobu testowego.
+3. Sprawdź stan włączenia serwera. Otwórz ustawienia dostępu do aplikacji bota i przejrzyj jego przełączniki MCP.
+4. Poproś bota, by użył jednego narzędzia tylko do odczytu. Jeśli narzędzia brakuje, sprawdź stan serwera, dostęp bota i czy wybrany silnik może zamontować narzędzia MCP.
+
+W przeciwnym kierunku, gdy inny klient łączy się z KomaBot, użyj [adaptera stdio](/pl/docs/cli-and-api/mcp-server).
+
+## Sprawdzić konfigurację
+
+Wybierz **Dodaj serwer** i wklej adres URL usługi albo prawidłową konfigurację JSON. Jeśli edytor pokazuje błąd, popraw JSON albo użyj adresu HTTPS z instrukcji serwera. Po zapisaniu sprawdź stan połączenia. Walidacja danych następuje przed kontaktem z serwerem.
+
+<ProductScreenshot id="mcp-list" alt="Karta MCP przed dodaniem własnego serwera" />
+
+<ProductScreenshot id="mcp-editor" alt="Formularz adresu URL lub JSON serwera MCP" />
+
+<ProductScreenshot id="mcp-invalid" alt="Edytor MCP pokazuje błąd walidacji dla niepełnego JSON" />
+
+<ProductScreenshot id="mcp-recovery" alt="Edytor MCP rozpoznaje poprawnie sformatowany przykładowy adres URL" caption="Przykład zweryfikowano lokalnie bez łączenia z serwerem." />

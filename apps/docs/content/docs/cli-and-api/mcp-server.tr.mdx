@@ -1,0 +1,14 @@
+---
+title: "Harici bir MCP istemcisi bağlamak"
+description: "Deponun stdio bağdaştırıcısını çalıştırın ve salt okunur bir sağlık denetimiyle başlayın."
+publication: public
+---
+
+Kaynak checkout, KomaBot’a ulaşması gereken istemciler için bir stdio MCP bağdaştırıcısı içerir. Node.js 24 veya üzerini ve kullanmayı amaçladığınız sunucuyla eşleşen bir checkout’u kullanın.
+
+1. MCP istemcisinden komutu `node` yapın ve argüman olarak `--experimental-strip-types` ile `scripts/mcp-server.ts` dosyasının mutlak yolunu kullanın.
+2. `KOMABOT_URL` değerini çalışma alanı kaynağına ayarlayın; yol veya sorgu eklemeyin. Yerel bir süreç için yazdırılan geri döngü URL’sini kullanın. Genel bir ağ adresi için HTTPS kullanın.
+3. `get_system_health` ile başlayın. Çalışma alanı işlemleri eşleştirme gerektiriyorsa, eşleştirilmiş oturum kimlik bilgisini istemcinin güvenli ortam yapılandırması üzerinden `KOMABOT_TOKEN` olarak verin.
+4. Sağlık başarısız olursa kaynağı ve istemcinin MCP günlüklerini kontrol edin. Sağlık çalışıp bir işlem 403 döndürürse oturumu ve izinleri kontrol edin.
+
+İstenmeyen yazmaları önlemek için ayrı bir çalışma alanı kullanın ve istemcinin araç erişimini sınırlayın. Bir KomaBot botunun harici bir MCP sunucusundaki araçları kullanmasını istiyorsanız [Bir MCP sunucusu eklemek](/tr/docs/connected-apps/mcp-servers) sayfasına bakın.

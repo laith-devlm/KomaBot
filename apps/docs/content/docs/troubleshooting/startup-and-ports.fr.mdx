@@ -1,0 +1,23 @@
+---
+title: "Vérifier une adresse d’espace de travail"
+description: "Testez si le serveur de l’espace de travail répond avant de changer l’appairage ou les réglages du modèle."
+publication: public
+---
+
+Exécutez la vérification d’abord sur l’hôte de l’espace de travail. Utilisez le port d’écoute réel indiqué par votre configuration. Pour un espace de travail autonome sur le port `8799` :
+
+```bash
+curl --fail --show-error http://127.0.0.1:8799/api/health
+```
+
+Cherchez l’identifiant de l’app KomaBot dans la réponse JSON. Si l’hôte renvoie une erreur de connexion, vérifiez que le processus prévu tourne et contrôlez son adresse et son port. Évitez de démarrer un second serveur sur le même répertoire de données.
+
+Si la vérification réussit sur l’hôte mais que le client ne peut pas se connecter, confirmez que le client utilise une adresse joignable. `127.0.0.1` désigne l’ordinateur qui exécute la commande. Pour un accès entre machines, utilisez la connexion privée approuvée par votre administrateur ou une adresse HTTPS authentifiée. Voir [Auto-hébergement](/fr/docs/self-hosting).
+
+## Connecter l’app installée à un serveur approuvé [#connect-approved-server]
+
+1. Demandez à l’administrateur de l’espace de travail l’adresse approuvée et la méthode de connexion. Pour l’appairage, demandez un lien à usage unique frais ou l’adresse et le code correspondants. Traitez le lien et le code comme des identifiants ; ne les publiez pas dans les chats ni les journaux.
+2. Dans l’app de bureau, utilisez **Server → Connect to a server…** lorsque cette entrée de menu existe. Le paquet français ne contient pas ce libellé, il reste donc en anglais. Collez le lien d’appairage complet ou saisissez l’adresse et le code. Si l’installation utilise une connexion d’organisation au lieu de l’appairage, suivez les instructions de l’administrateur.
+3. Vérifiez le nom de l’espace de travail et que les bots attendus apparaissent avant d’envoyer une instruction. La connexion change l’espace de travail affiché par l’app ; elle ne déplace pas vos conversations et ne donne pas à un bot un bureau distant.
+
+Si le lien a expiré, demandez-en un nouveau. Si l’adresse est injoignable, vérifiez la connexion privée approuvée avant de changer les réglages du serveur. Pour un ordinateur qu’un *bot* peut utiliser, voir [Apporter votre propre VPS](/fr/docs/computers/byo-vps).

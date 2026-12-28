@@ -1,0 +1,42 @@
+---
+title: "Haz un recorrido rápido"
+description: "Encuentra los controles de espacios de trabajo, bots, modelos, aprobaciones, apps y actividad del equipo."
+publication: public
+---
+
+Abre la app de escritorio y comprueba qué espacio de trabajo está seleccionado antes de cambiar un ajuste. Un bot, sus chats y sus conexiones pertenecen al espacio de trabajo que estás viendo; cambiar de espacio de trabajo no es lo mismo que cambiar de chat.
+
+<ProductScreenshot id="helper-introduction" alt="Tarjeta Conoce a Koma con opciones para continuar o descartarla" caption="La introducción del ayudante es una pantalla del renderizador que se muestra después de la configuración." />
+
+## Orientarte en una conversación
+
+- **Barra lateral:** selecciona un bot para una conversación directa, o un chat de grupo para un tema compartido. Usa el menú de un bot para abrir un hilo nuevo, fijar el bot o editar su perfil.
+- **Redactor:** escribe una instrucción y envíala. Usa el selector de modelo para ver el modelo actual; comprueba si un cambio es para este hilo o para el valor predeterminado del bot antes de aplicarlo.
+- **Tarjetas de aprobación:** si un bot pide ejecutar un comando o cambiar algo, revisa la acción en el chat. Una pregunta que pide más información no es lo mismo que una solicitud de aprobación.
+- **Panel del equipo:** el paquete no tiene `botPanel.tab.computer`; la etiqueta inglesa es **Computer**. Busca el equipo o el navegador disponible para el bot y mira su actividad cuando esa configuración admita vista previa. Ver una pantalla y controlarla son capacidades distintas.
+
+## Saber dónde se aplica un ajuste
+
+Abre **Ajustes** para la configuración de proveedores de todo el espacio de trabajo y las preferencias de la app. Abre el perfil o los ajustes de un bot para cambiar su modelo predeterminado, sus instrucciones o su acceso. Usa **Apps** para inspeccionar las conexiones de servicio. Conectarse a un servicio es una decisión distinta de conceder a un bot herramientas de ese servicio.
+
+Prueba [crear un bot](/es/docs/getting-started/first-bot). Cuando responda, [empieza un hilo o un chat de grupo aparte](/es/docs/features/conversations) para que las tareas no relacionadas no compartan el mismo historial.
+
+## Atajos de teclado y tecla de envío [#keyboard-shortcuts]
+
+En el modo avanzado, abre **Ajustes → Ayuda → Atajos de teclado**, o pulsa `Ctrl+/` (`⌘/` en macOS) o `?` fuera de un campo de texto para ver la lista.
+
+| Acción | Windows / Linux | macOS |
+|---|---|---|
+| Paleta de comandos (selector y búsqueda) | `Ctrl+K` | `⌘K` |
+| Nuevo bot / Nuevo hilo | `Ctrl+N` / `Ctrl+Shift+N` | `⌘N` / `⌘⇧N` |
+| Ir al bot 1–9 | `Ctrl+1–9` | `⌘1–9` |
+| Mostrar u ocultar la barra lateral | `Ctrl+\` | `⌘\` |
+| Bot anterior / siguiente | `Ctrl+Shift+[ / ]` | `⌘⇧[ / ]` |
+| Buscar en la conversación | `Ctrl+F` | `⌘F` |
+| Editar el último mensaje (campo vacío) | `↑` | `↑` |
+| Cerrar panel, cuadro o barra de búsqueda | `Esc` | `Esc` |
+| Llamada en directo: silenciar / colgar | `Ctrl+Shift+M` / `Ctrl+Shift+H` | `⌘⇧M` / `⌘⇧H` |
+| Guardar instrucciones del grupo | `Ctrl+Enter` | `⌘Return` |
+| Reordenar la sección enfocada de la barra lateral | `Alt+↑ / ↓` | `⌥↑ / ↓` |
+
+Para cambiar el comportamiento de **Enter**, abre **Ajustes → General → Enviar mensajes con** (modo avanzado) y elige `Enter`, `Shift+Enter` o `Ctrl+Enter` (`⌘+Enter` en macOS). La opción se guarda solo en este dispositivo. Cuando el idioma de la app es japonés, el valor predeterminado es `Ctrl+Enter` (`⌘+Enter` en macOS) para que confirmar texto con el método de entrada no envíe antes de tiempo; el resto de idiomas usa `Enter`. Mientras un bot trabaja, el atajo alternativo pone en cola o redirige el mensaje de seguimiento.

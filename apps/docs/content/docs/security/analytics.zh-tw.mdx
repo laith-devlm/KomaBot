@@ -1,0 +1,57 @@
+---
+title: "使用分析"
+description: "選用的產品分析控制，以及 KomaBot 可以傳送的事件完整清單。"
+icon: ShieldCheck
+publication: public
+---
+
+KomaBot 中的使用分析是選用的。你可以隨時在 **設定 → 一般 → 使用分析** 中關閉它。
+
+應用程式傳送帶有選定屬性的命名事件，並關閉自動採集點擊和頁面瀏覽。此設定適用於產品分析。模型要求和已連結服務的活動遵循這些服務自己的設定。
+
+## 事件
+
+| 事件 | 用途 |
+|---|---|
+| `advanced_back_notice` | 從進階模式返回時顯示的通知。 |
+| `announcement` | 與應用程式內產品公告的互動。 |
+| `api_key_removed` | 從設定中移除了 API 金鑰。 |
+| `api_key_saved` | 在設定中儲存了 API 金鑰。 |
+| `app_active` | 活躍工作階段的週期性心跳。 |
+| `app_first_open` | 在新安裝的首次啟動時記錄。 |
+| `app_opened` | 在應用程式開啟時記錄。 |
+| `app_snapshot` | 設定的每日彙總快照。 |
+| `bot_created` | 建立了新機器人。 |
+| `call_started` | 開始了一對一語音通話。 |
+| `cloud_add_another` | 使用者開始新增另一個 KomaBot Cloud 環境。 |
+| `cloud_card_action` | 在 KomaBot Cloud 卡片上採取的動作。 |
+| `cloud_card_shown` | 顯示了 KomaBot Cloud 卡片。 |
+| `cloud_checkout_opened` | 開啟了 KomaBot Cloud 結帳流程。 |
+| `cloud_dialog_shown` | 開啟了 KomaBot Cloud 對話方塊。 |
+| `cloud_dialog_view` | KomaBot Cloud 對話方塊內的檢視發生了變化。 |
+| `cloud_howto` | 開啟了 KomaBot Cloud 設定指導。 |
+| `cloud_intent_skipped` | 略過了 KomaBot Cloud 新手引導的意圖步驟。 |
+| `cloud_intent_submitted` | 提交了 KomaBot Cloud 新手引導的意圖步驟。 |
+| `cloud_setup_started` | 開始了 KomaBot Cloud 設定流程。 |
+| `cloud_signin` | 開始了 KomaBot Cloud 登入。 |
+| `cloud_welcome_ended` | KomaBot Cloud 歡迎流程結束。 |
+| `cloud_welcome_step` | KomaBot Cloud 歡迎流程中的步驟前進了。 |
+| `connector_connect` | 開始了已連結應用程式的整合流程。 |
+| `engine_signed_in` | AI 引擎完成了登入。 |
+| `grok_move_popup` | 與 Grok Bot 遷移提示的互動。 |
+| `group_call_started` | 開始了群組語音通話。 |
+| `message_sent` | 在對話中傳送了使用者訊息。 |
+| `new_look_notice` | 與介面更新通知的互動。 |
+| `onboarding_cloud` | 新手引導期間與 KomaBot Cloud 選項互動。 |
+| `onboarding_completed` | 首次執行的新手引導已完成。 |
+| `onboarding_step` | 首次執行的新手引導中步驟前進了。 |
+| `rail_add` | 從工作區列觸發了新增動作。 |
+| `rail_place_opened` | 從列中開啟了工作區位置。 |
+| `room_created` | 建立了群組頻道。 |
+| `room_members_changed` | 群組頻道成員發生了變化。 |
+| `setup_import_applied` | 套用了設定匯入。 |
+| `simple_mode_prompt` | 與簡單模式提示的互動。 |
+| `team_imported` | 匯入了團隊範本。 |
+| `team_scouted` | 查看了團隊範本。 |
+| `two_places_card` | 與本機和 KomaBot Cloud 切換卡片的互動。 |
+| `whats_new` | 與新功能對話方塊的互動。 |

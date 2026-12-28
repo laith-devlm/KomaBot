@@ -1,0 +1,7 @@
+{
+  "title": "CLI 与 API",
+  "icon": "Terminal",
+  "pages": [
+    "mcp-server"
+  ]
+}

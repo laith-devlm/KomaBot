@@ -1,0 +1,8 @@
+{
+  "title": "Dostawcy modeli",
+  "icon": "Cpu",
+  "pages": [
+    "engine-setup",
+    "custom-acp"
+  ]
+}

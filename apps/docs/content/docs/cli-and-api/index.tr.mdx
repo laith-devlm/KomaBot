@@ -1,0 +1,19 @@
+---
+title: "CLI ve API"
+description: "Kurulu komutu kontrol edin ve bir çalışma alanını otomatikleştirmeden önce yerel sağlık uç noktasını kullanın."
+publication: public
+---
+
+[Docker Compose çalışma alanı](/tr/docs/self-hosting/docker-compose) içinde `komabot --help` çalıştırın veya derlenmiş bir checkout’tan `node dist-server/komabot.js --help` çalıştırın. Bağımsız hizmet ve veri dizini kurulumu için [Bir VPS’ye dağıtmak](/tr/docs/self-hosting/deploy-vps) sayfasına bakın.
+
+## Sunucuyu bir betikten kontrol etmek
+
+Sunucu ana bilgisayarında dinleyen porta bir GET isteği gönderin. Bu örnek varsayılan CLI portunu kullanır.
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+Başarılı yanıt KomaBot sunucusunu tanımlar. Sürecin yanıt verdiğini söyler; model ve bot işlemlerinin ayrı izinleri ve hazırlık kontrolleri vardır. Uzak bir çalışma alanı için onaylı kimliği doğrulanmış bağlantısını kullanın. Belirteçleri URL’lerin ve paylaşılan komut örneklerinin dışında tutun.
+
+Model Context Protocol konuşan bir istemci için [Harici bir MCP istemcisi bağlamak](/tr/docs/cli-and-api/mcp-server) sayfasına bakın.

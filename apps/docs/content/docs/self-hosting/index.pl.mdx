@@ -1,0 +1,21 @@
+---
+title: "Hosting własny"
+description: "Wybierz sposób uruchomienia obszaru roboczego KomaBot na własnej maszynie i trzymaj zdalny dostęp prywatnie."
+publication: public
+---
+
+Hostuj obszar samodzielnie, gdy boty i rozmowy mają żyć na maszynie, którą obsługujesz, a nie w aplikacji na bieżącym komputerze. Odpowiadasz za dane serwera, aktualizacje, poświadczenia dostawców i dostęp sieciowy.
+
+## Wybrać wdrożenie
+
+| Opcja | Użyj, gdy… | Zacznij tutaj |
+|---|---|---|
+| Lokalny Docker Compose | Chcesz kontenerowy obszar z adresem loopback i nazwanym wolumenem danych. | [Uruchomić obszar Docker Compose](/pl/docs/self-hosting/docker-compose) |
+| Samodzielny serwer | Chcesz proces pod dedykowanym kontem na Linuxie i sam zarządzisz usługą. | [Wdrożenie na VPS](/pl/docs/self-hosting/deploy-vps) |
+| Rootless Podman | Chcesz ocenić osobny stos serwera i pulpitu z repozytorium. | [Receptura Rootless Podman](https://github.com/laith-devlm/KomaBot/blob/main/deploy/podman/README.md); przed startem przeczytaj ograniczenia platformy i dostępu do gniazda. |
+
+[Pulpit bota na twoim VPS](/pl/docs/computers/byo-vps) to inna konfiguracja: KomaBot może działać na jednej maszynie, a Docker hostować pulpit bota na innej.
+
+## Zanim ktokolwiek połączy się zdalnie
+
+Zacznij na loopback i sprawdź obszar lokalnie. Użyj dedykowanego konta, trzymaj serwer aplikacji i API Docker prywatnie i zaplanuj uwierzytelnioną ścieżkę dostępu, zanim włączysz dostęp zdalny. Poza siecią prywatną używaj HTTPS i traktuj linki parowania jak poświadczenia. Nie dawaj współdzielonemu obszarowi nieprzejrzanego dostępu do osobistych folderów, zalogowanej przeglądarki ani kluczy dostawców. Zobacz [Bezpieczeństwo i prywatność](/pl/docs/security).

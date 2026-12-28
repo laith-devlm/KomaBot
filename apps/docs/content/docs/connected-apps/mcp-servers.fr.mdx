@@ -1,0 +1,26 @@
+---
+title: "Ajouter un serveur MCP"
+description: "Rendez un serveur MCP relu disponible pour un bot sélectionné et vérifiez son premier appel d’outil."
+publication: public
+---
+
+Ouvrez l’onglet **Serveurs MCP** dans la zone des apps connectées de l’espace de travail cible. Un serveur personnalisé peut fournir des outils ayant accès à des fichiers locaux, à des services ou au réseau ; relisez donc d’abord son propriétaire et ses instructions d’installation.
+
+1. Ajoutez un serveur avec le transport qu’il fournit. Un processus local démarre sur l’hôte de l’espace de travail, où sa commande et ses dépendances doivent être disponibles. Un point de terminaison distant doit être joignable depuis cet hôte.
+2. Fournissez les identifiants dans la configuration de connexion du serveur et gardez-les hors du chat. Commencez par un serveur et une ressource de test dédiée.
+3. Vérifiez l’état activé du serveur. Ouvrez les réglages d’accès aux apps du bot et relisez ses interrupteurs MCP.
+4. Demandez au bot d’utiliser un seul outil en lecture seule. Si l’outil manque, vérifiez l’état du serveur, l’accès du bot et si le moteur sélectionné peut monter des outils MCP.
+
+Dans l’autre sens, lorsqu’un autre client se connecte à KomaBot, utilisez l’[adaptateur stdio](/fr/docs/cli-and-api/mcp-server).
+
+## Valider la configuration
+
+Choisissez **Ajouter un serveur** et collez l’URL du service ou une configuration JSON valide. Si l’éditeur affiche une erreur, corrigez le JSON ou utilisez l’URL HTTPS des instructions du serveur. Vérifiez l’état de la connexion après l’enregistrement. La validation de la saisie a lieu avant de contacter le serveur.
+
+<ProductScreenshot id="mcp-list" alt="Onglet MCP avant d’ajouter un serveur personnalisé" />
+
+<ProductScreenshot id="mcp-editor" alt="Formulaire pour saisir l’URL ou le JSON d’un serveur MCP" />
+
+<ProductScreenshot id="mcp-invalid" alt="L’éditeur MCP affiche une erreur de validation pour un JSON incomplet" />
+
+<ProductScreenshot id="mcp-recovery" alt="L’éditeur MCP reconnaît une URL d’exemple au format correct" caption="L’exemple a été validé localement sans connexion au serveur." />

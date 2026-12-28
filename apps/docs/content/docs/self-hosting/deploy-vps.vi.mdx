@@ -1,0 +1,74 @@
+---
+title: "Triển khai trên VPS"
+description: "Khởi động không gian làm việc KomaBot độc lập trên Linux và xử lý lỗi thư viện trình duyệt hoặc hộp cát AppArmor mà không tắt cô lập."
+icon: Server
+publication: public
+---
+
+Đây là cho người vận hành chạy **máy chủ không gian làm việc KomaBot** trên Linux. Để chỉ lưu trữ máy tính để bàn từ xa của bot trên máy chủ Docker Linux, hãy đọc [VPS của bạn cho máy tính để bàn bot](/vi/docs/computers/byo-vps). Để chạy không gian trong vùng chứa, dùng [Docker Compose](/vi/docs/self-hosting/docker-compose).
+
+## Đưa không gian độc lập lên loopback
+
+Dùng bản checkout mã nguồn chính thức, Node.js 24 trở lên và phiên bản pnpm ghi trong `package.json`. Chạy các lệnh này từ gốc kho với người dùng dịch vụ riêng. Giữ thư mục dữ liệu ngoài bản checkout để thay mã nguồn không làm mất dữ liệu không gian làm việc.
+
+```bash
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 pnpm install --frozen-lockfile
+pnpm build:server
+pnpm exec vite build
+node dist-server/komabot.js serve --local --no-open --no-pair --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+Từ một shell khác **trên máy chủ**, kiểm nó có trả lời không.
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+
+Tìm `"app":"komabot"`. Rồi [cấu hình nhà cung cấp](/vi/docs/providers) trên máy chủ và xác minh phản hồi chỉ văn bản trước khi mở máy chủ qua HTTPS đã xác thực. Với dịch vụ Linux bền, hãy chạy với người dùng dịch vụ `node dist-server/komabot.js service install --port 8799 --data-dir "$HOME/komabot-data"`. Trước khi áp dụng lệnh đã in, hãy rà soát đơn vị đã tạo, tài khoản của nó và cài đặt quyền. Dừng tiến trình nền trước khi khởi động dịch vụ với cùng thư mục dữ liệu.
+
+## Dùng tên miền tùy chỉnh với HTTPS [#custom-domain]
+
+Trên Linux và macOS, `komabot serve --domain` chạy một tiến trình con Caddy `2.11.4` được quản lý cạnh máy chủ loopback, tự xin và gia hạn chứng chỉ Let's Encrypt, chuyển tiếp `/` đến cổng ứng dụng (bật streaming) và `/hooks/*` đến cổng webhook. Ưu tiên tìm `KOMABOT_CADDY_PATH`, sau đó đến bản tải xác thực SHA-512 trong thư mục dữ liệu, rồi `caddy` trong `PATH`.
+
+```bash
+node dist-server/komabot.js serve --domain komabot.example.com --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+Điều kiện và giới hạn:
+
+- Truyền tên máy chủ công khai thuần (không có scheme, đường dẫn, `localhost`, `.local`, `.internal` hay `.invalid`).
+- Trỏ DNS về máy này và mở cổng đến `80` và `443`. Trên Linux, người dùng không phải root có thể cần `sudo setcap 'cap_net_bind_service=+ep' /path/to/caddy`.
+- Không kết hợp `--domain` với `--tailscale`, `--tunnel` hoặc `--public-url`.
+- `--domain` chưa hỗ trợ trên Windows. Trên Windows, hoặc khi bạn đã kết thúc TLS bằng nginx, Caddy hay `cloudflared`, đặt reverse proxy HTTPS riêng trước loopback và dùng `--public-url https://komabot.example.com`.
+
+## Thiết lập trình duyệt trên máy chủ Linux
+
+Nếu trình duyệt tích hợp báo thiếu thư viện dùng chung trên máy chủ họ Debian, hãy để quản trị viên cài gói của bản phân phối đó. [Mã nguồn thiết lập máy chủ trình duyệt](https://github.com/laith-devlm/KomaBot/blob/main/server/browser/chrome/host-setup.ts) liệt kê chúng dưới `DEBIAN_PACKAGES`. Chạy trình cài và kiểm trạng thái với người dùng dịch vụ để trình duyệt dùng bộ nhớ đệm và thư mục dữ liệu của người dùng đó.
+
+```bash
+node dist-server/komabot.js browser install --data-dir "$HOME/komabot-data"
+node dist-server/komabot.js browser status --data-dir "$HOME/komabot-data"
+```
+
+
+### Hộp cát trình duyệt Ubuntu 24.04
+
+Ubuntu 24.04 mặc định hạn chế không gian tên người dùng không đặc quyền (`kernel.apparmor_restrict_unprivileged_userns = 1`). Nếu Chromium báo **No usable sandbox**, KomaBot không tự tắt cô lập. Giữ hạn chế toàn hệ thống và để quản trị viên chỉ cấp hộp cát cho tệp thực thi trình duyệt mà dịch vụ thực sự khởi động.
+
+1. Xác định đúng tệp thực thi. Bảo đảm nó và mọi thư mục chứa nó thuộc root và người dùng không đặc quyền không thay hoặc sửa được. Dùng vị trí cố định dưới `/opt`, không phải bộ nhớ đệm thư mục nhà, gắn AppImage, liên kết tượng trưng tới chỗ ghi được, hay mẫu glob.
+2. Với trình duyệt độc lập được quản lý, tạo `/etc/apparmor.d/komabot-chrome` thuộc root. Dùng dạng dưới đây, thay tệp thực thi bằng đường dẫn tuyệt đối đã xác minh. Nếu gói Debian KomaBot đã cài đã cung cấp hồ sơ cho trình duyệt của nó, hãy dùng hồ sơ đó thay vì thêm phần gắn trùng.
+
+   ```text
+   abi <abi/4.0>,
+   include <tunables/global>
+
+   profile komabot-chrome /opt/komabot-browser/chrome flags=(unconfined) {
+     userns,
+   }
+   ```
+
+
+3. Tải lại AppArmor bằng `sudo systemctl reload apparmor`. Kiểm tải lại đã thành công và dịch vụ thực sự dùng tệp thực thi được nêu trong hồ sơ. Khởi động lại KomaBot, mở một trang thử công khai, và xác minh trình duyệt khởi động không lỗi hộp cát và không có `KOMABOT_BROWSER_SANDBOX=0`.
+
+Đừng bật toàn cục không gian tên người dùng không hạn chế, và đừng đặt `KOMABOT_BROWSER_SANDBOX=0` như cách khắc phục trên máy chủ nhiều người thuê hoặc không đáng tin. Hồ sơ máy chủ này không phải cơ chế cô lập của Chromium bên trong vùng chứa máy tính để bàn được quản lý.

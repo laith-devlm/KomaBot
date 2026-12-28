@@ -1,0 +1,8 @@
+{
+  "title": "Model sağlayıcıları",
+  "icon": "Cpu",
+  "pages": [
+    "engine-setup",
+    "custom-acp"
+  ]
+}

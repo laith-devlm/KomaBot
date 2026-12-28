@@ -1,0 +1,21 @@
+---
+title: "Tự lưu trữ"
+description: "Chọn cách chạy không gian làm việc KomaBot trên máy của bạn và giữ quyền truy cập từ xa ở chế độ riêng tư."
+publication: public
+---
+
+Tự lưu trữ không gian làm việc khi bạn muốn bot và hội thoại sống trên máy bạn vận hành, thay vì trong ứng dụng máy tính trên máy hiện tại. Bạn chịu trách nhiệm dữ liệu máy chủ, bản cập nhật, thông tin đăng nhập nhà cung cấp và quyền mạng.
+
+## Chọn cách triển khai
+
+| Lựa chọn | Dùng khi… | Bắt đầu tại đây |
+|---|---|---|
+| Docker Compose cục bộ | Bạn muốn không gian trong vùng chứa với địa chỉ web loopback và ổ dữ liệu có tên. | [Chạy không gian Docker Compose](/vi/docs/self-hosting/docker-compose) |
+| Máy chủ độc lập | Bạn muốn một tiến trình dưới tài khoản riêng trên Linux và sẽ tự quản dịch vụ. | [Triển khai trên VPS](/vi/docs/self-hosting/deploy-vps) |
+| Rootless Podman | Bạn muốn đánh giá ngăn máy chủ và máy tính để bàn riêng của kho. | [Công thức Rootless Podman](https://github.com/laith-devlm/KomaBot/blob/main/deploy/podman/README.md); đọc giới hạn nền tảng và quyền socket trước khi bắt đầu. |
+
+[Máy tính để bàn bot trên VPS của bạn](/vi/docs/computers/byo-vps) là thiết lập khác: KomaBot có thể chạy trên một máy trong khi Docker lưu trữ máy tính để bàn của bot trên máy khác.
+
+## Trước khi ai đó kết nối từ xa
+
+Bắt đầu trên loopback và kiểm không gian làm việc cục bộ. Dùng tài khoản riêng, giữ máy chủ ứng dụng và API Docker ở chế độ riêng, và lên kế hoạch đường truy cập đã xác thực trước khi bật truy cập từ xa. Dùng HTTPS ngoài các tình huống mạng riêng và coi liên kết ghép đôi như thông tin đăng nhập. Đừng cho không gian dùng chung quyền chưa rà soát tới thư mục cá nhân, trình duyệt đã đăng nhập hoặc khóa nhà cung cấp. Xem [Bảo mật và quyền riêng tư](/vi/docs/security).

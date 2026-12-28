@@ -1,0 +1,29 @@
+---
+title: "Rà soát quyền truy cập ứng dụng"
+description: "Tách ủy quyền dịch vụ, quyền công cụ của bot và phê duyệt gửi thay bạn."
+publication: public
+---
+
+Tài khoản đã kết nối và quyền của bot được dùng tài khoản đó là hai cài đặt khác nhau. Hạn chế công cụ của bot không đổi những gì tài khoản bên ngoài đã ủy quyền, và ngắt tài khoản có thể ảnh hưởng bot khác trong cùng không gian làm việc.
+
+## Cho một bot các công cụ nó cần
+
+1. Trong không gian làm việc, kiểm tài khoản đã kết nối và quyền của nó. Nếu có nhiều tài khoản, xem nhãn trước khi cấp quyền hoặc ngắt một tài khoản.
+2. Mở cài đặt bot và tìm **Bot access → Connected apps**. Trong cài đặt nâng cao, mở rộng ứng dụng để xem **Per-app tools** khi có. **Sending on your behalf** không có trong gói tiếng Việt nên vẫn hiện bằng tiếng Anh. Hãy dùng chữ trên màn hình.
+3. Chỉ cấp tập công cụ nhỏ nhất có thể hoàn thành nhiệm vụ. Khi lưu lần cấp quyền theo ứng dụng rõ ràng đầu tiên, các ứng dụng đã kết nối khác không có công cụ cho bot này cho đến khi bạn cũng cấp. Xem các nhiệm vụ hiện có trước khi lưu.
+4. Với tài khoản có thể gửi thư, lời mời hoặc bài đăng, hãy rà soát **Sending on your behalf** riêng. Soạn tin nhắn và gửi tin nhắn là hai hành động khác nhau. Đừng coi **Full access** là một điểm kiểm phê duyệt.
+
+Nếu chỉ muốn ngăn một bot dùng dịch vụ, hãy bỏ quyền của bot đó thay vì ngắt tài khoản không gian làm việc. Nếu không còn cần thông tin đăng nhập, hãy xóa kết nối và dùng cài đặt của chính dịch vụ để xem hoặc thu hồi ủy quyền. [Mức phê duyệt](/vi/docs/security/approvals) giải thích yêu cầu quyền công cụ khác việc chia sẻ quyền tài khoản thế nào.
+
+## Giới hạn công cụ bằng Lựa chọn công cụ [#tool-selection]
+
+Tách biệt với quyền ứng dụng đã kết nối, chế độ nâng cao có mục **Lựa chọn công cụ** (`toolScope`) trong cài đặt quyền truy cập của bot để thu hẹp công cụ gốc và MCP. Các phê duyệt hiện có vẫn áp dụng. Hãy chờ bot hoàn thành tác vụ đang chạy trước khi lưu.
+
+- Chọn **Tất cả công cụ hiện tại** hoặc **Lựa chọn tùy chỉnh**.
+- Nhập mỗi dòng một quy tắc theo tên gốc: `native:NAME`, `mcp:SERVER:NAME`, `native:*` hoặc `mcp:SERVER:*`.
+- **Loại trừ** ưu tiên hơn **Cho phép**. Nếu chọn **Chỉ cho phép các công cụ được liệt kê** với danh sách trống, không công cụ nào được chọn.
+
+Mức hỗ trợ tùy thuộc vào engine của bot:
+
+- **Công cụ gốc và MCP:** `grok`, `grokAgent`, `piAgent`, `openai-compat`, `mistral`, `minimax`, `cerebras`, `groq`, `greenference`, `modelgo` và `meta`. Trên `grokAgent` (Grok CLI), chọn công cụ gốc cần phiên bản `1.0.41`; để giữ công cụ MCP, hãy cho phép thêm `native:search_tool` và `native:use_tool`, hoặc dùng `piAgent`.
+- **Chỉ MCP (không thể giới hạn công cụ gốc):** `claudeAgent`, `codex`, `geminiAgent`, `kimiAgent`, `droidAgent`, `cursorAgent`, `opencodeGo`, `qwenAgent`, `hermesAgent`, `clineAgent`, `copilotAgent`, `commandCodeAgent`, `kiroAgent`, `ompAgent`, `deepseekAgent`, `customAcp`, `antigravityAgent` và `museCode`. Giữ `native:*` trong danh sách Cho phép và không loại trừ công cụ gốc, nếu không yêu cầu sẽ dừng trước khi gửi.
