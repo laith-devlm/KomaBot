@@ -1,0 +1,16 @@
+---
+title: "Qualifier un nouvel hôte d’espace de travail"
+description: "Vérifiez la santé locale, la disponibilité du modèle et la conservation des données avant d’accueillir des utilisateurs."
+publication: public
+---
+
+Commencez par [Docker Compose](/fr/docs/self-hosting/docker-compose) ou un [serveur autonome](/fr/docs/self-hosting/deploy-vps). Utilisez un compte système dédié et un espace de travail de test.
+
+1. Démarrez le serveur avec un accès local. Vérifiez [sa santé](/fr/docs/troubleshooting/startup-and-ports) depuis l’hôte avant de changer les adresses d’écoute.
+2. Configurez un modèle et envoyez une instruction texte non sensible. Confirmez que la réponse reste après un rechargement du navigateur.
+3. Notez l’adresse d’écoute et l’emplacement des données. Testez une [sauvegarde et une restauration](/fr/docs/self-hosting/data-and-backups) dans un espace de travail isolé.
+4. Examinez l’authentification et les autorisations avant de laisser quelqu’un d’autre se connecter.
+
+<ProductScreenshot id="workspace-backup" alt="Réglages d’import et d’export de l’administrateur avec les commandes de sauvegarde" caption="Les commandes dans l’app sont une alternative à la copie du répertoire de données d’un serveur arrêté. Les deux sauvegardes ne contiennent pas les mêmes données." />
+
+Si la santé répond et pas le chat, vérifiez le fournisseur sur l’hôte. Si un client local fonctionne et qu’un client distant n’atteint pas le serveur, vérifiez la connexion approuvée et le nom d’hôte avant de changer les identifiants.

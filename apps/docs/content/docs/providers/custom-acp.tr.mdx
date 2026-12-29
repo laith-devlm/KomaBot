@@ -1,0 +1,25 @@
+---
+title: "Özel bir ACP aracısı kurmak"
+description: "Güvenilir bir yerel ACP komutu kaydedin ve model keşfini bir metin istemiyle kontrol edin."
+publication: public
+---
+
+Aracınız standart girdi ve çıktı üzerinden **Agent Client Protocol** sunuyorsa ve çalışma alanı özel ACP sağlayıcıları veriyorsa bunu kullanın. Aracıyı, KomaBot’u çalıştıran makineye ve hesaba kurun ve oturum açın.
+
+Çalışma alanını durdurun ve `config.json` dosyasını yedekleyin. Var olan `instances` nesnesine yeni bir örnek kimliğiyle bir girdi ekleyin. Bu örnek yer tutucu bir komut kullanır. Bunu sağlayıcının gerçek ACP stdio komutuyla değiştirin.
+
+```json
+{
+  "instances": {
+    "my-agent": {
+      "driver": "customAcp",
+      "displayName": "My Agent",
+      "config": { "cli": "my-agent acp" }
+    }
+  }
+}
+```
+
+Çalışma alanını yeniden başlatın ve botun model seçicisinde görünen adı arayın. Keşfedilen bir modeli veya **Agent default** seçin. MCP araçlarını, dosya düzenlemelerini veya bilgisayar erişimini açmadan önce yalnızca metin olan bir istem deneyin.
+
+Model bulunamazsa komutun çalışma alanı ana bilgisayarında olduğunu, hizmet hesabının onu çalıştırabildiğini ve işlemin ACP’yi doğru başlattığını kontrol edin. Yetenekler ve izin istemlerini aracı ile duyurduğu seçenekler belirler.

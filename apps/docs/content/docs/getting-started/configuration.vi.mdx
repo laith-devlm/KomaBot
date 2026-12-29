@@ -1,0 +1,32 @@
+---
+title: "Cấu hình không gian làm việc"
+description: "Chọn đúng không gian làm việc, hiểu cài đặt nằm ở đâu và đổi từng cài đặt một."
+publication: public
+---
+
+Cấu hình cài đặt trên không gian làm việc KomaBot thực sự chạy bot của bạn. Khi ứng dụng máy tính kết nối với máy chủ từ xa, cài CLI mô hình hoặc đổi tệp trên máy tính không cấu hình máy chủ đó.
+
+## Bắt đầu từ điều khiển trong Cài đặt
+
+1. Chọn không gian làm việc định dùng. Xem **Tích hợp và nhà cung cấp** để biết nhà cung cấp nào sẵn sàng và dịch vụ nào đã cấu hình.
+2. Thiết lập một nhà cung cấp và thử [lượt chỉ văn bản](/vi/docs/getting-started/first-bot). Chỉ thêm nhà cung cấp phụ hoặc kết nối ứng dụng khi có nhiệm vụ cần chúng.
+3. Trong cài đặt mỗi bot, rà soát mô hình mặc định và quyền. Một luồng có mô hình riêng có thể giữ lựa chọn đó khi bạn đổi mặc định của bot.
+4. Để ngừng gửi phân tích sản phẩm, hãy tắt [Phân tích sử dụng](/vi/docs/security/analytics). Công tắc đó không dừng yêu cầu tới mô hình hoặc ứng dụng bạn dùng.
+
+<ProductScreenshot id="workspace-settings" alt="Bảng cài đặt không gian làm việc với điều hướng và tùy chọn chung" />
+
+Trong **Cài đặt → Chung**, bật **Chế độ nâng cao** để hiện điều khiển như Inspector và mức dùng. Cài đặt áp dụng cho thiết bị này. Tắt nó trở về chế độ đơn giản và giữ dữ liệu không gian làm việc.
+
+<ProductScreenshot id="advanced-mode" alt="Cài đặt không gian làm việc khi chế độ nâng cao đang bật" />
+
+## Đổi ngôn ngữ ứng dụng [#change-app-language]
+
+Trong Cài đặt, mở **Ứng dụng này** ở chế độ đơn giản hoặc **Chung** ở chế độ nâng cao. Dưới **Ngôn ngữ**, chọn một ngôn ngữ hoặc **Theo hệ thống**. Văn bản chưa dịch vẫn có thể hiện bằng tiếng Anh.
+
+Việc này đổi giao diện ứng dụng, không đổi ngôn ngữ tài liệu này hay câu trả lời của bot. Dùng điều khiển ngôn ngữ tài liệu để đổi các trang này. Nói với bot trong chỉ dẫn nên dùng ngôn ngữ nào.
+
+## Tìm thư mục dữ liệu đang dùng
+
+Không gian làm việc cục bộ thông thường mặc định dùng `~/.komabot`. Với máy chủ độc lập, tài khoản hệ thống và `KOMABOT_DATA_DIR` hoặc `--data-dir` quyết định thư mục nào áp dụng. [Công thức Docker Compose cục bộ](/vi/docs/self-hosting/docker-compose) của kho giữ dữ liệu máy chủ trong ổ có tên, không phải thư mục không gian làm việc trên máy tính.
+
+Ưu tiên giao diện cho thay đổi và nhập thông tin đăng nhập. Nếu triển khai yêu cầu sửa `config.json`, hãy sao lưu thư mục đang dùng trước và chỉ đổi trường đã được ghi. Dùng JSON thuần; đừng chép cả tệp của không gian làm việc khác đè lên tệp của bạn. Đừng chia sẻ `config.json`, tệp thông tin đăng nhập hoặc nhật ký thô trong báo cáo hỗ trợ. Xem [dữ liệu và thông tin đăng nhập được xử lý thế nào](/vi/docs/security).

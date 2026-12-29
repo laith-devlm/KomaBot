@@ -1,0 +1,29 @@
+---
+title: "App-Zugriff prüfen"
+description: "Trenne die Autorisierung eines Dienstes, die Werkzeugrechte eines Bots und die Freigabe, in deinem Namen zu senden."
+publication: public
+---
+
+Ein verbundenes Konto und die Erlaubnis eines Bots, es zu nutzen, sind verschiedene Einstellungen. Die Werkzeuge eines Bots einzuschränken ändert nicht, was das externe Konto autorisiert hat, und das Trennen des Kontos kann andere Bots im selben Arbeitsbereich betreffen.
+
+## Einem Bot die nötigen Werkzeuge geben
+
+1. Prüfe im Arbeitsbereich das verbundene Konto und seine Berechtigungen. Gibt es mehrere Konten, prüfe die Beschriftung, bevor du Zugriff gewährst oder eines trennst.
+2. Öffne die Einstellungen des Bots und suche **Bot access → Connected apps**. In den erweiterten Einstellungen klappe eine App auf, um ihre **Per-app tools** zu prüfen, wenn sie angeboten werden. Diese Beschriftungen bleiben englisch, wenn das deutsche Paket sie nicht übersetzt. **Sending on your behalf** fehlt im deutschen Paket und erscheint als englische Zeile.
+3. Gewähre die kleinste Werkzeugmenge, die die Aufgabe erledigen kann. Wenn du die erste ausdrückliche App-bezogene Gewährung speicherst, erhalten andere verbundene Apps für diesen Bot keine Werkzeuge, bis du sie ebenfalls gewährst. Prüfe bestehende Aufgaben vor dem Speichern.
+4. Für ein Konto, das E-Mail, Einladungen oder Beiträge senden kann, prüfe **Sending on your behalf** getrennt. Eine Nachricht entwerfen und sie senden sind verschiedene Handlungen. Behandle **Full access** nicht als Freigabe-Kontrollpunkt.
+
+Willst du nur einen Bot von einem Dienst abhalten, entferne die Gewährung dieses Bots, statt das Konto des Arbeitsbereichs zu trennen. Wird eine Zugangsdatei nicht mehr gebraucht, entferne die Verbindung und prüfe oder widerrufe die Autorisierung in den eigenen Einstellungen des Dienstes. [Freigabestufen](/de/docs/security/approvals) erklären, wie sich Werkzeuganfragen von der Freigabe des Kontozugriffs unterscheiden.
+
+## Werkzeuge mit Tool selection einschränken [#tool-selection]
+
+Unabhängig von den Freigaben verbundener Apps bietet der erweiterte Modus in den Zugriffseinstellungen eines Bots **Tool selection** (`toolScope`, englische Beschriftung im aktuellen deutschen Sprachpaket), um native und MCP-Werkzeuge einzugrenzen. Bestehende Freigaben gelten weiterhin. Warte, bis der Bot aktive Aufgaben abgeschlossen hat, bevor du speicherst.
+
+- Wähle **All current tools** oder **Custom selection** (englische Beschriftungen).
+- Trage pro Zeile eine Regel mit den Originalnamen ein: `native:NAME`, `mcp:SERVER:NAME`, `native:*` oder `mcp:SERVER:*`.
+- **Exclude** hat Vorrang vor **Allow**. Ist **Only allow listed tools** bei leerer Allow-Liste aktiviert, sind keine Werkzeuge ausgewählt.
+
+Die Unterstützung hängt von der Engine des Bots ab:
+
+- **Native und MCP-Werkzeuge:** `grok`, `grokAgent`, `piAgent`, `openai-compat`, `mistral`, `minimax`, `cerebras`, `groq`, `greenference`, `modelgo` und `meta`. Bei `grokAgent` (Grok CLI) erfordert die native Auswahl Version `1.0.41`; für MCP-Werkzeuge zusätzlich `native:search_tool` und `native:use_tool` erlauben oder `piAgent` nutzen.
+- **Nur MCP (native Werkzeuge nicht einschränkbar):** `claudeAgent`, `codex`, `geminiAgent`, `kimiAgent`, `droidAgent`, `cursorAgent`, `opencodeGo`, `qwenAgent`, `hermesAgent`, `clineAgent`, `copilotAgent`, `commandCodeAgent`, `kiroAgent`, `ompAgent`, `deepseekAgent`, `customAcp`, `antigravityAgent` und `museCode`. Belasse `native:*` ohne native Ausschlüsse in Allow, sonst stoppt die Anfrage vor dem Senden.

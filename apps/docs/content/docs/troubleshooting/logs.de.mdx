@@ -1,0 +1,11 @@
+---
+title: "Nützliche Diagnosen finden und teilen"
+description: "Sammle die wenigen Angaben, die für einen Desktop- oder Serverfehler nötig sind."
+publication: public
+---
+
+Bei einem Desktop-Problem öffne die Einstellungen und suche nach **Open logs folder** (englische Beschriftung; der Schlüssel fehlt im deutschen Paket). Wo die Steuerung vorhanden ist, führt sie zu den Desktop-Protokollen. Bei einem eigenständigen oder containerisierten Server nutze den Dienstverwalter oder `docker compose logs komabot` aus dem Verzeichnis mit der Compose-Konfiguration.
+
+Reproduziere das Problem einmal mit Beispieldaten. Notiere Uhrzeit, Version, Art des Arbeitsbereichs und die fehlgeschlagene Handlung. Lies die passenden Einträge lokal und füge nur einen geschwärzten Auszug ein. Entferne Token, persönliche Pfade, E-Mail-Adressen, Pairing-Links, Anweisungen und Antworten.
+
+Wenn die App den Server nicht erreicht, prüfe [seine Erreichbarkeit](/de/docs/troubleshooting/startup-and-ports) getrennt, bevor du Modellfehler sammelst.

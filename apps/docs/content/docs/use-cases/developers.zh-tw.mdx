@@ -1,0 +1,19 @@
+---
+title: "複查一處小的程式變更"
+description: "用程式代理複查 diff，並把發現與編輯分開。"
+publication: public
+---
+
+在[工作區主機上設定程式代理](/zh-tw/docs/providers/engine-setup)。使用一份沒有憑證、只有一處小變更的一次性取出。
+
+1. 開啟新對話並選擇程式代理。給出預期的存放庫路徑，讓它檢查 diff 並指出一處可能的回歸。
+2. 設定適合程式複查的[核准層級](/zh-tw/docs/security/approvals)。讓代理提出一項針對性測試，並在編輯檔案前停下。
+3. 確認每一個被引用的檔案，並在你自己的取出中重現該發現。接受執行指令的要求之前先複查。
+
+<ProductScreenshot id="bot-approvals" alt="帶有動作核准和代表傳送核准控制項的機器人設定" />
+
+在[進階模式](/zh-tw/docs/getting-started/configuration)中，開啟對話裡的機器人面板並選擇 **Inspector**。把所選回合的活動與 diff 和測試結果放在一起看。顯示的內容取決於引擎及其報告。
+
+<ProductScreenshot id="inspector" alt="在已完成的範例對話旁開啟的 Inspector" caption="來自本機測試引擎的範例回合。" />
+
+如果代理開啟了錯誤的資料夾，請檢查工作區在哪裡執行，以及提供了哪條專案路徑。自訂代理見 [ACP 探索](/zh-tw/docs/providers/custom-acp)。

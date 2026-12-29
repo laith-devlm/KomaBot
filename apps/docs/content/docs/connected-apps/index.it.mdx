@@ -1,0 +1,19 @@
+---
+title: "App collegate"
+description: "Capisci come funzionano le connessioni ai servizi, cosa richiede il self-hosting e come limitare l’accesso a un bot."
+publication: public
+---
+
+Usa **App** quando un bot ha bisogno degli strumenti propri di un servizio, per esempio elencare issue o leggere eventi del calendario. Una connessione autorizza KomaBot a usare il servizio tramite un connettore; non è un accesso dal browser e non consegna al provider del modello una copia della password.
+
+## Controlla di cosa ha bisogno lo spazio di lavoro
+
+- Uno spazio di lavoro locale può rispondere alle richieste in chat senza app collegate.
+- Per i connettori Composio self-hosted, chi gestisce lo spazio aggiunge una **Chiave del progetto Composio** in **Integrazione e provider** sull’host, nelle impostazioni di app e servizi. La chiave di progetto abilita il servizio di connessione; non accede a ogni app.
+- Disponibilità, metodo di accesso e azioni esposte ai bot cambiano per servizio, account e configurazione. Tratta la scheda del catalogo, la schermata di consenso del servizio e gli strumenti mostrati per il bot come controlli separati. Non dedurre il permesso di scrittura da un accesso riuscito e non presumere che una scheda del catalogo significhi che l’integrazione è disponibile sul tuo host.
+
+<ProductScreenshot id="apps-catalog" alt="Catalogo app con ricerca, schede dei servizi e l’opzione server MCP" caption="Questo spazio di lavoro mostra il catalogo prima di autorizzare un servizio." />
+
+## Connetti solo per un compito preciso
+
+Apri lo spazio di lavoro di destinazione e ispeziona la scheda di connessione dell’app. Usa la schermata di accesso sicura del servizio se è offerta; non incollare mai password o token in chat. Per un primo compito, scegli un account o una risorsa di prova, concedi solo l’accesso necessario e controlla un’azione in sola lettura prima di lasciare che un bot scriva o invii qualcosa. Vedi [Rivedere l’accesso alle app](/it/docs/connected-apps/app-access) per separare connessione, concessioni del bot e approvazione in uscita.

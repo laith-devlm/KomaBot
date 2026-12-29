@@ -1,0 +1,19 @@
+---
+title: "Mit dem eingebauten Browser beginnen"
+description: "Prüfe den Browserzugriff mit einer öffentlichen Seite, bevor du ihn für Arbeit nutzt, die eine Anmeldung braucht."
+publication: public
+---
+
+Der eingebaute Browser ist der Browser des Bots, mit eigener Sitzung und nicht mit den angemeldeten Tabs deines Alltagsbrowsers. Modell des Bots, Einstellungen des Arbeitsbereichs und die gewählte Computerzuordnung können die Verfügbarkeit beeinflussen.
+
+## Eine Seite ohne Konto ausprobieren
+
+1. Beginne mit einem Bot, der [im Chat antworten kann](/de/docs/getting-started/first-bot). Prüfe seinen Zugriff **Browser** in den Bot-Einstellungen und stelle sicher, dass sein Computer nicht auf **Off** steht. Diese Beschriftungen bleiben englisch, wenn das deutsche Paket sie nicht übersetzt.
+2. Bitte den Bot, `https://example.com/` in seinem Browser zu öffnen und nur die Seitenüberschrift zu melden, ohne sich anzumelden oder etwas abzusenden.
+3. Wenn eine Browservorschau verfügbar ist, öffne das Panel **Computer** und vergleiche die gezeigte Seite mit der Antwort des Bots. Eine Vorschau bestätigt, was du sehen kannst, nicht dass du tippen kannst oder dass eine Kontoanmeldung funktioniert.
+
+Kann der Bot die Seite nicht öffnen, sieh dir den Fehler an, bevor du Berechtigungen änderst. Auf einem eigenständigen Host meldet `komabot browser status` die Browsereinrichtung für den aktuellen Dienstbenutzer und das Datenverzeichnis. Unter Linux haben fehlende Bibliotheken und **No usable sandbox** verschiedene Abhilfen; siehe [Browsereinrichtung auf Linux-Servern](/de/docs/self-hosting/deploy-vps). Deaktiviere Isolation nicht und gewähre keinen uneingeschränkten Computerzugriff, um einen Einrichtungsfehler des Browsers zu beheben.
+
+Für einen Dienst, der eine Anmeldung verlangt, ziehe zuerst [eine App-Verbindung](/de/docs/connected-apps) in Betracht, wenn die Aufgabe nur die unterstützten Werkzeuge dieses Dienstes braucht. Halte Passwörter und PrüfCodes aus dem Chat heraus.
+
+<ProductScreenshot id="computer-panel" alt="Computer-Panel, das zur Installation des eingebauten Browsers auffordert" caption="Dieses Fixture zeigt den Einrichtungszustand auf einem Host, auf dem der Browser nicht verfügbar ist." />

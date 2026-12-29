@@ -4,9 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "assets:sync": "node scripts/sync-assets.mjs",
-    "prebuild": "pnpm assets:sync && pnpm validate:content",
-    "predev": "pnpm assets:sync",
+    "prebuild": "pnpm validate:content",
     "build": "next build",
     "dev": "next dev",
     "start": "node scripts/preview-docs.mjs",
@@ -16,7 +14,7 @@
     "validate:content": "node scripts/validate-docs.mjs content",
     "validate:export": "node scripts/validate-docs.mjs export",
     "test": "node --test scripts/*.test.mjs",
-    "postbuild": "node scripts/normalize-prefetch.mjs && pnpm validate:export"
+    "postbuild": "node scripts/normalize-prefetch.mjs && node scripts/delay-scripts.mjs && pnpm validate:export"
   },
   "dependencies": {
     "@orama/orama": "3.1.18",

@@ -1,0 +1,18 @@
+---
+title: "Kiểm engine trên máy chủ"
+description: "Tìm người dùng và máy nào chạy CLI tác nhân, và bản cài nào KomaBot đang dùng."
+publication: public
+---
+
+CLI tác nhân chạy ở nơi máy chủ KomaBot chạy. Trên không gian máy tính, đó thường là máy và tài khoản hiện tại. Trên không gian từ xa hoặc trong vùng chứa, đó là máy chủ từ xa hoặc vùng chứa dịch vụ. Đăng nhập CLI trên máy xách tay không đăng nhập bản từ xa.
+
+## Kiểm engine của không gian làm việc
+
+1. Xác định không gian làm việc và máy chủ của nó. Nếu chạy trong Docker Compose, hãy xem công cụ từ dịch vụ `komabot`, không phải từ hệ điều hành bên ngoài.
+2. Trong cài đặt nhà cung cấp, kiểm phiên bản đã phát hiện và sự sẵn sàng của engine. Nếu bạn có CLI do KomaBot quản lý và bản khác trên `PATH` của shell, giao diện có thể báo một bản cài khác với bản terminal khởi động. OpenCode là một ví dụ.
+3. Hoàn tất đăng nhập bắt buộc với nhà cung cấp bằng luồng riêng của nó cho engine và máy chủ đó. Đừng dán mật khẩu, khóa hoặc mã thiết bị vào hội thoại bot.
+4. Dùng **Kiểm tra lại** nếu có, chọn mô hình trong bot và thử chỉ dẫn chỉ văn bản thứ hai. Đăng nhập nhà cung cấp và bộ chọn mô hình là hai lần kiểm riêng.
+
+<ProductScreenshot id="provider-settings" alt="Cài đặt tích hợp và nhà cung cấp với các điều khiển thiết lập có sẵn" caption="Không gian mẫu dùng engine thử cục bộ. Đăng nhập nhà cung cấp và mô hình có sẵn phụ thuộc cấu hình của bạn." />
+
+Nếu dùng khóa API thay cho CLI, hãy kiểm khóa và mô hình với nhà cung cấp đã cấu hình. URL tùy chỉnh có thể gửi đầu vào và khóa cho nhà điều hành khác; chỉ dùng điểm cuối bạn tin. Đọc [Bảo mật và quyền riêng tư](/vi/docs/security) trước khi chia sẻ biến môi trường với dịch vụ hoặc bot.

@@ -1,0 +1,12 @@
+{
+  "title": "ボットの活用",
+  "icon": "MessagesSquare",
+  "pages": [
+    "conversations",
+    "attachments-and-search",
+    "skills",
+    "memory-and-vault",
+    "scheduled-tasks",
+    "research-workflow"
+  ]
+}

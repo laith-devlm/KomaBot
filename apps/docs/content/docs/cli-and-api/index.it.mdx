@@ -1,0 +1,19 @@
+---
+title: "CLI e API"
+description: "Controlla il comando installato e usa l’endpoint di salute locale prima di automatizzare uno spazio di lavoro."
+publication: public
+---
+
+Esegui `komabot --help` nello [spazio di lavoro Docker Compose](/it/docs/self-hosting/docker-compose), oppure `node dist-server/komabot.js --help` da un checkout compilato. Vedi [Distribuire su un VPS](/it/docs/self-hosting/deploy-vps) per il servizio autonomo e la configurazione della directory dati.
+
+## Controllare il server da uno script
+
+Sull’host del server, invia una richiesta GET alla porta in ascolto. Questo esempio usa la porta CLI predefinita.
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+Una risposta riuscita identifica il server KomaBot. Dice che il processo ha risposto; le operazioni di modello e di bot hanno permessi e controlli di prontezza separati. Per uno spazio di lavoro remoto, usa la sua connessione autenticata approvata. Tieni i token fuori dagli URL e dagli esempi di comando condivisi.
+
+Per un client che parla Model Context Protocol, vedi [Connettere un client MCP esterno](/it/docs/cli-and-api/mcp-server).

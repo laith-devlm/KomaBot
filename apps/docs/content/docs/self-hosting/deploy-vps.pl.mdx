@@ -1,0 +1,74 @@
+---
+title: "Wdrożenie na VPS"
+description: "Uruchom samodzielny obszar roboczy KomaBot na Linuxie i rozwiąż błędy bibliotek przeglądarki lub piaskownicy AppArmor bez wyłączania izolacji."
+icon: Server
+publication: public
+---
+
+To jest dla operatora uruchamiającego **serwer obszaru roboczego KomaBot** na Linuxie. Aby hostować tylko zdalny pulpit bota na hoście Docker Linux, przeczytaj [Własny VPS dla pulpitu bota](/pl/docs/computers/byo-vps). Aby uruchomić obszar w kontenerach, użyj [Docker Compose](/pl/docs/self-hosting/docker-compose).
+
+## Podnieść samodzielny obszar na loopback
+
+Użyj oficjalnego checkoutu źródła, Node.js 24 lub nowszego i wersji pnpm z `package.json`. Uruchom te polecenia z katalogu głównego repozytorium jako dedykowany użytkownik usługi. Trzymaj katalog danych poza checkoutem, żeby wymiana źródła zostawiła dane obszaru na miejscu.
+
+```bash
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 pnpm install --frozen-lockfile
+pnpm build:server
+pnpm exec vite build
+node dist-server/komabot.js serve --local --no-open --no-pair --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+Z innej powłoki **na serwerze** sprawdź, czy odpowiada.
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+
+Szukaj `"app":"komabot"`. Potem [skonfiguruj dostawcę](/pl/docs/providers) na hoście i sprawdź odpowiedź tylko tekstową, zanim udostępnisz serwer przez uwierzytelnione HTTPS. Dla trwałej usługi Linux uruchom jako użytkownik usługi `node dist-server/komabot.js service install --port 8799 --data-dir "$HOME/komabot-data"`. Zanim zastosujesz wypisane polecenia, przejrzyj wygenerowaną jednostkę, jej konto i ustawienia dostępu. Zatrzymaj proces pierwszoplanowy, zanim uruchomisz usługę z tym samym katalogiem danych.
+
+## Własna domena z HTTPS [#custom-domain]
+
+Na Linux i macOS polecenie `komabot serve --domain` uruchamia zarządzany proces Caddy `2.11.4` obok serwera loopback, pobiera i odnawia certyfikaty Let's Encrypt, kieruje `/` na port aplikacji (ze strumieniowaniem) oraz `/hooks/*` na port webhooków. Najpierw sprawdzana jest zmienna `KOMABOT_CADDY_PATH`, potem pobrany plik zweryfikowany SHA-512 w katalogu danych, a na końcu `caddy` w `PATH`.
+
+```bash
+node dist-server/komabot.js serve --domain komabot.example.com --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+Wymagania i ograniczenia:
+
+- Podaj czystą publiczną nazwę hosta (bez schematu, ścieżki, `localhost`, `.local`, `.internal` ani `.invalid`).
+- Skieruj DNS na ten host i otwórz porty przychodzące `80` oraz `443`. Na Linux użytkownik inny niż root może potrzebować `sudo setcap 'cap_net_bind_service=+ep' /path/to/caddy`.
+- Nie łącz `--domain` z `--tailscale`, `--tunnel` ani `--public-url`.
+- `--domain` nie jest jeszcze dostępne w systemie Windows. Na Windows albo gdy TLS obsługuje już nginx, Caddy lub `cloudflared`, ustaw własne reverse proxy HTTPS przed loopback i użyj `--public-url https://komabot.example.com`.
+
+## Konfiguracja przeglądarki na serwerach Linux
+
+Jeśli wbudowana przeglądarka zgłasza brakujące biblioteki współdzielone na hoście z rodziny Debian, administrator powinien zainstalować pakiety tej dystrybucji. [Źródło konfiguracji hosta przeglądarki](https://github.com/laith-devlm/KomaBot/blob/main/server/browser/chrome/host-setup.ts) wymienia je pod `DEBIAN_PACKAGES`. Uruchom instalację i sprawdzenie stanu jako użytkownik usługi, żeby przeglądarka użyła jego pamięci podręcznej i katalogu danych.
+
+```bash
+node dist-server/komabot.js browser install --data-dir "$HOME/komabot-data"
+node dist-server/komabot.js browser status --data-dir "$HOME/komabot-data"
+```
+
+
+### Piaskownica przeglądarki w Ubuntu 24.04
+
+Ubuntu 24.04 domyślnie ogranicza nieuprzywilejowane przestrzenie nazw użytkownika (`kernel.apparmor_restrict_unprivileged_userns = 1`). Jeśli Chromium zgłasza **No usable sandbox**, KomaBot nie wyłącza izolacji automatycznie. Zostaw ograniczenie systemowe i niech administrator przyzna piaskownicę tylko plikowi wykonywalnemu przeglądarki, który usługa naprawdę uruchamia.
+
+1. Wskaż dokładny plik wykonywalny. Upewnij się, że on i każdy katalog go zawierający należą do root i nie mogą być zastąpione ani zmienione przez nieuprzywilejowanego użytkownika. Użyj stałego miejsca pod `/opt`, nie pamięci podręcznej w katalogu domowym, montowania AppImage, dowiązania do miejsca zapisywalnego ani wzorca glob.
+2. Dla zarządzanej samodzielnej przeglądarki utwórz należący do root `/etc/apparmor.d/komabot-chrome`. Użyj poniższej formy, zastępując plik wykonywalny zweryfikowaną ścieżką bezwzględną. Jeśli zainstalowany pakiet Debian KomaBot już dostarcza profil swojej przeglądarki, użyj tego profilu zamiast dodawać zdublowane dołączenie.
+
+   ```text
+   abi <abi/4.0>,
+   include <tunables/global>
+
+   profile komabot-chrome /opt/komabot-browser/chrome flags=(unconfined) {
+     userns,
+   }
+   ```
+
+
+3. Przeładuj AppArmor poleceniem `sudo systemctl reload apparmor`. Sprawdź, że przeładowanie się udało i że usługa naprawdę używa pliku nazwanego w profilu. Uruchom ponownie KomaBot, otwórz publiczną stronę testową i sprawdź, że przeglądarka startuje bez błędu piaskownicy i bez `KOMABOT_BROWSER_SANDBOX=0`.
+
+Nie włączaj globalnie nieograniczonych przestrzeni nazw użytkownika i nie ustawiaj `KOMABOT_BROWSER_SANDBOX=0` jako środka na hoście wielodostępnym lub niezaufanym. Ten profil hosta nie jest mechanizmem izolacji Chromium wewnątrz zarządzanego kontenera pulpitu.

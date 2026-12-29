@@ -1,0 +1,188 @@
+{
+  "de": {
+    "index": {
+      "source": "3b243a55785da440036cfaa984cef5ffbb146dddf1564c2a6ae49bf065dc1193",
+      "translation": "3d1bdf97d2b17e137c71e836b475378007b8707703b56bad1c8c61a4d1d738b3",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "getting-started/index": {
+      "source": "d7f410bed9619716e4bdb8c6aa1cea45b537facbe07947782e6a4ec5c8a3fbc1",
+      "translation": "1cc8fbc12f7f5a6d27d48089f55b96202ae4ba5e55bf1b6e71a7578002fd4f52",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "getting-started/installation": {
+      "source": "5230924cd25886ade735b7133ee9d6bc7ad63a88d8c53edd7443631722cf9d71",
+      "translation": "d4484b8ce67fc1d2a064d7015fd71406da950bb07106238cd7c939d59d974ef0",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "getting-started/first-bot": {
+      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
+      "translation": "ede8d3f2f97d36df1c7814b0ff9b61dd707c879eb8bdc8c8e8389dda1c05ba6a",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "getting-started/quick-tour": {
+      "source": "7b0ea7b7a7a7206467763c4b3f01eeecd09ef8083a532450d77291485440b4d1",
+      "translation": "addaee4ec42f76e40ac1be4e53d09868c7fd9dedf43ca1d80918decf5e89d8b3",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "getting-started/configuration": {
+      "source": "0144c69ba907dcab1f38a53e1e30f5adb7cd70f121b0b49b6fc2d48d68c778d5",
+      "translation": "607849195885b5e7b62baf4287de40682c2903407b21ab83ec7f165bf53c691b",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "providers/index": {
+      "source": "64d3910e67d50a776bb4403c5e859d8c9a253f037cc63a5d1a85640f79511b9e",
+      "translation": "35a3a0c2b7ef11d59ea0a0296970f836149f9e216f6d0c33d1c4476017c23932",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "providers/engine-setup": {
+      "source": "ad63c3b9e8bc4ec3d7422a1225e70c8b4ba6c80d1717ad8a5b9207e9b7947984",
+      "translation": "fca89f4d756caf7ef76638992036115ff2e0ec62bf1fd9598a16f347c70e1f57",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "security/index": {
+      "source": "34a9ba76abbceebc08c9fd418654e6cb474f2ec178633794c9e69f1b8f7c8171",
+      "translation": "f289ef848e01c34e6cca9f21c297f8b4cc15bc63a056439ac75f576c8953f52d",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "security/approvals": {
+      "source": "03492b46b47c7785ea2c06df0c62c9cfd2cbd7ee9205ab5c3f6b89b151466296",
+      "translation": "8aeddc61a8af6ce005f29111dbd51b42d4fbe5866b396daa975e0788f4332f26",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "troubleshooting/index": {
+      "source": "4971c3b0c2982bf50cd9d2a127a93be6f792d35b069820b305313a6bf957363b",
+      "translation": "e5e0b1955c4721eed1e5e3739e032dd726f1af6a8468680221bae11769c018bd",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "troubleshooting/no-reply": {
+      "source": "b09f190433f15a3e2e3eb68cd2c28880c0c37e7443394a27c94f1451cfd1a218",
+      "translation": "def6b3bf040217cd2d8e7f3a1411aff9cebb3aee12620a6912e6e359fea05008",
+      "reviewer": "Gemini 4 Neon High"
+    }
+  },
+  "ja": {
+    "index": {
+      "source": "3b243a55785da440036cfaa984cef5ffbb146dddf1564c2a6ae49bf065dc1193",
+      "translation": "84fe23082d9660c09bc0cef546bdb0f95d6ecda08a75079bc3c5e1e29b95c08c",
+      "reviewer": "Grok 4.7 High"
+    },
+    "getting-started/index": {
+      "source": "d7f410bed9619716e4bdb8c6aa1cea45b537facbe07947782e6a4ec5c8a3fbc1",
+      "translation": "b42cb571b62f977809157f635b9f3ad900f681357f1839fec6534b02064976c0",
+      "reviewer": "Grok 4.7 High"
+    },
+    "getting-started/installation": {
+      "source": "5230924cd25886ade735b7133ee9d6bc7ad63a88d8c53edd7443631722cf9d71",
+      "translation": "ec508cca6102e06403d145e81d14afa663ee26def2735488caef7fe638e02903",
+      "reviewer": "Grok 4.7 High"
+    },
+    "getting-started/first-bot": {
+      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
+      "translation": "e0dae6f4d5ad17af967fbfe2a3847951f79f4b1f44aad5c2a9265ce40beba131",
+      "reviewer": "Grok 4.7 High"
+    },
+    "getting-started/quick-tour": {
+      "source": "7b0ea7b7a7a7206467763c4b3f01eeecd09ef8083a532450d77291485440b4d1",
+      "translation": "b5d0b18ce4b49e7cc75a7d1fdac62a22ae4ea48bf7dbc4c5d9cc5391fddf888f",
+      "reviewer": "Grok 4.7 High"
+    },
+    "getting-started/configuration": {
+      "source": "0144c69ba907dcab1f38a53e1e30f5adb7cd70f121b0b49b6fc2d48d68c778d5",
+      "translation": "80fbe9425de672e63b17dcfabb78e77272e0d7397d6b6c305ea7462cff4fec52",
+      "reviewer": "Grok 4.7 High"
+    },
+    "providers/index": {
+      "source": "64d3910e67d50a776bb4403c5e859d8c9a253f037cc63a5d1a85640f79511b9e",
+      "translation": "092573399228a1f430e728b241ff105116e805f94eaf2ebbe466acc62c97ccfe",
+      "reviewer": "Grok 4.7 High"
+    },
+    "providers/engine-setup": {
+      "source": "ad63c3b9e8bc4ec3d7422a1225e70c8b4ba6c80d1717ad8a5b9207e9b7947984",
+      "translation": "cd18e81fe333e3f830cbbbf89d3395b4a83630a18a290a789167946b993fdcb4",
+      "reviewer": "Grok 4.7 High"
+    },
+    "security/index": {
+      "source": "34a9ba76abbceebc08c9fd418654e6cb474f2ec178633794c9e69f1b8f7c8171",
+      "translation": "5dc2f1a0c06bc1708c1180967a63fc3ebdeb7af475240c4075dfb8ed5b13e8b0",
+      "reviewer": "Grok 4.7 High"
+    },
+    "security/approvals": {
+      "source": "03492b46b47c7785ea2c06df0c62c9cfd2cbd7ee9205ab5c3f6b89b151466296",
+      "translation": "4321b52f3556801a3b7df359ad1224f03b1b390df2690bdd1f001c36eccb222b",
+      "reviewer": "Grok 4.7 High"
+    },
+    "troubleshooting/index": {
+      "source": "4971c3b0c2982bf50cd9d2a127a93be6f792d35b069820b305313a6bf957363b",
+      "translation": "b2905a062f4c5ac2dd61b198ba10728f59e7172f3af854ec4265401b4a549dbc",
+      "reviewer": "Grok 4.7 High"
+    },
+    "troubleshooting/no-reply": {
+      "source": "b09f190433f15a3e2e3eb68cd2c28880c0c37e7443394a27c94f1451cfd1a218",
+      "translation": "d07649ccc3e2fa927bbe4f8c882d0e6c9ee2ba25f71925bafc3dc6f193183a17",
+      "reviewer": "Grok 4.7 High"
+    }
+  },
+  "pt-br": {
+    "index": {
+      "source": "3b243a55785da440036cfaa984cef5ffbb146dddf1564c2a6ae49bf065dc1193",
+      "translation": "58092e33b57c7d5d81778867db98bd8e670351f39be71e90f79ac675e9229493",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "getting-started/index": {
+      "source": "d7f410bed9619716e4bdb8c6aa1cea45b537facbe07947782e6a4ec5c8a3fbc1",
+      "translation": "6398e672c0567814428799c6afc5becd00004fc7d722aa0721050919b3db582e",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "getting-started/installation": {
+      "source": "5230924cd25886ade735b7133ee9d6bc7ad63a88d8c53edd7443631722cf9d71",
+      "translation": "b6ba0fe670e659f3156e6f19998865b6d2e107e5e00ad8cb8bafe38640d9a1be",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "getting-started/first-bot": {
+      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
+      "translation": "99c459bd39cc2e53321348598032261e72d364315553d013e17d9ff6c8de4bfa",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "getting-started/quick-tour": {
+      "source": "7b0ea7b7a7a7206467763c4b3f01eeecd09ef8083a532450d77291485440b4d1",
+      "translation": "6fe4c83ceee584bc38e0f4667ef440510df07375763112fdcd11940bb0d49dd0",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "getting-started/configuration": {
+      "source": "0144c69ba907dcab1f38a53e1e30f5adb7cd70f121b0b49b6fc2d48d68c778d5",
+      "translation": "c6fac672f8e05ae73e961de220e5df13c2ee0010584caef599d09e6b6028e773",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "providers/index": {
+      "source": "64d3910e67d50a776bb4403c5e859d8c9a253f037cc63a5d1a85640f79511b9e",
+      "translation": "dfd133772d09117286d24a2ae256c94b202b78ec00044e9d7f9d31454a041d46",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "providers/engine-setup": {
+      "source": "ad63c3b9e8bc4ec3d7422a1225e70c8b4ba6c80d1717ad8a5b9207e9b7947984",
+      "translation": "d0c60a5ce9d6ae4b2eb6d143e2126021d75b824d88b91028108ae5fc0ae6325d",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "security/index": {
+      "source": "34a9ba76abbceebc08c9fd418654e6cb474f2ec178633794c9e69f1b8f7c8171",
+      "translation": "99abd67fea0f6719a0993e1e89eab3704dd1bf304ac696373ce72e605073ca11",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "security/approvals": {
+      "source": "03492b46b47c7785ea2c06df0c62c9cfd2cbd7ee9205ab5c3f6b89b151466296",
+      "translation": "9292e73a79fb6feb7c8479e19159d433524416d10b8c10ecb8116abef029d937",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "troubleshooting/index": {
+      "source": "4971c3b0c2982bf50cd9d2a127a93be6f792d35b069820b305313a6bf957363b",
+      "translation": "3a82da4b7a31f00331c52574a7ea15a0b96736fbaa6aa715e420f105d6b73fc8",
+      "reviewer": "Gemini 4 Neon High"
+    },
+    "troubleshooting/no-reply": {
+      "source": "b09f190433f15a3e2e3eb68cd2c28880c0c37e7443394a27c94f1451cfd1a218",
+      "translation": "b111d45ac9585586cc45fb9a6b26a1483ad50b4da7321496cacebb971ab601a7",
+      "reviewer": "Gemini 4 Neon High"
+    }
+  }
+}

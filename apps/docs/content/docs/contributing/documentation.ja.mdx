@@ -1,0 +1,17 @@
+---
+title: "ドキュメントを更新する"
+description: "対応する英語とアラビア語のガイドを追加し、静的な出力を確認します。"
+publication: public
+---
+
+英語のページを `apps/docs/content/docs` に追加し、アラビア語版には `.ar.mdx` を使います。同じスラッグ、コマンド例、設定キーを保ちます。両方のページを対応する `meta.json` と `meta.ar.json` の順序に入れます。両方の版が正確で完全なときに `publication: public` を使います。
+
+```bash
+pnpm --filter @komabot/docs validate:content
+pnpm --filter @komabot/docs types:check
+pnpm --filter @komabot/docs lint
+pnpm docs:build
+pnpm docs:preview
+```
+
+プレビューが印字したアドレスを開きます。リンク、モバイルのナビゲーション、変更したスクリーンショットをミッドナイトとデイライトで確認します。製品のスクリーンショットにはサンプルデータを使い、取り込み方法、ロケール、テーマ、製品のコミット、SHA-256 をマニフェストに含めます。

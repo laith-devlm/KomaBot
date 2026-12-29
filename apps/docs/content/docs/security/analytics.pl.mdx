@@ -1,0 +1,57 @@
+---
+title: "Analityka wykorzystania"
+description: "Opcjonalne kontrolki analityki produktu i pełna lista zdarzeń, które KomaBot może wysłać."
+icon: ShieldCheck
+publication: public
+---
+
+Analityka wykorzystania w KomaBot jest opcjonalna. Możesz ją wyłączyć w dowolnej chwili w **Ustawienia → Ogólne → Analityka wykorzystania**.
+
+Aplikacja wysyła nazwane zdarzenia z wybranymi właściwościami i wyłącza automatyczne zbieranie kliknięć oraz wyświetleń stron. To ustawienie dotyczy analityki produktu. Żądania do modelu i aktywność połączonych usług podlegają ustawieniom tych usług.
+
+## Zdarzenia
+
+| Zdarzenie | Cel |
+|---|---|
+| `advanced_back_notice` | Informacja pokazywana przy powrocie z trybu zaawansowanego. |
+| `announcement` | Interakcja z ogłoszeniem produktu w aplikacji. |
+| `api_key_removed` | Klucz API został usunięty z ustawień. |
+| `api_key_saved` | Klucz API został zapisany w ustawieniach. |
+| `app_active` | Okresowe tętno aktywnej sesji. |
+| `app_first_open` | Zapisane przy pierwszym uruchomieniu nowej instalacji. |
+| `app_opened` | Zapisane przy otwarciu aplikacji. |
+| `app_snapshot` | Dzienna zbiorcza migawka konfiguracji. |
+| `bot_created` | Utworzono nowego bota. |
+| `call_started` | Rozpoczęto rozmowę głosową jeden na jeden. |
+| `cloud_add_another` | Użytkownik zaczął dodawać inne środowisko KomaBot Cloud. |
+| `cloud_card_action` | Działanie na karcie KomaBot Cloud. |
+| `cloud_card_shown` | Wyświetlono kartę KomaBot Cloud. |
+| `cloud_checkout_opened` | Otwarto przepływ płatności KomaBot Cloud. |
+| `cloud_dialog_shown` | Otwarto okno dialogowe KomaBot Cloud. |
+| `cloud_dialog_view` | Zmienił się widok w oknie dialogowym KomaBot Cloud. |
+| `cloud_howto` | Otwarto wskazówki konfiguracji KomaBot Cloud. |
+| `cloud_intent_skipped` | Pominięto krok intencji wprowadzenia do KomaBot Cloud. |
+| `cloud_intent_submitted` | Wysłano krok intencji wprowadzenia do KomaBot Cloud. |
+| `cloud_setup_started` | Rozpoczął się przepływ konfiguracji KomaBot Cloud. |
+| `cloud_signin` | Rozpoczęto logowanie do KomaBot Cloud. |
+| `cloud_welcome_ended` | Zakończył się przepływ powitalny KomaBot Cloud. |
+| `cloud_welcome_step` | Krok posunął się w przepływie powitalnym KomaBot Cloud. |
+| `connector_connect` | Rozpoczął się przepływ integracji połączonej aplikacji. |
+| `engine_signed_in` | Silnik AI zakończył logowanie. |
+| `grok_move_popup` | Interakcja z monitem migracji Grok Bot. |
+| `group_call_started` | Rozpoczęto grupową rozmowę głosową. |
+| `message_sent` | Wysłano wiadomość użytkownika w rozmowie. |
+| `new_look_notice` | Interakcja z informacją o aktualizacji interfejsu. |
+| `onboarding_cloud` | Interakcja z opcją KomaBot Cloud podczas wprowadzenia. |
+| `onboarding_completed` | Zakończono wprowadzenie przy pierwszym uruchomieniu. |
+| `onboarding_step` | Krok posunął się podczas wprowadzenia przy pierwszym uruchomieniu. |
+| `rail_add` | Działanie dodawania uruchomione z szyny obszaru roboczego. |
+| `rail_place_opened` | Miejsce obszaru roboczego otwarte z szyny. |
+| `room_created` | Utworzono kanał grupowy. |
+| `room_members_changed` | Zmieniło się członkostwo kanału grupowego. |
+| `setup_import_applied` | Zastosowano import konfiguracji. |
+| `simple_mode_prompt` | Interakcja z monitem trybu prostego. |
+| `team_imported` | Zaimportowano szablon zespołu. |
+| `team_scouted` | Obejrzano szablon zespołu. |
+| `two_places_card` | Interakcja z kartą przełącznika między lokalnym a KomaBot Cloud. |
+| `whats_new` | Interakcja z oknem Co nowego. |

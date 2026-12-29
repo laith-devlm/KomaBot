@@ -1,0 +1,23 @@
+---
+title: "Planificar una tarea programada"
+description: "Convierte una indicación manual ya probada en un horario y revisa su hora, sus permisos y su historial."
+publication: public
+---
+
+Empieza con una tarea que ya puedas ejecutar a mano. Un horario repite el trabajo con las elecciones que guardas; no hace disponible al proveedor cuando el host está apagado ni concede herramientas que el bot no tiene.
+
+## Preparar la tarea
+
+1. En el chat, prueba una indicación breve y de solo lectura con un ejemplo no sensible. Especifica cómo debe verse el resultado y dónde debe aparecer.
+2. Abre las **Rutinas** del bot o el área de **Automatizaciones** del espacio de trabajo. Al programar, revisa el bot, la instrucción, la zona horaria y el destino del resultado que muestra el editor.
+3. Mantén estrechos los permisos de escritura o envío. Si la rutina hace un borrador, di explícitamente que no debe enviarlo ni publicarlo. Una rutina puede ejecutarse mientras no estás mirando la conversación.
+
+<ProductScreenshot id="routine-editor" alt="Editor de rutina con un título, un horario entre semana, un bot e instrucciones" caption="La rutina sigue abierta en el editor antes de guardarla." />
+
+## Comprobar una ejecución antes de depender del horario
+
+Si la tarea guardada ofrece **Ejecutar ahora**, úsalo con tu entrada de prueba y comprueba el resultado y el historial. Esto comprueba la ejecución que lanzaste; no comprueba que la siguiente ejecución programada vaya a empezar. Para eso, deja el host del espacio de trabajo en marcha y busca una entrada nueva en el historial después de la hora programada. Si una ejecución quedó bloqueada, comprueba la disponibilidad del proveedor, las aprobaciones pendientes y cualquier conexión que necesite la tarea.
+
+<ProductScreenshot id="routine-run" alt="Una ejecución manual completada en la lista de ejecuciones recientes" caption="Ejecutar ahora terminó con el motor de prueba local. No se usó el disparador programado." />
+
+Usa **Pausar** para detener futuras ejecuciones programadas y conservar el historial. Una entrada del historial no sustituye comprobar por tu cuenta un archivo o un cambio externo que el bot dice haber hecho. Esta guía no cubre disparadores de webhook ni de eventos de app, que dependen de una configuración externa.

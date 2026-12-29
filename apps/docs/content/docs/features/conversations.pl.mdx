@@ -1,0 +1,29 @@
+---
+title: "Rozmowy i czaty grupowe"
+description: "Wybierz czat bezpośredni, osobny wątek albo czat grupowy i trzymaj każde zadanie we właściwym miejscu."
+publication: public
+---
+
+Czat bezpośredni pasuje do jednego bota i jednego wyniku. Zacznij nowy wątek, gdy ten sam bot ma zająć się innym tematem. Użyj czatu grupowego, gdy kilka botów potrzebuje tej samej rozmowy i wspólnego zadania.
+
+## Nowy wątek z tym samym botem
+
+1. Otwórz menu bota na pasku bocznym i wybierz **Nowy wątek**.
+2. Wyślij krótkie zadanie z nowym celem i potrzebnym kontekstem. Nie zakładaj, że polecenie z innego wątku stanie się częścią historii tego wątku.
+3. Jeśli wybierzesz inny model, sprawdź, czy selektor zmienia **ten wątek**, czy **domyślny** model bota. Wątki podążające za domyślnym mogą się z nim zmienić; wątki z własnym wyborem go zachowują.
+
+Nowy wątek porządkuje historię rozmowy. To nie osobny obszar roboczy ani granica uprawnień. Sprawdź [dostęp](/pl/docs/security/approvals) bota, zanim wprowadzisz wrażliwe pliki lub konta.
+
+## Czat grupowy
+
+Użyj **Nowy** na pasku bocznym, aby utworzyć czat grupowy, nazwij go od projektu i wybierz potrzebne boty. Daj nazwanemu botowi konkretne pierwsze zadanie, na przykład: „Przygotuj listę startową w trzech punktach. Zatrzymaj się po opublikowaniu szkicu tutaj.” Dodawaj członków tylko wtedy, gdy mają określoną rolę we wspólnej pracy.
+
+Niepowiązane zadania trzymaj w osobnych wątkach. Jeśli prośba nie potrzebuje wspólnego kontekstu, użyj czatu bezpośredniego zamiast wkładać prywatne notatki do grupy.
+
+## Głos i dyktowanie [#voice-and-dictation]
+
+Opcje głosowe zależą od systemu operacyjnego, tego czy korzystasz z lokalnej czy zdalnej przestrzeni roboczej oraz od dostawcy mowy na hoście.
+
+- **Dyktowanie w edytorze (mowa na tekst):** W aplikacji desktopowej macOS dyktowanie korzysta z lokalnego rozpoznawania mowy Apple (`apple-speech`) i wymaga uprawnień **Mikrofon** oraz **Rozpoznawanie mowy** plus włączonego dyktowania w Ustawieniach systemowych. W aplikacjach dla Windows i Linux nasłuchiwanie korzysta z `fish-audio` i wysyła nagrania do skonfigurowanej usługi zamiast transkrybować lokalnie; zapisz najpierw klucz API **Fish Audio** lub własny klucz **ElevenLabs** (głos wliczony w plan nie obejmuje nasłuchiwania). Dyktowanie jest niedostępne w przeglądarce oraz przy połączeniu ze zdalnym serwerem.
+- **Odpowiedzi głosowe (tekst na mowę):** Otwórz **Głos** w ustawieniach bota, aby wybrać dostawcę na hoście: **ElevenLabs**, **Fish Audio** (`s2.1-pro` lub `s2.1-pro-free`), **Gemini** (klucz Google AI Studio), **Grok (xAI)** (używa zapisanego klucza xAI) lub lokalny serwer **Chatterbox** zgodny z OpenAI (domyślnie `chatterbox-turbo`, bez klucza). Wbudowane głosy systemowe są dostępne wyłącznie na macOS, także gdy klient Mac łączy się ze zdalnym serwerem.
+- **Globalny skrót przytrzymaj, aby mówić:** Dostępny tylko w aplikacji desktopowej macOS w **Ustawienia → Ogólne**.

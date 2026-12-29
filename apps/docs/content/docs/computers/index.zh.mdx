@@ -1,0 +1,30 @@
+---
+title: "电脑"
+description: "在仅浏览器的工作和桌面之间选择，并了解哪台主机运行工具。"
+publication: public
+---
+
+选择适合任务的最小计算机访问。如果机器人只需要写回复，它不需要浏览器或桌面。如果需要外部服务的数据，请在授予屏幕访问之前检查是否有合适的[已连接应用](/zh/docs/connected-apps)。
+
+| 任务 | 从这里开始 | 要检查什么 |
+|---|---|---|
+| 打开公开网页 | [内置浏览器](/zh/docs/computers/built-in-browser) | 此机器人已启用浏览器，并且其模型和工作区主机支持它。 |
+| 在你拥有的服务器上使用 Linux 桌面 | [你自己的 VPS](/zh/docs/computers/byo-vps) | 工作区主机可以通过 SSH 别名到达 Linux Docker 主机。这不会移动工作区本身。 |
+| 使用可用的桌面或主机计算机 | **电脑**面板或机器人访问设置 | 可用性取决于操作系统、桌面会话、设置和权限。屏幕预览不能证明输入或自动化可用。 |
+
+## 把位置分清
+
+**工作区主机**存储聊天、运行 KomaBot 服务器并调用模型引擎。**为机器人选择的计算机**是其浏览器或桌面工具行动的地方。它们可以是不同的机器。如果你想在另一台主机上运行工作区本身，请阅读[自托管](/zh/docs/self-hosting)。
+
+在让机器人与已登录的账户、文件或桌面交互之前，请复查目标。可见的预览不授予对他人计算机的访问，也不代表批准代你执行的操作。
+
+## Linux 本地控制 [#linux-local-control]
+
+Linux 本地桌面控制是可选的 x64 测试功能（`cua-local-control.json`，schema 版本 `2`），由固定版本的 `cua-driver`（`0.41.3`）以 `--no-overlay --permission-mode standard` 运行。它与屏幕预览相互独立（X11 为 `direct`，Wayland 为 `portal-picker`，无界面为 `none`）。
+
+- **X11 / Xorg：** 在存在活动 `DISPLAY` 时作为 `linux-x11-supervised` 支持。
+- **常规 Wayland 会话（含 GNOME）：** 由于未启用共享指针/键盘的席位隔离，能力层会阻止（`linux-wayland-seat-safety-blocked`）。请注销并切换到 Xorg 会话（例如 Ubuntu on Xorg）。
+- **Omarchy（Arch + Hyprland）：** 唯一支持的 Wayland 例外（`linux-wayland-hyprland-supervised`）。要求活动合成器已加载 `cua-hyprland-plugin` 输入构建（`abi.match === true`、`protocol >= 3`），并在每次启动时重新检查状态。
+- **其他架构与无头主机：** 不支持（非 `x64` 为 `unsupported-architecture`，无桌面会话为 `headless-session`）。
+
+如果当前 Linux 会话不支持本地控制，请改用 [内置浏览器](/zh/docs/computers/built-in-browser) 或 [远程 VPS 桌面](/zh/docs/computers/byo-vps)。

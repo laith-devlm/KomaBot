@@ -1,0 +1,8 @@
+{
+  "title": "计算机",
+  "icon": "Monitor",
+  "pages": [
+    "built-in-browser",
+    "byo-vps"
+  ]
+}

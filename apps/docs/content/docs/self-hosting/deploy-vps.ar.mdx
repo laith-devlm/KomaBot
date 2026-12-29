@@ -26,6 +26,21 @@ curl -fsS http://127.0.0.1:8799/api/health
 
 ابحث عن `"app":"komabot"`. ثم [أعدّ مزوّدًا](/ar/docs/providers) على المضيف وتحقّق من وصول رد نصي قبل إتاحة الخادم عبر HTTPS يتطلب المصادقة. للتشغيل المستمر كخدمة Linux، نفّذ `node dist-server/komabot.js service install --port 8799 --data-dir "$HOME/komabot-data"` من حساب الخدمة. راجع وحدة systemd الناتجة والحساب وإعدادات الوصول قبل تطبيق الأوامر المطبوعة. أوقف عملية التشغيل في الطرفية قبل بدء خدمة تستخدم مجلد البيانات نفسه.
 
+## استخدام نطاق مخصص مع HTTPS [#custom-domain]
+
+على Linux وmacOS، يشغّل الأمر `komabot serve --domain` عملية فرعية مدارة من Caddy بالإصدار `2.11.4` بجانب الخادم المحلي، ويحصل على شهادات Let's Encrypt ويجددها، ويمرّر `/` إلى منفذ التطبيق (مع تمكين البث) و`/hooks/*` إلى منفذ خطافات الويب. يتحقق أولاً من `KOMABOT_CADDY_PATH`، ثم من نسخة محمّلة ومتحقّق منها عبر SHA-512 داخل مجلد البيانات، ثم من `caddy` في `PATH`.
+
+```bash
+node dist-server/komabot.js serve --domain komabot.example.com --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+المتطلبات والقيود:
+
+- مرّر اسم مضيف عام مجرّد (دون مخطط أو مسار أو `localhost` أو `.local` أو `.internal` أو `.invalid`).
+- وجّه DNS إلى هذا المضيف واسمح بالمنفذين الواردين `80` و`443`. على Linux قد يحتاج المستخدم غير الجذر إلى `sudo setcap 'cap_net_bind_service=+ep' /path/to/caddy`.
+- لا تجمع `--domain` مع `--tailscale` أو `--tunnel` أو `--public-url`.
+- الخيار `--domain` غير متاح على Windows بعد. على Windows، أو عند إنهاء TLS مسبقًا عبر nginx أو Caddy أو `cloudflared`، ضع وكيل HTTPS عكسيًا خاصًا بك أمام العنوان المحلي ومرّر `--public-url https://komabot.example.com`.
+
 ## إعداد المتصفح على خوادم Linux
 
 إذا أبلغ المتصفح المدمج عن مكتبات مشتركة ناقصة على مضيف من عائلة Debian، فاطلب من المسؤول تثبيت الحزم المناسبة لتوزيعة Linux التي تستخدمها. يسرد [ملف إعداد مضيف المتصفح](https://github.com/laith-devlm/KomaBot/blob/main/server/browser/chrome/host-setup.ts) الحزم تحت `DEBIAN_PACKAGES`. نفّذ أمر التثبيت وفحص الحالة من حساب الخدمة كي يستخدم المتصفح ذاكرة التخزين المؤقت ومجلد البيانات الخاصين بهذا الحساب.

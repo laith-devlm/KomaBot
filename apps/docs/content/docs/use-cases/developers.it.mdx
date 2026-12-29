@@ -1,0 +1,19 @@
+---
+title: "Rivedere una piccola modifica al codice"
+description: "Rivedi un diff con un agente di codice e separa i riscontri dalle modifiche."
+publication: public
+---
+
+Configura un [agente di codice sull’host dello spazio di lavoro](/it/docs/providers/engine-setup). Usa una copia temporanea con una modifica piccola e senza credenziali.
+
+1. Apri un thread nuovo e seleziona l’agente di codice. Indica il percorso del repository previsto e chiedi di ispezionare il diff e individuare una regressione probabile.
+2. Imposta un [livello di approvazione](/it/docs/security/approvals) adatto alla revisione. Chiedi all’agente di proporre un test mirato e di fermarsi prima di modificare file.
+3. Conferma ogni file citato e riproduci il riscontro nella tua copia. Esamina ogni richiesta di eseguire un comando prima di accettarla.
+
+<ProductScreenshot id="bot-approvals" alt="Impostazioni del bot con controlli di approvazione delle azioni e dell’invio" />
+
+In [modalità avanzata](/it/docs/getting-started/configuration), apri il pannello del bot nella conversazione e scegli **Inspector**. Rivedi l’attività del turno selezionato accanto al diff e ai risultati dei test. Ciò che compare dipende dal motore e da ciò che riporta.
+
+<ProductScreenshot id="inspector" alt="Inspector aperto accanto a una conversazione di esempio completata" caption="Un turno di esempio del motore di test locale." />
+
+Se l’agente apre la cartella sbagliata, controlla dove gira lo spazio di lavoro e quale percorso di progetto è stato indicato. Per un agente personalizzato, vedi la [scoperta ACP](/it/docs/providers/custom-acp).

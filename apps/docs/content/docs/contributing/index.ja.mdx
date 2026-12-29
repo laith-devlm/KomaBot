@@ -1,0 +1,14 @@
+---
+title: "コントリビュート"
+description: "ソースのチェックアウトを用意し、製品またはドキュメントの変更に必要な確認を見つけます。"
+publication: public
+---
+
+リポジトリの[貢献ガイド](https://github.com/laith-devlm/KomaBot/blob/main/CONTRIBUTING.md)を読んでください。Node.js 24 以降と、ルートのパッケージマニフェストに書かれた pnpm の版を使います。
+
+```bash
+pnpm install --frozen-lockfile
+pnpm typecheck
+```
+
+アプリとサーバーの開発コマンドは別です。画面や会話の動きを確認するときは、使い捨てワークスペースと偽のエンジンで実行します。リポジトリのエージェント向けメモが制御用フィクスチャを説明します。`apps/docs` の変更には[ドキュメントの手順](/ja/docs/contributing/documentation)を使います。

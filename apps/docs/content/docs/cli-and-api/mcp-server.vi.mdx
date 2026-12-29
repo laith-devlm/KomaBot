@@ -1,0 +1,14 @@
+---
+title: "Kết nối máy khách MCP bên ngoài"
+description: "Chạy bộ thích ứng stdio của kho và bắt đầu bằng kiểm tra sức khỏe chỉ đọc."
+publication: public
+---
+
+Bản checkout mã nguồn có bộ thích ứng MCP stdio cho máy khách cần tới KomaBot. Dùng Node.js 24 trở lên và bản checkout khớp máy chủ bạn định dùng.
+
+1. Từ máy khách MCP, đặt lệnh là `node` và dùng `--experimental-strip-types` cùng đường dẫn tuyệt đối tới `scripts/mcp-server.ts` làm đối số.
+2. Đặt `KOMABOT_URL` thành nguồn của không gian làm việc, không có đường dẫn hay truy vấn. Với tiến trình cục bộ, dùng URL loopback đã in. Với địa chỉ mạng công khai, dùng HTTPS.
+3. Bắt đầu bằng `get_system_health`. Nếu thao tác không gian làm việc cần ghép đôi, hãy đưa thông tin phiên đã ghép qua cấu hình môi trường an toàn của máy khách dưới tên `KOMABOT_TOKEN`.
+4. Nếu sức khỏe thất bại, hãy kiểm nguồn và nhật ký MCP của máy khách. Nếu sức khỏe chạy và một thao tác trả về 403, hãy kiểm phiên và quyền.
+
+Ngăn ghi ngoài ý muốn bằng không gian làm việc riêng và giới hạn quyền công cụ của máy khách. Nếu muốn bot KomaBot dùng công cụ từ máy chủ MCP bên ngoài, xem [Thêm máy chủ MCP](/vi/docs/connected-apps/mcp-servers).

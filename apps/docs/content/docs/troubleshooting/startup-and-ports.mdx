@@ -13,3 +13,11 @@ curl --fail --show-error http://127.0.0.1:8799/api/health
 Look for the KomaBot app identifier in the JSON response. If the host returns a connection error, check that the intended process is running and verify its address and port. Avoid starting a second server against the same data directory.
 
 If the check succeeds on the host but the client cannot connect, confirm the client is using a reachable address. `127.0.0.1` refers to the computer running the command. For access across machines, use your administrator's approved private connection or authenticated HTTPS address. See [Self-hosting](/docs/self-hosting).
+
+## Connect the installed app to an approved server [#connect-approved-server]
+
+1. Ask the workspace administrator for the approved address and sign-in method. For pairing, request a fresh single-use link or the matching address and code. Treat the link and code as credentials; do not post them in chats or logs.
+2. In the desktop app, use **Server → Connect to a server…** when that menu is available. Paste the full pairing link, or enter the address and code. If the installation uses organization sign-in instead of pairing, follow the administrator's sign-in instructions.
+3. Check the workspace name and that the expected bots appear before sending a prompt. Connecting changes the workspace the app is viewing; it does not move your conversations or give a bot a remote desktop.
+
+If the link expired, ask for a new one. If the address is unreachable, check the approved private connection before changing server settings. For a computer that a *bot* can use, see [Bring your own VPS](/docs/computers/byo-vps).

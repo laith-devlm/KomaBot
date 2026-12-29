@@ -1,0 +1,69 @@
+---
+title: "Cài đặt KomaBot"
+description: "Chọn gói máy tính cho máy của bạn và chuẩn bị không gian làm việc cục bộ cho mô hình đầu tiên."
+publication: public
+---
+
+Mở [bản phát hành ổn định mới nhất trên GitHub](https://github.com/laith-devlm/KomaBot/releases/latest) và chọn gói cho hệ điều hành và bộ xử lý của bạn từ danh sách Assets. Ứng dụng máy tính gồm máy chủ KomaBot cục bộ. Bạn không cần cài Node.js để dùng ứng dụng đã đóng gói; CLI tác nhân cài riêng có thể có yêu cầu riêng.
+
+## Chọn gói
+
+| Máy tính | Tài sản bản phát hành | Việc cần làm |
+|---|---|---|
+| Windows x64 | `KomaBot-setup.exe` | Chạy trình cài, rồi mở KomaBot từ Start. |
+| Mac với Apple silicon | `KomaBot.dmg` | Mở ảnh đĩa và chuyển KomaBot vào Applications. |
+| Mac với bộ xử lý Intel | `KomaBot-intel.dmg` | Dùng ảnh Intel riêng và chuyển KomaBot vào Applications. |
+| Ubuntu 24.04 x64 (beta máy tính) | `KomaBot-amd64.deb` hoặc `KomaBot.AppImage` | Cài gói Debian hoặc đánh dấu AppImage thực thi được và chạy với người dùng thường. |
+
+Trên Ubuntu, chọn một gói. Chạy lệnh liên quan từ thư mục bạn đã lưu bản tải:
+
+```bash
+sudo apt install ./KomaBot-amd64.deb
+```
+
+```bash
+chmod +x KomaBot.AppImage
+./KomaBot.AppImage
+```
+
+Trình cài máy tính Linux và tính năng tự động hóa có yêu cầu khác nhau. Gói mở thành công không tự xác lập rằng điều khiển màn hình hoặc nhập liệu chạy trong phiên máy tính của bạn. Xem [Máy tính](/vi/docs/computers) trước khi dựa vào một trong hai khả năng.
+
+## Xác minh bản tải
+
+Nếu bản phát hành có `SHA256SUMS.txt`, hãy so chuỗi băm của đúng tên tệp với băm bản tải của bạn.
+
+<Tabs items={['Windows', 'macOS', 'Linux']}>
+<Tab value="Windows">
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\KomaBot-setup.exe
+```
+
+</Tab>
+<Tab value="macOS">
+
+```bash
+shasum -a 256 KomaBot.dmg
+```
+
+</Tab>
+<Tab value="Linux">
+
+```bash
+sha256sum KomaBot-amd64.deb
+```
+
+</Tab>
+</Tabs>
+
+Dùng tên tệp bạn đã tải. Ví dụ, với gói Intel hãy thay `KomaBot.dmg` bằng `KomaBot-intel.dmg`, hoặc với AppImage hãy thay `KomaBot-amd64.deb` bằng `KomaBot.AppImage`. Nếu chuỗi băm khác, hãy tải lại tài sản từ cùng bản phát hành chính thức trước khi chạy.
+
+Trước khi mở gói, hãy kiểm ghi chú bản phát hành về trạng thái ký và công chứng. Trình cài Windows chưa ký có thể gây cảnh báo SmartScreen. Bản dựng Mac chưa ký, chưa công chứng có thể gây cảnh báo Gatekeeper và không hỗ trợ cập nhật trong ứng dụng; hãy tải bản phát hành tiếp theo bằng tay.
+
+## Mở không gian làm việc cục bộ
+
+Khởi động KomaBot với người dùng thường của bạn. Dùng không gian làm việc cục bộ để giữ dữ liệu không gian KomaBot trên máy này; mô hình hoặc ứng dụng bạn kết nối vẫn có thể nhận dữ liệu để làm việc. Bạn có thể [đổi phân tích sử dụng](/vi/docs/security/analytics) độc lập với thiết lập mô hình.
+
+<ProductScreenshot id="windows-desktop" alt="KomaBot chạy trong cửa sổ máy tính Windows với hội thoại mẫu" caption="Ứng dụng máy tính Windows được khởi động từ mã nguồn, với không gian cục bộ dùng một lần và câu trả lời mẫu." />
+
+Tiếp theo, [chọn nhà cung cấp mô hình](/vi/docs/providers) và [tạo bot đầu tiên](/vi/docs/getting-started/first-bot). Nếu bạn định chạy không gian trên máy luôn bật, hãy bắt đầu với [Tự lưu trữ](/vi/docs/self-hosting).

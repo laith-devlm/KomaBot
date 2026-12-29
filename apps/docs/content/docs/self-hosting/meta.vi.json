@@ -1,0 +1,9 @@
+{
+  "title": "Tự lưu trữ",
+  "icon": "Server",
+  "pages": [
+    "deploy-vps",
+    "docker-compose",
+    "data-and-backups"
+  ]
+}

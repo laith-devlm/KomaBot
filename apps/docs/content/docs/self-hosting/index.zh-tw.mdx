@@ -1,0 +1,21 @@
+---
+title: "自行託管"
+description: "選擇在你自己的機器上執行 KomaBot 工作區的方式，並保持遠端存取私密。"
+publication: public
+---
+
+當你希望機器人和對話位於你營運的機器上，而不是目前電腦的桌面應用程式裡時，請自行託管工作區。你負責伺服器的資料、更新、供應商憑證和網路存取。
+
+## 選擇部署
+
+| 選項 | 在這種情況下使用 | 從這裡開始 |
+|---|---|---|
+| 本機 Docker Compose | 你想要帶回送網址和命名資料磁碟區的容器化工作區。 | [執行 Docker Compose 工作區](/zh-tw/docs/self-hosting/docker-compose) |
+| 獨立伺服器 | 你想要在 Linux 上以專用帳戶執行處理程序，並自己管理服務。 | [在 VPS 上部署](/zh-tw/docs/self-hosting/deploy-vps) |
+| Rootless Podman | 你想評估存放庫單獨的伺服器與桌面堆疊。 | [Rootless Podman 方案](https://github.com/laith-devlm/KomaBot/blob/main/deploy/podman/README.md)；開始前閱讀其平台和 socket 存取限制。 |
+
+[你的 VPS 上的機器人桌面](/zh-tw/docs/computers/byo-vps)是另一種設定：KomaBot 可以在一台機器上執行，而 Docker 在另一台機器上託管機器人的桌面。
+
+## 在任何人遠端連線之前
+
+從回送開始並在本機檢查工作區。使用專用帳戶，保持應用程式伺服器和 Docker API 私密，並在啟用遠端存取之前規劃已驗證的存取路徑。在專用網路情境之外使用 HTTPS，並把配對連結當作憑證。不要給共享工作區未經複查的個人資料夾、已登入瀏覽器或供應商金鑰存取。參見[安全性與隱私](/zh-tw/docs/security)。

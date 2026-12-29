@@ -1,0 +1,34 @@
+---
+title: "Własny VPS jako pulpit bota"
+description: "Sprawdź Docker przez SSH z hosta obszaru roboczego i ustaw VPS z Linuksem jako zaplecze pulpitu bota."
+publication: public
+---
+
+Ta konfiguracja daje botowi zarządzany kontener pulpitu na należącym do ciebie serwerze Linux. **Nie** instaluje KomaBot na tym serwerze i nie przenosi tam danych obszaru roboczego. Jeśli chcesz uruchomić sam serwer KomaBot na VPS, zobacz [Wdrożenie na VPS](/pl/docs/self-hosting/deploy-vps).
+
+## Przygotowanie i sprawdzenie aliasu SSH
+
+Użyj dedykowanego hosta Docker z Linuksem i konta, które sięga jego demona Docker. Na **maszynie i koncie, które uruchamiają obszar roboczy KomaBot**, upewnij się, że są OpenSSH i CLI Docker. Demon Docker jest na zdalnym hoście; do tego transportu nie potrzebujesz drugiego lokalnego demona.
+
+Dodaj prosty alias do konfiguracji OpenSSH tego konta. Zastąp przykładowy host i użytkownika swoimi wartościami:
+
+```ssh-config
+Host bot-desktop
+    HostName linux.example.net
+    User komabot
+```
+
+Niezależnie sprawdź klucz hosta, zanim mu zaufasz. Użyj klucza dostępnego dla tego konta lub jego agenta SSH. Te sprawdzenia powinny zakończyć się bez pytania o hasło lub potwierdzenie klucza hosta:
+
+```bash
+ssh -o BatchMode=yes -T bot-desktop true
+docker -H ssh://bot-desktop version
+```
+
+Pierwsze polecenie sprawdza nieinteraktywne SSH. Drugie powinno pokazać wersje **Client** i **Server**; sprawdza dostęp do zdalnego demona, nie tylko lokalne CLI. Jeśli się nie uda, napraw osiągalność hosta lub uprawnienia Docker zdalnego użytkownika, zanim zmienisz ustawienia bota. Nie wystawiaj API Docker przez TCP i nie wyłączaj sprawdzania klucza hosta, aby to zadziałało.
+
+## Konfiguracja zaplecza
+
+Zapisz `bot-desktop` jako alias SSH **Self-hosted VPS** w **Settings → Integration & Providers → Other services**. Użyj tylko aliasu, nie `ssh://…`, nazwy użytkownika ani polecenia powłoki. Te etykiety zostają po angielsku, jeśli pakiet polski ich nie tłumaczy. W ustawieniach komputera bota wybierz **Self-hosted VPS** jako zaplecze chmurowe, jeśli ta opcja istnieje. **Auto** zwykle ponownie używa gotowego pulpitu do pracy interaktywnej; sprawdź **Start VPS automatically** osobno, zanim pozwolisz na automatyczne starty.
+
+Wstępne sprawdzenie nie tworzy pulpitu i nie weryfikuje działającego podglądu. KomaBot używa SSH do podglądu pulpitu zamiast publikować publiczny port noVNC. Dostęp do demona Docker jest silny, nawet gdy kontener bota jest ograniczony. Trzymaj ten host dla obciążeń, którym ufasz, i skopiuj to, czego potrzebujesz, zanim zastąpisz lub usuniesz pulpit: pliki przechowywane tylko w nim mogą zostać utracone.

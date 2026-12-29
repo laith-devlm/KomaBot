@@ -1,0 +1,14 @@
+---
+title: "योगदान"
+description: "स्रोत चेकआउट तैयार करें और उत्पाद या दस्तावेज़ बदलावों की जाँच खोजें।"
+publication: public
+---
+
+रिपॉज़िटरी की [योगदान गाइड](https://github.com/laith-devlm/KomaBot/blob/main/CONTRIBUTING.md) पढ़ें। Node.js 24 या बाद का और रूट पैकेज मैनिफेस्ट में घोषित pnpm संस्करण इस्तेमाल करें।
+
+```bash
+pnpm install --frozen-lockfile
+pnpm typecheck
+```
+
+ऐप और सर्वर के विकास आदेश अलग हैं। इंटरफ़ेस या बातचीत जाँचते समय अस्थायी कार्यक्षेत्र और नकली इंजन से चलाएँ। रिपॉज़िटरी के एजेंट नोट नियंत्रण फिक्स्चर बताते हैं। `apps/docs` के बदलावों के लिए [दस्तावेज़ कार्यप्रवाह](/hi/docs/contributing/documentation) इस्तेमाल करें।

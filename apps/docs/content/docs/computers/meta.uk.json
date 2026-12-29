@@ -1,0 +1,8 @@
+{
+  "title": "Комп’ютери",
+  "icon": "Monitor",
+  "pages": [
+    "built-in-browser",
+    "byo-vps"
+  ]
+}

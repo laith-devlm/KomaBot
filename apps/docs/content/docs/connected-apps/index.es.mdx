@@ -1,0 +1,19 @@
+---
+title: "Apps conectadas"
+description: "Entiende cómo funcionan las conexiones de servicio, qué exige el autoalojamiento y cómo limitar el acceso a un bot."
+publication: public
+---
+
+Usa **Apps** cuando un bot necesite las herramientas propias de un servicio, como listar incidencias o leer eventos del calendario. Una conexión autoriza a KomaBot a usar el servicio a través de un conector; no es un inicio de sesión en el navegador y no entrega al proveedor del modelo una copia de tu contraseña.
+
+## Comprueba qué necesita tu espacio de trabajo
+
+- Un espacio de trabajo local puede responder a indicaciones de chat sin apps conectadas.
+- Para conectores Composio autoalojados, quien opera el espacio añade una **Clave de proyecto de Composio** en **Integración y proveedores** del host, en los ajustes de apps y servicios. La clave de proyecto habilita el servicio de conexión; no inicia sesión en cada app.
+- La disponibilidad, el método de inicio de sesión y las acciones expuestas a los bots cambian según el servicio, la cuenta y la configuración. Trata la ficha del catálogo, la pantalla de consentimiento del servicio y las herramientas mostradas para el bot como comprobaciones separadas. No deduzcas acceso de escritura de un inicio de sesión correcto, ni supongas que una ficha del catálogo significa que la integración está disponible en tu host.
+
+<ProductScreenshot id="apps-catalog" alt="Catálogo de apps con búsqueda, tarjetas de servicio y la opción de servidores MCP" caption="Este espacio de trabajo muestra el catálogo antes de autorizar un servicio." />
+
+## Conecta solo para una tarea concreta
+
+Abre el espacio de trabajo de destino e inspecciona la tarjeta de conexión de la app. Usa la pantalla de inicio de sesión segura del servicio si se ofrece; nunca pegues contraseñas ni tokens en el chat. Para una primera tarea, elige una cuenta o un recurso de prueba, concede solo el acceso que necesita y comprueba una acción de solo lectura antes de dejar que un bot escriba o envíe algo. Consulta [Revisar el acceso a apps](/es/docs/connected-apps/app-access) para separar conexión, concesiones del bot y aprobación saliente.

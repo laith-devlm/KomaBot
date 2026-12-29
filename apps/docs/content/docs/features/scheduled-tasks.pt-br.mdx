@@ -1,0 +1,23 @@
+---
+title: "Planejar uma tarefa agendada"
+description: "Transforme uma instrução manual já comprovada em um horário e revise hora, permissões e histórico."
+publication: public
+---
+
+Comece com uma tarefa que você já consiga executar manualmente. Um horário repete o trabalho com as escolhas salvas; não torna o provedor disponível quando o host está desligado e não concede ferramentas que o bot não tem.
+
+## Preparar a tarefa
+
+1. No chat, experimente uma instrução curta e somente leitura em um exemplo não sensível. Especifique como o resultado deve parecer e onde deve aparecer.
+2. Abra as **Rotinas** do bot ou a área de **Automações** do espaço de trabalho. Ao agendar, revise o bot, a instrução, o fuso horário e o destino do resultado mostrados no editor.
+3. Mantenha estreitas as permissões de escrita ou envio. Se a rotina fizer um rascunho, diga explicitamente que ela não deve enviá-lo nem publicá-lo. Uma rotina pode rodar enquanto você não está olhando a conversa.
+
+<ProductScreenshot id="routine-editor" alt="Editor de rotina com título, horário em dia útil, bot e instruções" caption="A rotina ainda está aberta no editor antes de salvar." />
+
+## Conferir uma execução antes de depender do horário
+
+Se a tarefa salva oferecer **Rodar agora**, use-o com sua entrada de teste e confira o resultado e o histórico. Isso confere a execução que você iniciou; não confere que a próxima execução agendada vai começar. Para isso, deixe o host do espaço de trabalho em execução e procure uma nova entrada de histórico depois do horário agendado. Se uma execução foi bloqueada, confira a prontidão do provedor, aprovações pendentes e qualquer conexão de que a tarefa precise.
+
+<ProductScreenshot id="routine-run" alt="Uma execução manual concluída na lista de execuções recentes" caption="Rodar agora terminou com o motor de teste local. O gatilho agendado não foi usado." />
+
+Use **Pausar** para interromper futuras execuções agendadas e manter o histórico. Uma entrada de histórico não substitui conferir por conta própria um arquivo ou uma mudança externa que o bot diz ter feito. Este guia não cobre gatilhos de webhook ou de evento de app, que dependem de configuração externa.

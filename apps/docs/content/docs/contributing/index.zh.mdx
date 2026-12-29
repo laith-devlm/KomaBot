@@ -1,0 +1,14 @@
+---
+title: "参与贡献"
+description: "准备一份源代码检出，并找到产品或文档变更所需的检查。"
+publication: public
+---
+
+阅读仓库的[贡献指南](https://github.com/laith-devlm/KomaBot/blob/main/CONTRIBUTING.md)。使用 Node.js 24 或更高版本，以及根包清单中声明的 pnpm 版本。
+
+```bash
+pnpm install --frozen-lockfile
+pnpm typecheck
+```
+
+应用和服务器的开发命令是分开的。检查界面或对话行为时，用一次性工作区和假引擎运行。仓库的代理说明描述了控制夹具。`apps/docs` 下的变更使用[文档流程](/zh/docs/contributing/documentation)。

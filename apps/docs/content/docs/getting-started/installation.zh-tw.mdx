@@ -1,0 +1,69 @@
+---
+title: "安裝 KomaBot"
+description: "為你的電腦選擇桌面安裝包，並為第一個模型準備本機工作區。"
+publication: public
+---
+
+開啟 [GitHub 上的最新穩定版本](https://github.com/laith-devlm/KomaBot/releases/latest)，並從 Assets 清單中選擇適合你的作業系統和處理器的安裝包。桌面應用程式包含本機 KomaBot 伺服器。使用封裝的應用程式不需要安裝 Node.js；單獨安裝的代理 CLI 可能有自己的要求。
+
+## 選擇安裝包
+
+| 電腦 | 發布資產 | 做什麼 |
+|---|---|---|
+| Windows x64 | `KomaBot-setup.exe` | 執行安裝程式，然後從開始功能表開啟 KomaBot。 |
+| Apple 晶片的 Mac | `KomaBot.dmg` | 開啟磁碟映像，並把 KomaBot 移到 Applications。 |
+| Intel 處理器的 Mac | `KomaBot-intel.dmg` | 使用單獨的 Intel 映像，並把 KomaBot 移到 Applications。 |
+| Ubuntu 24.04 x64（桌面測試版） | `KomaBot-amd64.deb` 或 `KomaBot.AppImage` | 安裝 Debian 套件，或把 AppImage 標記為可執行並以一般使用者執行。 |
+
+在 Ubuntu 上選擇一個安裝包。從儲存下載的目錄執行相應命令：
+
+```bash
+sudo apt install ./KomaBot-amd64.deb
+```
+
+```bash
+chmod +x KomaBot.AppImage
+./KomaBot.AppImage
+```
+
+Linux 桌面安裝程式和它的自動化功能有不同的要求。安裝包能夠開啟，本身並不能確定畫面或輸入控制在你的桌面工作階段中可用。在依賴其中任一能力之前，請參閱[電腦](/zh-tw/docs/computers)。
+
+## 驗證下載
+
+如果發布包含 `SHA256SUMS.txt`，請把確切檔名的摘要與你的下載的雜湊比較。
+
+<Tabs items={['Windows', 'macOS', 'Linux']}>
+<Tab value="Windows">
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\KomaBot-setup.exe
+```
+
+</Tab>
+<Tab value="macOS">
+
+```bash
+shasum -a 256 KomaBot.dmg
+```
+
+</Tab>
+<Tab value="Linux">
+
+```bash
+sha256sum KomaBot-amd64.deb
+```
+
+</Tab>
+</Tabs>
+
+使用你下載的檔名。例如，Intel 安裝包把 `KomaBot.dmg` 換成 `KomaBot-intel.dmg`，AppImage 把 `KomaBot-amd64.deb` 換成 `KomaBot.AppImage`。如果摘要不同，請在執行之前從同一官方發布重新下載該資產。
+
+開啟安裝包之前，請查看發布說明中的簽章和公證狀態。未簽章的 Windows 安裝程式可能觸發 SmartScreen 警告。未簽章、未公證的 Mac 建置可能觸發 Gatekeeper 警告，並且不支援應用程式內更新；請手動下載下一個發布。
+
+## 開啟本機工作區
+
+以一般使用者啟動 KomaBot。使用本機工作區把 KomaBot 的工作區資料留在這台電腦上；你連線的模型或應用程式仍可能收到資料以完成工作。你可以獨立於模型設定[變更使用分析](/zh-tw/docs/security/analytics)。
+
+<ProductScreenshot id="windows-desktop" alt="在 Windows 桌面視窗中執行並帶有範例對話的 KomaBot" caption="Windows 桌面應用程式從原始碼啟動，使用一次性的本機工作區和範例回覆。" />
+
+接下來，[選擇模型供應商](/zh-tw/docs/providers)並[建立第一個機器人](/zh-tw/docs/getting-started/first-bot)。如果你計畫在始終開機的電腦上執行工作區，請從[自行託管](/zh-tw/docs/self-hosting)開始。

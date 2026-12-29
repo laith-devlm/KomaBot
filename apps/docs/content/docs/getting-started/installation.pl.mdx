@@ -1,0 +1,69 @@
+---
+title: "Zainstaluj KomaBot"
+description: "Wybierz pakiet na komputer dla swojego komputera i przygotuj lokalny obszar roboczy na pierwszy model."
+publication: public
+---
+
+Otwórz [najnowsze stabilne wydanie na GitHub](https://github.com/laith-devlm/KomaBot/releases/latest) i wybierz pakiet dla swojego systemu i procesora z listy Assets. Aplikacja na komputer zawiera lokalny serwer KomaBot. Do spakowanej aplikacji nie trzeba instalować Node.js; osobno instalowane CLI agenta może mieć własne wymagania.
+
+## Wybrać pakiet
+
+| Komputer | Zasób wydania | Co zrobić |
+|---|---|---|
+| Windows x64 | `KomaBot-setup.exe` | Uruchom instalator, a potem otwórz KomaBot z menu Start. |
+| Mac z Apple silicon | `KomaBot.dmg` | Otwórz obraz dysku i przenieś KomaBot do Applications. |
+| Mac z procesorem Intel | `KomaBot-intel.dmg` | Użyj osobnego obrazu Intel i przenieś KomaBot do Applications. |
+| Ubuntu 24.04 x64 (beta na pulpit) | `KomaBot-amd64.deb` albo `KomaBot.AppImage` | Zainstaluj pakiet Debian albo oznacz AppImage jako wykonywalny i uruchom jako zwykły użytkownik. |
+
+Na Ubuntu wybierz jeden pakiet. Uruchom odpowiednie polecenia z katalogu, w którym zapisałeś pobranie:
+
+```bash
+sudo apt install ./KomaBot-amd64.deb
+```
+
+```bash
+chmod +x KomaBot.AppImage
+./KomaBot.AppImage
+```
+
+Instalator pulpitu Linux i jego funkcje automatyzacji mają różne wymagania. Pakiet, który się otwiera, sam nie ustala, że sterowanie ekranem lub wejściem działa w twojej sesji pulpitu. Zanim polegasz na którejkolwiek możliwości, zobacz [Komputery](/pl/docs/computers).
+
+## Sprawdzić pobranie
+
+Jeśli wydanie zawiera `SHA256SUMS.txt`, porównaj skrót dokładnej nazwy pliku z haszem pobrania.
+
+<Tabs items={['Windows', 'macOS', 'Linux']}>
+<Tab value="Windows">
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\KomaBot-setup.exe
+```
+
+</Tab>
+<Tab value="macOS">
+
+```bash
+shasum -a 256 KomaBot.dmg
+```
+
+</Tab>
+<Tab value="Linux">
+
+```bash
+sha256sum KomaBot-amd64.deb
+```
+
+</Tab>
+</Tabs>
+
+Użyj nazwy pobranego pliku. Na przykład dla pakietu Intel zastąp `KomaBot.dmg` przez `KomaBot-intel.dmg`, a dla AppImage zastąp `KomaBot-amd64.deb` przez `KomaBot.AppImage`. Jeśli skrót się różni, pobierz zasób ponownie z tego samego oficjalnego wydania, zanim go uruchomisz.
+
+Przed otwarciem pakietu sprawdź w notatkach wydania stan podpisu i notaryzacji. Niepodpisany instalator Windows może wywołać ostrzeżenie SmartScreen. Niepodpisana, nienotaryzowana kompilacja Mac może wywołać ostrzeżenie Gatekeeper i nie obsługuje aktualizacji w aplikacji; kolejne wydanie pobierz ręcznie.
+
+## Otworzyć lokalny obszar roboczy
+
+Uruchom KomaBot jako zwykły użytkownik. Użyj lokalnego obszaru, aby dane obszaru KomaBot zostały na tym komputerze; model lub aplikacja, które połączysz, mogą nadal otrzymać dane, by wykonać pracę. [Analitykę wykorzystania możesz zmienić](/pl/docs/security/analytics) niezależnie od konfiguracji modelu.
+
+<ProductScreenshot id="windows-desktop" alt="KomaBot w oknie pulpitu Windows z przykładową rozmową" caption="Aplikacja pulpitu Windows uruchomiona ze źródła, z jednorazowym lokalnym obszarem i przykładową odpowiedzią." />
+
+Następnie [wybierz dostawcę modelu](/pl/docs/providers) i [utwórz pierwszego bota](/pl/docs/getting-started/first-bot). Jeśli planujesz uruchamiać obszar na zawsze włączonym komputerze, zacznij od [Hostingu własnego](/pl/docs/self-hosting).

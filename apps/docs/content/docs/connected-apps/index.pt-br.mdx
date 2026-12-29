@@ -1,0 +1,19 @@
+---
+title: "Apps conectados"
+description: "Entenda como as conexões de serviço funcionam, o que a hospedagem própria exige e como limitar o acesso a um bot."
+publication: public
+---
+
+Use **Apps** quando um bot precisar das ferramentas próprias de um serviço, como listar issues ou ler eventos de calendário. Uma conexão autoriza o KomaBot a usar o serviço por um conector; não é um login no navegador e não entrega ao provedor do modelo uma cópia da sua senha.
+
+## Confira o que o espaço de trabalho precisa
+
+- Um espaço de trabalho local pode responder a instruções de chat sem apps conectados.
+- Para conectores Composio em hospedagem própria, quem opera o espaço adiciona uma **Chave de projeto Composio** em **Integração e provedores** no host, nas configurações de apps e serviços. A chave de projeto habilita o serviço de conexão; ela não entra em cada app.
+- Disponibilidade, método de login e ações expostas aos bots variam por serviço, conta e configuração. Trate a ficha do catálogo, a tela de consentimento do serviço e as ferramentas mostradas para o bot como verificações separadas. Não deduza acesso de escrita de um login bem-sucedido nem suponha que uma ficha do catálogo significa que a integração está disponível no seu host.
+
+<ProductScreenshot id="apps-catalog" alt="Catálogo de apps com busca, cartões de serviço e a opção de servidores MCP" caption="Este espaço de trabalho mostra o catálogo antes de autorizar um serviço." />
+
+## Conecte só para uma tarefa específica
+
+Abra o espaço de trabalho de destino e inspecione o cartão de conexão do app. Use a tela de login segura do serviço, se for oferecida; nunca cole senhas ou tokens no chat. Para uma primeira tarefa, escolha uma conta ou um recurso de teste, conceda só o acesso necessário e confira uma ação somente leitura antes de deixar um bot escrever ou enviar algo. Veja [Revisar o acesso a apps](/pt-br/docs/connected-apps/app-access) para separar conexão, concessões do bot e aprovação de saída.

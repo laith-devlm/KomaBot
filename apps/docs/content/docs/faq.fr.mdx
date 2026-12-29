@@ -1,0 +1,20 @@
+---
+title: "Questions fréquentes"
+description: "Réponses sur les espaces de travail locaux, les modèles, les autorisations et le travail planifié."
+publication: public
+---
+
+<Accordions>
+<Accordion title="Ai-je besoin de Node.js pour l’app de bureau ?">
+L’app de bureau empaquetée inclut son serveur local. Un serveur autonome, une copie des sources ou un CLI d’agent installé à part peuvent avoir leurs propres exigences. Voir [Installer KomaBot](/fr/docs/getting-started/installation).
+</Accordion>
+<Accordion title="Pourquoi mon bot répond-il sans utiliser une app connectée ?">
+Une réponse du modèle établit seulement que le modèle peut répondre. Vérifiez l’autorisation auprès du service et l’[accès du bot aux apps](/fr/docs/connected-apps/app-access) dans le bon espace de travail.
+</Accordion>
+<Accordion title="Une tâche peut-elle s’exécuter pendant que l’ordinateur portable dort ?">
+Une exécution planifiée a besoin que l’hôte de l’espace de travail et le modèle sélectionné soient disponibles. Si cet hôte est votre ordinateur portable, vérifiez l’alimentation et la mise en veille avant de compter sur l’horaire. Voir [Tâches planifiées](/fr/docs/features/scheduled-tasks).
+</Accordion>
+<Accordion title="Un bureau distant du bot déplace-t-il mes conversations ?">
+Un [bureau distant du bot](/fr/docs/computers/byo-vps) fournit un endroit pour les outils informatiques. Les données de l’espace de travail restent sur son serveur.
+</Accordion>
+</Accordions>

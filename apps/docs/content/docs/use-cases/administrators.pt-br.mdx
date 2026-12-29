@@ -1,0 +1,16 @@
+---
+title: "Qualificar um novo host do espaço de trabalho"
+description: "Verifique a saúde local, a prontidão do modelo e a preservação dos dados antes de incluir outras pessoas."
+publication: public
+---
+
+Comece com [Docker Compose](/pt-br/docs/self-hosting/docker-compose) ou um [servidor independente](/pt-br/docs/self-hosting/deploy-vps). Use uma conta de sistema dedicada e um espaço de trabalho de teste.
+
+1. Inicie o servidor com acesso local. Verifique [a saúde](/pt-br/docs/troubleshooting/startup-and-ports) a partir do host antes de mudar os endereços de escuta.
+2. Configure um modelo e envie um prompt de texto não sensível. Confirme que a resposta permanece depois de recarregar o navegador.
+3. Anote o endereço de escuta e o local dos dados. Teste um [backup e uma restauração](/pt-br/docs/self-hosting/data-and-backups) em um espaço de trabalho isolado.
+4. Revise autenticação e permissões antes de permitir que outra pessoa conecte.
+
+<ProductScreenshot id="workspace-backup" alt="Configurações de importar e exportar do administrador com os controles de backup" caption="Os controles no app são uma alternativa a copiar o diretório de dados de um servidor parado. Os dois backups não contêm os mesmos dados." />
+
+Se a saúde responder e o chat não, verifique o provedor no host. Se um cliente local funcionar e um cliente remoto não alcançar o servidor, confira a conexão aprovada e o nome do host antes de mudar credenciais.

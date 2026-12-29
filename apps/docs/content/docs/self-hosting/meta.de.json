@@ -1,0 +1,9 @@
+{
+  "title": "Selbst hosten",
+  "icon": "Server",
+  "pages": [
+    "deploy-vps",
+    "docker-compose",
+    "data-and-backups"
+  ]
+}

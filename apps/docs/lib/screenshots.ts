@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { cache } from 'react';
 import { z } from 'zod';
-import { type Locale } from './i18n';
+import { defaultLocale, type Locale } from './locales.mjs';
+import fallbackInventory from '../content/screenshot-fallbacks.json';
 
 const captureSchema = z.object({
   path: z.string().regex(/^\/?screenshots\/(?:[\w.-]+\/)*[\w.-]+\.(?:webp|png|jpe?g)$/),
@@ -28,7 +29,10 @@ const readManifest = cache(() => manifestSchema.parse(JSON.parse(readFileSync('p
 export function screenshotFor(id: string, locale: Locale) {
   const scenario = readManifest().scenarios[id];
   if (!scenario) throw new Error(`Unknown documentation screenshot: ${id}`);
-  const resolvedLocale = scenario.captures.some((capture) => capture.locale === locale) ? locale : 'en';
+  const fallbacks: Partial<Record<Locale, Record<string, string>>> = fallbackInventory;
+  const hasLocal = scenario.captures.some((capture) => capture.locale === locale);
+  if (!hasLocal && !fallbacks[locale]?.[id]) throw new Error(`Screenshot ${id} has no approved ${locale} fallback`);
+  const resolvedLocale = hasLocal ? locale : defaultLocale;
   const local = scenario.captures.filter((capture) => capture.locale === resolvedLocale);
   if (!local.length) throw new Error(`Screenshot ${id} has no ${locale} or fallback capture`);
   return { captures: local, resolvedLocale, verification: scenario.verification };

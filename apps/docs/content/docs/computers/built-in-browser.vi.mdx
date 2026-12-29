@@ -1,0 +1,19 @@
+---
+title: "Bắt đầu bằng trình duyệt tích hợp"
+description: "Kiểm quyền trình duyệt bằng trang công khai trước khi dùng cho việc phụ thuộc đăng nhập."
+publication: public
+---
+
+Trình duyệt tích hợp là của bot, với phiên riêng, không phải các thẻ đã đăng nhập của trình duyệt hằng ngày. Mô hình của bot, cài đặt không gian làm việc và lựa chọn máy tính đều có thể ảnh hưởng khả dụng.
+
+## Thử trang không cần tài khoản
+
+1. Bắt đầu với bot [có thể trả lời trong trò chuyện](/vi/docs/getting-started/first-bot). Kiểm quyền **Browser** trong cài đặt bot và chắc máy tính của nó không đặt thành **Off**. Nếu gói tiếng Việt không có các nhãn này, chúng vẫn bằng tiếng Anh.
+2. Bảo bot mở `https://example.com/` trong trình duyệt của nó và chỉ báo tiêu đề trang, không đăng nhập hay gửi gì.
+3. Nếu có xem trước trình duyệt, mở bảng **Máy tính** để đối chiếu trang hiện ra với câu trả lời của bot. Xem trước xác nhận những gì bạn thấy, không xác nhận bạn gõ được hay đăng nhập tài khoản sẽ chạy.
+
+Nếu bot không mở được trang, hãy xem lỗi trước khi đổi quyền. Trên máy chủ độc lập, `komabot browser status` báo cấu hình trình duyệt cho người dùng dịch vụ hiện tại và thư mục dữ liệu. Trên Linux, thư viện thiếu và **No usable sandbox** có cách xử lý khác; xem [Cấu hình trình duyệt trên máy chủ Linux](/vi/docs/self-hosting/deploy-vps). Đừng tắt cô lập hoặc cấp quyền máy tính không hạn chế để sửa lỗi cấu hình trình duyệt.
+
+Với dịch vụ cần đăng nhập, nếu nhiệm vụ chỉ cần công cụ được dịch vụ hỗ trợ, hãy cân nhắc [kết nối ứng dụng](/vi/docs/connected-apps) trước. Giữ mật khẩu và mã xác minh ngoài trò chuyện.
+
+<ProductScreenshot id="computer-panel" alt="Bảng Máy tính yêu cầu cài trình duyệt tích hợp" caption="Fixture này hiện trạng thái cấu hình trên máy chủ không có trình duyệt." />

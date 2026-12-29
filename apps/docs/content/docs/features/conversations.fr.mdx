@@ -1,0 +1,29 @@
+---
+title: "Conversations et chats de groupe"
+description: "Choisissez un chat direct, un fil séparé ou un chat de groupe et gardez chaque tâche au bon endroit."
+publication: public
+---
+
+Un chat direct convient à un bot et à un résultat. Démarrez un nouveau fil lorsque vous avez besoin du même bot pour un autre sujet. Utilisez un chat de groupe lorsque plusieurs bots ont besoin de la même conversation et d’un brief commun.
+
+## Démarrer un nouveau fil avec le même bot
+
+1. Ouvrez le menu du bot dans la barre latérale et choisissez **Nouveau fil**.
+2. Envoyez un brief court avec le nouvel objectif et le contexte nécessaire. Ne supposez pas qu’une instruction d’un autre fil fera partie de l’historique de celui-ci.
+3. Si vous choisissez un autre modèle, vérifiez si le sélecteur change **ce fil** ou la valeur **par défaut** du bot. Les fils qui suivent la valeur par défaut peuvent changer avec elle ; ceux qui ont leur propre sélection la conservent.
+
+Un nouveau fil organise l’historique de conversation. Ce n’est pas un espace de travail distinct ni une limite d’autorisations. Vérifiez l’[accès](/fr/docs/security/approvals) du bot avant d’introduire des fichiers ou des comptes sensibles.
+
+## Démarrer un chat de groupe
+
+Utilisez **Nouveau** dans la barre latérale pour créer un chat de groupe, nommez-le d’après le projet et choisissez les bots nécessaires. Donnez une première tâche concrète à un bot nommé, par exemple : « Rédige une liste de lancement en trois points. Arrête-toi après avoir publié le brouillon ici. » N’ajoutez des membres que lorsqu’ils ont un rôle précis dans le travail partagé.
+
+Gardez les tâches sans lien dans des fils séparés. Si la demande n’a pas besoin de contexte partagé, utilisez un chat direct plutôt que de mettre des notes privées dans le groupe.
+
+## Voix et dictée [#voice-and-dictation]
+
+Les options vocales dépendent du système d'exploitation, du caractère local ou distant de l'espace de travail et du fournisseur vocal configuré sur l'hôte.
+
+- **Dictée dans le composeur (parole vers texte) :** Sur l'application macOS, la dictée utilise la reconnaissance vocale locale d'Apple (`apple-speech`) et nécessite les autorisations **Microphone** et **Reconnaissance vocale** ainsi que la dictée macOS activée dans Réglages Système. Sur Windows et Linux, l'écoute passe par `fish-audio` et envoie les extraits audio vers un service configuré au lieu de transcrire localement ; enregistrez d'abord une clé API **Fish Audio** ou votre propre clé **ElevenLabs** (la voix incluse dans l'offre ne couvre pas l'écoute). La dictée est indisponible dans un navigateur web ou sur un serveur distant.
+- **Réponses vocales (texte vers parole) :** Ouvrez **Voice** (libellé anglais si absent du pack français) dans les réglages du bot pour choisir un fournisseur : **ElevenLabs**, **Fish Audio** (`s2.1-pro` ou `s2.1-pro-free`), **Gemini** (clé Google AI Studio), **Grok (xAI)** (réutilise la clé xAI) ou un serveur local **Chatterbox** compatible OpenAI (`chatterbox-turbo` par défaut, sans clé). Les voix système intégrées ne sont disponibles que sur macOS, y compris lorsqu'un client Mac est connecté à un serveur distant.
+- **Raccourci global maintenir pour parler :** Disponible uniquement dans l'application macOS sous **Paramètres → Général**.

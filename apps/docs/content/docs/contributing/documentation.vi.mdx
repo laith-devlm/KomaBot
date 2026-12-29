@@ -1,0 +1,17 @@
+---
+title: "Cập nhật tài liệu"
+description: "Thêm hướng dẫn cặp tiếng Anh và tiếng Ả Rập rồi xác minh đầu ra tĩnh."
+publication: public
+---
+
+Thêm trang tiếng Anh dưới `apps/docs/content/docs` và dùng `.ar.mdx` cho bản tiếng Ả Rập. Giữ cùng slug, ví dụ lệnh và khóa cấu hình. Thêm cả hai trang vào thứ tự `meta.json` và `meta.ar.json` tương ứng. Dùng `publication: public` khi cả hai bản chính xác và đầy đủ.
+
+```bash
+pnpm --filter @komabot/docs validate:content
+pnpm --filter @komabot/docs types:check
+pnpm --filter @komabot/docs lint
+pnpm docs:build
+pnpm docs:preview
+```
+
+Mở địa chỉ do bản xem trước in ra. Xác minh liên kết, điều hướng di động và ảnh chụp đã đổi ở Nửa đêm và Ban ngày. Với ảnh chụp sản phẩm, dùng dữ liệu mẫu và đưa vào manifest phương pháp chụp, locale, giao diện, commit sản phẩm và SHA-256.

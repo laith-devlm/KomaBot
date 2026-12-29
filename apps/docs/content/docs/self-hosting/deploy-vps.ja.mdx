@@ -1,0 +1,75 @@
+---
+title: "VPS にデプロイする"
+description: "Linux でスタンドアロンの KomaBot ワークスペースを起動し、分離を無効にせずブラウザーライブラリまたは AppArmor サンドボックスのエラーを解決します。"
+icon: Server
+publication: public
+---
+
+これは Linux 上で **KomaBot ワークスペースサーバー** を運用する人向けです。ボットの遠隔デスクトップだけを Linux の Docker ホストで動かす場合は[ボットのデスクトップに自分の VPS を使う](/ja/docs/computers/byo-vps)を読んでください。ワークスペースをコンテナで動かす場合は [Docker Compose](/ja/docs/self-hosting/docker-compose)を使います。
+
+## ループバックでスタンドアロンのワークスペースを起動する
+
+公式のソースチェックアウト、Node.js 24 以降、`package.json` に書かれた pnpm の版を使います。専用のサービスユーザーで、リポジトリのルートからこれらのコマンドを実行します。ソースを置き換えてもワークスペースデータが残るよう、データディレクトリはチェックアウトの外に置きます。
+
+```bash
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 pnpm install --frozen-lockfile
+pnpm build:server
+pnpm exec vite build
+node dist-server/komabot.js serve --local --no-open --no-pair --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+
+**サーバー上の**別のシェルから、応答するか確認します。
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+
+`"app":"komabot"` を探します。その後、認証付き HTTPS でサーバーを公開する前に、ホストで[プロバイダーを設定](/ja/docs/providers)し、テキストだけの返信を確認します。永続的な Linux サービスにするには、サービスユーザーとして `node dist-server/komabot.js service install --port 8799 --data-dir "$HOME/komabot-data"` を実行します。表示されたコマンドを適用する前に、生成されたユニット、そのアカウント、アクセス設定を確認します。同じデータディレクトリのサービスを始める前に、前面のプロセスを止めます。
+
+## カスタムドメインと HTTPS を使う [#custom-domain]
+
+Linux と macOS では `komabot serve --domain` がループバックサーバーと並んで管理対象の Caddy `2.11.4` 子プロセスを起動し、Let's Encrypt 証明書の取得と更新を行い、`/` をアプリポート（ストリーミング有効）へ、`/hooks/*` を Webhook ポートへプロキシします。最初に `KOMABOT_CADDY_PATH`、次にデータディレクトリ内の SHA-512 検証済みダウンロード、最後に `PATH` 上の `caddy` を探します。
+
+```bash
+node dist-server/komabot.js serve --domain komabot.example.com --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+前提条件と制限:
+
+- スキームやパス、`localhost`、`.local`、`.internal`、`.invalid` を含まない公開ホスト名を指定します。
+- DNS をこのホストに向け、受信ポート `80` と `443` を開けてください。Linux の非 root ユーザーでは `sudo setcap 'cap_net_bind_service=+ep' /path/to/caddy` が必要な場合があります。
+- `--domain` は `--tailscale`、`--tunnel`、`--public-url` と併用できません。
+- `--domain` は Windows ではまだ利用できません。Windows、またはすでに nginx・Caddy・`cloudflared` で TLS を終端している場合は、ループバックの前に独自の HTTPS リバースプロキシを置き、`--public-url https://komabot.example.com` を指定してください。
+
+## Linux サーバーでのブラウザー設定
+
+組み込みブラウザーが Debian 系ホストで共有ライブラリ不足を報告したら、管理者がそのディストリビューションのパッケージをインストールします。[ブラウザーホスト設定のソース](https://github.com/laith-devlm/KomaBot/blob/main/server/browser/chrome/host-setup.ts)は `DEBIAN_PACKAGES` の下に一覧があります。ブラウザーがそのユーザーのキャッシュとデータディレクトリを使うよう、インストールと状態確認はサービスユーザーで実行します。
+
+```bash
+node dist-server/komabot.js browser install --data-dir "$HOME/komabot-data"
+node dist-server/komabot.js browser status --data-dir "$HOME/komabot-data"
+```
+
+
+### Ubuntu 24.04 のブラウザーサンドボックス
+
+Ubuntu 24.04 は既定で非特権ユーザー名前空間を制限します（`kernel.apparmor_restrict_unprivileged_userns = 1`）。Chromium が **No usable sandbox** と報告しても、KomaBot は分離を自動では無効にしません。システム全体の制限は残し、管理者が、サービスが実際に起動するブラウザー実行ファイルにだけサンドボックスを許可します。
+
+1. 正確な実行ファイルを特定します。それと、それを含むすべてのディレクトリが root 所有で、非特権ユーザーが置き換えたり変更したりできないようにします。ホームディレクトリのキャッシュ、AppImage のマウント、書き込み可能な場所へのシンボリックリンク、グロブではなく、`/opt` 配下の固定位置を使います。
+2. 管理されたスタンドアロンブラウザーでは、root 所有の `/etc/apparmor.d/komabot-chrome` を作ります。次の形を使い、実行ファイルを確認済みの絶対パスに置き換えます。インストール済みの KomaBot Debian パッケージがすでにブラウザー用プロファイルを提供している場合は、重複した添付を足さずそのプロファイルを使います。
+
+   ```text
+   abi <abi/4.0>,
+   include <tunables/global>
+
+   profile komabot-chrome /opt/komabot-browser/chrome flags=(unconfined) {
+     userns,
+   }
+   ```
+
+
+3. `sudo systemctl reload apparmor` で AppArmor を再読み込みします。再読み込みが成功し、サービスがプロファイルに書いた実行ファイルを実際に使っていることを確認します。KomaBot を再起動し、公開テストページを開き、サンドボックスエラーなし、かつ `KOMABOT_BROWSER_SANDBOX=0` なしでブラウザーが起動することを確認します。
+
+マルチテナントまたは信頼できないホストで、制限のないユーザー名前空間を全体で有効にしたり、対処として `KOMABOT_BROWSER_SANDBOX=0` を設定したりしないでください。このホストプロファイルは、管理されたデスクトップコンテナ内の Chromium の分離機構ではありません。

@@ -1,0 +1,16 @@
+---
+title: "验收新的工作区主机"
+description: "在让其他人加入之前，检查本地健康状态、模型是否就绪，以及数据能否保留。"
+publication: public
+---
+
+从 [Docker Compose](/zh/docs/self-hosting/docker-compose) 或[已构建的独立服务器](/zh/docs/self-hosting/deploy-vps)开始。使用专用操作系统账户和测试工作区。
+
+1. 以本地访问启动服务器。更改绑定地址之前，先从主机[检查健康状态](/zh/docs/troubleshooting/startup-and-ports)。
+2. 配置一个模型，发送一条不敏感的文本提示。确认重新加载浏览器后回复仍在。
+3. 记下监听地址和数据位置。在隔离的工作区中测试[备份与恢复](/zh/docs/self-hosting/data-and-backups)。
+4. 允许其他人连接之前，复查身份验证和权限。
+
+<ProductScreenshot id="workspace-backup" alt="管理员的导入与导出设置，其中有备份控件" caption="应用内控件是复制已停止服务器数据目录的替代办法。两种备份包含的数据并不相同。" />
+
+如果健康检查成功而聊天失败，请检查主机上的提供方。如果本地客户端可用而远程客户端无法到达服务器，请在更改凭据之前检查已批准的连接和主机名。

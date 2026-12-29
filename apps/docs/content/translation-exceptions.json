@@ -1,0 +1,98 @@
+{
+  "es": {
+    "getting-started/quick-tour": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    }
+  },
+  "fr": {
+    "getting-started/quick-tour": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    }
+  },
+  "hi": {
+    "computers/index": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    },
+    "getting-started/first-bot": {
+      "extraIdentifiers": ["newBot.create"],
+      "reason": "Names the create-bot key that is absent from the Hindi pack, so the control stays English."
+    },
+    "getting-started/quick-tour": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    }
+  },
+  "it": {
+    "getting-started/quick-tour": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    }
+  },
+  "ko": {
+    "getting-started/quick-tour": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    }
+  },
+  "pl": {
+    "getting-started/quick-tour": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    }
+  },
+  "ru": {
+    "getting-started/quick-tour": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    }
+  },
+  "tr": {
+    "computers/index": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    },
+    "getting-started/quick-tour": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    }
+  },
+  "uk": {
+    "computers/index": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    },
+    "getting-started/first-bot": {
+      "extraIdentifiers": ["newBot.create"],
+      "reason": "Names the create-bot key that is absent from the Ukrainian pack, so the control stays English."
+    },
+    "getting-started/quick-tour": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    }
+  },
+  "vi": {
+    "computers/index": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    },
+    "getting-started/quick-tour": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    }
+  },
+  "zh": {
+    "getting-started/quick-tour": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    }
+  },
+  "zh-tw": {
+    "getting-started/quick-tour": {
+      "extraIdentifiers": ["botPanel.tab.computer"],
+      "reason": "Names the desktop key that is absent, so the Computer panel label stays English. The English page has no inline code."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+---
+title: "Konfiguracja własnego agenta ACP"
+description: "Zarejestruj zaufane lokalne polecenie ACP i sprawdź wykrywanie modeli poleceniem tekstowym."
+publication: public
+---
+
+Użyj tego, gdy agent udostępnia **Agent Client Protocol** przez standardowe wejście i wyjście, a obszar roboczy oferuje własnych dostawców ACP. Zainstaluj agenta i zaloguj się na maszynie i koncie, które uruchamiają KomaBot.
+
+Zatrzymaj obszar roboczy i zrób kopię jego `config.json`. Dodaj wpis do istniejącego obiektu `instances`, z nowym identyfikatorem instancji. Ten przykład używa polecenia zastępczego. Zastąp je rzeczywistym poleceniem stdio ACP dostawcy.
+
+```json
+{
+  "instances": {
+    "my-agent": {
+      "driver": "customAcp",
+      "displayName": "My Agent",
+      "config": { "cli": "my-agent acp" }
+    }
+  }
+}
+```
+
+Uruchom obszar roboczy ponownie i szukaj nazwy wyświetlanej w wyborze modelu bota. Wybierz wykryty model albo **Agent default**. Wypróbuj polecenie tylko tekstowe, zanim włączysz narzędzia MCP, edycję plików lub dostęp do komputera.
+
+Jeśli nie znaleziono modelu, sprawdź, czy polecenie jest na hoście obszaru roboczego, czy konto usługi może je wykonać i czy proces poprawnie uruchamia ACP. Możliwości i prośby o uprawnienia określa agent oraz opcje, które ogłasza.

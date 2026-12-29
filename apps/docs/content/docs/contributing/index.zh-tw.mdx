@@ -1,0 +1,14 @@
+---
+title: "參與貢獻"
+description: "準備一份原始碼取出，並找到產品或文件變更所需的檢查。"
+publication: public
+---
+
+閱讀存放庫的[貢獻指南](https://github.com/laith-devlm/KomaBot/blob/main/CONTRIBUTING.md)。使用 Node.js 24 或更高版本，以及根套件清單中宣告的 pnpm 版本。
+
+```bash
+pnpm install --frozen-lockfile
+pnpm typecheck
+```
+
+應用程式和伺服器的開發指令是分開的。檢查介面或對話行為時，用一次性工作區和假引擎執行。存放庫的代理說明描述了控制夾具。`apps/docs` 下的變更使用[文件流程](/zh-tw/docs/contributing/documentation)。

@@ -1,0 +1,25 @@
+---
+title: Provedores de modelos
+description: Escolha uma CLI de agente ou uma conexão por API e selecione um modelo pronto para seu bot.
+publication: public
+---
+
+Um **provedor** fornece o modelo ou o ambiente de execução do agente que o bot usa. Um **mecanismo** é a integração do KomaBot com esse ambiente. Um modelo pode aparecer no seletor antes de estar pronto: o mecanismo precisa conseguir fazer login ou usar uma chave configurada.
+
+## Escolha como se conectar
+
+| Se você tem… | Use… | Onde configurar |
+|---|---|---|
+| Uma conta para uma CLI de agente, como Claude Code ou Codex | O mecanismo correspondente | Instale a CLI e faça login no computador que executa o espaço de trabalho, com o usuário que executa o KomaBot. |
+| Uma chave de API | O campo de chave do provedor correspondente | Insira a chave em **Configurações → Integração e provedores**, não no chat. Confira o destino das solicitações e as regras de cobrança antes de usá-la. |
+| Um provedor configurado no OpenCode | O mecanismo OpenCode | Use a instalação e o login do OpenCode que o KomaBot realmente vai usar. Consulte as [notas sobre provedores no repositório](https://github.com/laith-devlm/KomaBot/blob/main/model-providers.md) para ver diferenças entre versões. |
+
+A conta de um provedor é separada da conta do KomaBot. Os modelos, as ferramentas, os métodos de autenticação e os limites de uso dependem do provedor e do mecanismo instalado. Não presuma que um plano ou uma chave de um provedor dê acesso a outro.
+
+## Selecione e teste um modelo
+
+Em **Configurações → Integração e provedores → Provedores**, abra o provedor desejado e siga as instruções exibidas. Se instalou uma CLI ou fez login fora do KomaBot, use **Verificar novamente** quando a opção estiver disponível. Em seguida, selecione um modelo pronto no seletor do bot e faça um [teste só com texto](/pt-br/docs/getting-started/first-bot). Uma API acessível ou um nome na lista não confirma que sua conta pode executar aquele modelo.
+
+Se estiver configurando um espaço de trabalho remoto ou o modelo não responder, consulte [Verifique o mecanismo no host](/pt-br/docs/providers/engine-setup) e [O que fazer quando não há resposta](/pt-br/docs/troubleshooting/no-reply).
+
+<ProductScreenshot id="model-selection" alt="Seletor de modelos mostrando a que parte do app a mudança se aplica" caption="O exemplo mostra um mecanismo fictício de verificação. Use os modelos disponíveis no seu provedor." />

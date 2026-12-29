@@ -1,0 +1,19 @@
+---
+title: "Relire un petit changement de code"
+description: "Relire un diff avec un agent de code et séparer les constats des modifications."
+publication: public
+---
+
+Configurez un [agent de code sur l’hôte de l’espace de travail](/fr/docs/providers/engine-setup). Utilisez une copie jetable avec un petit changement et sans identifiants.
+
+1. Ouvrez un nouveau fil et sélectionnez l’agent de code. Donnez le chemin du dépôt prévu et demandez-lui d’inspecter le diff et de signaler une régression probable.
+2. Réglez un [niveau d’approbation](/fr/docs/security/approvals) adapté à la relecture. Demandez à l’agent de proposer un test ciblé et de s’arrêter avant de modifier des fichiers.
+3. Confirmez chaque fichier cité et reproduisez le constat dans votre propre copie. Examinez toute demande d’exécuter une commande avant de l’accepter.
+
+<ProductScreenshot id="bot-approvals" alt="Réglages du bot avec les contrôles d’approbation d’action et d’envoi" />
+
+En [mode avancé](/fr/docs/getting-started/configuration), ouvrez le panneau du bot dans la conversation et choisissez **Inspector**. Examinez l’activité du tour sélectionné à côté du diff et de vos tests. Ce qui s’affiche dépend du moteur et de ce qu’il rapporte.
+
+<ProductScreenshot id="inspector" alt="Inspector ouvert à côté d’une conversation d’exemple terminée" caption="Un tour d’exemple du moteur de test local." />
+
+Si l’agent ouvre le mauvais dossier, vérifiez où tourne l’espace de travail et quel chemin de projet a été fourni. Pour un agent personnalisé, voir la [découverte ACP](/fr/docs/providers/custom-acp).

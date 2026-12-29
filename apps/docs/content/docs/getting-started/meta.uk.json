@@ -1,0 +1,10 @@
+{
+  "title": "Початок роботи",
+  "icon": "Rocket",
+  "pages": [
+    "installation",
+    "quick-tour",
+    "first-bot",
+    "configuration"
+  ]
+}

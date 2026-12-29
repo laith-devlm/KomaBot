@@ -1,0 +1,16 @@
+---
+title: "Einen neuen Arbeitsbereichs-Host prüfen"
+description: "Prüfe lokale Erreichbarkeit, Modellbereitschaft und Datensicherung, bevor andere Personen den Host nutzen."
+publication: public
+---
+
+Beginne mit [Docker Compose](/de/docs/self-hosting/docker-compose) oder einem [eigenständigen Server](/de/docs/self-hosting/deploy-vps). Nutze ein eigenes Betriebssystemkonto und einen Test-Arbeitsbereich.
+
+1. Starte den Server mit lokalem Zugriff. Prüfe [seine Erreichbarkeit](/de/docs/troubleshooting/startup-and-ports) vom Host aus, bevor du Bind-Adressen änderst.
+2. Richte ein Modell ein und sende eine unkritische Textanweisung. Bestätige, dass die Antwort nach einem Neuladen des Browsers noch da ist.
+3. Notiere die lauschende Adresse und den Speicherort der Daten. Teste [Sicherung und Wiederherstellung](/de/docs/self-hosting/data-and-backups) in einem isolierten Arbeitsbereich.
+4. Prüfe Authentifizierung und Berechtigungen, bevor sich jemand anderes verbindet.
+
+<ProductScreenshot id="workspace-backup" alt="Die Einstellungen Import und Export einer Administration mit Sicherungskontrollen" caption="Die Steuerelemente in der App sind eine Alternative zum Kopieren des Datenverzeichnisses eines gestoppten Servers. Die beiden Sicherungen enthalten nicht dieselben Daten." />
+
+Wenn die Erreichbarkeit stimmt und der Chat nicht, prüfe den Anbieter auf dem Host. Wenn ein lokaler Client funktioniert und ein entfernter Client den Server nicht erreicht, prüfe die freigegebene Verbindung und den Hostnamen, bevor du Zugangsdaten änderst.

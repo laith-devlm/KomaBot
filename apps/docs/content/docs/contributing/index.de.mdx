@@ -1,0 +1,14 @@
+---
+title: "Mitwirken"
+description: "Richte einen Quell-Checkout ein und finde die Prüfungen für Produkt- oder Dokumentationsänderungen."
+publication: public
+---
+
+Lies den [Leitfaden für Beitragende](https://github.com/laith-devlm/KomaBot/blob/main/CONTRIBUTING.md) des Repositorys. Nutze Node.js 24 oder neuer und die im Paketmanifest der Wurzel genannte pnpm-Version.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm typecheck
+```
+
+App und Server haben getrennte Entwicklungsbefehle. Führe sie mit einem wegwerfbaren Arbeitsbereich und einer Fake-Engine aus, wenn du Oberfläche oder Unterhaltungsverhalten prüfst. Die Agentennotizen des Repositorys beschreiben das Kontroll-Fixture. Für Änderungen unter `apps/docs` nutze den [Dokumentationsablauf](/de/docs/contributing/documentation).

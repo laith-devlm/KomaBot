@@ -1,0 +1,18 @@
+---
+title: "Ana bilgisayardaki bir motoru kontrol etmek"
+description: "Bir aracı CLI’yi hangi kullanıcının ve makinenin çalıştırdığını ve KomaBot’un hangi kurulumu kullandığını bulun."
+publication: public
+---
+
+Bir aracı CLI, KomaBot sunucusunun çalıştığı yerde çalışır. Masaüstü çalışma alanında bu normalde şu anki bilgisayarınız ve hesabınızdır. Uzak veya kapsayıcıdaki bir çalışma alanında uzak ana bilgisayar veya hizmet kapsayıcısıdır. Dizüstü bilgisayarda bir CLI’de oturum açmak uzak kopyada oturum açmaz.
+
+## Çalışma alanının motorunu kontrol etmek
+
+1. Çalışma alanını ve ana bilgisayarını belirleyin. Docker Compose içinde çalışıyorsa aracı dışarıdaki işletim sisteminden değil, `komabot` hizmetinden inceleyin.
+2. Sağlayıcı ayarlarında motorun algılanan sürümünü ve hazırlığını kontrol edin. Hem KomaBot’un yönettiği bir CLI hem de kabuğunuzun `PATH` değerinde başka bir kopya varsa, arayüz terminalinizin başlattığından farklı bir kurulumu bildiriyor olabilir. OpenCode bir örnektir.
+3. Gerekli oturumu, o motor ve ana bilgisayar için sağlayıcının kendi akışıyla tamamlayın. Bir parolayı, anahtarı veya cihaz kodunu bot konuşmasına yapıştırmayın.
+4. Varsa **Yeniden kontrol et** kullanın, botta modeli seçin ve ikinci bir yalnızca metin istemi deneyin. Sağlayıcı oturumu ile model seçici ayrı kontrollerdir.
+
+<ProductScreenshot id="provider-settings" alt="Kullanılabilir kurulum denetimleri olan entegrasyon ve sağlayıcı ayarları" caption="Örnek çalışma alanı yerel bir deneme motoru kullanır. Sağlayıcı oturumu ve kullanılabilir modeller yapılandırmanıza bağlıdır." />
+
+CLI yerine bir API anahtarı kullanıyorsanız anahtarı ve modeli yapılandırılmış sağlayıcıyla kontrol edin. Özel bir URL girdinizi ve anahtarınızı başka bir işletmeciye gönderebilir; yalnızca güvendiğiniz bir uç nokta kullanın. Bir hizmet veya botla ortam değişkenlerini paylaşmadan önce [Güvenlik ve gizlilik](/tr/docs/security) sayfasını okuyun.

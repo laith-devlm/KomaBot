@@ -1,0 +1,30 @@
+---
+title: "컴퓨터"
+description: "브라우저만 쓰는 일과 데스크톱 사이에서 고르고, 도구를 어느 호스트가 실행하는지 알아요."
+publication: public
+---
+
+작업에 맞는 가장 작은 컴퓨터 접근을 고르세요. 봇이 답장만 쓰면 브라우저나 데스크톱이 필요 없어요. 외부 서비스 데이터가 필요하면 화면 접근을 주기 전에 알맞은 [연결된 앱](/ko/docs/connected-apps)이 있는지 확인하세요.
+
+| 작업 | 시작 | 확인할 것 |
+|---|---|---|
+| 공개 웹 페이지 열기 | [기본 브라우저](/ko/docs/computers/built-in-browser) | 이 봇에 브라우저가 켜져 있고 모델과 작업 공간 호스트가 지원해요. |
+| 내가 가진 서버의 Linux 데스크톱 | [내 VPS](/ko/docs/computers/byo-vps) | 작업 공간 호스트가 SSH 별칭으로 Linux Docker 호스트에 닿을 수 있어요. 작업 공간 자체는 옮기지 않아요. |
+| 쓸 수 있는 데스크톱이나 호스트 컴퓨터 | **컴퓨터** 패널 또는 봇 접근 설정 | 사용 가능 여부는 운영 체제, 데스크톱 세션, 설정, 권한에 달려 있어요. 화면 미리보기는 입력이나 자동화가 동작한다는 증거가 아니에요. |
+
+## 위치를 헷갈리지 않기
+
+**작업 공간 호스트**는 채팅을 저장하고, KomaBot 서버를 실행하고, 모델 엔진을 호출해요. **봇에 선택된 컴퓨터**는 브라우저나 데스크톱 도구가 동작하는 곳이에요. 다른 기계일 수 있어요. 작업 공간 자체를 다른 호스트에서 실행하려면 [셀프 호스팅](/ko/docs/self-hosting)을 읽으세요.
+
+로그인한 계정, 파일, 데스크톱과 상호작용하게 하기 전에 대상을 검토하세요. 보이는 미리보기는 다른 사람의 컴퓨터 접근을 주지 않고, 당신을 대신한 동작을 승인하지 않아요.
+
+## Linux 로컬 제어 [#linux-local-control]
+
+Linux 로컬 데스크톱 제어는 `--no-overlay --permission-mode standard`로 실행되는 고정 버전 `cua-driver`(`0.41.3`) 기반의 선택형 x64 베타입니다(`cua-local-control.json`, 스키마 버전 `2`). 화면 미리 보기와는 별개입니다(X11은 `direct`, Wayland는 `portal-picker`, 헤드리스는 `none`).
+
+- **X11 / Xorg:** 활성 `DISPLAY`가 있을 때 `linux-x11-supervised`로 지원됩니다.
+- **일반 Wayland 세션(GNOME 포함):** 공유 포인터/키보드 시트 격리가 활성화되지 않아 기능 계층에서 차단됩니다(`linux-wayland-seat-safety-blocked`). 로그아웃 후 Ubuntu on Xorg 같은 Xorg 세션을 선택하세요.
+- **Omarchy(Arch + Hyprland):** 유일하게 지원되는 Wayland 예외입니다(`linux-wayland-hyprland-supervised`). 활성 컴포지터에 `cua-hyprland-plugin` 입력 빌드가 로드되어 있어야 하며(`abi.match === true`, `protocol >= 3`), 시작할 때마다 상태를 다시 확인합니다.
+- **기타 아키텍처 및 헤드리스 호스트:** 지원되지 않습니다(`x64` 외 `unsupported-architecture`, 데스크톱 세션 없음 `headless-session`).
+
+Linux 세션이 로컬 제어를 지원하지 않는다면 [내장 브라우저](/ko/docs/computers/built-in-browser) 또는 [원격 VPS 데스크톱](/ko/docs/computers/byo-vps)을 사용하세요.

@@ -1,0 +1,18 @@
+---
+title: Eine Engine auf dem Host prüfen
+description: Finde heraus, welcher Benutzer und welcher Rechner eine Agenten-CLI ausführen, und prüfe, welche Installation KomaBot nutzt.
+publication: public
+---
+
+Eine Agenten-CLI läuft dort, wo der KomaBot-Server läuft. Bei einem Desktop-Arbeitsbereich sind das normalerweise dein aktueller Computer und dein Benutzerkonto. Bei einem entfernten oder containerisierten Arbeitsbereich sind es der entfernte Host oder der Dienst-Container. Eine Anmeldung bei einer CLI auf deinem Laptop meldet die entfernte Kopie nicht an.
+
+## Die Engine des Arbeitsbereichs prüfen
+
+1. Bestimme den Arbeitsbereich und seinen Host. Wenn er in Docker Compose läuft, prüfe das Werkzeug aus dem Dienst `komabot` und nicht vom Betriebssystem außerhalb des Containers.
+2. Prüfe in den Anbietereinstellungen die erkannte Version und die Bereitschaft der Engine. Wenn du sowohl eine von KomaBot verwaltete CLI als auch eine Kopie im `PATH` deiner Shell hast, kann die Oberfläche eine andere Installation melden als die, die dein Terminal startet. OpenCode ist ein Beispiel dafür.
+3. Schließe die nötige Anmeldung beim Anbieter mit dessen eigenem Ablauf für diese Engine und diesen Host ab. Füge kein Passwort, keinen Schlüssel und keinen Gerätecode in eine Bot-Unterhaltung ein.
+4. Nutze **Erneut prüfen** (in manchen Ansichten **Check again**), wenn die Option verfügbar ist, wähle das Modell im Bot und probiere eine zweite rein textliche Anweisung. Die Anmeldung beim Anbieter und die Modellauswahl sind getrennte Prüfungen.
+
+<ProductScreenshot id="provider-settings" alt="Integrations- und Anbietereinstellungen mit den verfügbaren Einrichtungsoptionen" caption="Der Beispiel-Arbeitsbereich nutzt eine lokale Test-Engine. Anmeldung beim Anbieter und verfügbare Modelle hängen von deiner Konfiguration ab." />
+
+Wenn du einen API-Schlüssel statt einer CLI nutzt, prüfe Schlüssel und Modell beim eingerichteten Anbieter. Eine eigene URL kann deine Eingabe und deinen Schlüssel an einen anderen Betreiber senden. Nutze nur einen Endpunkt, dem du vertraust. Lies [Sicherheit und Datenschutz](/de/docs/security), bevor du Umgebungsvariablen mit einem Dienst oder einem Bot teilst.

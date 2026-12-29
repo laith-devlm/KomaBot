@@ -1,13 +1,10 @@
 'use client';
 
-import { useId, useRef } from 'react';
-import { Expand, X } from 'lucide-react';
-import { copy, type Locale } from '@/lib/i18n';
+import { useDocsLocale } from './provider';
 import type { Capture } from '@/lib/screenshots';
 
 type Props = {
   captures: Capture[];
-  locale: Locale;
   resolvedLocale: string;
   verification: 'fixture-ui' | 'runtime-verified';
   alt: string;
@@ -20,18 +17,11 @@ function CaptureSet({ captures, alt }: Pick<Props, 'captures' | 'alt'>) {
   ));
 }
 
-export function ProductScreenshot({ captures, locale, resolvedLocale, verification, alt, caption }: Props) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const label = useId();
-  const t = copy[locale];
-  const name = `${t.zoom}: ${alt}`;
+export function ProductScreenshot({ captures, resolvedLocale, verification, alt, caption }: Props) {
+  const { locale, copy: t } = useDocsLocale();
   return (
     <figure className="product-screenshot">
-      <button type="button" ref={trigger} className="product-screenshot-trigger" aria-label={name} onClick={() => dialog.current?.showModal()}>
-        <CaptureSet captures={captures} alt={alt} />
-        <span className="product-screenshot-expand" aria-hidden="true"><Expand /></span>
-      </button>
+      <div className="product-screenshot-frame"><CaptureSet captures={captures} alt={alt} /></div>
       {(caption || resolvedLocale !== locale || verification === 'fixture-ui') && (
         <figcaption>
           {caption && <span>{caption} </span>}
@@ -39,15 +29,6 @@ export function ProductScreenshot({ captures, locale, resolvedLocale, verificati
           {verification === 'fixture-ui' && <span>{t.fixtureImage}</span>}
         </figcaption>
       )}
-      <dialog className="product-screenshot-dialog" ref={dialog} aria-labelledby={label} onClose={() => trigger.current?.focus()}>
-        <header>
-          <span id={label}>{alt}</span>
-          <form method="dialog"><button className="docs-control" aria-label={t.close} autoFocus><X aria-hidden="true" /></button></form>
-        </header>
-        <div className="product-screenshot-detail" tabIndex={0} aria-label={alt}>
-          <CaptureSet captures={captures} alt={alt} />
-        </div>
-      </dialog>
     </figure>
   );
 }

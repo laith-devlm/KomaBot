@@ -1,0 +1,16 @@
+---
+title: "Validar un host nuevo del espacio de trabajo"
+description: "Comprueba el estado local, la disponibilidad del modelo y la conservación de los datos antes de incorporar a otras personas."
+publication: public
+---
+
+Empieza con [Docker Compose](/es/docs/self-hosting/docker-compose) o un [servidor independiente](/es/docs/self-hosting/deploy-vps). Usa una cuenta de sistema dedicada y un espacio de trabajo de prueba.
+
+1. Arranca el servidor con acceso local. Comprueba [su estado](/es/docs/troubleshooting/startup-and-ports) desde el host antes de cambiar las direcciones de enlace.
+2. Configura un modelo y envía una instrucción de texto no sensible. Confirma que la respuesta sigue ahí después de recargar el navegador.
+3. Anota la dirección de escucha y la ubicación de los datos. Prueba una [copia de seguridad y una restauración](/es/docs/self-hosting/data-and-backups) en un espacio de trabajo aislado.
+4. Revisa la autenticación y los permisos antes de permitir que se conecte otra persona.
+
+<ProductScreenshot id="workspace-backup" alt="Ajustes de importación y exportación del administrador con los controles de copia de seguridad" caption="Los controles de la app son una alternativa a copiar el directorio de datos de un servidor detenido. Las dos copias no contienen los mismos datos." />
+
+Si el estado responde y el chat no, comprueba el proveedor en el host. Si un cliente local funciona y un cliente remoto no alcanza el servidor, revisa la conexión aprobada y el nombre de host antes de cambiar credenciales.

@@ -1,0 +1,19 @@
+---
+title: "Começar pelo navegador integrado"
+description: "Verifique o acesso ao navegador com uma página pública antes de usá-lo em um trabalho que dependa de login."
+publication: public
+---
+
+O navegador integrado é o do bot, com a própria sessão, e não as abas conectadas do seu navegador do dia a dia. O modelo do bot, as configurações do espaço de trabalho e a escolha do computador podem afetar a disponibilidade.
+
+## Experimentar uma página que não precisa de conta
+
+1. Comece com um bot que [consiga responder no chat](/pt-br/docs/getting-started/first-bot). Verifique o acesso **Browser** nas configurações do bot e confirme que o computador não está em **Off**. Esses rótulos permanecem em inglês se o pacote em português não os traduzir.
+2. Peça ao bot que abra `https://example.com/` no navegador dele e informe só o título da página, sem entrar nem enviar nada.
+3. Se houver uma prévia do navegador, abra o painel **Computador** para comparar a página mostrada com a resposta do bot. Uma prévia confirma o que você vê, não que você possa digitar nem que o login de uma conta funcione.
+
+Se o bot não conseguir abrir a página, olhe o erro antes de mudar permissões. Em um host independente, `komabot browser status` informa a configuração do navegador para o usuário de serviço atual e o diretório de dados. No Linux, bibliotecas ausentes e **No usable sandbox** têm remédios diferentes; veja [Configuração do navegador em servidores Linux](/pt-br/docs/self-hosting/deploy-vps). Não desative o isolamento nem conceda acesso irrestrito ao computador para corrigir um erro de configuração do navegador.
+
+Para um serviço que exige login, considere primeiro [uma conexão de app](/pt-br/docs/connected-apps) quando a tarefa só precisar das ferramentas compatíveis desse serviço. Mantenha senhas e códigos de verificação fora do chat.
+
+<ProductScreenshot id="computer-panel" alt="Painel Computador pedindo para instalar o navegador integrado" caption="Este fixture mostra o estado de configuração em um host onde o navegador não está disponível." />

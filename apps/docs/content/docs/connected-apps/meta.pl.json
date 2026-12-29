@@ -1,0 +1,8 @@
+{
+  "title": "Połączone aplikacje",
+  "icon": "Plug",
+  "pages": [
+    "app-access",
+    "mcp-servers"
+  ]
+}

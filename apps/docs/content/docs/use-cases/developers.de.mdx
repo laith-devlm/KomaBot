@@ -1,0 +1,19 @@
+---
+title: "Eine kleine Codeänderung prüfen"
+description: "Prüfe einen Diff mit einem Coding-Agenten und trenne Befunde von Änderungen."
+publication: public
+---
+
+Richte einen [Coding-Agenten auf dem Host des Arbeitsbereichs](/de/docs/providers/engine-setup) ein. Nutze einen wegwerfbaren Checkout mit einer kleinen Änderung und ohne Zugangsdaten.
+
+1. Öffne einen neuen Thread und wähle den Coding-Agenten. Gib den vorgesehenen Repository-Pfad an und lass den Diff prüfen und eine wahrscheinliche Regression benennen.
+2. Setze eine [Freigabestufe](/de/docs/security/approvals), die zur Codeprüfung passt. Der Agent soll einen gezielten Test vorschlagen und vor Dateiänderungen stoppen.
+3. Bestätige jede genannte Datei und reproduziere den Befund in deinem eigenen Checkout. Prüfe jede Bitte, einen Befehl auszuführen, bevor du sie annimmst.
+
+<ProductScreenshot id="bot-approvals" alt="Bot-Einstellungen mit Kontrollen für Handlungs- und ausgehende Freigabe" />
+
+Im [erweiterten Modus](/de/docs/getting-started/configuration) öffne das Bot-Panel in der Unterhaltung und wähle **Inspector** (englische Beschriftung, wenn das deutsche Paket sie nicht übersetzt). Prüfe die Aktivität des gewählten Durchgangs neben Diff und Testergebnis. Was angezeigt wird, hängt von der Engine und ihrer Meldung ab.
+
+<ProductScreenshot id="inspector" alt="Inspector neben einer abgeschlossenen Beispielunterhaltung" caption="Ein Beispieldurchgang der lokalen Test-Engine." />
+
+Öffnet der Agent den falschen Ordner, prüfe, wo der Arbeitsbereich läuft und welcher Projektpfad angegeben wurde. Für einen eigenen Agenten siehe [ACP-Erkennung](/de/docs/providers/custom-acp).

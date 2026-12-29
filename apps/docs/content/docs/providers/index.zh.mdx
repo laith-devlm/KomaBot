@@ -1,0 +1,25 @@
+---
+title: "模型提供方"
+description: "在代理 CLI 和 API 连接之间选择，然后为机器人选择已就绪的模型。"
+publication: public
+---
+
+**提供方**提供机器人使用的模型或代理运行时。**引擎**是 KomaBot 与该运行时的集成。选择器中的模型在其引擎能够登录或使用已配置的密钥之前，不一定就绪。
+
+## 选择连接方式
+
+| 如果你有… | 使用… | 设置发生在哪里 |
+|---|---|---|
+| 代理 CLI 账户，例如 Claude Code 或 Codex | 匹配的引擎 | 在运行工作区的计算机上，以运行 KomaBot 的用户身份安装并登录。 |
+| API 密钥 | 匹配提供方的密钥字段 | 在 **集成与提供方** 中输入，不要在聊天中输入。使用前复查目的地和计费政策。 |
+| 在 OpenCode 中配置的提供方 | OpenCode 引擎 | 使用 KomaBot 实际会运行的 OpenCode 安装和登录。版本差异见[仓库的提供方说明](https://github.com/laith-devlm/KomaBot/blob/main/model-providers.md)。 |
+
+提供方账户与 KomaBot 账户是分开的。具体模型、工具支持、认证方法和使用限制取决于该提供方和已安装的引擎。不要假定一个提供方的方案或密钥能访问另一个提供方。
+
+## 选择并检查模型
+
+在 **集成与提供方 → 提供方** 中打开相关提供方并按照显示的设置操作。如果你在 KomaBot 之外安装或登录了 CLI，请在提供的地方使用 **重新检测**。然后在机器人的选择器中选择已就绪的模型，并发送一次[纯文本测试](/zh/docs/getting-started/first-bot)。可到达的 API 或列表中的模型名称并不能证明你的账户可以运行该模型。
+
+如果你正在设置远程工作区，或模型没有回复，请参阅[检查主机上的引擎](/zh/docs/providers/engine-setup)和[没有回复时](/zh/docs/troubleshooting/no-reply)。
+
+<ProductScreenshot id="model-selection" alt="显示模型更改范围的模型选择器" caption="示例列出一个虚假的验证引擎。请使用你的提供方可用的模型。" />

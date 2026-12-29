@@ -1,0 +1,26 @@
+---
+title: "Chạy KomaBot bằng Docker Compose"
+description: "Khởi động không gian làm việc Docker Compose chỉ vòng lặp của kho, kiểm tra sức khỏe và giữ ổ dữ liệu."
+publication: public
+---
+
+Bạn cần bản lấy mã KomaBot và Docker Compose với vùng chứa Linux. Quy trình này dùng `compose.yaml` ở gốc kho, không phải công thức Podman riêng. Lệnh chạy trên ngữ cảnh Docker đang chọn; trước khi bắt đầu hãy xác nhận đó là máy chủ định dùng.
+
+## Khởi động cục bộ
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Mở `http://localhost:8080` từ máy chủ Docker. Các mặc định này không cần tệp `.env`. Nếu trang không có, kiểm trên máy đó `docker compose ps` và `docker compose logs --tail=80 komabot caddy`. Kiểm sức khỏe ứng dụng và cổng máy chủ của Caddy là hai việc khác nhau: ứng dụng có thể đang chạy trong khi cổng đã công bố không tới được.
+
+Nếu không gian làm việc yêu cầu ghép đôi, chạy `docker compose exec komabot komabot pair` trên máy chủ Docker. Dùng liên kết một cách riêng tư trong trình duyệt tới được URL đã cấu hình, hoặc trong ứng dụng máy tính tại **＋ → Connect to a server…** (nhãn menu tiếng Anh; gói tiếng Việt không có khóa này). URL trong liên kết mặc định là của máy chủ Docker; mở trên máy khác sẽ trỏ tới `localhost` của máy đó.
+
+## Cấu hình và giữ dữ liệu
+
+Để thay đổi, sao chép `.env.example` ở gốc thành `.env`. `KOMABOT_HTTP_PORT` điều khiển cổng máy chủ; để `KOMABOT_BIND_ADDRESS=127.0.0.1` cho truy cập cục bộ. Nếu dùng proxy HTTPS cục bộ đáng tin, chẳng hạn Tailscale Serve, [ghi chú triển khai Compose](https://github.com/laith-devlm/KomaBot/blob/main/deploy/local/README.md) của kho mô tả các thiết lập tương ứng `KOMABOT_HTTPS_HOST` và `KOMABOT_PUBLIC_URL`. Đừng công bố trực tiếp máy chủ KomaBot hoặc cổng webhook.
+
+Dữ liệu không gian làm việc và đăng nhập engine nằm trong ổ có tên gắn tại `/data`. Sao lưu khi ứng dụng đã dừng; sao chép cơ sở SQLite đang chạy không phải bản sao lưu đầy đủ đáng tin. `docker compose stop` dừng dịch vụ mà không xóa ổ. Tránh `docker compose down -v`: lệnh này xóa ổ do Compose quản lý.
+
+Để cập nhật ảnh, hãy sao lưu rồi chạy `docker compose build --pull` rồi `docker compose up -d`. Sau khi khởi động lại, kiểm không gian làm việc và nhà cung cấp đã chọn.

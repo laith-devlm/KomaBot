@@ -1,0 +1,57 @@
+---
+title: "Statistiques d’usage"
+description: "Contrôles facultatifs des statistiques produit et liste complète des événements que KomaBot peut envoyer."
+icon: ShieldCheck
+publication: public
+---
+
+Les statistiques d’usage dans KomaBot sont facultatives. Vous pouvez les désactiver à tout moment dans **Réglages → Général → Statistiques d'usage**.
+
+L’app envoie des événements nommés avec des propriétés choisies et désactive la capture automatique des clics et des vues de page. Ce réglage concerne les statistiques produit. Les requêtes au modèle et l’activité des services connectés suivent les réglages de ces services.
+
+## Événements
+
+| Événement | Objet |
+|---|---|
+| `advanced_back_notice` | Avis affiché au retour du mode avancé. |
+| `announcement` | Interaction avec une annonce produit dans l’app. |
+| `api_key_removed` | Une clé d’API a été retirée des réglages. |
+| `api_key_saved` | Une clé d’API a été enregistrée dans les réglages. |
+| `app_active` | Battement périodique d’une session active. |
+| `app_first_open` | Enregistré au premier lancement d’une nouvelle installation. |
+| `app_opened` | Enregistré à l’ouverture de l’application. |
+| `app_snapshot` | Instantané quotidien agrégé de la configuration. |
+| `bot_created` | Un nouveau bot a été créé. |
+| `call_started` | Un appel vocal en tête-à-tête a commencé. |
+| `cloud_add_another` | L’utilisateur a commencé à ajouter un autre environnement KomaBot Cloud. |
+| `cloud_card_action` | Action effectuée sur une carte KomaBot Cloud. |
+| `cloud_card_shown` | Une carte KomaBot Cloud a été affichée. |
+| `cloud_checkout_opened` | Le flux de paiement KomaBot Cloud a été ouvert. |
+| `cloud_dialog_shown` | La boîte de dialogue KomaBot Cloud a été ouverte. |
+| `cloud_dialog_view` | La vue a changé dans la boîte de dialogue KomaBot Cloud. |
+| `cloud_howto` | Le guide de configuration KomaBot Cloud a été ouvert. |
+| `cloud_intent_skipped` | L’étape d’intention de l’intégration KomaBot Cloud a été ignorée. |
+| `cloud_intent_submitted` | L’étape d’intention de l’intégration KomaBot Cloud a été envoyée. |
+| `cloud_setup_started` | Le flux de configuration KomaBot Cloud a commencé. |
+| `cloud_signin` | La connexion KomaBot Cloud a été lancée. |
+| `cloud_welcome_ended` | Le flux d’accueil KomaBot Cloud s’est terminé. |
+| `cloud_welcome_step` | Une étape du flux d’accueil KomaBot Cloud a avancé. |
+| `connector_connect` | Un flux d’intégration d’app connectée a commencé. |
+| `engine_signed_in` | Un moteur d’IA a terminé la connexion. |
+| `grok_move_popup` | Interaction avec l’invite de migration Grok Bot. |
+| `group_call_started` | Un appel vocal de groupe a commencé. |
+| `message_sent` | Un message d’utilisateur a été envoyé dans une conversation. |
+| `new_look_notice` | Interaction avec l’avis de mise à jour de l’interface. |
+| `onboarding_cloud` | Interaction avec l’option KomaBot Cloud pendant l’intégration. |
+| `onboarding_completed` | L’intégration du premier lancement est terminée. |
+| `onboarding_step` | Une étape a avancé pendant l’intégration du premier lancement. |
+| `rail_add` | Action d’ajout déclenchée depuis le rail de l’espace de travail. |
+| `rail_place_opened` | Un lieu de l’espace de travail a été ouvert depuis le rail. |
+| `room_created` | Un canal de groupe a été créé. |
+| `room_members_changed` | L’appartenance d’un canal de groupe a changé. |
+| `setup_import_applied` | Une importation de configuration a été appliquée. |
+| `simple_mode_prompt` | Interaction avec l’invite du mode simple. |
+| `team_imported` | Un modèle d’équipe a été importé. |
+| `team_scouted` | Un modèle d’équipe a été inspecté. |
+| `two_places_card` | Interaction avec la carte de bascule entre local et KomaBot Cloud. |
+| `whats_new` | Interaction avec la boîte de dialogue Nouveautés. |

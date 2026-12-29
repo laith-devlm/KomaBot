@@ -1,0 +1,22 @@
+---
+title: "Fazer backup dos dados do espaço de trabalho"
+description: "Encontre o diretório de dados ativo e faça uma cópia consistente com o espaço de trabalho parado."
+publication: public
+---
+
+## Copiar o diretório de dados com o servidor parado
+
+Identifique o diretório de dados do espaço de trabalho em execução. O padrão do desktop é `~/.komabot`. Um serviço independente pode informar `KOMABOT_DATA_DIR` ou `--data-dir`, e o [Docker Compose](/pt-br/docs/self-hosting/docker-compose) usa um volume nomeado.
+
+1. Anote a versão instalada e o local de armazenamento. Confirme qual conta é dona dos dados.
+2. Pare o espaço de trabalho antes de copiar o diretório ou o volume. Um backup completo inclui o conjunto inteiro de dados. A cópia de um único arquivo de banco em execução pode omitir dados não confirmados ou dependentes.
+3. Guarde a cópia em particular. Ela pode conter conversas, anexos, configuração e segredos.
+4. Teste uma restauração em um espaço de trabalho isolado, com versão e permissões correspondentes, antes de depender dela. Mantenha os dados originais separados e pare o espaço de teste antes de iniciar o principal.
+
+## Usar o backup no app quando estiver disponível
+
+Como administrador do espaço de trabalho, abra **Settings → Import & export** e escolha **Export full backup**. Esses rótulos permanecem em inglês se o pacote em português não os traduzir. Guarde em particular o arquivo `.komabackup` e a senha. Esta exportação não inclui credenciais de conta salvas, conexões ativas, discos de desktop remoto nem tabelas de dados. Leia **Learn more** antes de confiar nela para recuperação.
+
+<ProductScreenshot id="workspace-backup" alt="Configurações de importação e exportação com os controles de backup e importação" />
+
+Para testar uma restauração, escolha **Import backup** em uma instalação isolada, informe a senha do backup e confira a prévia antes de confirmar a substituição. Ela substitui os dados de destino em vez de mesclá-los e exige uma reinicialização. Depois de reiniciar, verifique os bots e as conversas esperados e as contas que precisem ser reconectadas.

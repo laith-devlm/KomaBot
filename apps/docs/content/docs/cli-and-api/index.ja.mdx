@@ -1,0 +1,19 @@
+---
+title: "CLI と API"
+description: "インストール済みのコマンドを確認し、ワークスペースを自動化する前にローカルのヘルスエンドポイントを使います。"
+publication: public
+---
+
+[Docker Compose のワークスペース](/ja/docs/self-hosting/docker-compose)の中で `komabot --help` を実行するか、ビルド済みチェックアウトから `node dist-server/komabot.js --help` を実行します。スタンドアロンのサービスとデータディレクトリの設定は[VPS にデプロイする](/ja/docs/self-hosting/deploy-vps)を参照してください。
+
+## スクリプトからサーバーを確認する
+
+サーバーホストで、待ち受けポートに GET を送ります。この例は既定の CLI ポートを使います。
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+成功した応答は KomaBot サーバーを識別します。プロセスが応答したことを示します。モデルとボットの操作には別の権限と準備確認があります。遠隔ワークスペースには、承認済みの認証された接続を使います。トークンは URL と共有するコマンド例に入れないでください。
+
+Model Context Protocol を話すクライアントは[外部 MCP クライアントを接続する](/ja/docs/cli-and-api/mcp-server)を参照してください。

@@ -1,0 +1,21 @@
+---
+title: "自托管"
+description: "选择在你自己的机器上运行 KomaBot 工作区的方式，并保持远程访问私密。"
+publication: public
+---
+
+当你希望机器人和对话位于你运营的机器上，而不是当前计算机的桌面应用里时，请自托管工作区。你负责服务器的数据、更新、提供方凭据和网络访问。
+
+## 选择部署
+
+| 选项 | 在这种情况下使用 | 从这里开始 |
+|---|---|---|
+| 本地 Docker Compose | 你想要带环回网址和命名数据卷的容器化工作区。 | [运行 Docker Compose 工作区](/zh/docs/self-hosting/docker-compose) |
+| 独立服务器 | 你想要在 Linux 上以专用账户运行进程，并自己管理服务。 | [在 VPS 上部署](/zh/docs/self-hosting/deploy-vps) |
+| Rootless Podman | 你想评估仓库单独的服务器与桌面栈。 | [Rootless Podman 方案](https://github.com/laith-devlm/KomaBot/blob/main/deploy/podman/README.md)；开始前阅读其平台和套接字访问限制。 |
+
+[你的 VPS 上的机器人桌面](/zh/docs/computers/byo-vps)是另一种设置：KomaBot 可以在一台机器上运行，而 Docker 在另一台机器上托管机器人的桌面。
+
+## 在任何人远程连接之前
+
+从环回开始并在本地检查工作区。使用专用账户，保持应用服务器和 Docker API 私密，并在启用远程访问之前规划已认证的访问路径。在专用网络场景之外使用 HTTPS，并把配对链接当作凭据。不要给共享工作区未经复查的个人文件夹、已登录浏览器或提供方密钥访问。参见[安全与隐私](/zh/docs/security)。

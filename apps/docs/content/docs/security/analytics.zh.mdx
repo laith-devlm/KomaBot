@@ -1,0 +1,57 @@
+---
+title: "使用分析"
+description: "可选的产品分析控制，以及 KomaBot 可以发送的事件完整列表。"
+icon: ShieldCheck
+publication: public
+---
+
+KomaBot 中的使用分析是可选的。你可以随时在 **设置 → 通用 → 使用分析** 中关闭它。
+
+应用发送带有选定属性的命名事件，并关闭自动采集点击和页面浏览。此设置适用于产品分析。模型请求和已连接服务的活动遵循这些服务自己的设置。
+
+## 事件
+
+| 事件 | 用途 |
+|---|---|
+| `advanced_back_notice` | 从高级模式返回时显示的通知。 |
+| `announcement` | 与应用内产品公告的交互。 |
+| `api_key_removed` | 从设置中移除了 API 密钥。 |
+| `api_key_saved` | 在设置中保存了 API 密钥。 |
+| `app_active` | 活跃会话的周期性心跳。 |
+| `app_first_open` | 在新安装的首次启动时记录。 |
+| `app_opened` | 在应用程序打开时记录。 |
+| `app_snapshot` | 配置的每日汇总快照。 |
+| `bot_created` | 创建了新机器人。 |
+| `call_started` | 开始了一对一语音通话。 |
+| `cloud_add_another` | 用户开始添加另一个 KomaBot Cloud 环境。 |
+| `cloud_card_action` | 在 KomaBot Cloud 卡片上采取的操作。 |
+| `cloud_card_shown` | 显示了 KomaBot Cloud 卡片。 |
+| `cloud_checkout_opened` | 打开了 KomaBot Cloud 结账流程。 |
+| `cloud_dialog_shown` | 打开了 KomaBot Cloud 对话框。 |
+| `cloud_dialog_view` | KomaBot Cloud 对话框内的视图发生了变化。 |
+| `cloud_howto` | 打开了 KomaBot Cloud 设置指导。 |
+| `cloud_intent_skipped` | 跳过了 KomaBot Cloud 新手引导的意图步骤。 |
+| `cloud_intent_submitted` | 提交了 KomaBot Cloud 新手引导的意图步骤。 |
+| `cloud_setup_started` | 开始了 KomaBot Cloud 设置流程。 |
+| `cloud_signin` | 开始了 KomaBot Cloud 登录。 |
+| `cloud_welcome_ended` | KomaBot Cloud 欢迎流程结束。 |
+| `cloud_welcome_step` | KomaBot Cloud 欢迎流程中的步骤前进了。 |
+| `connector_connect` | 开始了已连接应用的集成流程。 |
+| `engine_signed_in` | AI 引擎完成了登录。 |
+| `grok_move_popup` | 与 Grok Bot 迁移提示的交互。 |
+| `group_call_started` | 开始了群组语音通话。 |
+| `message_sent` | 在对话中发送了用户消息。 |
+| `new_look_notice` | 与界面更新通知的交互。 |
+| `onboarding_cloud` | 新手引导期间与 KomaBot Cloud 选项交互。 |
+| `onboarding_completed` | 首次运行的新手引导已完成。 |
+| `onboarding_step` | 首次运行的新手引导中步骤前进了。 |
+| `rail_add` | 从工作区栏触发了添加操作。 |
+| `rail_place_opened` | 从栏中打开了工作区位置。 |
+| `room_created` | 创建了群组频道。 |
+| `room_members_changed` | 群组频道成员发生了变化。 |
+| `setup_import_applied` | 应用了设置导入。 |
+| `simple_mode_prompt` | 与简单模式提示的交互。 |
+| `team_imported` | 导入了团队模板。 |
+| `team_scouted` | 查看了团队模板。 |
+| `two_places_card` | 与本地和 KomaBot Cloud 切换卡片的交互。 |
+| `whats_new` | 与新功能对话框的交互。 |

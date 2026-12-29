@@ -1,0 +1,26 @@
+---
+title: "Tạo bot đầu tiên"
+description: "Tạo bot với mô hình sẵn sàng, giữ quyền hẹp và kiểm nó có thể trả lời."
+publication: public
+---
+
+Bắt đầu trong không gian làm việc cục bộ với một [nhà cung cấp đã cấu hình](/vi/docs/providers). Nhiệm vụ đầu chỉ dùng trò chuyện, để bạn biết mô hình có chạy không trước khi xử lý tệp, ứng dụng hoặc trình duyệt.
+
+## Tạo bot cho việc nhỏ
+
+1. Từ menu **Tạo mới** trên thanh bên, chọn **Bot mới**.
+2. Đặt tên bot là **Người sửa ghi chú** và chọn mô hình sẵn sàng. Nếu dùng vai trò bắt đầu, hãy rà soát chỉ dẫn và quyền trước khi tiếp tục.
+3. Rà soát mức phê duyệt của bot. Dùng **Hỏi trước khi phê duyệt** khi có, và để ứng dụng bên ngoài ngắt kết nối cho nhiệm vụ đầu này.
+4. Chọn **Tạo bot**, rồi mở hội thoại của bot.
+
+<ProductScreenshot id="first-bot" alt="Hội thoại mẫu với câu trả lời danh sách ngắn từ Atlas" caption="Nhãn mô hình hiện ra là cấu hình thử. Câu trả lời được viết cục bộ." />
+
+## Gửi thử chỉ văn bản
+
+Dán phần này vào hội thoại:
+
+> Biến ghi chú này thành hai mục danh sách: mang sổ tay; chọn giờ họp. Chỉ trả lời trong trò chuyện. Đừng mở tệp, duyệt hay dùng ứng dụng.
+
+Một câu trả lời trong hội thoại đủ để xác nhận bot có thể trả lời lượt đó. Nó không xác nhận quyền trình duyệt, chạy lệnh hay kết nối ứng dụng. Nếu bot xin làm hành động không liên quan, hãy từ chối và nêu lại nhiệm vụ. Nếu không có phản hồi, [kiểm mô hình và đăng nhập](/vi/docs/troubleshooting/no-reply) trước khi tạo bot khác.
+
+Khi phản hồi chạy, hãy dùng [hội thoại riêng](/vi/docs/features/conversations) cho chủ đề mới, hoặc rà soát [mức phê duyệt](/vi/docs/security/approvals) trước khi bảo bot này thực hiện thay đổi.

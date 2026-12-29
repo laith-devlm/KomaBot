@@ -1,0 +1,23 @@
+---
+title: "Kiểm tra địa chỉ không gian làm việc"
+description: "Thử máy chủ không gian làm việc có phản hồi không trước khi đổi ghép đôi hoặc cài đặt mô hình."
+publication: public
+---
+
+Chạy kiểm tra trước trên máy chủ không gian làm việc. Dùng cổng lắng nghe thực mà cấu hình của bạn hiển thị. Với không gian độc lập ở cổng `8799`:
+
+```bash
+curl --fail --show-error http://127.0.0.1:8799/api/health
+```
+
+Tìm định danh ứng dụng KomaBot trong phản hồi JSON. Nếu máy chủ trả lỗi kết nối, hãy kiểm tiến trình định dùng có đang chạy không, cùng địa chỉ và cổng. Đừng khởi động máy chủ thứ hai trên cùng thư mục dữ liệu.
+
+Nếu kiểm tra thành công trên máy chủ mà máy khách không kết nối được, hãy xác nhận máy khách dùng địa chỉ tới được. `127.0.0.1` chỉ máy đang chạy lệnh. Để truy cập giữa các máy, dùng kết nối riêng đã được quản trị viên duyệt hoặc địa chỉ HTTPS đã xác thực. Xem [Tự lưu trữ](/vi/docs/self-hosting).
+
+## Kết nối ứng dụng đã cài với máy chủ đã duyệt [#connect-approved-server]
+
+1. Xin quản trị viên không gian làm việc địa chỉ đã duyệt và cách đăng nhập. Để ghép đôi, xin liên kết dùng một lần mới hoặc địa chỉ và mã khớp. Coi liên kết và mã là thông tin đăng nhập; đừng đăng chúng trong trò chuyện hoặc nhật ký.
+2. Trong ứng dụng máy tính, dùng **Server → Connect to a server…** khi mục menu đó có. Gói tiếng Việt không có nhãn này nên nó vẫn bằng tiếng Anh. Dán toàn bộ liên kết ghép đôi hoặc nhập địa chỉ và mã. Nếu bản cài dùng đăng nhập tổ chức thay vì ghép đôi, hãy theo chỉ dẫn của quản trị viên.
+3. Kiểm tên không gian làm việc và bot mong đợi có hiện không trước khi gửi chỉ dẫn. Kết nối đổi không gian làm việc mà ứng dụng đang xem; nó không chuyển hội thoại của bạn và không cho bot máy tính từ xa.
+
+Nếu liên kết hết hạn, hãy xin liên kết mới. Nếu địa chỉ không tới được, hãy kiểm kết nối riêng đã duyệt trước khi đổi cài đặt máy chủ. Máy tính mà *bot* có thể dùng nằm ở [Mang VPS của bạn](/vi/docs/computers/byo-vps).

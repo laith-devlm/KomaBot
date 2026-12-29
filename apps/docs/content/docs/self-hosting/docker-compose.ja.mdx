@@ -1,0 +1,28 @@
+---
+title: "Docker Compose で KomaBot を実行する"
+description: "リポジトリのループバック専用 Docker Compose ワークスペースを起動し、応答を確認し、データボリュームを残します。"
+publication: public
+---
+
+KomaBot のチェックアウトと、Linux コンテナの Docker Compose が必要です。この手順はリポジトリ直下の `compose.yaml` を使い、別の Podman レシピは使いません。コマンドは選択中の Docker コンテキストに対して動きます。始める前に、意図したホストか確認してください。
+
+## ローカルで起動する
+
+リポジトリのルートから:
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Docker ホストから `http://localhost:8080` を開きます。これらの既定値に `.env` は不要です。ページが開かない場合は、そのホストで `docker compose ps` と `docker compose logs --tail=80 komabot caddy` を確認します。アプリの応答確認と Caddy のホストポートは別のことを見ます。アプリは動いていても、公開ポートには届かないことがあります。
+
+ペアリングを求められたら、Docker ホストで `docker compose exec komabot komabot pair` を実行します。設定した URL に届くブラウザーでリンクを私的に使うか、デスクトップアプリの **＋ → Connect to a server…**（英語のメニュー表記。日本語パックにこの項目はありません）を使います。既定リンクの URL は Docker ホスト用です。別のコンピューターで開くと、そのコンピューター自身の `localhost` になります。
+
+## 設定してデータを残す
+
+変更するときは、ルートの `.env.example` を `.env` にコピーします。`KOMABOT_HTTP_PORT` がホストのポートです。ローカルアクセスでは `KOMABOT_BIND_ADDRESS=127.0.0.1` のままにします。Tailscale Serve のような信頼できるローカル HTTPS プロキシを使う場合、リポジトリの [Compose 配置メモ](https://github.com/laith-devlm/KomaBot/blob/main/deploy/local/README.md) に対応する `KOMABOT_HTTPS_HOST` と `KOMABOT_PUBLIC_URL` があります。KomaBot サーバーや webhook のポートを直接公開しないでください。
+
+ワークスペースのデータとエンジンのサインインは、`/data` にマウントされた名前付きボリュームに残ります。アプリを止めてからバックアップします。動いている SQLite データベースのコピーは、信頼できる完全なバックアップではありません。`docker compose stop` はボリュームを消さずにサービスを止めます。`docker compose down -v` は避けてください。Compose が管理するボリュームを削除します。
+
+イメージを更新するときは、バックアップを取ってから `docker compose build --pull`、続いて `docker compose up -d` を実行します。再起動後にワークスペースと選んだプロバイダーを確認します。

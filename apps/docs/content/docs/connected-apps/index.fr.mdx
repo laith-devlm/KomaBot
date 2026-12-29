@@ -1,0 +1,19 @@
+---
+title: "Applications connectées"
+description: "Comprenez le fonctionnement des connexions de service, ce que l’auto-hébergement exige et comment limiter l’accès à un bot."
+publication: public
+---
+
+Utilisez **Apps** lorsqu’un bot a besoin des outils propres à un service, par exemple lister des tickets ou lire des événements de calendrier. Une connexion autorise KomaBot à utiliser le service via un connecteur ; ce n’est pas une connexion navigateur et elle ne donne pas au fournisseur du modèle une copie de votre mot de passe.
+
+## Vérifier ce dont votre espace de travail a besoin
+
+- Un espace de travail local peut répondre à des invites de chat sans application connectée.
+- Pour des connecteurs Composio auto-hébergés, l’opérateur de l’espace ajoute une **Clé de projet Composio** dans **Intégration et fournisseurs** de l’hôte, sous les réglages d’apps et de services. La clé de projet active le service de connexion ; elle ne connecte pas chaque app.
+- La disponibilité, la méthode de connexion et les actions exposées aux bots varient selon le service, le compte et la configuration. Traitez la fiche du catalogue, l’écran de consentement du service et les outils affichés pour le bot comme des contrôles séparés. Ne déduisez pas un droit d’écriture d’une connexion réussie, et ne supposez pas qu’une fiche du catalogue signifie que l’intégration est disponible sur votre hôte.
+
+<ProductScreenshot id="apps-catalog" alt="Catalogue d’apps avec recherche, cartes de service et l’option serveurs MCP" caption="Cet espace de travail montre le catalogue avant d’autoriser un service." />
+
+## Connecter seulement pour une tâche précise
+
+Ouvrez l’espace de travail cible et inspectez la carte de connexion de l’app. Utilisez l’écran de connexion sécurisé du service s’il est proposé ; ne collez jamais de mots de passe ni de jetons dans le chat. Pour une première tâche, choisissez un compte ou une ressource de test, n’accordez que l’accès nécessaire et vérifiez une action en lecture seule avant de laisser un bot écrire ou envoyer quoi que ce soit. Voir [Vérifier l’accès aux apps](/fr/docs/connected-apps/app-access) pour séparer connexion, autorisations du bot et approbation sortante.

@@ -1,0 +1,8 @@
+{
+  "title": "Bilgisayarlar",
+  "icon": "Monitor",
+  "pages": [
+    "built-in-browser",
+    "byo-vps"
+  ]
+}

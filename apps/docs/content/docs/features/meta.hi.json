@@ -1,0 +1,12 @@
+{
+  "title": "बॉट के साथ काम",
+  "icon": "MessagesSquare",
+  "pages": [
+    "conversations",
+    "attachments-and-search",
+    "skills",
+    "memory-and-vault",
+    "scheduled-tasks",
+    "research-workflow"
+  ]
+}

@@ -1,0 +1,23 @@
+---
+title: "Pianificare un’attività pianificata"
+description: "Trasforma un prompt manuale già provato in un orario, poi rivedi ora, permessi e cronologia."
+publication: public
+---
+
+Inizia con un compito che sai già eseguire a mano. Un orario ripete il lavoro con le scelte salvate; non rende disponibile il provider quando l’host è spento e non concede strumenti che il bot non ha.
+
+## Preparare il compito
+
+1. In chat, prova un prompt breve e in sola lettura su un esempio non sensibile. Specifica come deve apparire il risultato e dove deve comparire.
+2. Apri le **Routine** del bot o l’area **Automazioni** dello spazio di lavoro. Quando pianifichi, rivedi bot, istruzione, fuso orario e destinazione del risultato mostrati nell’editor.
+3. Tieni stretti i permessi di scrittura o invio. Se la routine produce una bozza, dì esplicitamente che non deve inviarla né pubblicarla. Una routine può eseguirsi mentre non stai guardando la conversazione.
+
+<ProductScreenshot id="routine-editor" alt="Editor di routine con titolo, orario nei giorni feriali, bot e istruzioni" caption="La routine è ancora aperta nell’editor prima del salvataggio." />
+
+## Controllare un’esecuzione prima di dipendere dall’orario
+
+Se il compito salvato offre **Esegui ora**, usalo con il tuo input di prova e controlla risultato e cronologia. Questo controlla l’esecuzione che hai avviato; non controlla che la prossima esecuzione pianificata partirà. Per quello, lascia in esecuzione l’host dello spazio di lavoro e cerca una nuova voce di cronologia dopo l’orario pianificato. Se un’esecuzione è stata bloccata, controlla la prontezza del provider, le approvazioni in sospeso e ogni connessione di cui il compito ha bisogno.
+
+<ProductScreenshot id="routine-run" alt="Un’esecuzione manuale completata nell’elenco delle esecuzioni recenti" caption="Esegui ora è terminato con il motore di prova locale. Il trigger pianificato non è stato usato." />
+
+Usa **Pausa** per fermare le esecuzioni pianificate future e conservare la cronologia. Una voce di cronologia non sostituisce un controllo indipendente di un file o di un cambiamento esterno che il bot dice di aver fatto. Questa guida non copre i trigger webhook o di evento app, che dipendono da una configurazione esterna.

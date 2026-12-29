@@ -1,0 +1,23 @@
+---
+title: "Lên lịch một nhiệm vụ"
+description: "Biến chỉ dẫn thủ công đã kiểm thành lịch, rồi rà soát giờ, quyền và lịch sử chạy."
+publication: public
+---
+
+Bắt đầu với nhiệm vụ bạn đã chạy thủ công được. Lịch lặp lại việc với các lựa chọn đã lưu; nó không làm nhà cung cấp sẵn sàng khi máy chủ tắt và không cấp công cụ mà bot không có.
+
+## Chuẩn bị nhiệm vụ
+
+1. Trong trò chuyện, thử chỉ dẫn ngắn chỉ đọc trên ví dụ không nhạy cảm. Nêu kết quả phải trông thế nào và xuất hiện ở đâu.
+2. Mở **Tác vụ định kỳ** của bot hoặc vùng **Automations** của không gian làm việc. Nhãn **Automations** không có trong gói tiếng Việt và hiện bằng tiếng Anh. Khi lên lịch, hãy rà soát bot, chỉ dẫn, múi giờ và nơi kết quả hiện trong trình sửa.
+3. Giữ hẹp quyền ghi hoặc gửi. Nếu tác vụ định kỳ làm bản nháp, hãy nói rõ không gửi hoặc đăng. Tác vụ định kỳ có thể chạy khi bạn không xem hội thoại.
+
+<ProductScreenshot id="routine-editor" alt="Trình sửa tác vụ định kỳ với tiêu đề, lịch ngày thường, bot và chỉ dẫn" caption="Tác vụ định kỳ vẫn mở trong trình sửa trước khi lưu." />
+
+## Kiểm một lần chạy trước khi dựa vào lịch
+
+Nếu nhiệm vụ đã lưu có **Chạy ngay**, hãy dùng với đầu vào thử và kiểm kết quả cùng lịch sử. Việc này kiểm lần chạy bạn đã khởi động; không kiểm lần chạy đã lên lịch tiếp theo sẽ bắt đầu. Để làm điều đó, hãy để máy chủ không gian làm việc chạy và tìm mục lịch sử mới sau giờ đã lên lịch. Nếu một lần chạy bị chặn, hãy kiểm sự sẵn sàng của nhà cung cấp, phê duyệt đang chờ và mọi kết nối nhiệm vụ cần.
+
+<ProductScreenshot id="routine-run" alt="Một lần chạy thủ công đã xong trong danh sách lần chạy gần đây" caption="Chạy ngay đã xong với engine thử cục bộ. Không dùng bộ kích hoạt đã lên lịch." />
+
+Dùng **Tạm dừng** để dừng các lần chạy đã lên lịch sau này và giữ lịch sử. Một mục lịch sử không thay thế việc tự kiểm tệp hoặc thay đổi bên ngoài mà bot nói đã làm. Hướng dẫn này không bao gồm bộ kích hoạt webhook hoặc sự kiện ứng dụng; chúng phụ thuộc thiết lập bên ngoài.

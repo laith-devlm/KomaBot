@@ -1,0 +1,19 @@
+---
+title: "Relire les approbations du bot"
+description: "Choisissez un niveau d’approbation et sachez quand il s’applique à une conversation déjà ouverte."
+publication: public
+---
+
+Ouvrez les détails du bot et allez à ses réglages. Relisez le réglage d’approbation avant de lui confier une tâche sensible. En mode simple, **Ask me first** demande une vérification avant les changements : cette étiquette est absente du paquet français et s’affiche en anglais. Les choix avancés dépendent du fournisseur et des contrôles que l’app expose pour ce bot.
+
+1. Dans la conversation prévue, demandez au bot de décrire le changement avant d’agir.
+2. Si l’app montre une approbation, inspectez la commande ou l’action, sa cible et les données qu’elle peut affecter. Refusez-la si une partie n’est pas claire.
+3. Vérifiez le message résultant et la ressource affectée avant de supposer que l’action a réussi.
+
+La valeur par défaut d’un bot s’applique aux nouveaux fils, routines et travaux qui lui sont assignés. Si un fil existe déjà, utilisez **Actualiser** là où c’est proposé ; le paquet n’a pas la chaîne anglaise **Refresh permissions**. L’accès complet peut s’appliquer immédiatement aux fils existants. Les contrôles sortants, à part, couvrent l’envoi de messages, les publications et les paiements via des apps connectées. Relisez les deux contrôles si le bot peut utiliser un compte externe.
+
+<ProductScreenshot id="bot-approvals" alt="Panneau de réglages du bot avec les contrôles d’approbation d’action et d’envoi" />
+
+<Callout type="warn">Relisez le comportement d’approbation disponible pour votre modèle avant un travail sans surveillance. Les préférences d’approbation n’accordent pas d’identifiants et ne font pas office de bac à sable du système.</Callout>
+
+Voir [Accès aux apps](/fr/docs/connected-apps/app-access) pour l’autorisation des comptes et [Tâches planifiées](/fr/docs/features/scheduled-tasks) pour les vérifications avant de répéter une action.

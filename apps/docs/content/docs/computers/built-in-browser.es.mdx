@@ -1,0 +1,19 @@
+---
+title: "Empezar con el navegador integrado"
+description: "Comprueba el acceso al navegador con una página pública antes de usarlo para un trabajo que dependa de iniciar sesión."
+publication: public
+---
+
+El navegador integrado es el del bot, con su propia sesión y no las pestañas con sesión iniciada de tu navegador cotidiano. El modelo del bot, los ajustes del espacio de trabajo y la selección de ordenador pueden afectar a la disponibilidad.
+
+## Probar una página que no necesita cuenta
+
+1. Empieza con un bot que [pueda responder en el chat](/es/docs/getting-started/first-bot). Comprueba su acceso **Browser** en los ajustes del bot y asegúrate de que su ordenador no esté en **Off**. Esas etiquetas siguen en inglés si el paquete español no las traduce.
+2. Pide al bot que abra `https://example.com/` en su navegador e informe solo del título de la página, sin iniciar sesión ni enviar nada.
+3. Si hay una vista previa del navegador, abre el panel **Ordenador** para comparar la página que muestra con la respuesta del bot. Una vista previa confirma lo que puedes ver, no que puedas escribir ni que el inicio de sesión de una cuenta funcione.
+
+Si el bot no puede abrir la página, mira el error antes de cambiar permisos. En un host independiente, `komabot browser status` informa de la configuración del navegador para el usuario de servicio actual y el directorio de datos. En Linux, las bibliotecas que faltan y **No usable sandbox** tienen remedios distintos; consulta [Configuración del navegador en servidores Linux](/es/docs/self-hosting/deploy-vps). No desactives el aislamiento ni concedas acceso ilimitado al ordenador para arreglar un error de configuración del navegador.
+
+Para un servicio que exige inicio de sesión, considera primero [una conexión de app](/es/docs/connected-apps) cuando la tarea solo necesite las herramientas admitidas de ese servicio. Mantén contraseñas y códigos de verificación fuera del chat.
+
+<ProductScreenshot id="computer-panel" alt="Panel Ordenador que pide instalar el navegador integrado" caption="Este fixture muestra el estado de configuración en un host donde el navegador no está disponible." />

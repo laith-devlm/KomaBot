@@ -1,0 +1,25 @@
+---
+title: "Dostawcy modeli"
+description: "Wybierz między CLI agenta a połączeniem API, a potem gotowy model dla bota."
+publication: public
+---
+
+**Dostawca** dostarcza model lub środowisko agenta, którego bot używa. **Silnik** to integracja KomaBot z tym środowiskiem. Model w wyborze nie jest koniecznie gotowy, dopóki jego silnik nie zaloguje się albo nie użyje skonfigurowanego klucza.
+
+## Wybrać sposób połączenia
+
+| Jeśli masz… | Użyj… | Gdzie odbywa się konfiguracja |
+|---|---|---|
+| Konto CLI agenta, na przykład Claude Code albo Codex | Pasujący silnik | Zainstaluj i zaloguj się na komputerze, który uruchamia obszar roboczy, jako użytkownik uruchamiający KomaBot. |
+| Klucz API | Pole klucza pasującego dostawcy | Wpisz go w **Integracja i dostawcy**, nie na czacie. Przed użyciem przejrzyj cel i politykę rozliczeń. |
+| Dostawcę skonfigurowanego w OpenCode | Silnik OpenCode | Użyj instalacji i logowania OpenCode, które KomaBot naprawdę uruchomi. Różnice wersji są w [notatkach dostawców repozytorium](https://github.com/laith-devlm/KomaBot/blob/main/model-providers.md). |
+
+Konto dostawcy jest osobne od konta KomaBot. Dokładne modele, obsługa narzędzi, metody uwierzytelniania i limity użycia zależą od tego dostawcy i zainstalowanego silnika. Nie zakładaj, że plan albo klucz jednego dostawcy daje dostęp do innego.
+
+## Wybrać i sprawdzić model
+
+W **Integracja i dostawcy → Dostawcy** otwórz właściwego dostawcę i wykonaj pokazaną konfigurację. Jeśli zainstalowałeś lub zalogowałeś CLI poza KomaBot, użyj **Sprawdź ponownie**, gdzie jest oferowane. Potem wybierz gotowy model w wyborze bota i wyślij [próbę tylko tekstową](/pl/docs/getting-started/first-bot). Osiągalne API albo nazwa modelu na liście nie dowodzi, że twoje konto może uruchomić ten model.
+
+Jeśli konfigurujesz zdalny obszar albo model nie odpowiada, zobacz [Sprawdzić silnik na hoście](/pl/docs/providers/engine-setup) i [Gdy nie ma odpowiedzi](/pl/docs/troubleshooting/no-reply).
+
+<ProductScreenshot id="model-selection" alt="Wybór modelu pokazujący zakres zmiany modelu" caption="Przykład wymienia fałszywy silnik weryfikacji. Użyj modeli dostępnych u twojego dostawcy." />

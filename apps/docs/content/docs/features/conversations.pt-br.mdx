@@ -1,0 +1,29 @@
+---
+title: "Conversas e chats em grupo"
+description: "Escolha um chat direto, um fio separado ou um chat em grupo e mantenha cada tarefa no lugar certo."
+publication: public
+---
+
+Um chat direto serve para um bot e um resultado. Inicie um fio novo quando precisar do mesmo bot para outro assunto. Use um chat em grupo quando vários bots precisarem da mesma conversa e de um briefing compartilhado.
+
+## Iniciar um fio novo com o mesmo bot
+
+1. Abra o menu do bot na barra lateral e escolha **Nova conversa** quando o pacote mostrar esse rótulo para um fio novo; o rótulo curto de tarefa pode ser outro. Se o controle visível for inglês, use o texto que a app mostra.
+2. Envie um briefing curto com o novo objetivo e o contexto necessário. Não suponha que uma instrução de outro fio passe a fazer parte do histórico deste.
+3. Se escolher outro modelo, confira se o seletor muda **este fio** ou o **padrão** do bot. Fios que seguem o padrão podem mudar com ele; fios com seleção própria a mantêm.
+
+Um fio novo organiza o histórico da conversa. Não é um espaço de trabalho separado nem um limite de permissões. Revise o [acesso](/pt-br/docs/security/approvals) do bot antes de introduzir arquivos ou contas sensíveis.
+
+## Iniciar um chat em grupo
+
+Use **Novo** na barra lateral para criar um chat em grupo, dê a ele o nome do projeto e escolha os bots necessários. Dê uma primeira tarefa concreta a um bot nomeado, por exemplo: «Redija uma lista de lançamento em três pontos. Pare depois de publicar o rascunho aqui.» Acrescente membros só quando tiverem um papel específico no trabalho compartilhado.
+
+Mantenha tarefas sem relação em fios separados. Se o pedido não precisar de contexto compartilhado, use um chat direto em vez de colocar notas privadas no grupo.
+
+## Voz e ditado [#voice-and-dictation]
+
+As opções de voz dependem do sistema operacional, de o espaço de trabalho ser local ou remoto e do provedor de fala configurado no host.
+
+- **Ditado no campo de texto (voz para texto):** No app desktop para macOS, o ditado usa reconhecimento de voz local da Apple (`apple-speech`) e exige permissões de **Microfone** e **Reconhecimento de Fala**, além do Ditado ativado nos Ajustes do Sistema. Nos apps de Windows e Linux, a escuta usa `fish-audio` e envia trechos de áudio para um serviço configurado em vez de transcrever localmente; salve antes uma chave de API do **Fish Audio** ou sua própria chave da **ElevenLabs** (a voz incluída no plano não cobre a escuta). O ditado não está disponível no navegador nem conectado a um servidor remoto.
+- **Respostas faladas (texto para voz):** Abra **Voz** nas configurações do bot para escolher um provedor no host: **ElevenLabs**, **Fish Audio** (`s2.1-pro` ou `s2.1-pro-free`), **Gemini** (chave do Google AI Studio), **Grok (xAI)** (reutiliza a chave xAI da instalação) ou um servidor local **Chatterbox** compatível com OpenAI (`chatterbox-turbo` por padrão, sem chave). Vozes integradas do sistema existem apenas no macOS, inclusive quando um cliente Mac se conecta a um servidor remoto.
+- **Atalho global segurar para falar:** Disponível apenas no app desktop para macOS em **Configurações → Geral**.

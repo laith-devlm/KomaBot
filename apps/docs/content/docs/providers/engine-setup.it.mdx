@@ -1,0 +1,18 @@
+---
+title: "Controllare un motore sull’host"
+description: "Scopri quale utente e quale macchina eseguono un CLI agente, e quale installazione usa KomaBot."
+publication: public
+---
+
+Un CLI agente gira dove gira il server KomaBot. In uno spazio di lavoro desktop di solito sono il computer e l’account attuali. In uno spazio remoto o in container, sono l’host remoto o il container del servizio. Accedere a un CLI sul portatile non accede alla copia remota.
+
+## Controllare il motore dello spazio di lavoro
+
+1. Identifica lo spazio di lavoro e il suo host. Se gira in Docker Compose, ispeziona lo strumento dal servizio `komabot`, non dal sistema operativo esterno.
+2. Nelle impostazioni del provider, controlla la versione rilevata e la prontezza del motore. Se hai un CLI gestito da KomaBot e un’altra copia nel `PATH` della shell, l’interfaccia può segnalare un’installazione diversa da quella che avvia il terminale. OpenCode è un esempio.
+3. Completa l’accesso richiesto con il provider usando il suo flusso per quel motore e quell’host. Non incollare una password, una chiave o un codice dispositivo in una conversazione del bot.
+4. Usa **Controlla di nuovo** se è disponibile, seleziona il modello nel bot e prova un secondo prompt solo testo. L’accesso del provider e il selettore del modello sono controlli separati.
+
+<ProductScreenshot id="provider-settings" alt="Impostazioni di integrazione e provider con i controlli di configurazione disponibili" caption="Lo spazio di esempio usa un motore di prova locale. L’accesso del provider e i modelli disponibili dipendono dalla tua configurazione." />
+
+Se usi una chiave API invece di un CLI, controlla chiave e modello con il provider configurato. Un URL personalizzato può inviare input e chiave a un altro operatore; usa solo un endpoint di cui ti fidi. Leggi [Sicurezza e privacy](/it/docs/security) prima di condividere variabili d’ambiente con un servizio o un bot.

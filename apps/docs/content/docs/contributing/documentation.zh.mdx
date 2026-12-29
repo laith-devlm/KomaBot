@@ -1,0 +1,17 @@
+---
+title: "更新文档"
+description: "添加成对的英文和阿拉伯文指南，并验证其静态输出。"
+publication: public
+---
+
+在 `apps/docs/content/docs` 下添加英文页面，阿拉伯文版本使用 `.ar.mdx`。保持相同的 slug、命令示例和配置键。把两个页面加入对应 `meta.json` 和 `meta.ar.json` 的顺序。两个版本准确且完整时使用 `publication: public`。
+
+```bash
+pnpm --filter @komabot/docs validate:content
+pnpm --filter @komabot/docs types:check
+pnpm --filter @komabot/docs lint
+pnpm docs:build
+pnpm docs:preview
+```
+
+打开预览打印的地址。在午夜和日光主题中验证链接、移动导航和已更改的截图。产品截图请使用示例数据，并在清单中包含捕获方法、区域设置、主题、产品提交和 SHA-256。

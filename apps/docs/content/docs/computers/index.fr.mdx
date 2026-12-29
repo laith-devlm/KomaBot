@@ -1,0 +1,30 @@
+---
+title: Ordinateurs
+description: "Choisissez entre un travail limité au navigateur et un bureau, et comprenez quel hôte exécute les outils."
+publication: public
+---
+
+Choisissez le plus petit accès ordinateur adapté à la tâche. Si un bot doit seulement écrire une réponse, il n'a pas besoin d'un navigateur ni d'un bureau. S'il a besoin des données d'un service externe, cherchez une [app connectée](/fr/docs/connected-apps) adaptée avant d'accorder l'accès à l'écran.
+
+| Tâche | Commencez par | À vérifier |
+|---|---|---|
+| Ouvrir une page web publique | [Navigateur intégré](/fr/docs/computers/built-in-browser) | Le navigateur est activé pour ce bot et pris en charge par son modèle et l'hôte de l'espace de travail. |
+| Utiliser un bureau Linux sur un serveur qui vous appartient | [Votre propre VPS](/fr/docs/computers/byo-vps) | L'hôte de l'espace de travail peut joindre l'hôte Docker Linux via son alias SSH. Cela ne déplace pas l'espace de travail lui-même. |
+| Utiliser un bureau ou l'ordinateur hôte disponible | Le panneau **Ordinateur** ou les réglages d'accès du bot | La disponibilité dépend du système, de la session de bureau, de la configuration et des autorisations. Un aperçu d'écran ne prouve pas que la saisie ou l'automatisation fonctionne. |
+
+## Distinguez les emplacements
+
+L'**hôte de l'espace de travail** conserve les conversations, exécute le serveur KomaBot et appelle les moteurs de modèles. L'**ordinateur choisi pour un bot** est l'endroit où agissent son navigateur ou ses outils de bureau. Ce peuvent être des machines différentes. Pour exécuter l'espace de travail lui-même sur un autre hôte, lisez [Auto-hébergement](/fr/docs/self-hosting).
+
+Examinez la cible avant de demander à un bot d'interagir avec un compte connecté, un fichier ou un bureau. Un aperçu visible n'accorde pas l'accès à l'ordinateur d'une autre personne et n'approuve pas d'actions en votre nom.
+
+## Contrôle local sous Linux [#linux-local-control]
+
+Le contrôle local du bureau sous Linux est une bêta x64 optionnelle (`cua-local-control.json`, schéma `2`) appuyée sur un `cua-driver` épinglé (`0.41.3`) exécuté avec `--no-overlay --permission-mode standard`. Il est distinct de l'aperçu d'écran (`direct` sous X11, `portal-picker` sous Wayland, `none` sans session graphique).
+
+- **X11 / Xorg :** Pris en charge via `linux-x11-supervised` lorsqu'un `DISPLAY` actif existe.
+- **Sessions Wayland générales (y compris GNOME) :** Bloquées par la couche de capacités (`linux-wayland-seat-safety-blocked`) car l'isolation des entrées n'est pas activée. Déconnectez-vous et ouvrez une session Xorg telle qu'Ubuntu on Xorg.
+- **Omarchy (Arch + Hyprland) :** Seule exception Wayland prise en charge (`linux-wayland-hyprland-supervised`). Nécessite la version entrée de `cua-hyprland-plugin` chargée dans le compositeur actif (`abi.match === true`, `protocol >= 3`) et revérifie son état à chaque démarrage.
+- **Autres architectures et hôtes sans écran :** Non pris en charge (`unsupported-architecture` hors `x64`, `headless-session` sans session de bureau).
+
+Si votre session Linux ne prend pas en charge le contrôle local, utilisez le [navigateur intégré](/fr/docs/computers/built-in-browser) ou un [bureau VPS distant](/fr/docs/computers/byo-vps).

@@ -1,0 +1,22 @@
+---
+title: "Sao lưu dữ liệu không gian làm việc"
+description: "Tìm thư mục dữ liệu đang dùng và lấy bản sao nhất quán khi không gian làm việc đã dừng."
+publication: public
+---
+
+## Sao chép thư mục dữ liệu khi máy chủ đã dừng
+
+Xác định thư mục dữ liệu của không gian làm việc đang chạy. Mặc định máy tính là `~/.komabot`. Dịch vụ độc lập có thể cung cấp `KOMABOT_DATA_DIR` hoặc `--data-dir`, và [Docker Compose](/vi/docs/self-hosting/docker-compose) dùng ổ có tên.
+
+1. Ghi phiên bản đã cài và vị trí lưu trữ. Xác nhận tài khoản nào sở hữu dữ liệu.
+2. Dừng không gian làm việc trước khi sao chép thư mục hoặc ổ. Bản sao lưu đầy đủ gồm toàn bộ tập dữ liệu. Sao chép một tệp cơ sở dữ liệu đang chạy có thể bỏ dữ liệu chưa ghi nhận hoặc phụ thuộc.
+3. Giữ bản sao ở chỗ riêng. Nó có thể chứa hội thoại, tệp đính kèm, cấu hình và bí mật.
+4. Trước khi dựa vào nó, hãy thử khôi phục vào không gian làm việc tách biệt với phiên bản và quyền khớp. Giữ dữ liệu gốc riêng và dừng không gian thử trước khi khởi động không gian chính.
+
+## Dùng sao lưu trong ứng dụng khi có
+
+Với tư cách quản trị viên không gian làm việc, mở **Settings → Import & export** và chọn **Export full backup**. Nếu gói tiếng Việt không có các nhãn này, chúng vẫn hiện bằng tiếng Anh. Giữ riêng tệp `.komabackup` và mật khẩu. Bản xuất này không gồm thông tin đăng nhập tài khoản đã lưu, kết nối đang hoạt động, đĩa máy tính từ xa hay bảng dữ liệu. Đọc **Learn more** trước khi dựa vào nó để khôi phục.
+
+<ProductScreenshot id="workspace-backup" alt="Cài đặt nhập và xuất với các điều khiển sao lưu và nhập" />
+
+Để thử khôi phục, chọn **Import backup** trên bản cài tách biệt, nhập mật khẩu sao lưu và xem trước trước khi xác nhận thay thế. Nó thay dữ liệu đích chứ không gộp, và cần khởi động lại. Sau khi khởi động lại, xác nhận bot và hội thoại mong đợi, cùng các tài khoản cần kết nối lại.

@@ -1,0 +1,30 @@
+---
+title: "電腦"
+description: "在僅瀏覽器的工作和桌面之間選擇，並了解哪台主機執行工具。"
+publication: public
+---
+
+選擇適合任務的最小電腦存取。如果機器人只需要寫回覆，它不需要瀏覽器或桌面。如果需要外部服務的資料，請在授予畫面存取之前檢查是否有合適的[已連線應用程式](/zh-tw/docs/connected-apps)。
+
+| 任務 | 從這裡開始 | 要檢查什麼 |
+|---|---|---|
+| 開啟公開網頁 | [內建瀏覽器](/zh-tw/docs/computers/built-in-browser) | 此機器人已啟用瀏覽器，並且其模型和工作區主機支援它。 |
+| 在你擁有的伺服器上使用 Linux 桌面 | [你自己的 VPS](/zh-tw/docs/computers/byo-vps) | 工作區主機可以透過 SSH 別名到達 Linux Docker 主機。這不會移動工作區本身。 |
+| 使用可用的桌面或主機電腦 | **電腦**面板或機器人存取設定 | 可用性取決於作業系統、桌面工作階段、設定和權限。畫面預覽不能證明輸入或自動化可用。 |
+
+## 把位置分清
+
+**工作區主機**儲存聊天、執行 KomaBot 伺服器並呼叫模型引擎。**為機器人選擇的電腦**是其瀏覽器或桌面工具行動的地方。它們可以是不同的機器。如果你想在另一台主機上執行工作區本身，請閱讀[自行託管](/zh-tw/docs/self-hosting)。
+
+在讓機器人與已登入的帳戶、檔案或桌面互動之前，請複查目標。可見的預覽不授予對他人電腦的存取，也不代表核准代你執行的動作。
+
+## Linux 本機控制 [#linux-local-control]
+
+Linux 本機桌面控制是選用的 x64 測試功能（`cua-local-control.json`，schema 版本 `2`），由固定版本的 `cua-driver`（`0.41.3`）以 `--no-overlay --permission-mode standard` 執行。它與螢幕預覽分開（X11 為 `direct`，Wayland 為 `portal-picker`，無介面為 `none`）。
+
+- **X11 / Xorg：** 當有作用中的 `DISPLAY` 時，以 `linux-x11-supervised` 支援。
+- **一般 Wayland 工作階段（含 GNOME）：** 因未啟用共用指標/鍵盤的工作階段隔離，會被能力層封鎖（`linux-wayland-seat-safety-blocked`）。請登出並改選 Xorg 工作階段（例如 Ubuntu on Xorg）。
+- **Omarchy（Arch + Hyprland）：** 唯一支援的 Wayland 例外（`linux-wayland-hyprland-supervised`）。須在作用中的合成器載入 `cua-hyprland-plugin` 輸入建置（`abi.match === true`、`protocol >= 3`），且每次啟動皆重新檢查狀態。
+- **其他架構與無頭主機：** 不支援（非 `x64` 為 `unsupported-architecture`，無桌面工作階段為 `headless-session`）。
+
+若目前的 Linux 工作階段不支援本機控制，請改用 [內建瀏覽器](/zh-tw/docs/computers/built-in-browser) 或 [遠端 VPS 桌面](/zh-tw/docs/computers/byo-vps)。

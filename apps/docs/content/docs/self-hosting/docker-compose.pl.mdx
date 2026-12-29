@@ -1,0 +1,26 @@
+---
+title: "Uruchamianie KomaBot z Docker Compose"
+description: "Uruchom obszar roboczy Docker Compose z repozytorium, tylko na loopback, sprawdź jego stan i zachowaj wolumin danych."
+publication: public
+---
+
+Potrzebujesz kopii KomaBot i Docker Compose z kontenerami Linuksa. Ta procedura używa `compose.yaml` w korzeniu repozytorium, nie osobnego przepisu Podman. Polecenia działają na wybranym kontekście Docker; przed startem sprawdź, że to zamierzony host.
+
+## Start lokalny
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Otwórz `http://localhost:8080` z hosta Docker. Do tych wartości nie trzeba pliku `.env`. Jeśli strona jest niedostępna, sprawdź na tym hoście `docker compose ps` i `docker compose logs --tail=80 komabot caddy`. Kontrola aplikacji i port hosta Caddy badają różne rzeczy: aplikacja może działać, gdy opublikowany port jest nieosiągalny.
+
+Jeśli obszar roboczy prosi o parowanie, uruchom na hoście Docker `docker compose exec komabot komabot pair`. Użyj linku prywatnie w przeglądarce, która sięga skonfigurowanego URL, albo w aplikacji na komputerze pod **＋ → Connect to a server…** (angielska etykieta menu; klucza nie ma w pakiecie polskim). URL w domyślnym linku należy do hosta Docker; otwarcie go na innym komputerze wskazuje `localhost` tego komputera.
+
+## Konfiguracja i zachowanie danych
+
+Do zmian skopiuj `.env.example` z korzenia do `.env`. `KOMABOT_HTTP_PORT` steruje portem hosta; zostaw `KOMABOT_BIND_ADDRESS=127.0.0.1` dla dostępu lokalnego. Jeśli używasz zaufanego lokalnego proxy HTTPS, na przykład Tailscale Serve, [notatki wdrożenia Compose](https://github.com/laith-devlm/KomaBot/blob/main/deploy/local/README.md) repozytorium opisują odpowiadające ustawienia `KOMABOT_HTTPS_HOST` i `KOMABOT_PUBLIC_URL`. Nie publikuj bezpośrednio serwera KomaBot ani portów webhook.
+
+Dane obszaru roboczego i logowania silnika zostają w nazwanym woluminie zamontowanym w `/data`. Kopiuj przy zatrzymanej aplikacji; kopia działającej bazy SQLite nie jest niezawodną pełną kopią. `docker compose stop` zatrzymuje usługi bez usuwania woluminu. Unikaj `docker compose down -v`: usuwa woluminy zarządzane przez Compose.
+
+Aby zaktualizować obrazy, zrób kopię, potem uruchom `docker compose build --pull`, a następnie `docker compose up -d`. Po restarcie sprawdź obszar roboczy i wybranego dostawcę.
