@@ -65,7 +65,7 @@ Run `node scripts/qualify-locales.mjs PLAYWRIGHT_ENTRY AXE_SCRIPT EVIDENCE_DIR` 
 |---|---|
 | Project root | `apps/docs` |
 | Framework preset | Other |
-| Source files outside project root | Include. Install and build use the root workspace and lockfile, `scripts/install-git-hooks.mjs` from the root `prepare` script, and `public/app-icon.svg`. |
+| Source files outside project root | Include. Install and build use the root workspace and lockfile and `scripts/install-git-hooks.mjs` from the root `prepare` script. |
 | Node and package manager | Node.js 24 for local and GitHub Actions checks. Record the Vercel project’s selected Node.js major during qualification and use the root `packageManager` pin. |
 | Install | `pnpm install --frozen-lockfile --filter @komabot/docs...` |
 | Build and output | `pnpm run build` and `out` |

@@ -98,7 +98,7 @@ async function qualify(browser, name, locale, theme, width) {
       const contents = await page.evaluate(() => navigator.clipboard.readText());
       assert.equal(contents.trim().replace(/\r\n/g, '\n'), 'sudo apt install ./KomaBot-amd64.deb');
     }
-    const switcher = fixture('.docs-page-actions .docs-language');
+    const switcher = fixture('.docs-header .docs-language');
     await switcher.focus();
     await switcher.press('Enter');
     const languages = fixture('.docs-language-dialog[open]');
@@ -130,7 +130,7 @@ async function qualify(browser, name, locale, theme, width) {
       assert.ok(new URL(page.url()).hash);
       await fit();
     }
-    const themeButton = fixture('.docs-page-actions .docs-day:visible,.docs-page-actions .docs-night:visible');
+    const themeButton = fixture('.docs-header .docs-theme');
     await themeButton.click();
     await page.waitForFunction((skin) => !document.documentElement.classList.contains(skin), theme);
     await themeButton.click();

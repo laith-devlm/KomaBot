@@ -1,6 +1,6 @@
 'use client';
 
-import { Download, Link2, Languages, Moon, PanelLeft, Sun, X } from 'lucide-react';
+import { Link2, Languages, Moon, PanelLeft, Sun, X } from 'lucide-react';
 import { useId, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useTreePath } from 'fumadocs-ui/contexts/tree';
@@ -56,7 +56,11 @@ function LanguageSwitcher({ locale, languages, path }: { locale: Locale; languag
   }
   return <>
     <button className="docs-control docs-language" type="button" ref={trigger} aria-haspopup="dialog"
-      aria-label={t.language} aria-expanded={open} onClick={() => { chooser.current?.showModal(); setOpen(true); }}><Languages aria-hidden="true" /><span className="docs-tooltip">{t.language}</span></button>
+      aria-label={t.language} aria-expanded={open} onClick={() => { chooser.current?.showModal(); setOpen(true); }}>
+      <Languages aria-hidden="true" />
+      <bdi className="docs-language-code" aria-hidden="true">{locale.toUpperCase()}</bdi>
+      <span className="docs-tooltip" aria-hidden="true">{t.language}</span>
+    </button>
     <dialog ref={chooser} className="docs-language-dialog" aria-labelledby={title} onClose={() => { setOpen(false); trigger.current?.focus(); }}>
       <div className="docs-navigation-title">
         <span id={title}>{t.language}</span>
@@ -87,30 +91,15 @@ function ExternalLinks({ locale }: { locale: Locale }) {
   </>;
 }
 
-export function PageActions({ locale, languages }: { locale: Locale; languages: LanguageOption[] }) {
+export function DocsHeader({ locale, languages }: { locale: Locale; languages: LanguageOption[] }) {
   const { copy: t } = useDocsLocale();
-  const pathname = usePathname();
-  const { setTheme } = useTheme();
-  const path = splitDocsRoute(pathname)?.path ?? docsRoute;
-  return <footer className="docs-page-actions">
-    <ExternalLinks locale={locale} />
-    <span className="docs-sidebar-spacer" />
-    <button type="button" className="docs-control docs-icon-control docs-day" onClick={() => setTheme('light')} aria-label={`${t.theme}: ${t.day}`}><Sun aria-hidden="true" /><span className="docs-tooltip">{t.day}</span></button>
-    <button type="button" className="docs-control docs-icon-control docs-night" onClick={() => setTheme('dark')} aria-label={`${t.theme}: ${t.night}`}><Moon aria-hidden="true" /><span className="docs-tooltip">{t.night}</span></button>
-    <LanguageSwitcher locale={locale} languages={languages} path={path} />
-  </footer>;
-}
-
-export function DocsHeader({ locale }: { locale: Locale }) {
-  const { copy: t } = useDocsLocale();
+  const path = splitDocsRoute(usePathname())?.path ?? docsRoute;
+  const { resolvedTheme, setTheme } = useTheme();
   const navigation = useRef<HTMLDialogElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   const title = useId();
-  const website = `https://komabot.com${localePath(locale, '/')}`;
-  const links = <>
-    <a className="docs-control" href={`${website}download/`}><Download aria-hidden="true" />{t.download}</a>
-  </>;
+  const download = `https://komabot.com${localePath(locale, '/')}download/`;
   return (
     <header className="docs-header">
       <button type="button" ref={menu} className="docs-control docs-menu" aria-label={t.menu}
@@ -130,15 +119,24 @@ export function DocsHeader({ locale }: { locale: Locale }) {
         }}>
           <MobilePageTree Folder={DocsFolder} />
         </nav>
-        <div className="docs-drawer-links">{links}</div>
       </dialog>
       <a href={localePath(locale, docsRoute)} className="docs-brand">
         <BrandTitle label={t.docs} />
       </a>
-      <div className="docs-header-actions">
+      <div className="docs-header-search">
         <div className="docs-search-full"><FullSearchTrigger /></div>
         <div className="docs-search-small"><SearchTrigger /></div>
-        <div className="docs-external">{links}</div>
+      </div>
+      <div className="docs-header-actions">
+        <ExternalLinks locale={locale} />
+        <LanguageSwitcher locale={locale} languages={languages} path={path} />
+        <button type="button" className="docs-control docs-icon-control docs-theme" aria-label={t.theme}
+          onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}>
+          <Sun className="docs-day" aria-hidden="true" />
+          <Moon className="docs-night" aria-hidden="true" />
+          <span className="docs-tooltip" aria-hidden="true"><span className="docs-day">{t.day}</span><span className="docs-night">{t.night}</span></span>
+        </button>
+        <a className="docs-control docs-download" href={download}>{t.download}</a>
       </div>
     </header>
   );

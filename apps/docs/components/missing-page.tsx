@@ -28,7 +28,7 @@ export function MissingPage({ copy }: { copy: Partial<Record<Locale, RecoveryCop
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-7 px-6 py-12">
       <a href={localePath(locale ?? defaultLocale, '/docs')} className="mb-2 inline-flex w-fit items-center gap-2" lang="en" dir="ltr">
-        <img src="/app-icon.svg" alt="" className="size-7" />
+        <img src="/team/idle.svg" alt="" className="docs-mascot" width={32} height={32} />
         <span className="docs-wordmark">KomaBot</span>
       </a>
       {languages.map((language) => {

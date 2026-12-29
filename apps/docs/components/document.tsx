@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Provider } from './provider';
 import { copyFor, localeDetails, providerFor, type Locale } from '@/lib/i18n';
 import { siteUrl } from '@/lib/shared';
+import { siteIcons } from '@/lib/site-icons';
 
 export function documentMetadata(locale: Locale): Metadata {
   const { siteTitle, description } = copyFor(locale);
@@ -10,7 +11,7 @@ export function documentMetadata(locale: Locale): Metadata {
     metadataBase: new URL(siteUrl),
     title: { default: siteTitle, template: `%s · ${siteTitle}` },
     description,
-    icons: { icon: '/app-icon.svg' },
+    icons: siteIcons,
     robots: { index: false, follow: false },
   };
 }

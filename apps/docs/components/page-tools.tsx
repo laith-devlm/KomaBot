@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Copy, FileText, Pencil } from 'lucide-react';
+import { Check, Copy, FileText, Pencil } from 'lucide-react';
 import type { Locale } from '@/lib/locales.mjs';
 
 const labels: Record<Locale, [string, string, string, string, string, string]> = {
@@ -29,25 +29,37 @@ export function PageTools({ locale, markdownUrl, editUrl }: { locale: Locale; ma
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
   const [copy, view, edit, pending, success, error] = labels[locale];
+  const messages = { idle: copy, pending, success, error };
+  const feedback = state === 'idle' ? '' : messages[state];
   async function copyPage() {
+    if (state === 'pending') return;
     setState('pending');
     try {
+      const clipboard = navigator.clipboard;
+      if (!clipboard) throw new Error('Clipboard unavailable');
       const text = fetch(markdownUrl).then(async (response) => {
         if (!response.ok) throw new Error('Markdown unavailable');
         return response.text();
       });
-      if (typeof ClipboardItem !== 'undefined' && navigator.clipboard.write) {
-        await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then((value) => new Blob([value], { type: 'text/plain' })) })]);
+      if (typeof ClipboardItem !== 'undefined' && clipboard.write) {
+        await clipboard.write([new ClipboardItem({ 'text/plain': text.then((value) => new Blob([value], { type: 'text/plain' })) })]);
       } else {
-        await navigator.clipboard.writeText(await text);
+        await clipboard.writeText(await text);
       }
       setState('success');
     } catch { setState('error'); }
   }
+  const CopyIcon = state === 'success' ? Check : Copy;
   return <div className="docs-page-tools">
-    <button type="button" className="docs-tool" disabled={!mounted || state === 'pending'} onClick={copyPage}><Copy aria-hidden="true" />{copy}</button>
-    <span className="docs-tool-status" role="status">{state === 'pending' ? pending : state === 'success' ? success : state === 'error' ? error : ''}</span>
-    <a className="docs-tool" href={markdownUrl}><FileText aria-hidden="true" />{view}</a>
-    <a className="docs-tool" href={editUrl}><Pencil aria-hidden="true" />{edit}</a>
+    <button type="button" className="docs-tool" disabled={!mounted} aria-disabled={state === 'pending'}
+      aria-label={feedback ? `${copy}: ${feedback}` : copy} data-copy-state={state} onClick={copyPage}>
+      <CopyIcon aria-hidden="true" />
+      <span className="docs-tool-label" aria-hidden="true">
+        {Object.entries(messages).map(([key, label]) => <span key={key} data-current={key === state}>{label}</span>)}
+      </span>
+    </button>
+    <span className="sr-only" role="status">{feedback}</span>
+    <a className="docs-tool" href={markdownUrl}><FileText aria-hidden="true" /><span>{view}</span></a>
+    <a className="docs-tool" href={editUrl}><Pencil aria-hidden="true" /><span>{edit}</span></a>
   </div>;
 }

@@ -4,9 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "assets:sync": "node scripts/sync-assets.mjs",
-    "prebuild": "pnpm assets:sync && pnpm validate:content",
-    "predev": "pnpm assets:sync",
+    "prebuild": "pnpm validate:content",
     "build": "next build",
     "dev": "next dev",
     "start": "node scripts/preview-docs.mjs",

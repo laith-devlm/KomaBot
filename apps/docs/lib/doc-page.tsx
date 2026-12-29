@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle, PageFooter } from 'fumadocs-ui/layouts/docs/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/components/mdx';
-import { PageActions } from '@/components/docs-header';
 import { PageTools } from '@/components/page-tools';
 import { editSourceUrl } from './edit-url.mjs';
 import { copyFor, defaultLocale, localeDetails, locales, type Locale } from './i18n';
-import { localeRegistry, publishedLocales, splitDocsRoute } from './locales.mjs';
+import { splitDocsRoute } from './locales.mjs';
 import { siteUrl } from './shared';
 import { source, type DocPage } from './source';
 
@@ -32,13 +31,6 @@ export function renderDoc(locale: Locale, slug: string[] | undefined) {
     description: page.data.description ?? copyFor(locale).description,
     inLanguage: localeDetails[locale].tag,
   }).replace(/</g, '\\u003c');
-  const languages = publishedLocales.map((key) => ({
-    key, name: localeRegistry[key].name, tag: localeRegistry[key].tag, dir: localeRegistry[key].dir,
-    paths: localeRegistry[key].status === 'complete' ? null : source.getPages(key).flatMap(({ url }) => {
-      const route = splitDocsRoute(url);
-      return route ? [route.path] : [];
-    }),
-  }));
   const RelativeLink = createRelativeLink(source, page);
   const editUrl = editSourceUrl(page.path, locale);
   const tools = <PageTools locale={locale} markdownUrl={`/llms.mdx${page.url}.md`} editUrl={editUrl} />;
@@ -51,7 +43,7 @@ export function renderDoc(locale: Locale, slug: string[] | undefined) {
       className="docs-article"
       toc={page.data.toc}
       full={page.data.full}
-      footer={{ children: <PageActions locale={locale} languages={languages} /> }}
+      footer={{ component: <footer className="docs-page-footer"><PageFooter /></footer> }}
       tableOfContent={{ container: { role: 'navigation', 'aria-labelledby': 'toc-title' }, footer: tools }}
       tableOfContentPopover={{ container: tocPopover, trigger: tocTrigger, footer: tools }}
     >

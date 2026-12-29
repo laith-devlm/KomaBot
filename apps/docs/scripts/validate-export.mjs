@@ -7,6 +7,7 @@ import { remarkGfm } from 'fumadocs-core/mdx-plugins';
 import { docsRoute, isDocsPath, files, llmRoute, locales, localFile, localUrl, searchRoute, siteOrigin, walk } from './docs-paths.mjs';
 import { defaultLocale, localeRegistry } from '../lib/locales.mjs';
 import { createIndex, queryIndex } from '../lib/search-index.ts';
+import { siteIcons } from '../lib/site-icons.ts';
 import { missingQuery, searchCases } from './search-cases.mjs';
 import { sha256 } from './validate-screenshots.mjs';
 
@@ -250,6 +251,7 @@ export async function validateExport(appDir, { publicRoutes, captures }, { repor
     const file = await exported(`/${asset}`);
     if (file && sha256(await readFile(file)) !== hash) report(asset, 'exported screenshot differs from its manifest');
   }
-  await exported('/app-icon.svg');
+  for (const { url } of [...siteIcons.icon, ...siteIcons.apple]) await exported(url);
+  await exported('/team/idle.svg');
   return searchResults;
 }
