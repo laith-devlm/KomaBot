@@ -1,8 +1,18 @@
 ---
-title: "Coordinate a local group handoff"
-description: "Use a shared group conversation to keep roles and decisions visible."
+title: "Import templates and work with a team"
+description: "Find and import a Bot or Team Template, then try a local group handoff."
 publication: public
 ---
+
+## Import a Bot Template or Team Template [#template-import]
+
+A Bot Template sets up one bot for a role. A Team Template brings in several bots and may include a group chat, skills, and routines. Both use the same file-import flow.
+
+1. Browse the [community template catalog](https://komabot.com/teams/) and open a template’s details to check its bots and skills. On the catalog page, open **Catalog source** on GitHub and find the template’s `package` entry. Open that `packages/` Markdown file at the same GitHub revision and use GitHub’s **Download raw file** button to save it as a `.md` file. Download the package, not an individual `SKILL.md` or the catalog itself.
+2. In KomaBot, open the sidebar’s **+** menu (**New or share**) → **Templates** → **Import**. Choose the downloaded file or drop it onto the file picker. The website is for discovery; it does not install directly into your workspace.
+3. Review what will be added, then choose **Add team**, even for a package with just one bot. Your existing bots and conversations stay in place. Review the new bots’ model and permissions before using them. [Included skills](/docs/features/skills#template-skills) are off until reviewed and enabled, and imported routines start paused.
+
+## Try a local handoff
 
 Use a workspace that offers group conversations and create two disposable bots with ready models. This scenario covers a local group.
 

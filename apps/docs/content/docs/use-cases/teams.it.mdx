@@ -1,8 +1,18 @@
 ---
-title: "Coordinare un passaggio in un gruppo locale"
-description: "Usa una conversazione di gruppo condivisa per tenere visibili ruoli e decisioni."
+title: "Importare modelli e lavorare in team"
+description: "Trova e importa un modello di bot o di team, poi prova un passaggio di consegne in un gruppo locale."
 publication: public
 ---
+
+## Importare un modello di bot o di team [#template-import]
+
+Un modello di bot configura un solo bot per un ruolo. Un modello di team aggiunge più bot e può includere una chat di gruppo, abilità e routine. Entrambi si importano allo stesso modo partendo da un file.
+
+1. Esplora il [catalogo della community](https://komabot.com/teams/) e apri i dettagli del modello per vedere bot e abilità. Dalla pagina del catalogo, apri **Catalog source** su GitHub e cerca la voce `package` del modello. Nella stessa revisione di GitHub, apri il file Markdown corrispondente in `packages/` e usa **Download raw file** per salvarlo come file `.md`. Scarica il pacchetto, non un singolo `SKILL.md` né il catalogo stesso.
+2. In KomaBot, apri il menu **+** nella barra laterale (**Nuovo o condividi** → **Modelli** → **Importa**). Seleziona il file scaricato oppure trascinalo nell’area di selezione. Il sito serve a esplorare i modelli, non a installarli direttamente nell’area di lavoro.
+3. Verifica cosa verrà aggiunto e scegli **Aggiungi team** anche se il pacchetto contiene un solo bot. I bot e le conversazioni esistenti rimangono invariati. Prima di utilizzare i nuovi bot, controllane il modello e le autorizzazioni. Le [abilità incluse](/it/docs/features/skills#template-skills) restano disattivate finché non le esamini e le attivi, mentre le routine importate partono in pausa.
+
+## Provare un passaggio di consegne locale
 
 Usa uno spazio di lavoro che offre conversazioni di gruppo e crea due bot temporanei con modelli pronti. Questo caso riguarda un gruppo locale.
 

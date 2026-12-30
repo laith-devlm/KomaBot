@@ -1,8 +1,18 @@
 ---
-title: "Coordonner une passation de groupe local"
-description: "Utiliser une conversation de groupe partagée pour garder visibles les rôles et les décisions."
+title: "Importer des modèles et travailler en équipe"
+description: "Trouvez et importez un modèle de bot ou d’équipe, puis essayez un passage de relais en groupe local."
 publication: public
 ---
+
+## Importer un modèle de bot ou d’équipe [#template-import]
+
+Un modèle de bot configure un seul bot pour un rôle. Un modèle d’équipe ajoute plusieurs bots et peut inclure une conversation de groupe, des compétences et des routines. Les deux s’importent de la même manière à partir d’un fichier.
+
+1. Parcourez le [catalogue communautaire](https://komabot.com/teams/) et ouvrez la fiche d’un modèle pour consulter ses bots et ses compétences. Sur la page du catalogue, ouvrez **Catalog source** sur GitHub et cherchez l’entrée `package` du modèle. Ouvrez le fichier Markdown correspondant dans `packages/` à la même révision GitHub, puis utilisez **Download raw file** pour l’enregistrer en `.md`. Téléchargez le paquet, et non un fichier `SKILL.md` isolé ni le catalogue lui-même.
+2. Dans KomaBot, ouvrez le menu **+** de la barre latérale (**Nouveau ou partager** → **Templates** → **Import**). Sélectionnez le fichier téléchargé ou déposez-le dans la zone prévue. Le site sert à découvrir des modèles, pas à les installer directement dans votre espace de travail.
+3. Vérifiez ce qui sera ajouté, puis choisissez **Add team**, même si le paquet ne contient qu’un seul bot. Vos bots et conversations existants restent en place. Vérifiez le modèle et les autorisations des nouveaux bots avant de les utiliser. Les [compétences incluses](/fr/docs/features/skills#template-skills) restent désactivées jusqu’à leur examen et leur activation ; les routines importées sont en pause au départ.
+
+## Essayer un passage de relais local
 
 Utilisez un espace de travail qui propose les conversations de groupe et créez deux bots jetables avec des modèles prêts. Ce cas concerne un groupe local.
 

@@ -1,8 +1,18 @@
 ---
-title: "Yerel bir grup devrini koordine etmek"
-description: "Roller ve kararlar görünür kalsın diye paylaşılan bir grup konuşması kullanın."
+title: "Şablonları içe aktarma ve ekiple çalışma"
+description: "Bir bot veya ekip şablonu bulup içe aktarın, ardından yerel bir grupta iş devrini deneyin."
 publication: public
 ---
+
+## Bot veya ekip şablonu içe aktarma [#template-import]
+
+Bot şablonu bir rol için tek bir bot oluşturur. Ekip şablonu birden çok bot ekler ve grup sohbeti, beceriler ve rutinler içerebilir. İkisi de aynı dosya içe aktarma adımlarını kullanır.
+
+1. [Topluluk kataloğuna](https://komabot.com/teams/) göz atın ve botlarıyla becerilerini görmek için bir şablonun ayrıntılarını açın. Katalog sayfasından GitHub’daki **Catalog source** bağlantısını açıp şablonun `package` kaydını bulun. Aynı GitHub revizyonunda `packages/` altındaki ilgili Markdown dosyasını açın ve **Download raw file** ile `.md` dosyası olarak kaydedin. Tek bir `SKILL.md` dosyasını veya kataloğun kendisini değil, paketi indirin.
+2. KomaBot’ta kenar çubuğundaki **+** menüsünü açın (**Yeni veya paylaş** → **Templates** → **Import**). İndirilen dosyayı seçin veya dosya seçme alanına sürükleyip bırakın. Web sitesi şablonları keşfetmek içindir; onları çalışma alanınıza doğrudan kurmaz.
+3. Eklenecekleri gözden geçirip pakette tek bot olsa bile **Add team** seçeneğini seçin. Mevcut botlarınız ve konuşmalarınız değişmez. Yeni botların model ve izinlerini kullanmadan önce kontrol edin. [Paketteki beceriler](/tr/docs/features/skills#template-skills) inceleyip etkinleştirene kadar kapalı kalır; içe aktarılan rutinler duraklatılmış olarak başlar.
+
+## Yerel bir iş devrini deneyin
 
 Grup konuşması sunan bir çalışma alanı kullanın ve hazır modelleri olan iki tek kullanımlık bot oluşturun. Bu senaryo yerel bir gruptur.
 

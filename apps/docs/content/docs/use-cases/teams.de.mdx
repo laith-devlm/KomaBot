@@ -1,8 +1,18 @@
 ---
-title: "Eine lokale Gruppenübergabe abstimmen"
-description: "Nutze eine gemeinsame Gruppenunterhaltung, damit Rollen und Entscheidungen sichtbar bleiben."
+title: "Vorlagen importieren und im Team arbeiten"
+description: "Finde und importiere eine Bot- oder Team-Vorlage und probiere dann eine Übergabe in einer lokalen Gruppe aus."
 publication: public
 ---
+
+## Eine Bot- oder Team-Vorlage importieren [#template-import]
+
+Eine Bot-Vorlage richtet einen einzelnen Bot für eine Rolle ein. Eine Team-Vorlage enthält mehrere Bots und kann einen Gruppenchat, Skills und Routinen mitbringen. Beide werden als Datei auf dieselbe Weise importiert.
+
+1. Öffne im [Community-Katalog](https://komabot.com/teams/) die Details einer Vorlage und prüfe die enthaltenen Bots und Skills. Öffne auf der Katalogseite **Catalog source** auf GitHub und suche den Eintrag `package` der Vorlage. Öffne die entsprechende Markdown-Datei unter `packages/` im selben GitHub-Stand und speichere sie über **Download raw file** als `.md`-Datei. Lade das Paket herunter, keine einzelne `SKILL.md`-Datei und nicht den Katalog selbst.
+2. Öffne in KomaBot das Menü **+** in der Seitenleiste (**Neu oder teilen** → **Templates** → **Import**). Wähle die heruntergeladene Datei aus oder ziehe sie in den Dateibereich. Auf der Website kannst du Vorlagen entdecken, aber nicht direkt in deinem Arbeitsbereich installieren.
+3. Prüfe, was hinzugefügt wird, und wähle **Add team**, auch wenn das Paket nur einen Bot enthält. Deine vorhandenen Bots und Unterhaltungen bleiben erhalten. Prüfe das Modell und die Berechtigungen der neuen Bots, bevor du sie einsetzt. [Enthaltene Skills](/de/docs/features/skills#template-skills) bleiben bis zur Prüfung und Aktivierung ausgeschaltet; importierte Routinen sind anfangs pausiert.
+
+## Eine lokale Übergabe ausprobieren
 
 Nutze einen Arbeitsbereich mit Gruppenunterhaltungen und erstelle zwei wegwerfbare Bots mit bereiten Modellen. Dieses Szenario gilt für eine lokale Gruppe.
 
