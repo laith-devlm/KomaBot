@@ -882,7 +882,7 @@
     },
     "use-cases/teams": {
       "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
-      "translation": "344d0f3773d97a9da5928edc04e161bd8e565ed0e2cbdb73c1a0ffc95d9c0bb2",
+      "translation": "b438f6875aa6863af9e69a317a6dc0ce7cbdfe9254b86a6042a07a44fa0a282b",
       "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
@@ -3546,7 +3546,7 @@
     },
     "use-cases/teams": {
       "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
-      "translation": "901895d0d5326e166e95eff2318cb38ce664d4aa586b0fa166cf8d3c55ca4456",
+      "translation": "d403cdea2152c8e6148ccc18c28edb88f4eaaef36943ef64a69dbb05ea1577ed",
       "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
@@ -3842,7 +3842,7 @@
     },
     "use-cases/teams": {
       "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
-      "translation": "e32232613fa32c9b8512347331995cd55e2499a5741323378f6d0dc6b8d93435",
+      "translation": "5ea8544d5fa96986977096dc87b10d3069d2abd9b17479e9ae404deaab9541f6",
       "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
@@ -4138,7 +4138,7 @@
     },
     "use-cases/teams": {
       "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
-      "translation": "7695e550ed893b52fccb550317e367a730353756ba3bfb2270d3ba55742f6d7b",
+      "translation": "86ff052e272ab947a4217bc4bff7614c28c508540f12f75a3718a70338316980",
       "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
