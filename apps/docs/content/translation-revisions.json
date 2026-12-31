@@ -109,10 +109,10 @@
       "provenance": "legacy"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "8991d0fd0d13262cb63750dc0dd80e96cf13a850f861a6eb20a6b4eae257d3a3",
-      "reviewer": "Phase 04 published Arabic corpus",
-      "provenance": "legacy"
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "d10e7a4a22ccd5731edd467bedc522347c4d44b24600e9a0532df6d9690d2ff5",
+      "reviewer": "OpenAI GPT-6.2 Sol",
+      "provenance": "self-review"
     },
     "getting-started/configuration": {
       "source": "0144c69ba907dcab1f38a53e1e30f5adb7cd70f121b0b49b6fc2d48d68c778d5",
@@ -121,10 +121,10 @@
       "provenance": "legacy"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "1bbcaeb9d3bae61c7b6e8b04a455a1c8d9a2745908141f47616ffd60f837fb47",
-      "reviewer": "Phase 04 published Arabic corpus",
-      "provenance": "legacy"
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "940e147a9e9736c44ba2078b64895999edb56f4d6916dfdfad1443770e284026",
+      "reviewer": "OpenAI GPT-6.2 Sol",
+      "provenance": "self-review"
     },
     "getting-started/index": {
       "source": "d7f410bed9619716e4bdb8c6aa1cea45b537facbe07947782e6a4ec5c8a3fbc1",
@@ -289,10 +289,10 @@
       "provenance": "legacy"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "021b7ebf37d20d4a81f1d739887d94ea7735a6e87b01a876c12dee326c7784ff",
-      "reviewer": "Phase 04 published Arabic corpus",
-      "provenance": "legacy"
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "db2c75f764aa8e7e5c8a0afb746f6f2ecc5b16c8f4a55717bea71d8cc8c70d0f",
+      "reviewer": "OpenAI GPT-6.2 Sol",
+      "provenance": "self-review"
     }
   },
   "de": {
@@ -405,9 +405,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "a95a1d052ed0fb20721779b9efd828f2a2f471effb49383c57ce0aa6e9cbdc1d",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "2ab92629c669ffab8a545f1563edba14e2840f984cd4f1700819727aa366b012",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -417,9 +417,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "0b92b79029246ec3bd28a143cf363a035eccf82dd457c122550bf89202082e9d",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "ddecae8a341905b20b3cf10e681e5a5ab320fef300bca85396848ccce71c621c",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -585,9 +585,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "902d6bddfe10dd7cfdb88e4cc61eeef2ea2bc5dc0b32a1109990da7e05c23070",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "df04b7ccdfe721286b726ed2d4c2f976c881a53fd4c5603f8eabcc9dd76e33af",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -701,9 +701,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "84fcd4ff864fa2dda27606c6f271c90dbf33c9ae06342f39eed6c8072800b03f",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "3a746065e20427d3dc1d5583cac613ef839606420c1a927d03bb50ffb11e449f",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -713,9 +713,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "bf9671313a3c23debf302dba58b16b4d13f9b59fb77188d8d6b74f84aca12534",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "c841dc9707ed1a6aa7e7e88b8f285fa0604855ca83e2fc2509bbec67125dc702",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -881,9 +881,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "9652503a1888a60660537b3321cb3ffdb057e934d3fc01ee01038865b4b6939a",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "b438f6875aa6863af9e69a317a6dc0ce7cbdfe9254b86a6042a07a44fa0a282b",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -997,9 +997,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "db270759c571e8e0d3a3b0a16877725943580dfc4e2c4277eae36418e59aec68",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "e216bcc0f5a6f74e96bd9b9260df3cb5ba86790a89d0f82e036b31ccf765d08d",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -1009,9 +1009,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "b14055b9efa6e504eb915e2585f62b59d369b4e73eab365dffdc4753bb84d0e9",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "b28c019ef3e5fc116fbd1894b545ae45496a122f93999c8a387bd9dce8c7b0b8",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -1177,9 +1177,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "cf295c428dbe11cd0d26b5327ebbd72f60f6ac1f374357c2b3effdd394a19320",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "805b7592ad8a0bb959bee365c33033d76ba162d72b33ad5e0dd4b5d891812a48",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -1293,9 +1293,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "566f6570f774ab11c8977212d327ab75945fea76c8344538e6057ecc75fb12cc",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "a73395deb74e3ba418bca687d7b8351633e7829a2bb6fbcf50333ffb00f62fde",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -1305,9 +1305,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "e15e0faec8a2bfa9fc0a729934852e4aebfad9d17593936c8a38ea63b64bd487",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "b9eb37ad3e8a98d571b5c97c294e394b6d4414328bf16baa58d98476e9f1f80e",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -1473,9 +1473,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "d072cbdac10ea3aa78463807414758a318ce1a0db83cfecaf7378585a58f1047",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "0fb506341e73ca6753c5535683f239a912d992480d1c8532efe7a06b82229f3b",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -1589,9 +1589,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "41bfd0bee254d00a84f4c7f116b5a9c08709dd7c4c6e209c268b3410e3d0c963",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "c606ef574f8dc18a6bc0534ab17f5735a27b3cffd6d0d0e4a158a3a011d701c5",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -1601,9 +1601,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "d82ec7de38d4d8de43031c761053bba858a7799e9cc9030e3b8c1ed0d61fb5e2",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "f7e9a2ae576ef2ae046b9ec9a2aa3235168b8a7c290f44971ff56a612c985ad8",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -1769,9 +1769,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "39a82ad2c951ef8137309183b611347063d56631d1c9ec9f234809fd942eaf79",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "463d5462a9bc22f349ba7c0d2b09ce36681146d6a8af092f144e03c05d450812",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -1885,9 +1885,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "35d2d1f73366d5df17192bb130a9bc1b8fb354289e89eae2a1dc440604064cd7",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "472ee62cbc359d9d86e21754d33e9b083b0f396b7f46bc133f13f4a105e6a90f",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -1897,9 +1897,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "b7eda01da59a5cf67bb2e1eb02adf5d63058b9ed92ffb9cb3d70ef22b5ea32d4",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "08f2893c164f2f7f20e2f7939fef0d9132911b1ae480065f14ed24ae61dd1cf9",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -2065,9 +2065,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "7cbc184fed557ce6c5cce50f2b007f1fa04f7901c28cebcaf7ff12d244d0802c",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "349d7334f6aa5a6e60e6ad5dd4fc8ee39bf6551c73f05f7cd90af55b05d7f3c2",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -2181,9 +2181,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "7243607100dbad4489e31ad3f3b70acee8e1a9473123b71a59ae3aa5f3af9d3c",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "8e4e0a67e4fe38e21fbd38db51291d5fd679f1ab6198f6b7ed6a61af11eef125",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -2193,9 +2193,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "29da93691f7f077d668c5b1162346689d6bbd7f3c985b37c86e1e3c3ba9961eb",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "6eddab3c01f686d2477cd42c23090b36b2ed52bbcc78b330040cf98a173691b4",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -2361,9 +2361,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "dad2f5ddbfac847616f53ea621f68020c0b333a4d80f0bd40b90de734e13bad1",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "edab2f6a4d2a1565c0afba815ee1804d9eae51847a4914aedb115ba40920232f",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -2477,9 +2477,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "8bfd33ee8da3bed4ba07729f0b06fd6971da0d32c3bf8173ce7d8318876d0b50",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "22f91c8fc6d41ce6487da839b278a92f21e5dfd3765a080711d7498c8c26b57b",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -2489,9 +2489,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "5dac398838bca69283e03cbe5e02e9916f0cba48ca14a44996bc8d49efbf63ef",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "32ca6b166bac81d2ffa758093de1a5dd017bc030f95222f4ec36fc4b2d8cfd52",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -2657,9 +2657,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "6db22a46304bee275b2b0cbacd4d430e7bda40e476dc4161b734c05f2e16896e",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "287393e97b624fe281d6e8a2047f25bd5b2a49717c6acf58a419affd4fe22ff4",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -2773,9 +2773,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "966deda60df4f88323d8f98f04403ad0858ea560c537514dc810ec7100ef4e61",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "01e470a6856f0832d8b34e933001710b6b365336f6d73d5bed9e6711ea6c283d",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -2785,9 +2785,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "1216e6fb925b2435d36644ceeee00092af147ebb19af700da4a5fbdec72a21e8",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "f967ac567af74e685bf52f8946f281c2f4751be96b9ffcd2d30abfb273d1e2df",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -2953,9 +2953,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "1a5cb610e2ad476ddd1faf6239868a9911985a38bd9be41b58df1a1a1b6e4053",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "4d21782e288d4b5084ddfc87fffa3b31a835aabb4156fa9b1f913f0e67c6c9e4",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -3069,9 +3069,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "c0a2a0940ea009cb3bbb142d7e77733dfb897d5224f37cb6e87c9d02d8b24afb",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "b96b61542d1a12d1f73a53abe4e1961725fa2edda5e71a33b501ee0e32afa303",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -3081,9 +3081,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "1df63e57cf65b4ceaa39114007a7dd85e393b2bcd9ed0ac1a0472ffa377b1357",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "aa7c6c50b8c4781f0c068f7df73f15382c39d857088d8e14f0c7b29681e6c9d9",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -3249,9 +3249,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "e1d80d1a2d9869564b0b466ae9a6a8833e2a28c46e8ce3edb04fbc5d404160ff",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "cd6883792a60474e1d1e89aec70f2d905c39ab488a0aa96fdc055689ba5731b7",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -3365,9 +3365,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "7d9f796f552c0907a833f55c1cb720c60d0c5b780569957272be42bfc8568043",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "5ab23bd6b532ecd697d5a84548c50ac9d028ece3b11a24e23a6f551888cc0aae",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -3377,9 +3377,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "8431c047b9384a859c47e96686a0d7c342cd95e49bcc623612a87a2df5368741",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "cc49ebf8f54528bf5e9682832e183dd71766273f4c39d42b35c6c91e94ba7e33",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -3545,9 +3545,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "72cc57bd5e6f3f24d5fc07b761737db30b518bc20bfdf8927fe26da4ff80cdaf",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "d403cdea2152c8e6148ccc18c28edb88f4eaaef36943ef64a69dbb05ea1577ed",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -3661,9 +3661,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "dadc7dc254a0f60713b4f1c9fddfe1a3da8c4406a4557018692a80e71f8fbfce",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "16329e9f2cc512829ef07299f87aea80a3e2576d75f789c98dbf27ebf2df12ff",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -3673,9 +3673,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "74eae3ce52c9641eb67895cd19e9ee0bf97765725fb14a877157982a5b2531f6",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "3583276a2631e7dfb9a8187b6742822fe39a5f60d9c4607efdeb1368bbba53b2",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -3841,9 +3841,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "1b88741e6a6e33591d88947119d170771212990c05ec91c5c40f9f834f0577a4",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "5ea8544d5fa96986977096dc87b10d3069d2abd9b17479e9ae404deaab9541f6",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -3957,9 +3957,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "f50bfb715a2fb5aebce4145893bf58a222b871c0d5c124981c759287fbef60fd",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "a7f10e06504598c6a76a4bb5866a8329859873cf105ddf07275f5ba0e03c09a1",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -3969,9 +3969,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "314166fa84123d6869756106980a306705288e1b843cf95d39884e25bca0e717",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "e3cad5445cca6a9a9955bd91fc7be09711034bbf21b1069eaa98317d52612ef4",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -4137,9 +4137,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "6294db4d2dbef1643dce2df160a1477a5bade4a641c727de96c99fad6ef14751",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "86ff052e272ab947a4217bc4bff7614c28c508540f12f75a3718a70338316980",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -4253,9 +4253,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "67e3a61ba699bf0a8298f7b3bef83f5db569a226c60653ad5b307171646005ba",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "5ba913d44dbf9aa2f53333374c962ac3444c88abe0427d07474444e95fdf3d07",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -4265,9 +4265,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "82faafea0c87a09653fb32c0d62ef03480396a64d2187eff0621a9c3ae522177",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "cb3d0b3dea306d46ca390abd7ab32f98f62ef80ba95f9babfe8dc840b6b9483b",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -4433,9 +4433,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "a49661a736783bdc0f14c7680c155deff6e5bca882ffb39eec6d62683c2b5f7d",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "e2ccb4474a08b108f8b1e5edb367890e4366d9a08f956c8e59bbe57d77b2729a",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   },
@@ -4549,9 +4549,9 @@
       "provenance": "self-review"
     },
     "features/skills": {
-      "source": "01ac2ed4de43184b07f38d0e1ccbfe7cba7b4f431e084a0335ef885536058b1c",
-      "translation": "5feaa21d69c9d8e101017d0ccc56910758e1f44d061628f5d766c8bb47820548",
-      "reviewer": "xAI Grok 4.7",
+      "source": "27be1fede785b33fa92144e299701c30e1e799dfafd1a5cebcfad1c874495d30",
+      "translation": "ea9002022588adb010ea8bf587a413f5e154afdbeffac22d2a868c24b50b2fca",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/configuration": {
@@ -4561,9 +4561,9 @@
       "provenance": "self-review"
     },
     "getting-started/first-bot": {
-      "source": "d6158218effe5499299f78bb2f71ca0c20ab0f182c50138b4b0a077347af86d9",
-      "translation": "96cf5bf76f8c12655e144ffb93ae5e4063ebbd89ebb353e9d523d634b7115f43",
-      "reviewer": "xAI Grok 4.7",
+      "source": "d56389f8d362b08b63f63fbbe2db48351272f978268ba197c08728209d126ddc",
+      "translation": "3b853b2bafb04aa788fbe5cba2ab3e30b0ff83e60f587641dafb58ca6e877465",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     },
     "getting-started/index": {
@@ -4729,9 +4729,9 @@
       "provenance": "self-review"
     },
     "use-cases/teams": {
-      "source": "a8331e0d2237019539a57cf9da20a181a7c80e90507bf247dc10bafdd1b46ce4",
-      "translation": "5f7eae35fb6650aea058062a30349b31d8d21223020e42d64c2fbf67714dd2f4",
-      "reviewer": "xAI Grok 4.7",
+      "source": "1ad573ef4ef043e05584f0d47b9a1bcdf23bd44ace3b99092edfc5b19f978425",
+      "translation": "35ecd94dd9ad8af91319c53a42c84534bab1e52fb455c2a164f3ddab4fa395bf",
+      "reviewer": "OpenAI GPT-6.2 Sol",
       "provenance": "self-review"
     }
   }

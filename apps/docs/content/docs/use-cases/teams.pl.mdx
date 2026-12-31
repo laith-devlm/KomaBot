@@ -1,8 +1,18 @@
 ---
-title: "Uzgadnianie lokalnego przekazania w grupie"
-description: "Użyj wspólnej rozmowy grupowej, aby role i decyzje pozostały widoczne."
+title: "Importowanie szablonów i praca w zespole"
+description: "Znajdź i zaimportuj szablon bota lub zespołu, a następnie wypróbuj przekazanie zadania w grupie lokalnej."
 publication: public
 ---
+
+## Importowanie szablonu bota lub zespołu [#template-import]
+
+Szablon bota konfiguruje jednego bota do określonej roli. Szablon zespołu dodaje kilka botów i może zawierać czat grupowy, umiejętności oraz zadania cykliczne. Oba rodzaje importuje się z pliku w taki sam sposób.
+
+1. Przejrzyj [katalog społeczności](https://komabot.com/teams/) i otwórz szczegóły szablonu, aby sprawdzić boty oraz umiejętności. Na stronie katalogu otwórz **Catalog source** w GitHubie i znajdź wpis `package` dla szablonu. W tej samej rewizji GitHuba otwórz właściwy plik Markdown w `packages/` i użyj **Download raw file**, aby zapisać go jako plik `.md`. Pobierz pakiet, a nie pojedynczy plik `SKILL.md` ani sam katalog.
+2. W KomaBot otwórz menu **+** na pasku bocznym (**Nowy lub udostępnij** → **Szablony** → **Importuj**). Wybierz pobrany plik lub przeciągnij go do pola wyboru pliku. Na stronie można przeglądać szablony, ale nie instalować ich bezpośrednio w obszarze roboczym.
+3. Sprawdź, co zostanie dodane, i wybierz **Dodaj zespół**, nawet jeśli pakiet zawiera tylko jednego bota. Dotychczasowe boty i rozmowy pozostaną na miejscu. Przed użyciem nowych botów sprawdź ich modele i uprawnienia. [Dołączone umiejętności](/pl/docs/features/skills#template-skills) pozostają wyłączone do czasu sprawdzenia i włączenia, a zaimportowane zadania cykliczne są początkowo wstrzymane.
+
+## Wypróbuj lokalne przekazanie zadania
 
 Użyj obszaru roboczego z rozmowami grupowymi i utwórz dwa jednorazowe boty z gotowymi modelami. Ten przypadek dotyczy grupy lokalnej.
 

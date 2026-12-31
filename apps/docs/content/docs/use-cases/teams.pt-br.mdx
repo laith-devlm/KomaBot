@@ -1,8 +1,18 @@
 ---
-title: "Coordenar uma passagem em grupo local"
-description: "Use uma conversa de grupo compartilhada para manter papéis e decisões visíveis."
+title: "Importar modelos e trabalhar em equipe"
+description: "Encontre e importe um modelo de bot ou de equipe e teste uma passagem de trabalho em um grupo local."
 publication: public
 ---
+
+## Importar um modelo de bot ou de equipe [#template-import]
+
+Um modelo de bot configura um único bot para uma função. Um modelo de equipe traz vários bots e pode incluir um chat em grupo, habilidades e rotinas. A importação por arquivo funciona da mesma forma para os dois.
+
+1. Explore o [catálogo da comunidade](https://komabot.com/teams/) e abra os detalhes de um modelo para conferir seus bots e habilidades. Na página do catálogo, abra **Catalog source** no GitHub e localize a entrada `package` do modelo. Na mesma revisão do GitHub, abra o arquivo Markdown correspondente em `packages/` e use **Download raw file** para salvá-lo como `.md`. Baixe o pacote, não um `SKILL.md` avulso nem o próprio catálogo.
+2. No KomaBot, abra o menu **+** da barra lateral (**Criar ou compartilhar** → **Modelos** → **Importar**). Selecione o arquivo baixado ou arraste-o para a área de seleção. O site serve para descobrir modelos, não para instalá-los diretamente no espaço de trabalho.
+3. Revise o que será adicionado e selecione **Adicionar equipe**, mesmo se houver só um bot no pacote. Seus bots e conversas existentes permanecem como estão. Antes de usar os novos bots, confira o modelo de IA e as permissões de cada um. As [habilidades incluídas](/pt-br/docs/features/skills#template-skills) ficam desativadas até serem revisadas e ativadas, e as rotinas importadas começam pausadas.
+
+## Testar uma passagem de trabalho local
 
 Use um espaço de trabalho que ofereça conversas em grupo e crie dois bots descartáveis com modelos prontos. Este caso cobre um grupo local.
 

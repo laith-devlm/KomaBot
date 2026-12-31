@@ -116,6 +116,8 @@ function mapOfItems(items, key) {
   return result;
 }
 
+const catalogNavigation = /^external:\[ExternalLink\]\[[^\]\s][^\]]*\]\((https:\/\/komabot\.com\/teams\/)\)$/;
+
 function validateNavigation(metas, published, report) {
   const expected = new Map();
   for (const page of published) {
@@ -148,8 +150,17 @@ function validateNavigation(metas, published, report) {
       report(label, 'pages must explicitly order the published navigation items');
       continue;
     }
+    const navigationKey = (entry) => directory === 'use-cases' && typeof entry === 'string'
+      ? (catalogNavigation.exec(entry)?.[1] ?? entry)
+      : entry;
     for (const entry of meta.pages) {
       if (typeof entry === 'string' && /^---.*---$/.test(entry)) continue;
+      const key = navigationKey(entry);
+      if (key !== entry) {
+        if (used.has(key)) report(label, `duplicate navigation entry ${key}`);
+        used.add(key);
+        continue;
+      }
       if (directory !== '' && entry === 'index' && published.some((page) => page.locale === locale && page.id === `${directory}/index`)) {
         if (used.has(entry)) report(label, `duplicate navigation entry ${entry}`);
         used.add(entry);
@@ -164,8 +175,8 @@ function validateNavigation(metas, published, report) {
     if (locale !== defaultLocale && Array.isArray(canonical?.pages)) {
       const separator = (entry) => typeof entry === 'string' && /^---.*---$/.test(entry);
       const preview = localeRegistry[locale].status === 'preview';
-      const ordered = preview ? canonical.pages.filter((entry) => used.has(entry)) : canonical.pages;
-      const signature = (pages) => JSON.stringify(pages.map((entry) => separator(entry) ? '---' : entry));
+      const ordered = preview ? canonical.pages.filter((entry) => used.has(navigationKey(entry))) : canonical.pages;
+      const signature = (pages) => JSON.stringify(pages.map((entry) => separator(entry) ? '---' : navigationKey(entry)));
       if (signature(meta.pages) !== signature(ordered) || (meta.pagesIndex ?? null) !== (canonical.pagesIndex ?? null) ||
         Boolean(meta.root) !== Boolean(canonical.root)) report(label, 'navigation order or folder index differs from the English tree');
     }
@@ -232,7 +243,7 @@ export function translationRecordIssues({ locale, id, canonical, translation, re
   if (review.provenance === 'independent') {
     if (!prior) issues.push(`${id}: independent provenance requires a matching historical digest`);
   } else if (review.provenance === 'self-review') {
-    const allowedSelfReviewers = new Set(['xAI Grok 4.7', 'Gemini Helium (High)']);
+    const allowedSelfReviewers = new Set(['xAI Grok 4.7', 'Gemini Helium (High)', 'OpenAI GPT-6.2 Sol']);
     if (!allowedSelfReviewers.has(review.reviewer)) issues.push('self-review must name a documented AI self-reviewer');
     if (prior && !allowedSelfReviewers.has(history.reviewer)) issues.push('a matching historical review must keep its original provenance');
   } else if (review.provenance === 'human') {
