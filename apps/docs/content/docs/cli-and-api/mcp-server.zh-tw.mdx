@@ -1,0 +1,14 @@
+---
+title: "連接外部 MCP 用戶端"
+description: "執行存放庫的 stdio 配接器，並從唯讀健康檢查開始。"
+publication: public
+---
+
+原始碼檢出包含一個 stdio MCP 配接器，供需要連到 KomaBot 的用戶端使用。使用 Node.js 24 或更新版本，以及與你打算使用的伺服器相符的檢出。
+
+1. 在 MCP 用戶端中，將命令設為 `node`，並把 `--experimental-strip-types` 和 `scripts/mcp-server.ts` 的絕對路徑作為引數。
+2. 將 `KOMABOT_URL` 設為工作區來源，不要帶路徑或查詢。對於本機處理程序，使用印出的回送 URL。公開網路位址使用 HTTPS。
+3. 從 `get_system_health` 開始。如果工作區操作需要配對，請透過用戶端的安全環境設定，把已配對的工作階段憑證作為 `KOMABOT_TOKEN` 傳入。
+4. 如果健康檢查失敗，請檢查來源和用戶端的 MCP 日誌。如果健康檢查成功而操作傳回 403，請檢查工作階段和權限。
+
+使用專用工作區並限制用戶端的工具存取，以防止意外寫入。如果希望 KomaBot 機器人使用外部 MCP 伺服器的工具，請參閱[新增 MCP 伺服器](/zh-tw/docs/connected-apps/mcp-servers)。

@@ -1,0 +1,11 @@
+---
+title: "Encontrar e compartilhar diagnósticos úteis"
+description: "Reúna os poucos detalhes necessários para relatar um problema no desktop ou no servidor."
+publication: public
+---
+
+Para um problema no desktop, abra Configurações e procure **Abrir a pasta de logs**. Onde esse controle existir, use-o para localizar os logs do desktop. Em um servidor independente ou em contêiner, use o gerenciador do serviço ou `docker compose logs komabot` no diretório que contém a configuração do Compose.
+
+Reproduza o problema uma vez com dados de exemplo. Anote a hora, a versão, o tipo de espaço de trabalho e a ação que falhou. Leia as entradas relevantes localmente e cole só um trecho censurado. Remova tokens, caminhos pessoais, e-mails, links de pareamento, instruções e respostas.
+
+Se o app não alcançar o servidor, tente [verificar a saúde](/pt-br/docs/troubleshooting/startup-and-ports) à parte antes de coletar erros do modelo.

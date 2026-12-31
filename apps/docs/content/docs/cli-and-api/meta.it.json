@@ -1,0 +1,7 @@
+{
+  "title": "CLI e API",
+  "icon": "Terminal",
+  "pages": [
+    "mcp-server"
+  ]
+}

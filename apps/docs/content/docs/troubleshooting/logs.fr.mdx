@@ -1,0 +1,11 @@
+---
+title: "Trouver et partager des diagnostics utiles"
+description: "Rassembler les quelques détails nécessaires pour signaler un problème de bureau ou de serveur."
+publication: public
+---
+
+Pour un problème de bureau, ouvrez les réglages et cherchez **Open logs folder** (libellé anglais : la clé est absente du paquet français). Là où le contrôle existe, il mène aux journaux du bureau. Pour un serveur autonome ou conteneurisé, utilisez le gestionnaire de service ou `docker compose logs komabot` depuis le dossier qui contient la configuration Compose.
+
+Reproduisez le problème une fois avec des données d’exemple. Notez l’heure, la version, le type d’espace de travail et l’action qui a échoué. Lisez les entrées utiles en local et collez seulement un extrait expurgé. Retirez les jetons, chemins personnels, adresses e-mail, liens d’appairage, instructions et réponses.
+
+Si l’app n’atteint pas le serveur, essayez [de vérifier sa santé](/fr/docs/troubleshooting/startup-and-ports) séparément avant de collecter des erreurs de modèle.

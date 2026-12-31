@@ -1,0 +1,8 @@
+{
+  "title": "Güvenlik ve gizlilik",
+  "icon": "ShieldCheck",
+  "pages": [
+    "approvals",
+    "analytics"
+  ]
+}

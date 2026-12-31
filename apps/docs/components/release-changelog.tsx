@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import { z } from 'zod';
-import { copy, type Locale } from '@/lib/i18n';
+import { copyFor, localeDetails, type Locale } from '@/lib/i18n';
 import { gitConfig } from '@/lib/shared';
 
 const releasesUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}/releases`;
@@ -34,8 +34,8 @@ const getReleases = cache(async () => {
 
 export async function ReleaseChangelog({ locale }: { locale: Locale }) {
   const releases = await getReleases();
-  const t = copy[locale];
-  const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
+  const t = copyFor(locale);
+  const date = new Intl.DateTimeFormat(localeDetails[locale].tag, { dateStyle: 'long', timeZone: 'UTC' });
   return (
     <>
       {releases.length ? (

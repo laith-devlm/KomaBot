@@ -1,0 +1,21 @@
+---
+title: "셀프 호스팅"
+description: "내 컴퓨터에서 KomaBot 작업 공간을 실행하는 방법을 고르고 원격 접근은 비공개로 유지해요."
+publication: public
+---
+
+봇과 대화가 지금 컴퓨터의 데스크톱 앱 안이 아니라 내가 운영하는 기계에 있게 하려면 작업 공간을 셀프 호스트하세요. 서버의 데이터, 업데이트, 제공자 자격 증명, 네트워크 접근은 당신의 책임이에요.
+
+## 배포 고르기
+
+| 선택 | 이럴 때 | 시작 |
+|---|---|---|
+| 로컬 Docker Compose | 루프백 웹 주소와 이름 있는 데이터 볼륨이 있는 컨테이너 작업 공간을 원할 때. | [Docker Compose 작업 공간 실행하기](/ko/docs/self-hosting/docker-compose) |
+| 독립 서버 | Linux의 전용 계정으로 프로세스를 실행하고 서비스를 직접 관리할 때. | [VPS에 배포하기](/ko/docs/self-hosting/deploy-vps) |
+| Rootless Podman | 저장소의 별도 서버와 데스크톱 스택을 평가할 때. | [Rootless Podman 방법](https://github.com/laith-devlm/KomaBot/blob/main/deploy/podman/README.md); 시작하기 전에 플랫폼과 소켓 접근 한계를 읽으세요. |
+
+[내 VPS의 봇 데스크톱](/ko/docs/computers/byo-vps)은 다른 설정이에요. KomaBot은 한 기계에서 실행되고 Docker는 다른 기계에서 봇의 데스크톱을 호스트할 수 있어요.
+
+## 누가 원격으로 연결하기 전에
+
+루프백에서 시작하고 작업 공간을 로컬에서 확인하세요. 전용 계정을 쓰고, 앱 서버와 Docker API를 비공개로 두고, 원격 접근을 켜기 전에 인증된 접근 경로를 계획하세요. 사설 네트워크 밖에서는 HTTPS를 쓰고 페어링 링크를 자격 증명처럼 다루세요. 공유 작업 공간에 개인 폴더, 로그인한 브라우저, 제공자 키에 대한 검토되지 않은 접근을 주지 마세요. [보안 및 개인정보](/ko/docs/security)를 보세요.

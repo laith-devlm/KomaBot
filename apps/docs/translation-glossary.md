@@ -1,0 +1,26 @@
+# Docs translation glossary and review
+
+English MDX is the meaning source. For text that names a control, use the desktop locale pack at the product revision being documented. If a key is absent, preserve the English label the user will actually see and explain it in the prose. Terms and UI labels are not interchangeable: the two approval rows below have different labels and appear in different contexts.
+
+| Meaning or product key | English | Arabic | Brazilian Portuguese | German | Japanese |
+|---|---|---|---|---|---|
+| `settings.page.app` | This app | هذا التطبيق | Este app | Diese App | このアプリ |
+| `settings.language.title` | Language | اللغة | Idioma | Sprache | 言語 |
+| `settings.simple.language.system` | Follow system | لغة النظام | Seguir o sistema | Systemsprache verwenden | システムに合わせる |
+| `settings.advancedMode.title` | Advanced mode | الوضع المتقدم | Modo avançado | Erweiterter Modus | 詳細モード |
+| `settings.group.ai` | Integration & Providers | التكامل والمزوّدون | Integração e provedores | Integration und Anbieter | 連携とプロバイダ |
+| `settings.ai.providers` | Providers | الموفرون | Provedores | Anbieter | プロバイダー |
+| `approvalMode.ask.label` | Ask for approval | طلب الموافقة | Pedir aprovação | Nach Freigabe fragen | 承認を求める |
+| `botSettings.simple.ask` | Ask me first | اسألني أولاً | Perguntar antes | Ask me first (English fallback) | 先に確認してほしい |
+| `native.menu.connect` | Connect to a server… | الاتصال بخادم… | Conectar a um servidor… | Connect to a server… (English fallback) | Connect to a server… (English fallback) |
+| `settings.sendKey.title` | Send messages with | إرسال الرسائل باستخدام | Enviar mensagens com | Nachrichten senden mit | メッセージの送信キー |
+| `botAccess.tools.title` | Tool selection | تحديد الأدوات | Seleção de ferramentas | Tool selection (English fallback) | ツールの選択 |
+| `voice.title` | Voice | الصوت | Voz | Voice (English fallback) | 音声 |
+
+The language picker is client-side (`src/components/AppSettingsRows.tsx`, `src/lib/language-preference.ts`, `src/lib/i18n.ts`); Simple shows it under This app, Advanced under General (`src/components/settings/pages/AppPages.tsx`). It does not choose the docs language or the model's reply language. The standalone-server connection is the desktop menu's server entry (`electron/menu.mjs`, `electron/environments.cjs`) and uses the approved address or pairing link (`src/components/RemoteComputerSection.tsx`, the `connect.*` and `remote.client.server.*` desktop keys). It is not the bot computer setting. Organization installations can use a different sign-in flow. These distinctions were checked in product source; the docs do not claim a packaged desktop or organization sign-in test.
+
+Use `pt-br` as the file, route and desktop key, but `pt-BR` in HTML. `zh` and `zh-tw` identify separate scripts in docs metadata (`zh-Hans`, `zh-Hant`); do not treat one as a spelling variant of the other. Match brand names, role labels and accessibility labels to the active desktop revision. Do not translate code examples, commands, flags, file names, paths, API/config identifiers, screenshot IDs or variable placeholders. Translate captions and alt text. Preserve established deep links; give newly cross-referenced sections an explicit Fumadocs heading ID.
+
+The review book is [`content/translation-revisions.json`](content/translation-revisions.json). Every complete translation records the SHA-256 of its English source and translated MDX with normalized LF line endings, a reviewer, and `provenance`. `independent` is valid only when [`translation-review-history.json`](content/translation-review-history.json) has the same source, translation, and reviewer. New or changed pages use `self-review` and name the AI self-reviewer (`xAI Grok 4.7` or `Gemini Helium (High)`). Arabic retains `legacy` for untouched Phase 04 pages; updated Arabic pages move to `self-review`. A mismatch blocks export. Extra inline code is allowed only when [`translation-exceptions.json`](content/translation-exceptions.json) lists it and gives a reason; English inline code, explicit anchors, fenced examples, and external URLs still have to match. The qualification report and review evidence also record who drafted the page set and which corrections were applied. Re-review changes involving commands, privacy, permissions or availability before export. Label missing docs targets visibly in the pilot language; do not add an English page under a localized path.
+
+Verified 06.3 product additions live inside the existing 49-page corpus with stable explicit anchors: keyboard shortcuts and send key (`getting-started/quick-tour#keyboard-shortcuts`, Japanese defaults to `Ctrl+Enter`/`⌘+Enter`), voice and dictation (`features/conversations#voice-and-dictation`, macOS `apple-speech` on-device vs Windows/Linux `fish-audio` requiring a Fish Audio or own ElevenLabs key), engine-level `toolScope` (`connected-apps/app-access#tool-selection`), custom domains (`self-hosting/deploy-vps#custom-domain`, Linux/macOS `serve --domain` with pinned Caddy `2.11.4`, not Windows yet), and Linux local control (`computers#linux-local-control`, x64 opt-in beta, Xorg + Omarchy/Hyprland plugin only; general Wayland blocked in `electron/capabilities.cjs`).

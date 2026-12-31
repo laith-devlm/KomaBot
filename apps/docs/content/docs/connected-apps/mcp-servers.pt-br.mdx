@@ -1,0 +1,26 @@
+---
+title: "Adicionar um servidor MCP"
+description: "Disponibilize um servidor MCP revisado para um bot selecionado e confira a primeira chamada de ferramenta."
+publication: public
+---
+
+Abra a aba **Servidores MCP** na área de apps conectados do espaço de trabalho de destino. Um servidor personalizado pode fornecer ferramentas com acesso a arquivos locais, serviços ou a rede, então revise primeiro o dono e as instruções de configuração.
+
+1. Adicione um servidor com o transporte que ele fornece. Um processo local inicia no host do espaço de trabalho, onde o comando e as dependências precisam estar disponíveis. Um endpoint remoto precisa ser alcançável a partir desse host.
+2. Forneça credenciais na configuração de conexão do servidor e mantenha-as fora do chat. Comece com um servidor e um recurso de teste dedicado.
+3. Confira o estado habilitado do servidor. Abra as configurações de acesso a apps do bot e revise os interruptores MCP.
+4. Peça ao bot para usar uma única ferramenta somente leitura. Se a ferramenta estiver ausente, confira o status do servidor, o acesso do bot e se o motor selecionado consegue montar ferramentas MCP.
+
+Na direção inversa, em que outro cliente se conecta ao KomaBot, use o [adaptador stdio](/pt-br/docs/cli-and-api/mcp-server).
+
+## Validar a configuração
+
+Escolha **Adicionar servidor** e cole a URL do serviço ou uma configuração JSON válida. Se o editor mostrar um erro, corrija o JSON ou use a URL HTTPS das instruções do servidor. Confira o status da conexão depois de salvar. A validação da entrada acontece antes de o servidor ser contactado.
+
+<ProductScreenshot id="mcp-list" alt="Aba MCP antes de adicionar um servidor personalizado" />
+
+<ProductScreenshot id="mcp-editor" alt="Formulário para informar a URL ou o JSON de um servidor MCP" />
+
+<ProductScreenshot id="mcp-invalid" alt="O editor MCP mostra um erro de validação para JSON incompleto" />
+
+<ProductScreenshot id="mcp-recovery" alt="O editor MCP reconhece uma URL de exemplo formatada corretamente" caption="O exemplo foi validado localmente sem conectar ao servidor." />

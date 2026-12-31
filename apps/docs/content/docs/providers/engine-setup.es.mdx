@@ -1,0 +1,18 @@
+---
+title: "Comprobar un motor en el host"
+description: "Averigua qué usuario y qué máquina ejecutan un CLI de agente, y qué instalación usa KomaBot."
+publication: public
+---
+
+Un CLI de agente se ejecuta donde se ejecuta el servidor de KomaBot. En un espacio de trabajo de escritorio, normalmente es tu ordenador y tu cuenta actuales. En un espacio remoto o en contenedor, es el host remoto o el contenedor del servicio. Iniciar sesión en un CLI en el portátil no inicia sesión en la copia remota.
+
+## Comprobar el motor del espacio de trabajo
+
+1. Identifica el espacio de trabajo y su host. Si corre en Docker Compose, inspecciona la herramienta desde el servicio `komabot`, no desde el sistema operativo de fuera.
+2. En los ajustes del proveedor, comprueba la versión detectada y la disponibilidad del motor. Si tienes un CLI gestionado por KomaBot y otra copia en el `PATH` de tu shell, la interfaz puede estar informando de una instalación distinta de la que arranca tu terminal. OpenCode es un ejemplo.
+3. Completa el inicio de sesión exigido con el proveedor usando su propio flujo para ese motor y ese host. No pegues una contraseña, una clave ni un código de dispositivo en una conversación del bot.
+4. Usa **Comprobar de nuevo** si está disponible, selecciona el modelo en el bot y prueba una segunda indicación solo de texto. El inicio de sesión del proveedor y el selector de modelo son comprobaciones separadas.
+
+<ProductScreenshot id="provider-settings" alt="Ajustes de integración y proveedores con los controles de configuración disponibles" caption="El espacio de ejemplo usa un motor de prueba local. El inicio de sesión del proveedor y los modelos disponibles dependen de tu configuración." />
+
+Si usas una clave de API en lugar de un CLI, comprueba la clave y el modelo con el proveedor configurado. Una URL personalizada puede enviar tu entrada y tu clave a otro operador; usa solo un extremo en el que confíes. Lee [Seguridad y privacidad](/es/docs/security) antes de compartir variables de entorno con un servicio o un bot.

@@ -1,0 +1,25 @@
+---
+title: Modellanbieter
+description: Wähle zwischen einer Agenten-CLI und einer API-Verbindung und wähle dann ein einsatzbereites Modell für deinen Bot.
+publication: public
+---
+
+Ein **Anbieter** liefert das Modell oder die Agenten-Laufzeit, die ein Bot nutzt. Eine **Engine** ist die Anbindung von KomaBot an diese Laufzeit. Ein Modell in der Auswahl ist nicht unbedingt bereit, solange seine Engine sich nicht anmelden oder einen eingerichteten Schlüssel nutzen kann.
+
+## Die Verbindungsart wählen
+
+| Wenn du … hast | Nutze … | Wo die Einrichtung stattfindet |
+|---|---|---|
+| Ein Konto für eine Agenten-CLI, zum Beispiel Claude Code oder Codex | Die passende Engine | Installiere sie und melde dich auf dem Computer an, der den Arbeitsbereich ausführt, als der Benutzer, der KomaBot ausführt. |
+| Einen API-Schlüssel | Das Schlüsselfeld des passenden Anbieters | Trag ihn unter **Einstellungen → Integration und Anbieter** ein, nicht im Chat. Prüfe Ziel und Abrechnungsregeln, bevor du ihn nutzt. |
+| Einen in OpenCode eingerichteten Anbieter | Die OpenCode-Engine | Nutze die OpenCode-Installation und die Anmeldung, die KomaBot tatsächlich ausführt. Siehe die [Anbieternotizen im Repository](https://github.com/laith-devlm/KomaBot/blob/main/model-providers.md) für Versionsunterschiede. |
+
+Ein Anbieterkonto ist nicht dasselbe wie ein KomaBot-Konto. Die genauen Modelle, die Werkzeugunterstützung, die Anmeldemethoden und die Nutzungslimits hängen von diesem Anbieter und der installierten Engine ab. Nimm nicht an, dass ein Tarif oder ein Schlüssel für einen Anbieter auch Zugriff auf einen anderen gibt.
+
+## Ein Modell wählen und prüfen
+
+Öffne unter **Einstellungen → Integration und Anbieter → Anbieter** den passenden Anbieter und folge der Einrichtung, die dort angezeigt wird. Wenn du eine CLI außerhalb von KomaBot installiert oder dich dort angemeldet hast, nutze **Erneut prüfen** (in manchen Ansichten **Check again**), wenn die Option verfügbar ist. Wähle dann ein einsatzbereites Modell in der Auswahl des Bots und sende eine [rein textliche Probe](/de/docs/getting-started/first-bot). Eine erreichbare API oder ein Modellname in einer Liste beweist nicht, dass dein Konto dieses Modell ausführen kann.
+
+Wenn du einen entfernten Arbeitsbereich einrichtest oder das Modell nicht antwortet, siehe [Eine Engine auf dem Host prüfen](/de/docs/providers/engine-setup) und [Eine fehlende Antwort beheben](/de/docs/troubleshooting/no-reply).
+
+<ProductScreenshot id="model-selection" alt="Die Modellauswahl zeigt, worauf eine Modelländerung wirkt" caption="Das Beispiel listet eine erfundene Prüf-Engine. Nutze die Modelle, die dein Anbieter bereitstellt." />

@@ -1,0 +1,14 @@
+---
+title: "Conectar un cliente MCP externo"
+description: "Ejecuta el adaptador stdio del repositorio y empieza con una comprobación de salud de solo lectura."
+publication: public
+---
+
+El checkout de código incluye un adaptador MCP stdio para clientes que necesitan llegar a KomaBot. Usa Node.js 24 o posterior y un checkout que coincida con el servidor que quieres usar.
+
+1. Desde el cliente MCP, establece el comando en `node` y usa `--experimental-strip-types` y la ruta absoluta a `scripts/mcp-server.ts` como argumentos.
+2. Establece `KOMABOT_URL` en el origen del espacio de trabajo, sin ruta ni consulta. Para un proceso local, usa la URL de loopback impresa. Usa HTTPS para una dirección de red pública.
+3. Empieza con `get_system_health`. Si las operaciones del espacio de trabajo requieren emparejamiento, pasa una credencial de sesión emparejada por la configuración segura de entorno del cliente como `KOMABOT_TOKEN`.
+4. Comprueba el origen y los registros MCP del cliente si la salud falla. Si la salud funciona y una operación devuelve 403, comprueba la sesión y los permisos.
+
+Evita escrituras no deseadas usando un espacio de trabajo dedicado y limitando el acceso a herramientas del cliente. Si quieres que un bot de KomaBot use herramientas de un servidor MCP externo, consulta [Añadir un servidor MCP](/es/docs/connected-apps/mcp-servers).

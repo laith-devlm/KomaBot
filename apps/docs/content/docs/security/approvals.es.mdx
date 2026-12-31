@@ -1,0 +1,19 @@
+---
+title: Revisar las aprobaciones del bot
+description: Elige un nivel de aprobación y sabe cuándo se aplica a una conversación ya existente.
+publication: public
+---
+
+Abre los detalles del bot y ve a sus ajustes. Revisa el ajuste de aprobación antes de encargarle una tarea sensible. En el modo simple, **Pregúntame primero** pide una comprobación antes de los cambios. Las opciones avanzadas dependen del proveedor y de los controles que la app muestra para ese bot.
+
+1. En la conversación prevista, pide al bot que describa el cambio antes de actuar.
+2. Si la app muestra una aprobación, inspecciona el comando o la acción, su destino y los datos que puede afectar. Recházala si alguna parte no está clara.
+3. Comprueba el mensaje resultante y el recurso afectado antes de dar por hecho que la acción tuvo éxito.
+
+El valor predeterminado de un bot se aplica a hilos nuevos, rutinas y trabajo asignado a él. Si un hilo ya existe, usa **Actualizar permisos** donde se ofrezca. El acceso completo puede aplicarse de inmediato a los hilos existentes. Los controles salientes, aparte, cubren acciones como enviar mensajes, publicar y hacer pagos a través de apps conectadas. Revisa ambos controles si el bot puede usar una cuenta externa.
+
+<ProductScreenshot id="bot-approvals" alt="Panel de ajustes del bot con controles de aprobación de acciones y de envío saliente" />
+
+<Callout type="warn">Revisa el comportamiento de aprobación disponible para tu modelo antes del trabajo sin supervisión. Las preferencias de aprobación no conceden credenciales ni actúan como un aislamiento del sistema operativo.</Callout>
+
+Consulta [Acceso a apps](/es/docs/connected-apps/app-access) para la autorización de cuentas y [Tareas programadas](/es/docs/features/scheduled-tasks) para las comprobaciones antes de repetir una acción.

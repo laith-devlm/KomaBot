@@ -1,0 +1,74 @@
+---
+title: "在 VPS 上部署"
+description: "在 Linux 上啟動獨立的 KomaBot 工作區，並在不關閉隔離的情況下解決瀏覽器程式庫或 AppArmor 沙箱錯誤。"
+icon: Server
+publication: public
+---
+
+這是給在 Linux 上執行 **KomaBot 工作區伺服器** 的營運者的。如果只想在 Linux Docker 主機上託管機器人的遠端桌面，請閱讀[用你自己的 VPS 做機器人桌面](/zh-tw/docs/computers/byo-vps)。如果要在容器中執行工作區，請使用 [Docker Compose](/zh-tw/docs/self-hosting/docker-compose)。
+
+## 在回送上啟動獨立工作區
+
+使用官方原始碼檢出、Node.js 24 或更高版本，以及 `package.json` 中列出的 pnpm 版本。以專用服務使用者從存放庫根目錄執行這些命令。把資料目錄放在檢出之外，這樣替換原始碼時工作區資料仍留在原處。
+
+```bash
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 pnpm install --frozen-lockfile
+pnpm build:server
+pnpm exec vite build
+node dist-server/komabot.js serve --local --no-open --no-pair --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+從**伺服器上**的另一個 shell 檢查它是否回應。
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+
+尋找 `"app":"komabot"`。然後在透過已驗證的 HTTPS 暴露伺服器之前，在主機上[設定供應商](/zh-tw/docs/providers)並驗證純文字回覆。要做成持久的 Linux 服務，請以服務使用者執行 `node dist-server/komabot.js service install --port 8799 --data-dir "$HOME/komabot-data"`。在套用印出的命令之前，複查產生的單元、其帳戶和存取設定。在用同一資料目錄啟動服務之前，先停止前景處理程序。
+
+## 為自訂網域啟用 HTTPS [#custom-domain]
+
+在 Linux 與 macOS 上，`komabot serve --domain` 會在回送伺服器旁啟動受管 Caddy `2.11.4` 子程序，自動取得並續期 Let's Encrypt 憑證，將 `/` 代理至應用程式連接埠（啟用串流），將 `/hooks/*` 代理至 Webhook 連接埠。解析順序為：`KOMABOT_CADDY_PATH`、資料目錄中經 SHA-512 驗證的下載版本，最後為 `PATH` 中的 `caddy`。
+
+```bash
+node dist-server/komabot.js serve --domain komabot.example.com --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+需求與限制：
+
+- 僅傳入純公開主機名稱（不含協定、路徑、`localhost`、`.local`、`.internal` 或 `.invalid`）。
+- 將 DNS 指向這台主機並開放連入連接埠 `80` 與 `443`。在 Linux 上，非 root 使用者可能需要執行 `sudo setcap 'cap_net_bind_service=+ep' /path/to/caddy`。
+- 請勿將 `--domain` 與 `--tailscale`、`--tunnel` 或 `--public-url` 同時使用。
+- `--domain` 目前尚未支援 Windows。在 Windows 上，或當您已透過 nginx、Caddy、`cloudflared` 終止 TLS 時，請在回送位址前設定自有 HTTPS 反向代理，並傳入 `--public-url https://komabot.example.com`。
+
+## Linux 伺服器上的瀏覽器設定
+
+如果內建瀏覽器在 Debian 系列主機上報告缺少共享程式庫，請讓管理員安裝該發行版的套件。[瀏覽器主機設定原始碼](https://github.com/laith-devlm/KomaBot/blob/main/server/browser/chrome/host-setup.ts)在 `DEBIAN_PACKAGES` 下列出它們。以服務使用者執行安裝和狀態檢查，以便瀏覽器使用該使用者的快取和資料目錄。
+
+```bash
+node dist-server/komabot.js browser install --data-dir "$HOME/komabot-data"
+node dist-server/komabot.js browser status --data-dir "$HOME/komabot-data"
+```
+
+
+### Ubuntu 24.04 瀏覽器沙箱
+
+Ubuntu 24.04 預設限制非特權使用者命名空間（`kernel.apparmor_restrict_unprivileged_userns = 1`）。如果 Chromium 報告 **No usable sandbox**，KomaBot 不會自動關閉隔離。保持系統範圍的限制，並讓管理員只把沙箱授予服務實際啟動的瀏覽器可執行檔。
+
+1. 確定確切的可執行檔。確保它和每個包含它的目錄歸 root 所有，並且非特權使用者不能替換或修改。使用 `/opt` 下的固定位置，而不是家目錄快取、AppImage 掛載、指向可寫位置的符號連結或萬用字元。
+2. 對於受管理的獨立瀏覽器，建立歸 root 所有的 `/etc/apparmor.d/komabot-chrome`。使用下面的形式，並把可執行檔替換為已驗證的絕對路徑。如果已安裝的 KomaBot Debian 套件已經為它的瀏覽器提供設定檔，請使用該設定檔，不要再新增重複的附加。
+
+   ```text
+   abi <abi/4.0>,
+   include <tunables/global>
+
+   profile komabot-chrome /opt/komabot-browser/chrome flags=(unconfined) {
+     userns,
+   }
+   ```
+
+
+3. 用 `sudo systemctl reload apparmor` 重新載入 AppArmor。確認重新載入成功，並且服務實際使用設定檔中寫明的可執行檔。重新啟動 KomaBot，開啟一個公開測試頁，並驗證瀏覽器啟動時沒有沙箱錯誤，也沒有設定 `KOMABOT_BROWSER_SANDBOX=0`。
+
+不要在多租用戶或不可信的主機上全域啟用不受限制的使用者命名空間，也不要把 `KOMABOT_BROWSER_SANDBOX=0` 當作補救。這個主機設定檔不是受管理桌面容器內 Chromium 的隔離機制。

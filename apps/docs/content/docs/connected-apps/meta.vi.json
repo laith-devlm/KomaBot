@@ -1,0 +1,8 @@
+{
+  "title": "Ứng dụng đã kết nối",
+  "icon": "Plug",
+  "pages": [
+    "app-access",
+    "mcp-servers"
+  ]
+}

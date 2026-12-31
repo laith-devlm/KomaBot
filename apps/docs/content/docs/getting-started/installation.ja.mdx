@@ -1,0 +1,69 @@
+---
+title: KomaBot をインストール
+description: お使いのコンピューターに適したデスクトップパッケージを選び、最初のモデルを使うためのローカルワークスペースを準備します。
+publication: public
+---
+
+[GitHub の最新安定版リリース](https://github.com/laith-devlm/KomaBot/releases/latest)を開き、Assets 一覧からお使いの OS とプロセッサに対応するパッケージを選択します。デスクトップアプリにはローカルの KomaBot サーバーが含まれています。パッケージ版アプリの使用に Node.js のインストールは不要ですが、別途インストールするエージェント CLI には独自の要件がある場合があります。
+
+## パッケージを選ぶ
+
+| コンピューター | リリースアセット | 手順 |
+|---|---|---|
+| Windows x64 | `KomaBot-setup.exe` | インストーラーを実行し、スタートメニューから KomaBot を開きます。 |
+| Apple シリコン搭載 Mac | `KomaBot.dmg` | ディスクイメージを開き、KomaBot を「アプリケーション」フォルダーに移動します。 |
+| Intel プロセッサ搭載 Mac | `KomaBot-intel.dmg` | 専用の Intel 版イメージを使用し、KomaBot を「アプリケーション」フォルダーに移動します。 |
+| Ubuntu 24.04 x64（デスクトップベータ） | `KomaBot-amd64.deb` または `KomaBot.AppImage` | Debian パッケージをインストールするか、AppImage に実行権限を付与して一般ユーザーで実行します。 |
+
+Ubuntu ではいずれか一方のパッケージを選びます。ダウンロードファイルを保存したディレクトリで、該当するコマンドを実行してください。
+
+```bash
+sudo apt install ./KomaBot-amd64.deb
+```
+
+```bash
+chmod +x KomaBot.AppImage
+./KomaBot.AppImage
+```
+
+Linux デスクトップ用インストーラーと自動化機能では要件が異なります。パッケージが正常に起動したからといって、お使いのデスクトップセッションで画面操作や入力制御が動作することが保証されるわけではありません。これらの機能を利用する前に、[コンピューター](/ja/docs/computers)を確認してください。
+
+## ダウンロードを検証する
+
+リリースに `SHA256SUMS.txt` が含まれている場合は、ダウンロードした正確なファイル名に対応するダイジェストと、ファイルのハッシュ値を照合してください。
+
+<Tabs items={['Windows', 'macOS', 'Linux']}>
+<Tab value="Windows">
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\KomaBot-setup.exe
+```
+
+</Tab>
+<Tab value="macOS">
+
+```bash
+shasum -a 256 KomaBot.dmg
+```
+
+</Tab>
+<Tab value="Linux">
+
+```bash
+sha256sum KomaBot-amd64.deb
+```
+
+</Tab>
+</Tabs>
+
+コマンド内のファイル名は実際にダウンロードしたものに置き換えてください。たとえば、Intel 版パッケージでは `KomaBot.dmg` を `KomaBot-intel.dmg` に、AppImage では `KomaBot-amd64.deb` を `KomaBot.AppImage` に置き換えます。ダイジェストが一致しない場合は、実行せずに同じ公式リリースからアセットを再ダウンロードしてください。
+
+パッケージを開く前に、リリースノートでコード署名と公証（notarization）の状況を確認してください。未署名の Windows インストーラーでは SmartScreen の警告が表示される場合があります。未署名・未公証の Mac ビルドでは Gatekeeper の警告が表示されることがあり、アプリ内アップデートも利用できないため、次回リリースは手動でダウンロードしてください。
+
+## ローカルワークスペースを開く
+
+一般ユーザーとして KomaBot を起動します。ローカルワークスペースを使うと KomaBot のワークスペースデータはこのコンピューター内に保持されますが、接続したモデルやアプリは処理に必要なデータを受け取る場合があります。[利用状況の分析](/ja/docs/security/analytics)は、モデルのセットアップとは別に変更できます。
+
+<ProductScreenshot id="windows-desktop" alt="サンプル会話が表示された Windows デスクトップウィンドウで動作する KomaBot" caption="使い捨てのローカルワークスペースとサンプル返信を用い、ソースから起動した Windows デスクトップアプリ。" />
+
+次に、[モデルプロバイダーを選択](/ja/docs/providers)し、[最初のボットを作成](/ja/docs/getting-started/first-bot)します。常時稼働するコンピューターでワークスペースを運用する予定がある場合は、[セルフホスティング](/ja/docs/self-hosting)から始めてください。

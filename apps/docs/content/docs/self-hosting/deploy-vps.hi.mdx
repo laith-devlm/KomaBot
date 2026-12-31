@@ -1,0 +1,74 @@
+---
+title: "VPS पर तैनात करें"
+description: "Linux पर स्वतंत्र KomaBot कार्यक्षेत्र शुरू करें और अलगाव बंद किए बिना ब्राउज़र लाइब्रेरी या AppArmor सैंडबॉक्स त्रुटि हल करें।"
+icon: Server
+publication: public
+---
+
+यह Linux पर **KomaBot कार्यक्षेत्र सर्वर** चलाने वाले संचालक के लिए है। केवल बॉट का दूर डेस्कटॉप Linux Docker होस्ट पर रखना हो तो [बॉट डेस्कटॉप के लिए अपना VPS](/hi/docs/computers/byo-vps) पढ़ें। कार्यक्षेत्र कंटेनर में चलाना हो तो [Docker Compose](/hi/docs/self-hosting/docker-compose) इस्तेमाल करें।
+
+## लूपबैक पर स्वतंत्र कार्यक्षेत्र उठाएँ
+
+आधिकारिक स्रोत चेकआउट, Node.js 24 या नया, और `package.json` में लिखी pnpm संस्करण इस्तेमाल करें। समर्पित सेवा उपयोगकर्ता के रूप में रिपॉज़िटरी रूट से ये कमांड चलाएँ। डेटा निर्देशिका चेकआउट के बाहर रखें ताकि स्रोत बदलने पर कार्यक्षेत्र डेटा अपनी जगह रहे।
+
+```bash
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 pnpm install --frozen-lockfile
+pnpm build:server
+pnpm exec vite build
+node dist-server/komabot.js serve --local --no-open --no-pair --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+**सर्वर पर** दूसरी शेल से जाँचें कि वह उत्तर देता है।
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+
+`"app":"komabot"` खोजें। फिर प्रमाणित HTTPS से सर्वर खोलने से पहले होस्ट पर [प्रोवाइडर कॉन्फ़िगर करें](/hi/docs/providers) और केवल-पाठ उत्तर सत्यापित करें। स्थायी Linux सेवा के लिए सेवा उपयोगकर्ता के रूप में `node dist-server/komabot.js service install --port 8799 --data-dir "$HOME/komabot-data"` चलाएँ। छपे कमांड लागू करने से पहले बनी यूनिट, उसका खाता और पहुँच सेटिंग देखें। उसी डेटा निर्देशिका की सेवा शुरू करने से पहले अग्रभूमि प्रक्रिया रोकें।
+
+## HTTPS के साथ कस्टम डोमेन का उपयोग करें [#custom-domain]
+
+Linux और macOS पर `komabot serve --domain` लूपबैक सर्वर के साथ प्रबंधित Caddy `2.11.4` चाइल्ड प्रोसेस चलाता है, Let's Encrypt प्रमाणपत्र प्राप्त और नवीनीकृत करता है, `/` को ऐप पोर्ट (स्ट्रीमिंग सक्षम) और `/hooks/*` को वेबहुक पोर्ट पर प्रॉक्सी करता है। यह पहले `KOMABOT_CADDY_PATH`, फिर डेटा निर्देशिका में SHA-512 सत्यापित डाउनलोड और फिर `PATH` में `caddy` खोजता है।
+
+```bash
+node dist-server/komabot.js serve --domain komabot.example.com --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+आवश्यकताएँ और सीमाएँ:
+
+- केवल एक सार्वजनिक होस्टनाम दें (बिना स्कीम, पथ, `localhost`, `.local`, `.internal`, या `.invalid`)।
+- DNS को इस होस्ट पर इंगित करें और इनबाउंड पोर्ट `80` और `443` खोलें। Linux पर गैर-रूट उपयोगकर्ता को `sudo setcap 'cap_net_bind_service=+ep' /path/to/caddy` की आवश्यकता हो सकती है।
+- `--domain` को `--tailscale`, `--tunnel`, या `--public-url` के साथ न जोड़ें।
+- `--domain` अभी Windows पर उपलब्ध नहीं है। Windows पर, या जब TLS पहले से nginx, Caddy, या `cloudflared` पर समाप्त होता हो, लूपबैक के सामने अपना HTTPS रिवर्स प्रॉक्सी लगाएँ और `--public-url https://komabot.example.com` पास करें।
+
+## Linux सर्वर पर ब्राउज़र सेटअप
+
+अंतर्निहित ब्राउज़र Debian-परिवार होस्ट पर साझा लाइब्रेरी की कमी बताए तो व्यवस्थापक उस वितरण के पैकेज इंस्टॉल करे। [ब्राउज़र होस्ट सेटअप स्रोत](https://github.com/laith-devlm/KomaBot/blob/main/server/browser/chrome/host-setup.ts) उन्हें `DEBIAN_PACKAGES` के नीचे सूचीबद्ध करता है। इंस्टॉल और स्थिति जाँच सेवा उपयोगकर्ता के रूप में चलाएँ ताकि ब्राउज़र उस उपयोगकर्ता का कैश और डेटा निर्देशिका इस्तेमाल करे।
+
+```bash
+node dist-server/komabot.js browser install --data-dir "$HOME/komabot-data"
+node dist-server/komabot.js browser status --data-dir "$HOME/komabot-data"
+```
+
+
+### Ubuntu 24.04 ब्राउज़र सैंडबॉक्स
+
+Ubuntu 24.04 डिफ़ॉल्ट रूप से बिना विशेषाधिकार उपयोगकर्ता नामस्थान सीमित करता है (`kernel.apparmor_restrict_unprivileged_userns = 1`)। Chromium **No usable sandbox** बताए तो भी KomaBot अलगाव स्वतः बंद नहीं करता। प्रणाली-व्यापी प्रतिबंध रखें और व्यवस्थापक से केवल उस ब्राउज़र निष्पादन योग्य को सैंडबॉक्स दें जिसे सेवा वास्तव में शुरू करती है।
+
+1. सटीक निष्पादन योग्य पहचानें। सुनिश्चित करें वह और हर समाहित निर्देशिका root के स्वामित्व में हो और बिना विशेषाधिकार उपयोगकर्ता बदल या संशोधित न कर सके। होम कैश, AppImage माउंट, लिखने योग्य स्थान का सिमलिंक या ग्लोब नहीं, `/opt` के नीचे स्थिर स्थान इस्तेमाल करें।
+2. प्रबंधित स्वतंत्र ब्राउज़र के लिए root-स्वामित्व `/etc/apparmor.d/komabot-chrome` बनाएँ। नीचे का रूप इस्तेमाल करें और निष्पादन योग्य को सत्यापित पूर्ण पथ से बदलें। इंस्टॉल KomaBot Debian पैकेज पहले से ब्राउज़र प्रोफ़ाइल दे तो डुप्लिकेट अटैचमेंट न जोड़ें, वही प्रोफ़ाइल इस्तेमाल करें।
+
+   ```text
+   abi <abi/4.0>,
+   include <tunables/global>
+
+   profile komabot-chrome /opt/komabot-browser/chrome flags=(unconfined) {
+     userns,
+   }
+   ```
+
+
+3. `sudo systemctl reload apparmor` से AppArmor पुनः लोड करें। जाँचें पुनः लोड सफल हुआ और सेवा वास्तव में प्रोफ़ाइल में लिखे निष्पादन योग्य का इस्तेमाल करती है। KomaBot पुनः शुरू करें, सार्वजनिक परीक्षण पृष्ठ खोलें, और सत्यापित करें कि ब्राउज़र सैंडबॉक्स त्रुटि के बिना और `KOMABOT_BROWSER_SANDBOX=0` के बिना शुरू होता है।
+
+बहु-किरायेदार या अविश्वसनीय होस्ट पर अप्रतिबंधित उपयोगकर्ता नामस्थान वैश्विक रूप से सक्षम न करें और उपाय के रूप में `KOMABOT_BROWSER_SANDBOX=0` सेट न करें। यह होस्ट प्रोफ़ाइल प्रबंधित डेस्कटॉप कंटेनर के अंदर Chromium का अलगाव तंत्र नहीं है।

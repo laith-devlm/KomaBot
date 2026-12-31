@@ -1,0 +1,19 @@
+---
+title: "CLI 與 API"
+description: "在自動化工作區之前，檢查已安裝的命令並使用本機健康端點。"
+publication: public
+---
+
+在 [Docker Compose 工作區](/zh-tw/docs/self-hosting/docker-compose)內執行 `komabot --help`，或從已建置的檢出執行 `node dist-server/komabot.js --help`。獨立服務和資料目錄設定見[在 VPS 上部署](/zh-tw/docs/self-hosting/deploy-vps)。
+
+## 從指令碼檢查伺服器
+
+在伺服器主機上，向監聽連接埠傳送 GET 要求。此範例使用預設 CLI 連接埠。
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+成功的回應會識別 KomaBot 伺服器。它說明處理程序已回應；模型和機器人操作有各自的權限和就緒檢查。對於遠端工作區，使用其已核准的已驗證連線。不要把權杖放進 URL 或共享的命令範例。
+
+使用 Model Context Protocol 的用戶端見[連接外部 MCP 用戶端](/zh-tw/docs/cli-and-api/mcp-server)。

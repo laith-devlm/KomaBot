@@ -1,0 +1,30 @@
+---
+title: "Bilgisayarlar"
+description: "Yalnızca tarayıcı işi ile bir masaüstü arasında seçin ve araçları hangi ana bilgisayarın çalıştırdığını anlayın."
+publication: public
+---
+
+Göreve uyan en küçük bilgisayar erişimini seçin. Bot yalnızca bir yanıt yazacaksa tarayıcıya veya masaüstüne ihtiyacı yoktur. Dış bir hizmetin verisine ihtiyacı varsa ekran erişimi vermeden önce uygun bir [bağlı uygulama](/tr/docs/connected-apps) olup olmadığına bakın.
+
+| Görev | Şununla başlayın | Kontrol edilecekler |
+|---|---|---|
+| Genel bir web sayfası açmak | [Yerleşik tarayıcı](/tr/docs/computers/built-in-browser) | Tarayıcı bu bot için etkin ve modeli ile çalışma alanı ana bilgisayarı tarafından destekleniyor. |
+| Sahip olduğunuz bir sunucuda Linux masaüstü kullanmak | [Kendi VPS’niz](/tr/docs/computers/byo-vps) | Çalışma alanı ana bilgisayarı SSH takma adı üzerinden Linux Docker ana bilgisayarına ulaşabilir. Bu, çalışma alanının kendisini taşımaz. |
+| Kullanılabilir bir masaüstü veya ana bilgisayar | **Computer** paneli veya bot erişim ayarları. Pakette `botPanel.tab.computer` yoktur. | Kullanılabilirlik işletim sistemine, masaüstü oturumuna, kuruluma ve izinlere bağlıdır. Ekran önizlemesi girdinin veya otomasyonun çalıştığını kanıtlamaz. |
+
+## Yerleri karıştırmayın
+
+**Çalışma alanı ana bilgisayarı** sohbetleri saklar, KomaBot sunucusunu çalıştırır ve model motorlarını çağırır. **Bot için seçilen bilgisayar**, tarayıcı veya masaüstü araçlarının hareket ettiği yerdir. Farklı makineler olabilirler. Çalışma alanının kendisini başka bir ana bilgisayarda çalıştırmak istiyorsanız [Kendi sunucunda barındırma](/tr/docs/self-hosting) sayfasını okuyun.
+
+Bottan oturum açmış bir hesap, dosya veya masaüstüyle etkileşmesini istemeden önce hedefi gözden geçirin. Görünen bir önizleme başka birinin bilgisayarına erişim vermez ve sizin adınıza eylemleri onaylamaz.
+
+## Linux yerel kontrolü [#linux-local-control]
+
+Linux'ta yerel masaüstü kontrolü, `--no-overlay --permission-mode standard` ile çalışan sabitlenmiş `cua-driver` (`0.41.3`) sürecine dayalı isteğe bağlı bir x64 betadır (`cua-local-control.json`, şema sürümü `2`). Ekran önizlemesinden ayrıdır (X11'de `direct`, Wayland'de `portal-picker`, arayüzsüz ortamda `none`).
+
+- **X11 / Xorg:** Etkin bir `DISPLAY` olduğunda `linux-x11-supervised` olarak desteklenir.
+- **Genel Wayland oturumları (GNOME dahil):** Paylaşılan işaretçi/klavye oturumlarında koltuk yalıtımı etkin olmadığı için yetenek katmanında engellenir (`linux-wayland-seat-safety-blocked`). Çıkış yapıp Ubuntu on Xorg gibi bir Xorg oturumu seçin.
+- **Omarchy (Arch + Hyprland):** Desteklenen tek Wayland istisnasıdır (`linux-wayland-hyprland-supervised`). Etkin birleştiricide yüklü `cua-hyprland-plugin` giriş derlemesini gerektirir (`abi.match === true`, `protocol >= 3`) ve her başlangıçta durumu yeniden denetler.
+- **Diğer mimariler ve başsız sunucular:** Desteklenmez (`x64` dışında `unsupported-architecture`, masaüstü oturumu olmadan `headless-session`).
+
+Linux oturumunuz yerel kontrolü desteklemiyorsa bunun yerine [yerleşik tarayıcıyı](/tr/docs/computers/built-in-browser) veya [uzak VPS masaüstünü](/tr/docs/computers/byo-vps) kullanın.

@@ -1,0 +1,21 @@
+---
+title: "Auto-hébergement"
+description: "Choisissez une façon d'exécuter l'espace de travail KomaBot sur votre propre machine et gardez l'accès distant privé."
+publication: public
+---
+
+Auto-hébergez l'espace de travail lorsque vous voulez que les bots et les conversations vivent sur une machine que vous exploitez, plutôt que dans l'app de bureau de l'ordinateur actuel. Vous êtes responsable des données du serveur, des mises à jour, des identifiants des fournisseurs et de l'accès réseau.
+
+## Choisissez le déploiement
+
+| Option | Utilisez-la quand… | Commencez ici |
+|---|---|---|
+| Docker Compose local | Vous voulez un espace de travail conteneurisé, avec une adresse web en boucle locale et un volume de données nommé. | [Exécuter l'espace de travail Docker Compose](/fr/docs/self-hosting/docker-compose) |
+| Serveur autonome | Vous voulez un processus sous un compte dédié sur Linux et vous gérerez le service vous-même. | [Déployer sur un VPS](/fr/docs/self-hosting/deploy-vps) |
+| Podman sans privilèges root | Vous voulez évaluer la pile serveur-et-bureau séparée du dépôt. | [Recette Podman sans root](https://github.com/laith-devlm/KomaBot/blob/main/deploy/podman/README.md) ; lisez ses limites de plateforme et d'accès au socket avant de commencer. |
+
+Un [bureau de bot sur votre VPS](/fr/docs/computers/byo-vps) est une autre configuration : KomaBot peut tourner sur une machine pendant que Docker héberge le bureau d'un bot sur une autre.
+
+## Avant toute connexion distante
+
+Commencez en boucle locale et vérifiez l'espace de travail localement. Utilisez un compte dédié, gardez privés le serveur de l'app et l'API Docker, et prévoyez un chemin d'accès authentifié avant d'activer l'accès distant. Utilisez HTTPS en dehors des réseaux privés et traitez les liens d'appairage comme des identifiants. N'accordez pas à un espace de travail partagé un accès non examiné à vos dossiers personnels, à un navigateur connecté ou à des clés de fournisseur. Voir [Sécurité et confidentialité](/fr/docs/security).

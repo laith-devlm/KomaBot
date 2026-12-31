@@ -1,0 +1,29 @@
+---
+title: "Konuşmalar ve grup sohbetleri"
+description: "Doğrudan sohbet, ayrı bir konu veya grup sohbeti seçin ve her görevi doğru yerde tutun."
+publication: public
+---
+
+Doğrudan sohbet bir bot ve bir sonuç içindir. Aynı botu başka bir konu için kullanacaksanız yeni bir konu başlatın. Birden çok bot aynı konuşmaya ve ortak bir göreve ihtiyaç duyuyorsa grup sohbeti kullanın.
+
+## Aynı botla yeni bir konu başlatmak
+
+1. Kenar çubuğunda botun menüsünü açın ve **Yeni** altından yeni bir konu seçin. Görünen denetim İngilizce **New thread** ise ekrandaki metni kullanın.
+2. Yeni hedefi ve gereken bağlamı kısa bir görevle gönderin. Başka bir konudaki yönergenin bu konunun geçmişine gireceğini varsaymayın.
+3. Başka bir model seçerseniz seçicinin **bu konuyu** mu yoksa botun **varsayılanını** mı değiştirdiğini kontrol edin. Varsayılanı izleyen konular onunla değişebilir; kendi seçimi olan konular onu korur.
+
+Yeni bir konu konuşma geçmişini düzenler. Ayrı bir çalışma alanı veya izin sınırı değildir. Hassas dosya veya hesap getirmeden önce botun [erişimini](/tr/docs/security/approvals) gözden geçirin.
+
+## Grup sohbeti başlatmak
+
+Kenar çubuğunda **Yeni** ile grup sohbeti oluşturun, projeye göre adlandırın ve gereken botları seçin. Adı geçen bir bota somut bir ilk görev verin; örneğin: «Üç maddelik bir yayın listesi taslağı yaz. Taslağı buraya gönderdikten sonra dur.» Başkalarını yalnızca paylaşılan işte belirli bir rolleri varsa ekleyin.
+
+İlgisiz görevleri ayrı konularda tutun. İstek paylaşılan bağlam gerektirmiyorsa özel notları gruba koymayın, doğrudan sohbet kullanın.
+
+## Ses ve dikte [#voice-and-dictation]
+
+Ses seçenekleri işletim sistemine, çalışma alanının yerel mi uzak mı olduğuna ve ana bilgisayarda yapılandırılan konuşma sağlayıcısına bağlıdır.
+
+- **Mesaj alanında dikte (konuşmadan metne):** macOS masaüstü uygulamasında dikte, yerel Apple konuşma tanımayı (`apple-speech`) kullanır ve Sistem Ayarları'nda **Mikrofon**, **Konuşma Tanıma** izinleri ile Dikte'nin açık olmasını gerektirir. Windows ve Linux masaüstü uygulamalarında dinleme `fish-audio` kullanır ve sesi yerel olarak yazıya dökmek yerine yapılandırılmış bir hizmete gönderir; önce bir **Fish Audio** API anahtarı veya kendi **ElevenLabs** anahtarınızı kaydedin (plana dahil ses dinlemeyi kapsamaz). Tarayıcı sekmesinde veya uzak sunucuya bağlıyken dikte kullanılamaz.
+- **Sesli yanıtlar (metinden konuşmaya):** Sağlayıcı seçmek için bot ayarlarında **Voice** (Türkçe pakette henüz çevrilmemişse İngilizce etiket) bölümünü açın: **ElevenLabs**, **Fish Audio** (`s2.1-pro` veya `s2.1-pro-free`), **Gemini** (Google AI Studio anahtarı), **Grok (xAI)** (mevcut xAI anahtarını kullanır) veya OpenAI uyumlu yerel **Chatterbox** sunucusu (varsayılan `chatterbox-turbo`, anahtarsız). Yerleşik sistem sesleri yalnızca macOS'ta mevcuttur (uzak sunucuya bağlı Mac istemcisi dahil).
+- **Basılı tutarak konuş genel kısayolu:** Yalnızca macOS masaüstü uygulamasında **Ayarlar → Genel** altında bulunur.

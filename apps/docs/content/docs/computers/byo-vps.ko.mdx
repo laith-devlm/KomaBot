@@ -1,0 +1,34 @@
+---
+title: "봇 데스크톱에 자신의 VPS 쓰기"
+description: "작업 공간 호스트에서 SSH를 통한 Docker를 확인하고 Linux VPS를 봇의 데스크톱 백엔드로 구성해요."
+publication: public
+---
+
+이 구성은 당신이 소유한 Linux 서버에 봇을 위한 관리되는 데스크톱 컨테이너를 줘요. 그 서버에 KomaBot을 설치하지 **않고**, 작업 공간 데이터도 그곳으로 옮기지 않아요. KomaBot 서버 자체를 VPS에서 실행하려면 [VPS에 배포하기](/ko/docs/self-hosting/deploy-vps)를 보세요.
+
+## SSH 별칭을 준비하고 확인하기
+
+전용 Linux Docker 호스트와 그 Docker 데몬에 닿는 계정을 쓰세요. **KomaBot 작업 공간을 실행하는 컴퓨터와 계정**에서 OpenSSH와 Docker CLI가 있는지 확인하세요. Docker 데몬은 원격 호스트에 있어요. 이 전송을 위해 로컬에 두 번째 데몬은 필요 없어요.
+
+그 계정의 OpenSSH 설정에 간단한 별칭을 추가하세요. 예시 호스트 이름과 사용자를 자신의 값으로 바꾸세요.
+
+```ssh-config
+Host bot-desktop
+    HostName linux.example.net
+    User komabot
+```
+
+신뢰하기 전에 호스트 키를 따로 확인하세요. 그 계정이나 SSH 에이전트가 쓸 수 있는 키를 쓰세요. 다음 확인은 비밀번호나 호스트 키 확인을 묻지 않고 끝나야 해요.
+
+```bash
+ssh -o BatchMode=yes -T bot-desktop true
+docker -H ssh://bot-desktop version
+```
+
+첫 명령은 비대화형 SSH를 확인해요. 둘째는 **Client**와 **Server** 버전을 보여야 해요. 로컬 CLI가 아니라 원격 데몬 접근을 확인해요. 실패하면 봇 설정을 바꾸기 전에 호스트 도달이나 원격 사용자의 Docker 권한을 고치세요. 이것을 되게 하려고 Docker API를 TCP로 열거나 호스트 키 확인을 끄지 마세요.
+
+## 백엔드 구성하기
+
+`bot-desktop`을 **Settings → Integration & Providers → Other services**의 **Self-hosted VPS** SSH 별칭으로 저장하세요. 별칭만 쓰고 `ssh://…`, 사용자 이름, 셸 명령은 쓰지 마세요. 한국어 팩에 이 문구가 없으면 영어로 남아요. 봇의 컴퓨터 설정에서 그 선택이 있으면 클라우드 백엔드로 **Self-hosted VPS**를 고르세요. **Auto**는 보통 대화형 작업을 위해 준비된 데스크톱을 다시 써요. 자동 시작을 허용하기 전에 **Start VPS automatically**를 따로 검토하세요.
+
+사전 확인은 데스크톱을 만들지 않고 실시간 뷰어도 확인하지 않아요. KomaBot은 공개 noVNC 포트를 내지 않고 데스크톱 뷰어에 SSH를 써요. 봇 컨테이너가 제한되어도 Docker 데몬 접근은 강력해요. 이 호스트는 신뢰하는 작업에만 두고, 데스크톱을 바꾸거나 제거하기 전에 필요한 것을 복사하세요. 그 안에만 있는 파일은 잃을 수 있어요.

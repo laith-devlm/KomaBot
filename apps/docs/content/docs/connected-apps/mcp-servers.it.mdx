@@ -1,0 +1,26 @@
+---
+title: "Aggiungere un server MCP"
+description: "Rendi disponibile a un bot selezionato un server MCP rivisto e controlla la sua prima chiamata a uno strumento."
+publication: public
+---
+
+Apri la scheda **Server MCP** nell’area delle app collegate dello spazio di lavoro di destinazione. Un server personalizzato può fornire strumenti con accesso a file locali, servizi o la rete, quindi rivedi prima il proprietario e le istruzioni di configurazione.
+
+1. Aggiungi un server con il trasporto che fornisce. Un processo locale parte sull’host dello spazio di lavoro, dove comando e dipendenze devono essere disponibili. Un endpoint remoto deve essere raggiungibile da quell’host.
+2. Fornisci le credenziali nella configurazione di connessione del server e tienile fuori dalla chat. Inizia con un server e una risorsa di prova dedicata.
+3. Controlla lo stato abilitato del server. Apri le impostazioni di accesso alle app del bot e rivedi i suoi interruttori MCP.
+4. Chiedi al bot di usare un solo strumento in sola lettura. Se lo strumento manca, controlla lo stato del server, l’accesso del bot e se il motore selezionato può montare strumenti MCP.
+
+Nella direzione opposta, in cui un altro client si connette a KomaBot, usa l’[adattatore stdio](/it/docs/cli-and-api/mcp-server).
+
+## Convalidare la configurazione
+
+Scegli **Aggiungi server** e incolla l’URL del servizio o una configurazione JSON valida. Se l’editor mostra un errore, correggi il JSON o usa l’URL HTTPS delle istruzioni del server. Controlla lo stato della connessione dopo il salvataggio. La convalida dell’input avviene prima di contattare il server.
+
+<ProductScreenshot id="mcp-list" alt="Scheda MCP prima di aggiungere un server personalizzato" />
+
+<ProductScreenshot id="mcp-editor" alt="Modulo per inserire l’URL o il JSON di un server MCP" />
+
+<ProductScreenshot id="mcp-invalid" alt="L’editor MCP mostra un errore di validazione per JSON incompleto" />
+
+<ProductScreenshot id="mcp-recovery" alt="L’editor MCP riconosce un URL di esempio formattato correttamente" caption="L’esempio è stato convalidato in locale senza connettersi al server." />

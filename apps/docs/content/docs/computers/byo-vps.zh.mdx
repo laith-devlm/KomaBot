@@ -1,0 +1,34 @@
+---
+title: "用自己的 VPS 作为机器人桌面"
+description: "从工作区主机检查通过 SSH 的 Docker，并把 Linux VPS 配置为机器人的桌面后端。"
+publication: public
+---
+
+此设置在你拥有的 Linux 服务器上为机器人提供一个受管理的桌面容器。它**不会**在该服务器上安装 KomaBot，也不会把工作区数据移到那里。如果你想在 VPS 上运行 KomaBot 服务器本身，请改看[在 VPS 上部署](/zh/docs/self-hosting/deploy-vps)。
+
+## 准备并检查 SSH 别名
+
+使用专用的 Linux Docker 主机，以及能够到达其 Docker 守护进程的账户。在**运行 KomaBot 工作区的机器和账户**上，确认 OpenSSH 和 Docker CLI 可用。Docker 守护进程在远程主机上；这种传输不需要在本地再运行一个守护进程。
+
+在该账户的 OpenSSH 配置中添加一个简单别名。把示例主机名和用户换成你的值：
+
+```ssh-config
+Host bot-desktop
+    HostName linux.example.net
+    User komabot
+```
+
+在信任主机密钥之前，请独立核验它。使用该账户或其 SSH 代理可用的密钥。以下检查应在不提示密码或主机密钥确认的情况下结束：
+
+```bash
+ssh -o BatchMode=yes -T bot-desktop true
+docker -H ssh://bot-desktop version
+```
+
+第一条命令检查非交互 SSH。第二条应显示 **Client** 和 **Server** 版本；它检查的是对远程守护进程的访问，而不只是本地 CLI。如果失败，请在更改机器人设置之前修复主机可达性或远程用户的 Docker 权限。不要为了让它工作而通过 TCP 暴露 Docker API，或关闭主机密钥检查。
+
+## 配置后端
+
+把 `bot-desktop` 保存为 **Settings → Integration & Providers → Other services** 下的 **Self-hosted VPS** SSH 别名。只使用别名，不要使用 `ssh://…`、用户名或 shell 命令。如果简体中文包没有这些标签，界面上仍是英文。在机器人的计算机设置中，如果有该选项，选择 **Self-hosted VPS** 作为云后端。**Auto** 通常会为交互工作复用已就绪的桌面；在允许自动启动之前，请单独复查 **Start VPS automatically**。
+
+预检不会创建桌面，也不会验证正在运行的查看器。KomaBot 使用 SSH 作为桌面查看器，而不是发布公共 noVNC 端口。即使机器人的容器受到限制，对 Docker 守护进程的访问仍然很强。把此主机专用于你信任的工作负载，并在替换或移除桌面之前把需要的内容复制出来：只存放在其中的文件可能会丢失。

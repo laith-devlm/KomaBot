@@ -1,0 +1,30 @@
+---
+title: Computer
+description: "Scegli tra un lavoro solo nel browser e un desktop, e capisci quale host esegue gli strumenti."
+publication: public
+---
+
+Scegli l'accesso al computer più piccolo adatto al compito. Se un bot deve solo scrivere una risposta, non gli serve un browser né un desktop. Se gli servono i dati di un servizio esterno, cerca un'[app connessa](/it/docs/connected-apps) adatta prima di concedere l'accesso allo schermo.
+
+| Compito | Inizia da | Cosa controllare |
+|---|---|---|
+| Aprire una pagina web pubblica | [Browser integrato](/it/docs/computers/built-in-browser) | Il browser è attivo per questo bot ed è supportato dal modello e dall'host dello spazio di lavoro. |
+| Usare un desktop Linux su un server tuo | [Il tuo VPS](/it/docs/computers/byo-vps) | L'host dello spazio di lavoro può raggiungere l'host Docker Linux tramite il suo alias SSH. Questo non sposta lo spazio di lavoro. |
+| Usare un desktop o il computer host disponibile | Il pannello **Computer** o le impostazioni di accesso del bot | La disponibilità dipende dal sistema, dalla sessione desktop, dalla configurazione e dai permessi. Un'anteprima dello schermo non dimostra che input o automazione funzionino. |
+
+## Tieni distinti i luoghi
+
+L'**host dello spazio di lavoro** conserva le chat, esegue il server KomaBot e invoca i motori dei modelli. Il **computer selezionato per un bot** è dove agiscono il browser o gli strumenti desktop. Possono essere macchine diverse. Per eseguire lo spazio di lavoro stesso su un altro host, leggi [Self-hosting](/it/docs/self-hosting).
+
+Controlla la destinazione prima di chiedere a un bot di interagire con un account connesso, un file o un desktop. Un'anteprima visibile non concede l'accesso al computer di un'altra persona e non approva azioni per tuo conto.
+
+## Controllo locale su Linux [#linux-local-control]
+
+Il controllo locale del desktop su Linux è una beta x64 opzionale (`cua-local-control.json`, versione schema `2`) basata su un processo `cua-driver` fisso (`0.41.3`) avviato con `--no-overlay --permission-mode standard`. È separata dall'anteprima schermo (`direct` su X11, `portal-picker` su Wayland, `none` senza sessione grafica).
+
+- **X11 / Xorg:** Supportato come `linux-x11-supervised` quando è presente un `DISPLAY` attivo.
+- **Sessioni Wayland generiche (incluso GNOME):** Bloccate dal livello di capacità (`linux-wayland-seat-safety-blocked`) perché l'isolamento della postazione non è attivo. Esci e scegli una sessione Xorg come Ubuntu on Xorg.
+- **Omarchy (Arch + Hyprland):** L'unica eccezione Wayland supportata (`linux-wayland-hyprland-supervised`). Richiede la build di input di `cua-hyprland-plugin` caricata nel compositor attivo (`abi.match === true`, `protocol >= 3`) e verifica nuovamente lo stato a ogni avvio.
+- **Altre architetture e host headless:** Non supportati (`unsupported-architecture` fuori da `x64`, `headless-session` senza sessione desktop).
+
+Se la sessione Linux non supporta il controllo locale, usa il [browser integrato](/it/docs/computers/built-in-browser) o un [desktop VPS remoto](/it/docs/computers/byo-vps).

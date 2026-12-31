@@ -1,0 +1,32 @@
+---
+title: Configure um espaço de trabalho
+description: Escolha o espaço de trabalho certo, saiba onde ficam suas configurações e altere um ajuste por vez.
+publication: public
+---
+
+Altere as configurações no espaço de trabalho que executa seus bots. Quando o app para computador está conectado a um servidor remoto, instalar uma CLI de modelo ou alterar um arquivo no seu computador não configura aquele servidor.
+
+## Comece pelos controles em Configurações
+
+1. Selecione o espaço de trabalho desejado. Abra **Integração e provedores** para ver quais provedores estão prontos e quais serviços estão configurados.
+2. Configure um provedor e faça um [teste só com texto](/pt-br/docs/getting-started/first-bot). Adicione outros provedores ou conexões com apps quando uma tarefa precisar deles.
+3. Nas configurações de cada bot, revise o modelo padrão e as permissões. Uma conversa com modelo próprio pode manter essa escolha quando você mudar o padrão do bot.
+4. Para parar de enviar dados de uso do produto, desative [Estatísticas de uso ](/pt-br/docs/security/analytics). Esse controle não impede as solicitações ao modelo ou aos apps que você usa.
+
+<ProductScreenshot id="workspace-settings" alt="Painel de configurações do espaço de trabalho com navegação e preferências gerais" />
+
+Em **Configurações → Geral**, ative **Modo avançado** para mostrar controles como **Inspetor** e **Uso**. A opção vale para este dispositivo. Ao desativá-la, você volta ao modo simples sem perder os dados do espaço de trabalho.
+
+<ProductScreenshot id="advanced-mode" alt="Configurações do espaço de trabalho com o modo avançado ativado" />
+
+## Altere o idioma do app [#change-app-language]
+
+Em Configurações, abra **Este app** no modo simples ou **Geral** no modo avançado. Em **Idioma**, escolha um idioma ou selecione **Seguir o sistema**. Textos que ainda não foram traduzidos podem aparecer em inglês.
+
+Esse ajuste muda o idioma da interface do app, não o desta documentação nem o das respostas dos bots. Use o seletor de idioma da documentação para trocar estas páginas. Na sua solicitação, informe ao bot o idioma em que ele deve responder.
+
+## Encontre o diretório de dados em uso
+
+Um espaço de trabalho local comum usa `~/.komabot` por padrão. Em um servidor independente, a conta do serviço e a variável `KOMABOT_DATA_DIR` ou a opção `--data-dir` determinam o diretório. A [receita local de Docker Compose ](/pt-br/docs/self-hosting/docker-compose) do repositório mantém os dados do servidor em um volume nomeado, não na pasta do espaço de trabalho do app para computador.
+
+De preferência, altere configurações e insira credenciais pela interface. Se a sua instalação exigir a edição de `config.json`, faça uma cópia de segurança do diretório em uso e altere apenas campos documentados. Use JSON simples. Não substitua seu arquivo pelo arquivo inteiro de outro espaço de trabalho. Não compartilhe `config.json`, arquivos de credenciais ou logs brutos em chamados de suporte. Consulte [como os dados e as credenciais são tratados](/pt-br/docs/security).

@@ -1,0 +1,23 @@
+---
+title: "Planifier une tâche planifiée"
+description: "Transformez une invite manuelle déjà éprouvée en horaire, puis relisez l’heure, les permissions et l’historique."
+publication: public
+---
+
+Commencez par une tâche que vous pouvez déjà exécuter à la main. Un horaire répète le travail avec les choix enregistrés ; il ne rend pas le fournisseur disponible lorsque l’hôte est éteint et n’accorde pas d’outils que le bot n’a pas.
+
+## Préparer la tâche
+
+1. Dans le chat, essayez une invite courte et en lecture seule sur un exemple non sensible. Précisez à quoi le résultat doit ressembler et où il doit apparaître.
+2. Ouvrez les **Routines** du bot ou la zone **Automations** de l’espace de travail. Ces deux libellés sont absents du paquet français et s’affichent en anglais. Lors de la planification, relisez le bot, l’instruction, le fuseau horaire et la destination du résultat montrés dans l’éditeur.
+3. Gardez étroits les droits d’écriture ou d’envoi. Si la routine produit un brouillon, dites explicitement qu’elle ne doit pas l’envoyer ni le publier. Une routine peut s’exécuter pendant que vous ne regardez pas la conversation.
+
+<ProductScreenshot id="routine-editor" alt="Éditeur de routine avec un titre, un horaire en semaine, un bot et des instructions" caption="La routine est encore ouverte dans l’éditeur avant l’enregistrement." />
+
+## Vérifier une exécution avant de dépendre de l’horaire
+
+Si la tâche enregistrée propose **Run now**, utilisez-le avec votre entrée de test et vérifiez le résultat et l’historique. Ce libellé est aussi en anglais dans ce paquet. Cela vérifie l’exécution que vous avez lancée ; cela ne vérifie pas que la prochaine exécution planifiée démarrera. Pour cela, laissez l’hôte de l’espace de travail en marche et cherchez une nouvelle entrée d’historique après l’heure planifiée. Si une exécution a été bloquée, vérifiez la disponibilité du fournisseur, les approbations en attente et toute connexion dont la tâche a besoin.
+
+<ProductScreenshot id="routine-run" alt="Une exécution manuelle terminée dans la liste des exécutions récentes" caption="Run now s’est terminé avec le moteur de test local. Le déclencheur planifié n’a pas été utilisé." />
+
+Utilisez **Pause**, libellé anglais de ce paquet, pour arrêter les exécutions planifiées futures tout en gardant l’historique. Une entrée d’historique ne remplace pas une vérification indépendante d’un fichier ou d’un changement externe que le bot dit avoir fait. Ce guide ne couvre pas les déclencheurs webhook ou d’événement d’app, qui dépendent d’une configuration externe.

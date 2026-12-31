@@ -1,0 +1,29 @@
+---
+title: "複查應用程式存取"
+description: "把服務授權、機器人的工具權限，以及代表你傳送的核准分開。"
+publication: public
+---
+
+已連結的帳戶和機器人使用它的權限是不同的設定。限制機器人的工具不會改變外部帳戶已經授權的內容，中斷帳戶可能影響同一工作區裡的其他機器人。
+
+## 給一個機器人它需要的工具
+
+1. 在工作區中檢查已連結的帳戶及其權限。如果有多個帳戶，在授予存取或中斷其中一個之前先核對標籤。
+2. 開啟機器人設定並尋找 **Bot access → Connected apps**。在進階設定中，展開應用程式以查看 **Per-app tools**（如果提供）。如果繁體中文套件沒有這些標籤，介面上仍是英文。代表傳送的標題是 **代表你傳送**。
+3. 只授予能完成任務的最小工具集。儲存第一次明確的依應用程式授權後，其他已連結的應用程式在你也授權之前對這個機器人沒有工具。儲存前複查已有任務。
+4. 對於可以傳送郵件、邀請或貼文的帳戶，單獨複查 **代表你傳送**。起草訊息和傳送訊息是不同的動作。不要把 **Full access** 當作核准檢查點。
+
+如果只想阻止一個機器人使用某服務，請移除該機器人的授權，而不是中斷工作區帳戶。如果不再需要憑證，請移除連線，並使用服務自己的設定複查或撤銷授權。[核准層級](/zh-tw/docs/security/approvals)說明工具權限要求與共享帳戶存取有何不同。
+
+## 使用工具選擇限制工具 [#tool-selection]
+
+與已連結應用程式的授權分開，進階模式在機器人存取設定中提供 **工具選擇**（`toolScope`）來限縮原生工具與 MCP 工具。既有核准仍然有效。儲存前請等待機器人完成執行中的任務。
+
+- 選擇 **所有目前工具** 或 **自訂選擇**。
+- 使用原始名稱，每行一條規則：`native:NAME`、`mcp:SERVER:NAME`、`native:*` 或 `mcp:SERVER:*`。
+- **排除** 優先於 **允許**。若勾選 **僅允許列出的工具** 且允許清單為空，則不會選取任何工具。
+
+支援程度視機器人引擎而定：
+
+- **原生與 MCP 工具：** `grok`、`grokAgent`、`piAgent`、`openai-compat`、`mistral`、`minimax`、`cerebras`、`groq`、`greenference`、`modelgo` 與 `meta`。在 `grokAgent`（Grok CLI）上，原生選擇需要 `1.0.41` 版本；若要保留 MCP 工具，也需允許 `native:search_tool` 與 `native:use_tool`，或改用 `piAgent`。
+- **僅限 MCP（無法限制原生工具）：** `claudeAgent`、`codex`、`geminiAgent`、`kimiAgent`、`droidAgent`、`cursorAgent`、`opencodeGo`、`qwenAgent`、`hermesAgent`、`clineAgent`、`copilotAgent`、`commandCodeAgent`、`kiroAgent`、`ompAgent`、`deepseekAgent`、`customAcp`、`antigravityAgent` 與 `museCode`。請在允許清單保留 `native:*` 且不要排除原生工具，否則提示會在傳送前停止。

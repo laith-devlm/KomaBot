@@ -1,0 +1,29 @@
+---
+title: "Revisar o acesso a apps"
+description: "Separe a autorização do serviço, as permissões de ferramentas de um bot e a aprovação para enviar em seu nome."
+publication: public
+---
+
+Uma conta conectada e a permissão de um bot para usá-la são configurações diferentes. Restringir as ferramentas de um bot não muda o que a conta externa autorizou, e desconectar a conta pode afetar outros bots do mesmo espaço de trabalho.
+
+## Dar a um bot as ferramentas de que ele precisa
+
+1. No espaço de trabalho, confira a conta conectada e as permissões dela. Se houver várias contas, confira o rótulo antes de conceder acesso ou desconectar uma.
+2. Abra as configurações do bot e procure **Bot access → Connected apps**. Nas configurações avançadas, expanda um app para inspecionar as **Per-app tools** quando existirem. O pacote em português tem **Enviar em seu nome** para o envio em seu nome; se um controle ainda aparecer em inglês, use o texto que a tela mostra.
+3. Conceda o menor conjunto de ferramentas que possa concluir a tarefa. Ao salvar a primeira concessão explícita por app, os outros apps conectados ficam sem ferramentas para este bot até que você também as conceda. Revise as tarefas existentes antes de salvar.
+4. Para uma conta que pode enviar e-mail, convites ou publicações, revise **Enviar em seu nome** à parte. Redigir uma mensagem e enviá-la são ações diferentes. Não trate **Full access** como um ponto de controle de aprovação.
+
+Se você só quer impedir que um bot use um serviço, remova a concessão desse bot em vez de desconectar a conta do espaço de trabalho. Se uma credencial não for mais necessária, remova a conexão e use as configurações do próprio serviço para revisar ou revogar a autorização. Os [níveis de aprovação](/pt-br/docs/security/approvals) explicam como pedidos de permissão de ferramentas diferem de compartilhar o acesso à conta.
+
+## Limitar ferramentas com Seleção de ferramentas [#tool-selection]
+
+Separadamente das permissões de apps conectados, o modo avançado oferece **Seleção de ferramentas** (`toolScope`) no acesso do bot para restringir ferramentas nativas e MCP. As aprovações existentes continuam valendo. Aguarde o bot terminar tarefas ativas antes de salvar.
+
+- Escolha **Todas as ferramentas atuais** ou **Seleção personalizada**.
+- Informe uma regra por linha usando os nomes originais: `native:NAME`, `mcp:SERVER:NAME`, `native:*` ou `mcp:SERVER:*`.
+- **Excluir** vence **Permitir**. Se **Permitir apenas as ferramentas listadas** estiver marcado com a lista vazia, nenhuma ferramenta fica selecionada.
+
+O suporte depende do motor do bot:
+
+- **Nativas e MCP:** `grok`, `grokAgent`, `piAgent`, `openai-compat`, `mistral`, `minimax`, `cerebras`, `groq`, `greenference`, `modelgo` e `meta`. No `grokAgent` (Grok CLI), a seleção nativa exige a versão `1.0.41`; para manter ferramentas MCP, permita também `native:search_tool` e `native:use_tool`, ou use `piAgent`.
+- **Somente MCP (sem restringir nativas):** `claudeAgent`, `codex`, `geminiAgent`, `kimiAgent`, `droidAgent`, `cursorAgent`, `opencodeGo`, `qwenAgent`, `hermesAgent`, `clineAgent`, `copilotAgent`, `commandCodeAgent`, `kiroAgent`, `ompAgent`, `deepseekAgent`, `customAcp`, `antigravityAgent` e `museCode`. Mantenha `native:*` em Permitir sem exclusões nativas, ou o prompt para antes do envio.

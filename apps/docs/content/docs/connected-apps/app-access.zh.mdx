@@ -1,0 +1,29 @@
+---
+title: "复查应用访问"
+description: "把服务授权、机器人的工具权限，以及代你发送的批准分开。"
+publication: public
+---
+
+已连接的账户和机器人使用它的权限是不同的设置。限制机器人的工具不会改变外部账户已经授权的内容，断开账户可能影响同一工作区里的其他机器人。
+
+## 给一个机器人它需要的工具
+
+1. 在工作区中检查已连接的账户及其权限。如果有多个账户，在授予访问或断开其中一个之前先核对标签。
+2. 打开机器人设置并查找 **Bot access → Connected apps**。在高级设置中，展开应用以查看 **Per-app tools**（如果提供）。如果简体中文包没有这些标签，界面上仍是英文。代发标题是 **代你发送内容**。
+3. 只授予能完成任务的最小工具集。保存第一次明确的按应用授权后，其他已连接的应用在你也授权之前对这个机器人没有工具。保存前复查已有任务。
+4. 对于可以发送邮件、邀请或帖子的账户，单独复查 **代你发送内容**。起草消息和发送消息是不同的操作。不要把 **Full access** 当作批准检查点。
+
+如果只想阻止一个机器人使用某服务，请移除该机器人的授权，而不是断开工作区账户。如果不再需要凭据，请移除连接，并使用服务自己的设置复查或撤销授权。[批准级别](/zh/docs/security/approvals)说明工具权限请求与共享账户访问有何不同。
+
+## 使用工具选择限制工具 [#tool-selection]
+
+与已连接应用授权相互独立，高级模式在机器人访问设置中提供 **工具选择**（`toolScope`）来缩减原生工具和 MCP 工具。现有审批仍然生效。保存前请等待机器人完成当前任务。
+
+- 选择 **所有当前工具** 或 **自定义选择**。
+- 使用原始名称，每行一条规则：`native:NAME`、`mcp:SERVER:NAME`、`native:*` 或 `mcp:SERVER:*`。
+- **排除** 优先于 **允许**。如果勾选 **仅允许列出的工具** 且允许列表为空，则不选择任何工具。
+
+支持范围取决于机器人引擎：
+
+- **原生与 MCP 工具：** `grok`、`grokAgent`、`piAgent`、`openai-compat`、`mistral`、`minimax`、`cerebras`、`groq`、`greenference`、`modelgo` 和 `meta`。在 `grokAgent`（Grok CLI）上，原生选择需要 `1.0.41` 版本；若需保留 MCP 工具，还应允许 `native:search_tool` 和 `native:use_tool`，或改用 `piAgent`。
+- **仅限 MCP（无法限制原生工具）：** `claudeAgent`、`codex`、`geminiAgent`、`kimiAgent`、`droidAgent`、`cursorAgent`、`opencodeGo`、`qwenAgent`、`hermesAgent`、`clineAgent`、`copilotAgent`、`commandCodeAgent`、`kiroAgent`、`ompAgent`、`deepseekAgent`、`customAcp`、`antigravityAgent` 和 `museCode`。请在允许列表中保留 `native:*` 且不要排除原生工具，否则提示会在发送前停止。

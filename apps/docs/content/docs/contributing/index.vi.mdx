@@ -1,0 +1,14 @@
+---
+title: "Đóng góp"
+description: "Chuẩn bị bản lấy mã nguồn và tìm các kiểm tra cho thay đổi sản phẩm hoặc tài liệu."
+publication: public
+---
+
+Đọc [hướng dẫn đóng góp](https://github.com/laith-devlm/KomaBot/blob/main/CONTRIBUTING.md) của kho. Dùng Node.js 24 trở lên và phiên bản pnpm khai báo trong tệp kê gói ở gốc.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm typecheck
+```
+
+Ứng dụng và máy chủ có lệnh phát triển riêng. Khi kiểm giao diện hoặc hành vi hội thoại, hãy chạy chúng với không gian làm việc dùng một lần và engine giả. Ghi chú cho tác nhân của kho mô tả fixture điều khiển. Với thay đổi trong `apps/docs`, dùng [quy trình tài liệu](/vi/docs/contributing/documentation).

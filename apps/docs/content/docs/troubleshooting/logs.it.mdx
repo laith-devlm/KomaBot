@@ -1,0 +1,11 @@
+---
+title: "Trovare e condividere diagnostica utile"
+description: "Raccogli i pochi dettagli necessari per segnalare un problema desktop o server."
+publication: public
+---
+
+Per un problema desktop, apri Impostazioni e cerca **Apri la cartella dei log**. Dove il controllo c’è, usalo per trovare i log desktop. Per un server autonomo o in container, usa il gestore del servizio oppure `docker compose logs komabot` dalla cartella che contiene la configurazione Compose.
+
+Riproduci il problema una volta con dati di esempio. Annota ora, versione, tipo di spazio di lavoro e l’azione fallita. Leggi in locale le voci pertinenti e incolla solo un estratto oscurato. Togli token, percorsi personali, indirizzi e-mail, link di associazione, istruzioni e risposte.
+
+Se l’app non raggiunge il server, prova a [controllarne lo stato](/it/docs/troubleshooting/startup-and-ports) separatamente prima di raccogliere errori del modello.

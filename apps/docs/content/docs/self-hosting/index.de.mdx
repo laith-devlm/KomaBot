@@ -1,0 +1,21 @@
+---
+title: "Selbst hosten"
+description: "Wähle eine Art, den KomaBot-Arbeitsbereich auf deiner eigenen Maschine zu betreiben, und halte Fernzugriff privat."
+publication: public
+---
+
+Hoste den Arbeitsbereich selbst, wenn Bots und Unterhaltungen auf einer Maschine leben sollen, die du betreibst, und nicht in der Desktop-App des aktuellen Computers. Du bist verantwortlich für die Daten des Servers, Updates, Anbieter-Zugangsdaten und den Netzzugriff.
+
+## Die Bereitstellung wählen
+
+| Option | Nutzen, wenn… | Hier beginnen |
+|---|---|---|
+| Lokales Docker Compose | Du einen Arbeitsbereich in Containern willst, mit einer Loopback-Webadresse und einem benannten Datenvolume. | [Den Docker-Compose-Arbeitsbereich ausführen](/de/docs/self-hosting/docker-compose) |
+| Eigenständiger Server | Du einen Prozess unter einem eigenen Konto auf Linux willst und den Dienst selbst verwaltest. | [Auf einem VPS bereitstellen](/de/docs/self-hosting/deploy-vps) |
+| Rootless Podman | Du den separaten Server-und-Desktop-Stapel des Repositorys ausprobieren willst. | [Rootless-Podman-Rezept](https://github.com/laith-devlm/KomaBot/blob/main/deploy/podman/README.md); lies die Grenzen zu Plattform und Socket-Zugriff, bevor du startest. |
+
+Ein [Bot-Desktop auf deinem VPS](/de/docs/computers/byo-vps) ist ein anderes Setup: KomaBot kann auf einer Maschine laufen, während Docker den Desktop eines Bots auf einer anderen bereitstellt.
+
+## Bevor sich jemand aus der Ferne verbindet
+
+Starte auf Loopback und prüfe den Arbeitsbereich lokal. Nutze ein eigenes Konto, halte den App-Server und die Docker-API privat und plane einen authentifizierten Zugang, bevor du Fernzugriff aktivierst. Nutze HTTPS außerhalb privater Netze und behandle Pairing-Links wie Zugangsdaten. Gib einem geteilten Arbeitsbereich keinen ungeprüften Zugriff auf persönliche Ordner, einen angemeldeten Browser oder Anbieter-Schlüssel. Siehe [Sicherheit und Datenschutz](/de/docs/security).

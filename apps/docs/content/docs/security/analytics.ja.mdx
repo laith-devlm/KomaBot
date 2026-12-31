@@ -1,0 +1,57 @@
+---
+title: "利用状況の分析"
+description: "任意の製品分析の制御と、KomaBot が送れるイベントの完全な一覧です。"
+icon: ShieldCheck
+publication: public
+---
+
+KomaBot の利用状況の分析は任意です。**設定 → 一般 → 利用状況の分析** でいつでもオフにできます。
+
+アプリは名前付きイベントと選んだプロパティを送り、クリックとページ表示の自動取得を無効にします。この設定は製品分析に適用されます。モデルへのリクエストと連携サービスの活動は、それらのサービスの設定に従います。
+
+## イベント
+
+| イベント | 目的 |
+|---|---|
+| `advanced_back_notice` | 詳細モードから戻るときに表示される通知。 |
+| `announcement` | アプリ内の製品告知とのやり取り。 |
+| `api_key_removed` | 設定から API キーが削除された。 |
+| `api_key_saved` | 設定に API キーが保存された。 |
+| `app_active` | アクティブなセッションの定期的なハートビート。 |
+| `app_first_open` | 新しいインストールの初回起動時に記録。 |
+| `app_opened` | アプリケーションを開いたときに記録。 |
+| `app_snapshot` | 設定の日次集計スナップショット。 |
+| `bot_created` | 新しいボットが作成された。 |
+| `call_started` | 1 対 1 の音声通話が開始された。 |
+| `cloud_add_another` | ユーザーが別の KomaBot Cloud 環境の追加を開始した。 |
+| `cloud_card_action` | KomaBot Cloud のカードで取られた操作。 |
+| `cloud_card_shown` | KomaBot Cloud のカードが表示された。 |
+| `cloud_checkout_opened` | KomaBot Cloud のチェックアウトが開かれた。 |
+| `cloud_dialog_shown` | KomaBot Cloud のダイアログが開かれた。 |
+| `cloud_dialog_view` | KomaBot Cloud のダイアログ内で表示が変わった。 |
+| `cloud_howto` | KomaBot Cloud のセットアップ案内が開かれた。 |
+| `cloud_intent_skipped` | KomaBot Cloud の導入意図ステップがスキップされた。 |
+| `cloud_intent_submitted` | KomaBot Cloud の導入意図ステップが送信された。 |
+| `cloud_setup_started` | KomaBot Cloud のセットアップが開始された。 |
+| `cloud_signin` | KomaBot Cloud のサインインが開始された。 |
+| `cloud_welcome_ended` | KomaBot Cloud のウェルカムが終了した。 |
+| `cloud_welcome_step` | KomaBot Cloud のウェルカムでステップが進んだ。 |
+| `connector_connect` | 連携アプリの統合フローが開始された。 |
+| `engine_signed_in` | AI エンジンのサインインが完了した。 |
+| `grok_move_popup` | Grok Bot 移行の案内とのやり取り。 |
+| `group_call_started` | グループ音声通話が開始された。 |
+| `message_sent` | 会話でユーザーのメッセージが送信された。 |
+| `new_look_notice` | 界面更新の通知とのやり取り。 |
+| `onboarding_cloud` | 導入中に KomaBot Cloud の選択肢とやり取りした。 |
+| `onboarding_completed` | 初回導入が完了した。 |
+| `onboarding_step` | 初回導入でステップが進んだ。 |
+| `rail_add` | ワークスペースのレールから追加操作が起きた。 |
+| `rail_place_opened` | レールからワークスペースの場所が開かれた。 |
+| `room_created` | グループチャンネルが作成された。 |
+| `room_members_changed` | グループチャンネルのメンバーが変わった。 |
+| `setup_import_applied` | セットアップのインポートが適用された。 |
+| `simple_mode_prompt` | シンプルモードの案内とのやり取り。 |
+| `team_imported` | チームテンプレートがインポートされた。 |
+| `team_scouted` | チームテンプレートが確認された。 |
+| `two_places_card` | ローカルと KomaBot Cloud の切り替えカードとのやり取り。 |
+| `whats_new` | 新機能ダイアログとのやり取り。 |

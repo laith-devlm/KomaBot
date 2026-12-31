@@ -1,0 +1,22 @@
+---
+title: "Copiar los datos del espacio de trabajo"
+description: "Localiza el directorio de datos activo y haz una copia coherente con el espacio de trabajo detenido."
+publication: public
+---
+
+## Copiar el directorio de datos con el servidor detenido
+
+Identifica el directorio de datos del espacio de trabajo en ejecución. El valor de escritorio es `~/.komabot`. Un servicio independiente puede indicar `KOMABOT_DATA_DIR` o `--data-dir`, y [Docker Compose](/es/docs/self-hosting/docker-compose) usa un volumen con nombre.
+
+1. Anota la versión instalada y la ubicación de almacenamiento. Confirma qué cuenta es dueña de los datos.
+2. Detén el espacio de trabajo antes de copiar su directorio o volumen. Una copia completa incluye el conjunto de datos entero. Copiar un solo archivo de base de datos en ejecución puede omitir datos no confirmados o dependientes.
+3. Guarda la copia en privado. Puede contener conversaciones, adjuntos, configuración y secretos.
+4. Prueba una restauración en un espacio de trabajo aislado, con versión y permisos coincidentes, antes de depender de ella. Mantén los datos originales aparte y detén el espacio de prueba antes de iniciar el principal.
+
+## Usar la copia de la app cuando esté disponible
+
+Como administrador del espacio de trabajo, abre **Settings → Import & export** y elige **Export full backup**. Esas etiquetas siguen en inglés si el paquete español no las traduce. Conserva en privado el archivo `.komabackup` y su contraseña. Esta exportación no incluye credenciales de cuenta guardadas, conexiones activas, discos de escritorio remoto ni tablas de datos. Lee **Learn more** antes de confiar en ella para recuperar.
+
+<ProductScreenshot id="workspace-backup" alt="Ajustes de importación y exportación con los controles de copia e importación" />
+
+Para probar una restauración, elige **Import backup** en una instalación aislada, introduce la contraseña de la copia y revisa la vista previa antes de confirmar el reemplazo. Sustituye los datos de destino en lugar de fusionarlos y exige un reinicio. Después de reiniciar, verifica los bots y las conversaciones esperados, y las cuentas que haya que volver a conectar.

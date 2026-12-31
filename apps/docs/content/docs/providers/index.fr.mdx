@@ -1,0 +1,25 @@
+---
+title: "Fournisseurs de modèles"
+description: "Choisissez entre un CLI d’agent et une connexion API, puis sélectionnez un modèle prêt pour votre bot."
+publication: public
+---
+
+Un **fournisseur** fournit le modèle ou l’environnement d’agent qu’un bot utilise. Un **moteur** est l’intégration de KomaBot avec cet environnement. Un modèle dans le sélecteur n’est pas nécessairement prêt tant que son moteur ne peut pas se connecter ou utiliser une clé configurée.
+
+## Choisir comment se connecter
+
+| Si vous avez… | Utilisez… | Où se fait la configuration |
+|---|---|---|
+| Un compte de CLI d’agent, par exemple Claude Code ou Codex | Le moteur correspondant | Installez et connectez-vous sur l’ordinateur qui exécute l’espace de travail, avec l’utilisateur qui exécute KomaBot. |
+| Une clé d’API | Le champ de clé du fournisseur correspondant | Saisissez-la dans **Intégration et fournisseurs**, pas dans le chat. Relisez la destination et la politique de facturation avant de l’utiliser. |
+| Un fournisseur configuré dans OpenCode | Le moteur OpenCode | Utilisez l’installation et la connexion OpenCode que KomaBot exécutera réellement. Voir les [notes de fournisseurs du dépôt](https://github.com/laith-devlm/KomaBot/blob/main/model-providers.md) pour les différences de version. |
+
+Un compte de fournisseur est distinct d’un compte KomaBot. Les modèles exacts, la prise en charge des outils, les méthodes d’authentification et les limites d’usage dépendent de ce fournisseur et du moteur installé. Ne supposez pas qu’un forfait ou une clé d’un fournisseur donne accès à un autre.
+
+## Sélectionner et vérifier un modèle
+
+Dans **Intégration et fournisseurs → Fournisseurs**, ouvrez le fournisseur concerné et suivez la configuration affichée. Si vous avez installé ou connecté un CLI en dehors de KomaBot, utilisez **Revérifier** là où c’est proposé. Puis sélectionnez un modèle prêt dans le sélecteur du bot et envoyez un [test texte seul](/fr/docs/getting-started/first-bot). Une API joignable ou un nom de modèle dans une liste ne prouve pas que votre compte peut exécuter ce modèle.
+
+Si vous configurez un espace de travail distant ou si le modèle ne répond pas, voir [Vérifier un moteur sur l’hôte](/fr/docs/providers/engine-setup) et [Diagnostiquer une absence de réponse](/fr/docs/troubleshooting/no-reply).
+
+<ProductScreenshot id="model-selection" alt="Le sélecteur de modèle montrant la portée d’un changement de modèle" caption="L’exemple liste un moteur de vérification fictif. Utilisez les modèles disponibles auprès de votre fournisseur." />

@@ -1,0 +1,28 @@
+---
+title: "Docker Compose से KomaBot चलाएँ"
+description: "रिपॉज़िटरी का केवल लूपबैक Docker Compose कार्यक्षेत्र शुरू करें, उसका स्वास्थ्य जाँचें, और डेटा वॉल्यूम रखें।"
+publication: public
+---
+
+KomaBot की कॉपी और Linux कंटेनर वाला Docker Compose चाहिए। यह प्रक्रिया रिपॉज़िटरी रूट की `compose.yaml` इस्तेमाल करती है, अलग Podman रेसिपी नहीं। आदेश चुने Docker संदर्भ पर चलते हैं; शुरू करने से पहले जाँचें कि वही इच्छित होस्ट है।
+
+## स्थानीय शुरू करें
+
+रिपॉज़िटरी रूट से:
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Docker होस्ट से `http://localhost:8080` खोलें। इन डिफ़ॉल्ट के लिए `.env` फ़ाइल ज़रूरी नहीं। पृष्ठ न खुले तो उस होस्ट पर `docker compose ps` और `docker compose logs --tail=80 komabot caddy` जाँचें। ऐप का स्वास्थ्य परीक्षण और Caddy का होस्ट पोर्ट अलग बातें जाँचते हैं: ऐप चल सकता है जबकि प्रकाशित पोर्ट पहुँच से बाहर हो।
+
+अगर कार्यक्षेत्र पेयरिंग माँगे, Docker होस्ट पर `docker compose exec komabot komabot pair` चलाएँ। लिंक को निजी रूप से ऐसे ब्राउज़र में इस्तेमाल करें जो कॉन्फ़िगर URL तक पहुँचे, या डेस्कटॉप ऐप में **＋ → Connect to a server…** (अंग्रेज़ी मेनू लेबल; हिंदी पैक में यह कुंजी नहीं है)। डिफ़ॉल्ट लिंक का URL Docker होस्ट का है; दूसरी कंप्यूटर पर खोलने से उस कंप्यूटर का अपना `localhost` खुलता है।
+
+## कॉन्फ़िगर करें और डेटा रखें
+
+बदलाव के लिए रूट की `.env.example` को `.env` में कॉपी करें। `KOMABOT_HTTP_PORT` होस्ट पोर्ट नियंत्रित करता है; स्थानीय पहुँच के लिए `KOMABOT_BIND_ADDRESS=127.0.0.1` रहने दें। Tailscale Serve जैसे विश्वसनीय स्थानीय HTTPS प्रॉक्सी पर रिपॉज़िटरी के [Compose परिनियोजन नोट](https://github.com/laith-devlm/KomaBot/blob/main/deploy/local/README.md) मेल खाते `KOMABOT_HTTPS_HOST` और `KOMABOT_PUBLIC_URL` बताते हैं। KomaBot सर्वर या webhook पोर्ट सीधे प्रकाशित न करें।
+
+कार्यक्षेत्र डेटा और इंजन साइन-इन `/data` पर माउंट नामित वॉल्यूम में रहते हैं। ऐप रुका हो तब बैकअप लें; चलते SQLite डेटाबेस की कॉपी विश्वसनीय पूर्ण बैकअप नहीं है। `docker compose stop` सेवाएँ रोकता है, वॉल्यूम नहीं हटाता। `docker compose down -v` से बचें: यह Compose के वॉल्यूम मिटाता है।
+
+इमेज अपडेट करने के लिए बैकअप लें, फिर `docker compose build --pull` और उसके बाद `docker compose up -d` चलाएँ। पुनः आरंभ के बाद कार्यक्षेत्र और चुना प्रोवाइडर जाँचें।

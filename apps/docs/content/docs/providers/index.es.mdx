@@ -1,0 +1,25 @@
+---
+title: "Proveedores de modelos"
+description: "Elige entre un CLI de agente y una conexión de API, y selecciona un modelo listo para tu bot."
+publication: public
+---
+
+Un **proveedor** suministra el modelo o el tiempo de ejecución de agente que usa un bot. Un **motor** es la integración de KomaBot con ese tiempo de ejecución. Un modelo en el selector no está necesariamente listo hasta que su motor pueda iniciar sesión o usar una clave configurada.
+
+## Elige cómo conectar
+
+| Si tienes… | Usa… | Dónde ocurre la configuración |
+|---|---|---|
+| Una cuenta de CLI de agente, por ejemplo Claude Code o Codex | El motor correspondiente | Instala e inicia sesión en el ordenador que ejecuta el espacio de trabajo, como el usuario que ejecuta KomaBot. |
+| Una clave de API | El campo de clave del proveedor correspondiente | Introdúcela en **Integración y proveedores**, no en el chat. Revisa el destino y la política de facturación antes de usarla. |
+| Un proveedor configurado en OpenCode | El motor OpenCode | Usa la instalación y el inicio de sesión de OpenCode que KomaBot ejecutará de verdad. Consulta las [notas de proveedores del repositorio](https://github.com/laith-devlm/KomaBot/blob/main/model-providers.md) para las diferencias de versión. |
+
+Una cuenta de proveedor es distinta de una cuenta de KomaBot. Los modelos exactos, el soporte de herramientas, los métodos de autenticación y los límites de uso dependen de ese proveedor y del motor instalado. No supongas que un plan o una clave de un proveedor concede acceso a otro.
+
+## Seleccionar y comprobar un modelo
+
+En **Integración y proveedores → Proveedores**, abre el proveedor correspondiente y sigue la configuración que se muestra. Si instalaste o iniciaste sesión en un CLI fuera de KomaBot, usa **Comprobar de nuevo** donde se ofrezca. Luego selecciona un modelo listo en el selector del bot y envía una [prueba solo de texto](/es/docs/getting-started/first-bot). Una API alcanzable o un nombre de modelo en una lista no demuestra que tu cuenta pueda ejecutar ese modelo.
+
+Si configuras un espacio de trabajo remoto o el modelo no responde, consulta [Comprobar un motor en el host](/es/docs/providers/engine-setup) y [Diagnosticar una falta de respuesta](/es/docs/troubleshooting/no-reply).
+
+<ProductScreenshot id="model-selection" alt="El selector de modelo mostrando el alcance de un cambio de modelo" caption="El ejemplo lista un motor de verificación falso. Usa los modelos disponibles de tu proveedor." />

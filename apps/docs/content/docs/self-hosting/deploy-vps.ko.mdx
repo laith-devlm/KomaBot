@@ -1,0 +1,74 @@
+---
+title: "VPS에 배포하기"
+description: "Linux에서 독립 KomaBot 작업 공간을 시작하고, 격리를 끄지 않은 채 브라우저 라이브러리 또는 AppArmor 샌드박스 오류를 해결해요."
+icon: Server
+publication: public
+---
+
+이것은 Linux에서 **KomaBot 작업 공간 서버**를 운영하는 사람을 위한 안내예요. 봇의 원격 데스크톱만 Linux Docker 호스트에 두려면 [봇 데스크톱에 내 VPS 쓰기](/ko/docs/computers/byo-vps)를 읽으세요. 작업 공간을 컨테이너로 실행하려면 [Docker Compose](/ko/docs/self-hosting/docker-compose)를 쓰세요.
+
+## 루프백에서 독립 작업 공간 올리기
+
+공식 소스 체크아웃, Node.js 24 이상, `package.json`에 적힌 pnpm 버전을 쓰세요. 전용 서비스 사용자로 저장소 루트에서 이 명령을 실행하세요. 소스를 바꿔도 작업 공간 데이터가 남도록 데이터 디렉터리는 체크아웃 밖에 두세요.
+
+```bash
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 pnpm install --frozen-lockfile
+pnpm build:server
+pnpm exec vite build
+node dist-server/komabot.js serve --local --no-open --no-pair --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+**서버의** 다른 셸에서 응답하는지 확인하세요.
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+
+`"app":"komabot"`을 찾으세요. 그다음 인증된 HTTPS로 서버를 열기 전에 호스트에서 [제공자를 구성](/ko/docs/providers)하고 텍스트 답장을 확인하세요. 지속되는 Linux 서비스로 만들려면 서비스 사용자로 `node dist-server/komabot.js service install --port 8799 --data-dir "$HOME/komabot-data"`를 실행하세요. 출력된 명령을 적용하기 전에 생성된 유닛, 그 계정, 접근 설정을 검토하세요. 같은 데이터 디렉터리의 서비스를 시작하기 전에 앞면 프로세스를 멈추세요.
+
+## HTTPS 사용자 지정 도메인 사용 [#custom-domain]
+
+Linux와 macOS에서 `komabot serve --domain`은 루프백 서버와 함께 관리형 Caddy `2.11.4` 하위 프로세스를 실행해 Let's Encrypt 인증서를 발급·갱신하고, `/`를 앱 포트(스트리밍 활성)로, `/hooks/*`를 웹훅 포트로 프록시합니다. 먼저 `KOMABOT_CADDY_PATH`, 그다음 데이터 디렉터리의 SHA-512 검증 다운로드, 마지막으로 `PATH`의 `caddy`를 찾습니다.
+
+```bash
+node dist-server/komabot.js serve --domain komabot.example.com --port 8799 --data-dir "$HOME/komabot-data"
+```
+
+사전 조건과 제한:
+
+- 스킴, 경로, `localhost`, `.local`, `.internal`, `.invalid`가 없는 순수 공개 호스트 이름을 입력하세요.
+- DNS가 이 호스트를 가리키도록 하고 인바운드 포트 `80` 및 `443`을 여세요. Linux의 비루트 사용자는 `sudo setcap 'cap_net_bind_service=+ep' /path/to/caddy`가 필요할 수 있습니다.
+- `--domain`은 `--tailscale`, `--tunnel`, `--public-url`과 함께 사용할 수 없습니다.
+- `--domain`은 아직 Windows에서 지원되지 않습니다. Windows이거나 이미 nginx, Caddy, `cloudflared`로 TLS를 종단하는 경우 루프백 앞에 자체 HTTPS 리버스 프록시를 두고 `--public-url https://komabot.example.com`을 전달하세요.
+
+## Linux 서버의 브라우저 설정
+
+기본 브라우저가 Debian 계열 호스트에서 공유 라이브러리 누락을 보고하면, 관리자가 그 배포판의 패키지를 설치하게 하세요. [브라우저 호스트 설정 소스](https://github.com/laith-devlm/KomaBot/blob/main/server/browser/chrome/host-setup.ts)는 `DEBIAN_PACKAGES` 아래에 나열해요. 브라우저가 그 사용자의 캐시와 데이터 디렉터리를 쓰도록 설치와 상태 확인은 서비스 사용자로 실행하세요.
+
+```bash
+node dist-server/komabot.js browser install --data-dir "$HOME/komabot-data"
+node dist-server/komabot.js browser status --data-dir "$HOME/komabot-data"
+```
+
+
+### Ubuntu 24.04 브라우저 샌드박스
+
+Ubuntu 24.04는 기본적으로 비특권 사용자 네임스페이스를 제한해요(`kernel.apparmor_restrict_unprivileged_userns = 1`). Chromium이 **No usable sandbox**를 보고해도 KomaBot은 격리를 자동으로 끄지 않아요. 시스템 전체 제한은 유지하고, 관리자가 서비스가 실제로 실행하는 브라우저 실행 파일에만 샌드박스를 허용하게 하세요.
+
+1. 정확한 실행 파일을 확인하세요. 그 파일과 포함하는 모든 디렉터리가 root 소유이고, 비특권 사용자가 바꾸거나 수정할 수 없게 하세요. 홈 디렉터리 캐시, AppImage 마운트, 쓰기 가능한 위치로의 심볼릭 링크, 글로브가 아니라 `/opt` 아래의 고정 위치를 쓰세요.
+2. 관리되는 독립 브라우저라면 root 소유의 `/etc/apparmor.d/komabot-chrome`을 만드세요. 다음 형태를 쓰고 실행 파일을 확인한 절대 경로로 바꾸세요. 설치된 KomaBot Debian 패키지가 이미 브라우저 프로필을 제공하면 중복 첨부를 더하지 말고 그 프로필을 쓰세요.
+
+   ```text
+   abi <abi/4.0>,
+   include <tunables/global>
+
+   profile komabot-chrome /opt/komabot-browser/chrome flags=(unconfined) {
+     userns,
+   }
+   ```
+
+
+3. `sudo systemctl reload apparmor`로 AppArmor를 다시 불러오세요. 다시 불러오기가 성공했고 서비스가 프로필에 적은 실행 파일을 실제로 쓰는지 확인하세요. KomaBot을 다시 시작하고 공개 테스트 페이지를 열어, 샌드박스 오류 없이 그리고 `KOMABOT_BROWSER_SANDBOX=0` 없이 브라우저가 시작되는지 확인하세요.
+
+다중 테넌트이거나 신뢰할 수 없는 호스트에서 제한 없는 사용자 네임스페이스를 전역으로 켜거나, 대책으로 `KOMABOT_BROWSER_SANDBOX=0`을 설정하지 마세요. 이 호스트 프로필은 관리되는 데스크톱 컨테이너 안의 Chromium 격리 장치가 아니에요.

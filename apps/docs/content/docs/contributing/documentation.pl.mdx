@@ -1,0 +1,17 @@
+---
+title: "Aktualizacja dokumentacji"
+description: "Dodaj sparowany przewodnik po angielsku i arabsku i sprawdź wyjście statyczne."
+publication: public
+---
+
+Dodaj strony angielskie w `apps/docs/content/docs` i użyj `.ar.mdx` dla wersji arabskiej. Zachowaj ten sam slug, przykłady poleceń i klucze konfiguracji. Dodaj obie strony do kolejności odpowiadających `meta.json` i `meta.ar.json`. Użyj `publication: public`, gdy obie wersje są dokładne i kompletne.
+
+```bash
+pnpm --filter @komabot/docs validate:content
+pnpm --filter @komabot/docs types:check
+pnpm --filter @komabot/docs lint
+pnpm docs:build
+pnpm docs:preview
+```
+
+Otwórz adres wypisany przez podgląd. Sprawdź linki, nawigację mobilną i zmienione zrzuty w Motywie północy i światła dziennego. Do zrzutu produktu użyj danych przykładowych i umieść w manifeście metodę przechwycenia, locale, motyw, commit produktu i SHA-256.

@@ -1,0 +1,8 @@
+{
+  "title": "모델 제공자",
+  "icon": "Cpu",
+  "pages": [
+    "engine-setup",
+    "custom-acp"
+  ]
+}

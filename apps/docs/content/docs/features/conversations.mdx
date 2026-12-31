@@ -19,3 +19,11 @@ A new thread organizes conversation history. It is not a separate workspace or p
 Use **New** in the sidebar to create a group chat, name it for the project, and choose the bots it needs. Give a concrete first assignment to a named bot, such as: “Draft a three-point launch checklist. Stop after posting the draft here.” Add more members only when they have a specific role in the shared work.
 
 Keep unrelated tasks in separate threads. If the request does not need shared context, use a direct chat instead of putting private notes in the group.
+
+## Voice and dictation [#voice-and-dictation]
+
+Voice options depend on the operating system, whether you are viewing a local or remote workspace, and which speech provider is configured on the host.
+
+- **Composer dictation (speech to text):** On the macOS desktop app, dictation uses on-device Apple speech recognition (`apple-speech`) and requires **Microphone** and **Speech Recognition** permissions plus macOS Dictation turned on in System Settings. On the Windows and Linux desktop apps, listening uses `fish-audio` and sends audio clips to a configured speech service rather than transcribing on-device; save a **Fish Audio** API key or your own **ElevenLabs** API key first (an included plan voice does not cover listening). Dictation is unavailable in a browser tab or when connected to a remote server.
+- **Spoken replies (text to speech):** Open a bot's **Voice** settings to choose a voice provider on the host: **ElevenLabs**, **Fish Audio** (`s2.1-pro` or `s2.1-pro-free`), **Gemini** (Google AI Studio key), **Grok (xAI)** (reuses the installation's xAI key), or a local OpenAI-compatible **Chatterbox** server (`chatterbox-turbo` by default, no key required). Built-in system voices are available only on macOS, including when a Mac desktop client is connected to a remote server.
+- **Hold-to-talk global shortcut:** Available only in the macOS desktop app under **Settings → General**.

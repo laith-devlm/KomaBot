@@ -8,8 +8,9 @@ import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import type { MDXComponents } from 'mdx/types';
 import { isValidElement, type ComponentProps, type ReactNode } from 'react';
 import { ProductScreenshot } from './product-screenshot';
+import { ReadyCodeBlock } from './ready-code-block';
 import { ReleaseChangelog } from './release-changelog';
-import { copy, type Locale } from '@/lib/i18n';
+import { copyFor, type Locale } from '@/lib/i18n';
 import { screenshotFor } from '@/lib/screenshots';
 
 function codeText(node: ReactNode): string {
@@ -20,25 +21,31 @@ function codeText(node: ReactNode): string {
 }
 
 export function getMDXComponents(locale: Locale, components?: MDXComponents) {
+  const t = copyFor(locale);
   return {
     ...defaultMdxComponents,
     Accordion, Accordions, Card, Cards, Step, Steps, Tab, Tabs,
     table: (props: ComponentProps<'table'>) => (
-      <div className="relative overflow-auto prose-no-margin my-6" role="region" aria-label={copy[locale].table} tabIndex={0}>
+      <div className="docs-table relative overflow-auto prose-no-margin my-6" role="region" aria-label={t.table} tabIndex={0}>
         <table {...props} />
       </div>
     ),
     pre: ({ children, ...props }: ComponentProps<typeof CodeBlock>) => {
       const line = codeText(children).trim().split('\n')[0].slice(0, 80);
-      const label = [copy[locale].codeExample, props.title || line].filter(Boolean).join(' · ');
-      return <CodeBlock {...props} viewportProps={{ 'aria-label': label }}><Pre>{children}</Pre></CodeBlock>;
+      const label = [t.codeExample, props.title || line].filter(Boolean).join(' · ');
+      return (
+        <ReadyCodeBlock {...props} title={props.title || t.codeExample}
+          className={['docs-code', props.className].filter(Boolean).join(' ')} viewportProps={{ 'aria-label': label }}>
+          <Pre>{children}</Pre>
+        </ReadyCodeBlock>
+      );
     },
     Callout: ({ className, ...props }: ComponentProps<typeof Callout>) => (
       <Callout {...props} className={['docs-callout', className].filter(Boolean).join(' ')} />
     ),
     AvailabilityBadge: ({ label }: { label: string }) => <span className="docs-badge">{label}</span>,
     ProductScreenshot: ({ id, alt, caption }: { id: string; alt: string; caption?: string }) => (
-      <ProductScreenshot {...screenshotFor(id, locale)} locale={locale} alt={alt} caption={caption} />
+      <ProductScreenshot {...screenshotFor(id, locale)} alt={alt} caption={caption} />
     ),
     ReleaseChangelog: () => <ReleaseChangelog locale={locale} />,
     ...components,

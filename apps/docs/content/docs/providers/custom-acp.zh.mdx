@@ -1,0 +1,25 @@
+---
+title: "设置自定义 ACP 代理"
+description: "注册一条可信的本地 ACP 命令，并用文本提示检查模型发现。"
+publication: public
+---
+
+当代理通过标准输入和输出提供 **Agent Client Protocol**，并且工作区提供自定义 ACP 提供方时使用。在运行 KomaBot 的机器和账户上安装代理并登录。
+
+停止工作区并备份其 `config.json`。向现有的 `instances` 对象添加一项，使用新的实例 ID。此示例使用占位命令。请替换为供应商实际的 ACP stdio 命令。
+
+```json
+{
+  "instances": {
+    "my-agent": {
+      "driver": "customAcp",
+      "displayName": "My Agent",
+      "config": { "cli": "my-agent acp" }
+    }
+  }
+}
+```
+
+重新启动工作区，并在机器人的模型选择器中查找显示名称。选择已发现的模型或 **Agent default**。在启用 MCP 工具、文件编辑或计算机访问之前，先试一条纯文本提示。
+
+如果没有找到模型，请检查命令是否在工作区主机上、服务账户能否执行它，以及进程是否正确启动 ACP。能力和权限提示由代理及其公布的选项决定。

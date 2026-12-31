@@ -1,0 +1,29 @@
+---
+title: "Conversaciones y chats de grupo"
+description: "Elige un chat directo, un hilo aparte o un chat de grupo y mantén cada tarea en su sitio."
+publication: public
+---
+
+Un chat directo sirve para un bot y un resultado. Empieza un hilo nuevo cuando necesites el mismo bot para otro tema. Usa un chat de grupo cuando varios bots necesiten la misma conversación y un encargo compartido.
+
+## Empezar un hilo nuevo con el mismo bot
+
+1. Abre el menú del bot en la barra lateral y elige **Nuevo hilo**.
+2. Envía un encargo breve con el nuevo objetivo y el contexto que necesite. No des por hecho que una instrucción de otro hilo pasará a formar parte del historial de este.
+3. Si eliges otro modelo, comprueba si el selector cambia **este hilo** o el **predeterminado** del bot. Los hilos que siguen el predeterminado pueden cambiar con él; los que tienen su propia selección la conservan.
+
+Un hilo nuevo organiza el historial de la conversación. No es un espacio de trabajo distinto ni un límite de permisos. Revisa el [acceso](/es/docs/security/approvals) del bot antes de introducir archivos o cuentas sensibles.
+
+## Empezar un chat de grupo
+
+Usa **Nuevo** en la barra lateral para crear un chat de grupo, ponle el nombre del proyecto y elige los bots que necesita. Da una primera tarea concreta a un bot nombrado, por ejemplo: «Redacta una lista de lanzamiento de tres puntos. Detente después de publicar el borrador aquí.» Añade más miembros solo cuando tengan un papel concreto en el trabajo compartido.
+
+Mantén las tareas no relacionadas en hilos separados. Si la petición no necesita contexto compartido, usa un chat directo en lugar de poner notas privadas en el grupo.
+
+## Voz y dictado [#voice-and-dictation]
+
+Las opciones de voz dependen del sistema operativo, de si ves un espacio local o remoto y del proveedor de voz configurado en el host.
+
+- **Dictado en el redactor (voz a texto):** En la app de escritorio para macOS, el dictado usa reconocimiento de voz local de Apple (`apple-speech`) y requiere permisos de **Micrófono** y **Reconocimiento de voz** junto con el dictado activado en Ajustes del Sistema. En las apps de Windows y Linux, la escucha usa `fish-audio` y envía clips de audio a un servicio configurado en lugar de transcribir localmente; guarda primero una clave API de **Fish Audio** o tu propia clave de **ElevenLabs** (la voz incluida en el plan no cubre la escucha). El dictado no está disponible en el navegador ni al conectarse a un servidor remoto.
+- **Respuestas habladas (texto a voz):** Abre **Voice** (etiqueta en inglés si falta en el paquete español) en los ajustes del bot para elegir proveedor en el host: **ElevenLabs**, **Fish Audio** (`s2.1-pro` o `s2.1-pro-free`), **Gemini** (clave de Google AI Studio), **Grok (xAI)** (reutiliza la clave de xAI guardada) o un servidor local **Chatterbox** compatible con OpenAI (`chatterbox-turbo` por defecto, sin clave). Las voces integradas del sistema solo existen en macOS, incluso cuando un cliente Mac se conecta a un servidor remoto.
+- **Atajo global para hablar:** Disponible solo en la app de escritorio de macOS en **Ajustes → General**.

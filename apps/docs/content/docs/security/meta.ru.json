@@ -1,0 +1,8 @@
+{
+  "title": "Безопасность и конфиденциальность",
+  "icon": "ShieldCheck",
+  "pages": [
+    "approvals",
+    "analytics"
+  ]
+}

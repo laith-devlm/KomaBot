@@ -1,0 +1,32 @@
+---
+title: "Bir çalışma alanını yapılandırmak"
+description: "Doğru çalışma alanını seçin, ayarlarının nerede durduğunu anlayın ve bir seferde bir ayarı değiştirin."
+publication: public
+---
+
+Ayarları botlarınızı gerçekten çalıştıran KomaBot çalışma alanında yapılandırın. Masaüstü uygulama uzak bir sunucuya bağlıyken, masaüstü bilgisayara bir model CLI kurmak veya bir dosyayı değiştirmek o sunucuyu yapılandırmaz.
+
+## Ayarlardaki denetimlerle başlayın
+
+1. Amaçlanan çalışma alanını seçin. Hangi sağlayıcıların hazır olduğunu ve hangi hizmetlerin yapılandırıldığını görmek için **Entegrasyon ve sağlayıcılar** bölümünü inceleyin.
+2. Bir sağlayıcı kurun ve [yalnızca metin bir tur](/tr/docs/getting-started/first-bot) deneyin. İkincil sağlayıcıları veya uygulama bağlantılarını yalnızca bir görev gerektirdiğinde ekleyin.
+3. Her botun ayarlarında varsayılan modelini ve erişimini gözden geçirin. Kendi modeli olan bir konu, botun varsayılanını değiştirdiğinizde o seçimi koruyabilir.
+4. Ürün analitiği göndermeyi durdurmak için [Kullanım analitiği](/tr/docs/security/analytics) kapatın. Bu anahtar modele veya kullandığınız uygulamalara giden istekleri durdurmaz.
+
+<ProductScreenshot id="workspace-settings" alt="Gezinti ve genel tercihler olan çalışma alanı ayarları paneli" />
+
+**Ayarlar → Genel** altında **Gelişmiş mod**u açarak Inspector ve kullanım gibi denetimleri gösterin. Ayar bu aygıta uygulanır. Kapatmak basit kipe döner ve çalışma alanı verisini korur.
+
+<ProductScreenshot id="advanced-mode" alt="Gelişmiş mod açıkken çalışma alanı ayarları" />
+
+## Uygulama dilini değiştirmek [#change-app-language]
+
+Ayarlarda basit kipte **Bu uygulama**, gelişmiş kipte **Genel** açın. **Dil** altında bir dil seçin veya **Sistemi izle** seçin. Çevrilmemiş metin hâlâ İngilizce görünebilir.
+
+Bu, uygulamanın arayüzünü değiştirir; bu belgelerin dilini veya bir botun yanıtlarını değiştirmez. Bu sayfaları değiştirmek için belge dili denetimini kullanın. İstemde bota hangi dili kullanacağını söyleyin.
+
+## Etkin veri dizinini bulmak
+
+Normal bir yerel çalışma alanı varsayılan olarak `~/.komabot` kullanır. Bağımsız bir sunucuda sistem hesabı ile `KOMABOT_DATA_DIR` veya `--data-dir` hangi dizinin geçerli olduğunu belirler. Deponun [yerel Docker Compose tarifi](/tr/docs/self-hosting/docker-compose) sunucu verisini masaüstü çalışma alanı klasöründe değil, adlı bir birimde tutar.
+
+Değişiklikler ve kimlik bilgisi girişi için arayüzü tercih edin. Dağıtımınız `config.json` düzenlemeyi gerektiriyorsa önce etkin dizinin yedeğini alın ve yalnızca belgelenmiş alanları değiştirin. Düz JSON kullanın; başka bir çalışma alanının dosyasının tamamını kendi dosyanızın üzerine kopyalamayın. Destek raporlarında `config.json`, kimlik bilgisi dosyaları veya ham günlükleri paylaşmayın. [Verilerin ve kimlik bilgilerinin nasıl ele alındığına](/tr/docs/security) bakın.

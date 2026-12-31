@@ -1,0 +1,34 @@
+---
+title: "Eigenen VPS als Bot-Desktop nutzen"
+description: "Prüfe Docker über SSH vom Host des Arbeitsbereichs und richte einen Linux-VPS als Desktop-Backend eines Bots ein."
+publication: public
+---
+
+Diese Einrichtung gibt einem Bot einen verwalteten Desktop-Container auf einem Linux-Server, den du besitzt. Sie installiert KomaBot **nicht** auf diesem Server und verschiebt die Daten deines Arbeitsbereichs nicht dorthin. Wenn du den KomaBot-Server selbst auf einem VPS betreiben willst, siehe stattdessen [Auf einem VPS bereitstellen](/de/docs/self-hosting/deploy-vps).
+
+## SSH-Alias vorbereiten und prüfen
+
+Nutze einen eigenen Linux-Docker-Host und ein Konto, das dessen Docker-Daemon erreichen kann. Stelle auf **der Maschine und mit dem Konto, die den KomaBot-Arbeitsbereich ausführen**, sicher, dass OpenSSH und die Docker-CLI verfügbar sind. Der Docker-Daemon liegt auf dem entfernten Host; für diesen Transport brauchst du lokal keinen zweiten Daemon.
+
+Füge der OpenSSH-Konfiguration dieses Kontos einen einfachen Alias hinzu. Ersetze den Beispielhost und den Benutzer durch deine Werte:
+
+```ssh-config
+Host bot-desktop
+    HostName linux.example.net
+    User komabot
+```
+
+Prüfe den Hostschlüssel unabhängig, bevor du ihm vertraust. Nutze einen Schlüssel, der diesem Konto oder seinem SSH-Agenten zur Verfügung steht. Die folgenden Prüfungen sollen ohne Passwort- oder Hostschlüssel-Rückfrage enden:
+
+```bash
+ssh -o BatchMode=yes -T bot-desktop true
+docker -H ssh://bot-desktop version
+```
+
+Der erste Befehl prüft nichtinteraktives SSH. Der zweite soll die Versionen von **Client** und **Server** zeigen; er prüft den Zugriff auf den entfernten Daemon, nicht nur die lokale CLI. Schlägt er fehl, behebe die Erreichbarkeit des Hosts oder die Docker-Rechte des entfernten Benutzers, bevor du Bot-Einstellungen änderst. Lege die Docker-API nicht über TCP offen und schalte Hostschlüsselprüfungen nicht ab, um dies zum Laufen zu bringen.
+
+## Das Backend konfigurieren
+
+Speichere `bot-desktop` als SSH-Alias **Self-hosted VPS** unter **Settings → Integration & Providers → Other services**. Nutze nur den Alias, nicht `ssh://…`, einen Benutzernamen oder einen Shell-Befehl. Diese Beschriftungen bleiben englisch, wenn das deutsche Paket sie nicht übersetzt. In den Computereinstellungen des Bots wähle **Self-hosted VPS** als Cloud-Backend, wenn diese Wahl angeboten wird. **Auto** verwendet normalerweise einen bereiten Desktop für interaktive Arbeit wieder; prüfe **Start VPS automatically** getrennt, bevor du automatische Starts erlaubst.
+
+Die Vorprüfung erzeugt keinen Desktop und prüft keinen laufenden Betrachter. KomaBot nutzt SSH für den Desktop-Betrachter, statt einen öffentlichen noVNC-Port zu veröffentlichen. Zugriff auf den Docker-Daemon ist mächtig, auch wenn der Container des Bots eingeschränkt ist. Halte diesen Host für Arbeitslasten, denen du vertraust, und kopiere heraus, was du brauchst, bevor du einen Desktop ersetzt oder entfernst: Dateien, die nur darin liegen, können verloren gehen.

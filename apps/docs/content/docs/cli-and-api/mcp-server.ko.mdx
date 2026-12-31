@@ -1,0 +1,14 @@
+---
+title: "외부 MCP 클라이언트 연결하기"
+description: "저장소의 stdio 어댑터를 실행하고 읽기 전용 상태 확인부터 시작하세요."
+publication: public
+---
+
+소스 체크아웃에는 KomaBot에 닿아야 하는 클라이언트를 위한 stdio MCP 어댑터가 있어요. Node.js 24 이상과, 쓰려는 서버와 맞는 체크아웃을 쓰세요.
+
+1. MCP 클라이언트에서 명령을 `node`로 두고, 인자로 `--experimental-strip-types`와 `scripts/mcp-server.ts`의 절대 경로를 쓰세요.
+2. `KOMABOT_URL`을 작업 공간 오리진으로 설정하세요. 경로나 쿼리는 넣지 마세요. 로컬 프로세스라면 출력된 루프백 URL을 쓰세요. 공개 네트워크 주소에는 HTTPS를 쓰세요.
+3. `get_system_health`로 시작하세요. 작업 공간 작업에 페어링이 필요하면, 페어링된 세션 자격 증명을 클라이언트의 안전한 환경 설정으로 `KOMABOT_TOKEN`에 넣으세요.
+4. 상태가 실패하면 오리진과 클라이언트의 MCP 로그를 확인하세요. 상태는 되고 작업이 403을 반환하면 세션과 권한을 확인하세요.
+
+의도하지 않은 쓰기를 막으려면 전용 작업 공간을 쓰고 클라이언트의 도구 접근을 제한하세요. KomaBot 봇이 외부 MCP 서버의 도구를 쓰게 하려면 [MCP 서버 추가하기](/ko/docs/connected-apps/mcp-servers)를 보세요.

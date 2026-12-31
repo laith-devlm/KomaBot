@@ -1,0 +1,10 @@
+{
+  "title": "入門",
+  "icon": "Rocket",
+  "pages": [
+    "installation",
+    "quick-tour",
+    "first-bot",
+    "configuration"
+  ]
+}

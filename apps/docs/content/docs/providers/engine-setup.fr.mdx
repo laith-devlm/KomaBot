@@ -1,0 +1,18 @@
+---
+title: "Vérifier un moteur sur l’hôte"
+description: "Trouvez quel utilisateur et quelle machine exécutent un CLI d’agent, et quelle installation KomaBot utilise."
+publication: public
+---
+
+Un CLI d’agent s’exécute là où s’exécute le serveur KomaBot. Sur un espace de travail bureau, c’est en général votre ordinateur et votre compte actuels. Sur un espace distant ou conteneurisé, c’est l’hôte distant ou le conteneur du service. Se connecter à un CLI sur l’ordinateur portable ne connecte pas la copie distante.
+
+## Vérifier le moteur de l’espace de travail
+
+1. Identifiez l’espace de travail et son hôte. S’il tourne dans Docker Compose, inspectez l’outil depuis le service `komabot`, pas depuis le système d’exploitation à l’extérieur.
+2. Dans les réglages du fournisseur, vérifiez la version détectée et la disponibilité du moteur. Si vous avez un CLI géré par KomaBot et une autre copie sur le `PATH` de votre shell, l’interface peut signaler une installation différente de celle que votre terminal démarre. OpenCode en est un exemple.
+3. Terminez la connexion exigée auprès du fournisseur avec son propre flux pour ce moteur et cet hôte. Ne collez pas un mot de passe, une clé ou un code d’appareil dans une conversation de bot.
+4. Utilisez **Revérifier** s’il est disponible, sélectionnez le modèle dans le bot et essayez une deuxième invite texte seul. La connexion du fournisseur et le sélecteur de modèle sont des contrôles séparés.
+
+<ProductScreenshot id="provider-settings" alt="Réglages d’intégration et de fournisseurs avec les contrôles de configuration disponibles" caption="L’espace d’exemple utilise un moteur de test local. La connexion du fournisseur et les modèles disponibles dépendent de votre configuration." />
+
+Si vous utilisez une clé d’API au lieu d’un CLI, vérifiez la clé et le modèle auprès du fournisseur configuré. Une URL personnalisée peut envoyer votre saisie et votre clé à un autre opérateur ; n’utilisez qu’un point de terminaison de confiance. Lisez [Sécurité et confidentialité](/fr/docs/security) avant de partager des variables d’environnement avec un service ou un bot.

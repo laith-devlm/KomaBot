@@ -1,0 +1,29 @@
+---
+title: "Unterhaltungen und Gruppenchats"
+description: "Wähle einen direkten Chat, einen eigenen Thread oder einen Gruppenchat und halte jede Aufgabe am richtigen Ort."
+publication: public
+---
+
+Ein direkter Chat passt zu einem Bot und einem Ergebnis. Starte einen neuen Thread, wenn du denselben Bot für ein anderes Thema brauchst. Nutze einen Gruppenchat, wenn mehrere Bots dieselbe Unterhaltung und einen gemeinsamen Auftrag brauchen.
+
+## Einen neuen Thread mit demselben Bot starten
+
+1. Öffne das Menü des Bots in der Seitenleiste und wähle **Neuer Thread**, wenn das deutsche Paket diese Beschriftung zeigt; sonst **New thread**.
+2. Sende einen kurzen Auftrag mit dem neuen Ziel und dem nötigen Kontext. Nimm nicht an, dass eine Anweisung aus einem anderen Thread Teil der Chat-Historie dieses Threads wird.
+3. Wenn du ein anderes Modell wählst, prüfe, ob die Auswahl **diesen Thread** oder den **Standard** des Bots ändert. Threads, die dem Standard folgen, können sich mit ihm ändern; Threads mit eigener Auswahl behalten sie.
+
+Ein neuer Thread ordnet die Unterhaltungshistorie. Er ist keine eigene Arbeitsbereichs- oder Berechtigungsgrenze. Prüfe den [Zugriff](/de/docs/security/approvals) des Bots, bevor du sensible Dateien oder Konten einbringst.
+
+## Einen Gruppenchat starten
+
+Nutze **Neu** in der Seitenleiste, um einen Gruppenchat anzulegen, benenne ihn nach dem Vorhaben und wähle die nötigen Bots. Gib einem benannten Bot einen konkreten ersten Auftrag, etwa: „Entwirf eine Start-Checkliste mit drei Punkten. Höre auf, nachdem du den Entwurf hier gepostet hast.“ Füge weitere Mitglieder nur hinzu, wenn sie eine bestimmte Rolle in der gemeinsamen Arbeit haben.
+
+Halte unzusammenhängende Aufgaben in getrennten Threads. Braucht die Bitte keinen gemeinsamen Kontext, nutze einen direkten Chat, statt private Notizen in die Gruppe zu legen.
+
+## Spracheingabe und Sprachausgabe [#voice-and-dictation]
+
+Die Sprachoptionen hängen vom Betriebssystem, von einem lokalen vs. verbundenen Server und vom konfigurierten Sprachanbieter auf dem Host ab.
+
+- **Diktierfunktion im Eingabefeld (Sprache zu Text):** In der macOS-Desktop-App nutzt das Diktat die lokale Apple-Spracherkennung (`apple-speech`) und erfordert die Berechtigungen **Mikrofon** und **Spracherkennung** sowie aktiviertes macOS-Diktat in den Systemeinstellungen. In den Desktop-Apps für Windows und Linux verwendet das Zuhören `fish-audio` und sendet Audioclips an einen konfigurierten Sprachdienst statt lokal zu transkribieren; speichere zuvor einen **Fish Audio**-API-Schlüssel oder deinen eigenen **ElevenLabs**-API-Schlüssel (eine im Tarif enthaltene Stimme deckt das Zuhören nicht ab). Im Browser-Tab oder bei Verbindung zu einem entfernten Server ist kein Diktat verfügbar.
+- **Gesprochene Antworten (Text zu Sprache):** Öffne in den Bot-Einstellungen **Voice** (englische Beschriftung im aktuellen Sprachpaket) und wähle einen Host-Anbieter: **ElevenLabs**, **Fish Audio** (`s2.1-pro` oder `s2.1-pro-free`), **Gemini** (Google-AI-Studio-Schlüssel), **Grok (xAI)** (nutzt den vorhandenen xAI-Schlüssel) oder einen lokalen OpenAI-kompatiblen **Chatterbox**-Server (Standard `chatterbox-turbo`, ohne Schlüssel). Integrierte Systemstimmen gibt es nur unter macOS, auch wenn ein Mac-Desktop-Client mit einem entfernten Server verbunden ist.
+- **Globales Gedrückt-halten-Kürzel:** Nur in der macOS-Desktop-App unter **Einstellungen → Allgemein** verfügbar.

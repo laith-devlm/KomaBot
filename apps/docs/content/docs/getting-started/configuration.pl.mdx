@@ -1,0 +1,32 @@
+---
+title: "Skonfigurować obszar roboczy"
+description: "Wybierz właściwy obszar roboczy, zrozum, gdzie są jego ustawienia, i zmieniaj jedno ustawienie naraz."
+publication: public
+---
+
+Konfiguruj ustawienia w tym obszarze roboczym KomaBot, który naprawdę uruchamia boty. Gdy aplikacja na komputerze jest połączona ze zdalnym serwerem, instalacja CLI modelu albo zmiana pliku na komputerze biurkowym nie konfiguruje tego serwera.
+
+## Zacznij od kontrolek w Ustawieniach
+
+1. Wybierz zamierzony obszar roboczy. Sprawdź **Integracja i dostawcy**, aby zobaczyć, którzy dostawcy są gotowi i które usługi są skonfigurowane.
+2. Skonfiguruj jednego dostawcę i wypróbuj [turę tylko tekstową](/pl/docs/getting-started/first-bot). Dodawaj kolejnych dostawców lub połączenia aplikacji tylko wtedy, gdy zadanie ich potrzebuje.
+3. W ustawieniach każdego bota przejrzyj domyślny model i dostęp. Wątek z własnym modelem może zachować ten wybór, gdy zmienisz domyślny model bota.
+4. Aby przestać wysyłać analitykę produktu, wyłącz [Analitykę wykorzystania](/pl/docs/security/analytics). Ten przełącznik nie zatrzymuje żądań do modelu ani do używanych aplikacji.
+
+<ProductScreenshot id="workspace-settings" alt="Panel ustawień obszaru roboczego z nawigacją i preferencjami ogólnymi" />
+
+W **Ustawienia → Ogólne** włącz **Tryb zaawansowany**, aby pokazać kontrolki takie jak Inspector i użycie. Ustawienie dotyczy tego urządzenia. Wyłączenie wraca do trybu prostego i zachowuje dane obszaru roboczego.
+
+<ProductScreenshot id="advanced-mode" alt="Ustawienia obszaru roboczego z włączonym trybem zaawansowanym" />
+
+## Zmienić język aplikacji [#change-app-language]
+
+W Ustawieniach otwórz **Ta aplikacja** w trybie prostym albo **Ogólne** w trybie zaawansowanym. W **Język** wybierz język albo **Jak w systemie**. Nieprzetłumaczony tekst może nadal pojawiać się po angielsku.
+
+To zmienia interfejs aplikacji, nie język tych dokumentów ani odpowiedzi bota. Użyj kontroli języka dokumentacji, aby zmienić te strony. Powiedz botowi w poleceniu, jakiego języka ma użyć.
+
+## Znaleźć aktywny katalog danych
+
+Zwykły lokalny obszar roboczy używa domyślnie `~/.komabot`. Dla samodzielnego serwera konto systemowe oraz `KOMABOT_DATA_DIR` albo `--data-dir` określają, który katalog obowiązuje. [Lokalna receptura Docker Compose](/pl/docs/self-hosting/docker-compose) repozytorium trzyma dane serwera w nazwanym wolumenie, a nie w folderze obszaru roboczego na pulpicie.
+
+Do zmian i wprowadzania poświadczeń wolisz interfejs. Jeśli wdrożenie wymaga edycji `config.json`, najpierw zrób kopię aktywnego katalogu i zmieniaj tylko udokumentowane pola. Używaj zwykłego JSON; nie kopiuj całego pliku innego obszaru na swój. Nie udostępniaj `config.json`, plików poświadczeń ani surowych logów w raportach wsparcia. Zobacz [jak traktowane są dane i poświadczenia](/pl/docs/security).

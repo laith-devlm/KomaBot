@@ -1,0 +1,25 @@
+---
+title: "Thiết lập tác nhân ACP tùy chỉnh"
+description: "Đăng ký lệnh ACP cục bộ đáng tin và kiểm khám phá mô hình bằng chỉ dẫn văn bản."
+publication: public
+---
+
+Dùng khi tác nhân của bạn đưa **Agent Client Protocol** qua đầu vào và đầu ra chuẩn và không gian làm việc cung cấp nhà cung cấp ACP tùy chỉnh. Cài tác nhân và đăng nhập trên máy và tài khoản đang chạy KomaBot.
+
+Dừng không gian làm việc và sao lưu `config.json` của nó. Thêm một mục vào đối tượng `instances` hiện có, với ID phiên bản mới. Ví dụ này dùng lệnh giữ chỗ. Hãy thay bằng lệnh stdio ACP thực của nhà cung cấp.
+
+```json
+{
+  "instances": {
+    "my-agent": {
+      "driver": "customAcp",
+      "displayName": "My Agent",
+      "config": { "cli": "my-agent acp" }
+    }
+  }
+}
+```
+
+Khởi động lại không gian làm việc và tìm tên hiển thị trong bộ chọn mô hình của bot. Chọn mô hình đã khám phá hoặc **Agent default**. Thử chỉ dẫn chỉ có văn bản trước khi bật công cụ MCP, sửa tệp hoặc quyền máy tính.
+
+Nếu không tìm thấy mô hình, hãy kiểm lệnh có trên máy chủ không gian làm việc không, tài khoản dịch vụ có chạy được không, và tiến trình có khởi động ACP đúng không. Khả năng và yêu cầu quyền do tác nhân và các tùy chọn nó công bố quyết định.

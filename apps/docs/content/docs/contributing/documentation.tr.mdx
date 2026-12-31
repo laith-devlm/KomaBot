@@ -1,0 +1,17 @@
+---
+title: "Belgeleri güncellemek"
+description: "Eşleştirilmiş İngilizce ve Arapça bir kılavuz ekleyin ve statik çıktısını doğrulayın."
+publication: public
+---
+
+İngilizce sayfaları `apps/docs/content/docs` altına ekleyin ve Arapça sürüm için `.ar.mdx` kullanın. Aynı slug’ı, komut örneklerini ve yapılandırma anahtarlarını koruyun. Her iki sayfayı ilgili `meta.json` ve `meta.ar.json` sırasına ekleyin. Her iki sürüm doğru ve eksiksiz olduğunda `publication: public` kullanın.
+
+```bash
+pnpm --filter @komabot/docs validate:content
+pnpm --filter @komabot/docs types:check
+pnpm --filter @komabot/docs lint
+pnpm docs:build
+pnpm docs:preview
+```
+
+Önizlemenin yazdırdığı adresi açın. Bağlantıları, mobil gezintiyi ve değişen ekran görüntülerini Gece yarısı ve Gün ışığında doğrulayın. Ürün ekran görüntüsü için örnek veri kullanın ve bildirime yakalama yöntemini, yerel ayarı, temayı, ürün commit’ini ve SHA-256’yı ekleyin.

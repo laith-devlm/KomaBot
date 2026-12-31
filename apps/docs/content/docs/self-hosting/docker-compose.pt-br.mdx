@@ -1,0 +1,28 @@
+---
+title: "Executar o KomaBot com Docker Compose"
+description: "Inicie o espaço de trabalho Docker Compose do repositório, só em loopback, verifique a saúde e preserve o volume de dados."
+publication: public
+---
+
+Você precisa de uma cópia do KomaBot e do Docker Compose com contêineres Linux. Este procedimento usa o `compose.yaml` na raiz do repositório, não a receita separada do Podman. Os comandos valem para o contexto Docker selecionado; confira se é o host pretendido antes de iniciar.
+
+## Iniciar localmente
+
+Na raiz do repositório:
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Abra `http://localhost:8080` a partir do host Docker. Um arquivo `.env` não é necessário para esses padrões. Se a página não estiver disponível, confira nesse host `docker compose ps` e `docker compose logs --tail=80 komabot caddy`. A verificação de saúde do aplicativo e a porta do host do Caddy testam coisas diferentes: o aplicativo pode estar no ar mesmo quando a porta publicada está inacessível.
+
+Se o espaço de trabalho pedir pareamento, execute `docker compose exec komabot komabot pair` no host Docker. Use o link em particular em um navegador que alcance a URL configurada, ou no app para computador em **＋ → Conectar a um servidor…**. A URL do link padrão é a do host Docker; abri-la em outro computador aponta para o `localhost` daquele computador.
+
+## Configurar e manter os dados
+
+Para mudanças, copie o `.env.example` da raiz para `.env`. `KOMABOT_HTTP_PORT` controla a porta do host; deixe `KOMABOT_BIND_ADDRESS=127.0.0.1` para acesso local. Se usar um proxy HTTPS local confiável, como o Tailscale Serve, as [notas de implantação do Compose](https://github.com/laith-devlm/KomaBot/blob/main/deploy/local/README.md) do repositório descrevem as configurações correspondentes `KOMABOT_HTTPS_HOST` e `KOMABOT_PUBLIC_URL`. Não publique diretamente o servidor do KomaBot nem as portas de webhook.
+
+Os dados do espaço de trabalho e os logins do mecanismo permanecem no volume nomeado montado em `/data`. Faça a cópia com o aplicativo parado; copiar um banco SQLite em execução não é um backup completo confiável. `docker compose stop` para os serviços sem remover o volume. Evite `docker compose down -v`: ele apaga os volumes gerenciados pelo Compose.
+
+Para atualizar as imagens, faça um backup e depois execute `docker compose build --pull` seguido de `docker compose up -d`. Depois da reinicialização, confira o espaço de trabalho e o provedor selecionado.

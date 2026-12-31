@@ -1,0 +1,23 @@
+---
+title: "Verificar um endereço do espaço de trabalho"
+description: "Teste se o servidor do espaço de trabalho responde antes de mudar o pareamento ou as configurações do modelo."
+publication: public
+---
+
+Execute a verificação primeiro no host do espaço de trabalho. Use a porta de escuta real mostrada pela sua configuração. Para um espaço de trabalho independente na porta `8799`:
+
+```bash
+curl --fail --show-error http://127.0.0.1:8799/api/health
+```
+
+Procure o identificador do app KomaBot na resposta JSON. Se o host devolver um erro de conexão, confira se o processo pretendido está em execução e verifique endereço e porta. Evite iniciar um segundo servidor no mesmo diretório de dados.
+
+Se a verificação funcionar no host, mas o cliente não conectar, confirme que o cliente usa um endereço alcançável. `127.0.0.1` refere-se ao computador que executa o comando. Para acesso entre máquinas, use a conexão privada aprovada pelo administrador ou um endereço HTTPS autenticado. Veja [Hospedagem própria](/pt-br/docs/self-hosting).
+
+## Conectar o app instalado a um servidor aprovado [#connect-approved-server]
+
+1. Peça ao administrador do espaço de trabalho o endereço aprovado e o método de login. Para pareamento, solicite um link de uso único novo ou o endereço e o código correspondentes. Trate o link e o código como credenciais; não os publique em chats nem em logs.
+2. No app para computador, use **Conectar a um servidor…** no menu quando essa entrada existir. Cole o link de pareamento completo ou informe endereço e código. Se a instalação usar login da organização em vez de pareamento, siga as instruções do administrador.
+3. Confira o nome do espaço de trabalho e se os bots esperados aparecem antes de enviar uma instrução. Conectar muda o espaço de trabalho que o app está mostrando; não move suas conversas nem dá a um bot um desktop remoto.
+
+Se o link expirou, peça um novo. Se o endereço estiver inacessível, confira a conexão privada aprovada antes de mudar as configurações do servidor. Para um computador que um *bot* pode usar, veja [Traga seu próprio VPS](/pt-br/docs/computers/byo-vps).

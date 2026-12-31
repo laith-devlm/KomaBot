@@ -1,0 +1,21 @@
+---
+title: "Kendi sunucunda barındırma"
+description: "KomaBot çalışma alanını kendi makinenizde çalıştırmanın bir yolunu seçin ve uzak erişimi özel tutun."
+publication: public
+---
+
+Botların ve konuşmaların şu anki bilgisayarınızdaki masaüstü uygulamanın içinde değil, işlettiğiniz bir makinede yaşamasını istediğinizde çalışma alanını kendiniz barındırın. Sunucunun verisi, güncellemeleri, sağlayıcı kimlik bilgileri ve ağ erişimi sizin sorumluluğunuzdadır.
+
+## Dağıtımı seçin
+
+| Seçenek | Şu durumda kullanın… | Buradan başlayın |
+|---|---|---|
+| Yerel Docker Compose | Geri döngü web adresi ve adlı bir veri birimi olan kapsayıcılı bir çalışma alanı istiyorsunuz. | [Docker Compose çalışma alanını çalıştırmak](/tr/docs/self-hosting/docker-compose) |
+| Bağımsız sunucu | Linux’ta ayrı bir hesap altında bir süreç istiyorsunuz ve hizmeti kendiniz yöneteceksiniz. | [Bir VPS’ye dağıtmak](/tr/docs/self-hosting/deploy-vps) |
+| Rootless Podman | Deponun ayrı sunucu ve masaüstü yığınını değerlendirmek istiyorsunuz. | [Rootless Podman tarifi](https://github.com/laith-devlm/KomaBot/blob/main/deploy/podman/README.md); başlamadan önce platform ve yuva erişimi sınırlarını okuyun. |
+
+[VPS’nizdeki bir bot masaüstü](/tr/docs/computers/byo-vps) farklı bir kurulumdur: KomaBot bir makinede çalışırken Docker başka bir makinede botun masaüstünü barındırabilir.
+
+## Kimse uzaktan bağlanmadan önce
+
+Geri döngüde başlayın ve çalışma alanını yerel olarak kontrol edin. Ayrı bir hesap kullanın, uygulama sunucusunu ve Docker API’sini özel tutun ve uzak erişimi açmadan önce kimliği doğrulanmış bir erişim yolu planlayın. Özel ağ senaryolarının dışında HTTPS kullanın ve eşleştirme bağlantılarını kimlik bilgisi gibi ele alın. Paylaşılan bir çalışma alanına kişisel klasörlerinize, oturum açmış tarayıcınıza veya sağlayıcı anahtarlarınıza gözden geçirilmemiş erişim vermeyin. [Güvenlik ve gizlilik](/tr/docs/security) sayfasına bakın.

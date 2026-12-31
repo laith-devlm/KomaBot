@@ -17,9 +17,12 @@ const { values } = parseArgs({ options: {
   chrome: { type: 'string' },
   extended: { type: 'boolean' },
   groups: { type: 'string' },
+  locales: { type: 'string' },
+  scenarios: { type: 'string' },
+  'scratch-dir': { type: 'string' },
 } });
 assert.ok(values.output && values.playwright,
-  'Usage: node --experimental-strip-types apps/docs/scripts/capture-product.mjs --playwright PATH/TO/playwright-core/index.mjs --output NEW_REVIEW_DIRECTORY [--chrome PATH/TO/CHROME]');
+  'Usage: node --experimental-strip-types apps/docs/scripts/capture-product.mjs --playwright PATH/TO/playwright-core/index.mjs --output NEW_REVIEW_DIRECTORY [--chrome PATH/TO/CHROME] [--locales en,ar] [--scenarios first-bot,bot-approvals] [--scratch-dir DIR]');
 const root = fileURLToPath(new URL('../../..', import.meta.url));
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 const productPaths = ['src', 'server', 'scripts', 'shared', 'public', 'electron', 'packages', 'build', 'third_party', 'vite.config.ts', 'package.json'];
@@ -39,7 +42,11 @@ await mkdir(output);
 const { chromium } = await import(pathToFileURL(resolve(values.playwright)).href);
 const assets = {};
 const incomplete = [];
+const audit = [];
 const viewport = { width: 1280, height: 800 };
+const wantedScenarios = values.scenarios ? new Set(values.scenarios.split(',').map((item) => item.trim()).filter(Boolean)) : null;
+const includesScenario = (id) => !wantedScenarios || wantedScenarios.has(id);
+const enPack = JSON.parse(await readFile(join(root, 'src/locales/en.json'), 'utf8'));
 const strings = {
   en: {
     bot: 'Atlas', starter: 'Koma', user: 'Demo reader',
@@ -65,14 +72,53 @@ const strings = {
     reply: '## قائمة تجهيز فعالية تبادل الكتب\n\n- خصّص طاولات منفصلة لكتب الأطفال وكتب الكبار.\n- أحضر ملصقات إضافية وصندوقًا للتبرعات.\n- خصّص آخر ربع ساعة لفرز الكتب المتبقية.',
     routine: 'إعداد ملخّص للقراءات', instructions: 'اختر ثلاثة كتب من قائمة القراءة التجريبية ولخّص كل كتاب في جملة واحدة.',
   },
+  de: {
+    bot: 'Atlas', starter: 'Koma', user: 'Demo-Leser',
+    workspace: 'Beispiel-Arbeitsbereich', room: 'Planung Büchertausch',
+    memoryNote: 'Stelle offene Aufgaben in Wochenzusammenfassungen an den Anfang.',
+    attachmentPrompt: 'Nenne die Titel aus der angehängten Beispiel-Leseliste.',
+    attachmentReply: 'Ein Titel: Der Wind in den Weiden.',
+    routineReply: 'Die Beispiel-Leseübersicht ist bereit zur Durchsicht.',
+    skillDescription: 'Formatiere Lesenotizen in drei kurze Stichpunkte.',
+    prompt: 'Erstelle eine kurze Checkliste für unseren Büchertausch in der Nachbarschaft.',
+    reply: '## Checkliste für den Büchertausch\n\n- Getrennte Tische für Kinderbücher und Bücher für Erwachsene aufstellen.\n- Ein paar Ersatzetiketten und eine Kiste für Spenden mitbringen.\n- Die letzten 15 Minuten zum Sortieren übrig gebliebener Bücher einplanen.',
+    routine: 'Leseübersicht vorbereiten', instructions: 'Nenne drei Bücher aus der Beispiel-Leseliste und fasse jedes in einem Satz zusammen.',
+  },
+  'pt-br': {
+    bot: 'Atlas', starter: 'Koma', user: 'Leitor demo',
+    workspace: 'Espaço de exemplo', room: 'Organização da troca de livros',
+    memoryNote: 'Coloque os próximos passos no início dos resumos semanais.',
+    attachmentPrompt: 'Liste os títulos da lista de leitura de exemplo anexada.',
+    attachmentReply: 'Um título: O Vento nos Salgueiros.',
+    routineReply: 'O resumo da lista de leitura de exemplo está pronto para revisão.',
+    skillDescription: 'Formate anotações de leitura em três tópicos curtos.',
+    prompt: 'Faça uma lista curta de preparação para a troca de livros do bairro.',
+    reply: '## Lista para a troca de livros\n\n- Separe mesas diferentes para livros infantis e adultos.\n- Leve etiquetas extras e uma caixa para doações.\n- Reserve os últimos 15 minutos para organizar os livros que sobrarem.',
+    routine: 'Preparar resumo de leitura', instructions: 'Liste três livros da lista de leitura de exemplo e resuma cada um em uma frase.',
+  },
+  ja: {
+    bot: 'Atlas', starter: 'Koma', user: 'デモ読者',
+    workspace: 'サンプルワークスペース', room: '本の交換会の計画',
+    memoryNote: '週次サマリーではアクション項目を先頭に書く。',
+    attachmentPrompt: '添付したサンプル読書リストからタイトルを挙げてください。',
+    attachmentReply: 'タイトルの例：たのしい川べ。',
+    routineReply: 'サンプル読書まとめのレビュー準備ができました。',
+    skillDescription: '読書メモを3つの短い箇条書きにまとめる。',
+    prompt: '地域の本の交換会に向けた短いチェックリストを作ってください。',
+    reply: '## 本の交換会チェックリスト\n\n- 児童書と一般書でテーブルを分けて準備する。\n- 予備のラベル数枚と寄付用の箱を用意する。\n- 最後の15分を残った本の仕分けにあてる。',
+    routine: '読書まとめを作成する', instructions: 'サンプル読書リストから3冊を選び、それぞれ1文で要約する。',
+  },
 };
 
 async function capture(browser, origin, locale, theme, sample, fixtureTools) {
   const skin = theme === 'dark' ? 'midnight' : 'daylight';
   const pack = JSON.parse(await readFile(join(root, 'src/locales', `${locale}.json`), 'utf8'));
+  const fallbackKeys = new Set();
   const t = (key, params = {}) => {
-    assert.equal(typeof pack[key], 'string', `Missing product label for ${key} (${locale})`);
-    return pack[key].replace(/\{(\w+)\}/g, (match, name) => params[name] ?? match);
+    const template = typeof pack[key] === 'string' ? pack[key] : enPack[key];
+    assert.equal(typeof template, 'string', `Missing product label for ${key} (${locale})`);
+    if (typeof pack[key] !== 'string' && locale !== 'en') fallbackKeys.add(key);
+    return template.replace(/\{(\w+)\}/g, (match, name) => params[name] ?? match);
   };
   const context = await browser.newContext({ viewport, colorScheme: theme, reducedMotion: 'reduce',
     locale, timezoneId: 'UTC', serviceWorkers: 'block', acceptDownloads: false });
@@ -97,13 +143,16 @@ async function capture(browser, origin, locale, theme, sample, fixtureTools) {
       });
       const data = await (target ?? page).screenshot({ animations: 'disabled', caret: 'hide', timeout: 12_000 });
       assert.ok(data.length > 6_000, `${id}: unexpectedly small PNG`);
+      const visibleText = await (target ?? page.locator('body')).innerText();
       const name = `${id}-${locale}-${theme}.png`;
       await writeFile(join(output, name), data, { flag: 'wx' });
       const width = data.readUInt32BE(16), height = data.readUInt32BE(20);
       assert.ok(width >= 280 && height >= 100, `${id}: unexpected dimensions ${width}×${height}`);
       assets[id] ??= { priority, method: 'renderer-fixture', verification: 'fixture-ui', exception, captures: [] };
       assets[id].captures.push({ path: `/screenshots/${name}`, locale, theme,
-        sha256: createHash('sha256').update(data).digest('hex'), productRevision: revision, width, height });
+        sha256: createHash('sha256').update(data).digest('hex'), productRevision: revision, width, height,
+        platform: process.platform === 'win32' ? 'windows-chromium' : `${process.platform}-chromium` });
+      audit.push({ id, locale, theme, width, height, lookupFallbacks: [...fallbackKeys], visibleLines: visibleText.split(/\r?\n/).map((line) => line.trim()).filter(Boolean) });
       console.log(`${id} ${locale} ${theme}: ${width}×${height}`);
     }
 
@@ -113,7 +162,7 @@ async function capture(browser, origin, locale, theme, sample, fixtureTools) {
     const profile = button('chat.openProfileAria', { name: sample.bot }).first();
     const welcome = page.locator('[data-komabot-welcome]');
     await welcome.waitFor();
-    if (!values.extended) await shot('helper-introduction', 'P1', 'The local renderer displays this card after setup. The fixture does not cover the native installer or initial account and provider steps.');
+    if (!values.extended && includesScenario('helper-introduction')) await shot('helper-introduction', 'P1', 'The local renderer displays this card after setup. The fixture does not cover the native installer or initial account and provider steps.');
     await welcome.locator('[data-komabot-welcome-later]').click();
     await welcome.waitFor({ state: 'hidden' });
     await page.getByRole('log').getByText(sample.prompt, { exact: true }).waitFor();
@@ -310,30 +359,48 @@ async function capture(browser, origin, locale, theme, sample, fixtureTools) {
       }, false);
       return;
     }
-    await shot('first-bot', 'P0', 'The local server saved this conversation and completed the turn; the response is scripted by the repository fake engine, not a provider.');
+    if (includesScenario('first-bot')) {
+      await shot('first-bot', 'P0', 'The local server saved this conversation and completed the turn; the response is scripted by the repository fake engine, not a provider.');
+    }
 
-    await profile.click();
-    await button('botPanel.page.settings').click();
-    await button('botSettings.simple.ask').waitFor();
-    await shot('bot-approvals', 'P0', 'Shows the approval setting; no external action or approval decision was exercised.', dialog());
-    await page.keyboard.press('Escape');
-    await page.locator('[data-panel-page="routines"]').click();
-    await dialog().getByPlaceholder(t('routines.editor.titlePlaceholder')).fill(sample.routine);
-    await dialog().getByPlaceholder(t('routines.editor.instructionsPlaceholder')).fill(sample.instructions);
-    await button('routines.repeat.weekdays').click();
-    await shot('routine-editor', 'P1', 'This screenshot shows an unsaved local routine. A separate fixture check covers saving and running a routine with the fake engine.', dialog());
-    await page.keyboard.press('Escape');
-    const closePanel = button('botSettings.simple.close').first();
-    if (await closePanel.isVisible()) await closePanel.click();
-    await button('sidebar.connectApps').click();
-    await page.getByRole('textbox', { name: t('connectors.searchPlaceholder'), exact: true }).waitFor();
-    await shot('apps-catalog', 'P1', 'Catalog only. No external app was authorized or used; vendor names and descriptions may remain in English.', dialog());
+    if (includesScenario('bot-approvals') || includesScenario('routine-editor')) {
+      await profile.click();
+    }
+    if (includesScenario('bot-approvals')) {
+      await button('botPanel.page.settings').click();
+      await button('botSettings.simple.ask').waitFor();
+      await shot('bot-approvals', 'P0', 'Shows the approval setting; no external action or approval decision was exercised.', dialog());
+      await page.keyboard.press('Escape');
+    }
+    if (includesScenario('routine-editor')) {
+      await page.locator('[data-panel-page="routines"]').click();
+      await dialog().getByPlaceholder(t('routines.editor.titlePlaceholder')).fill(sample.routine);
+      await dialog().getByPlaceholder(t('routines.editor.instructionsPlaceholder')).fill(sample.instructions);
+      await button('routines.repeat.weekdays').click();
+      await shot('routine-editor', 'P1', 'This screenshot shows an unsaved local routine. A separate fixture check covers saving and running a routine with the fake engine.', dialog());
+      await page.keyboard.press('Escape');
+    }
+    if (includesScenario('apps-catalog')) {
+      const closePanel = button('botSettings.simple.close').first();
+      if (await closePanel.isVisible()) await closePanel.click();
+      await button('sidebar.connectApps').click();
+      await page.getByRole('textbox', { name: t('connectors.searchPlaceholder'), exact: true }).waitFor();
+      await shot('apps-catalog', 'P1', 'Catalog only. No external app was authorized or used; vendor names and descriptions may remain in English.', dialog());
+    }
   } finally {
     await context.close();
   }
 }
 
-const work = await mkdtemp(join(tmpdir(), 'komabot-docs-capture-'));
+const scratchBase = values['scratch-dir'] ? resolve(values['scratch-dir']) : tmpdir();
+await mkdir(scratchBase, { recursive: true });
+const work = await mkdtemp(join(scratchBase, 'komabot-docs-capture-'));
+const selectedLocales = values.locales
+  ? values.locales.split(',').map((item) => item.trim()).filter(Boolean)
+  : ['en', 'ar'];
+for (const locale of selectedLocales) {
+  assert.ok(Object.hasOwn(strings, locale), `Unsupported capture locale: ${locale}`);
+}
 let build, browser;
 try {
   build = await buildStaticPreview({ entry: '/scripts/testing/threads-preview.tsx', title: 'KomaBot' });
@@ -343,8 +410,8 @@ try {
   const platformEnv = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
     ['SYSTEMROOT', 'WINDIR', 'COMSPEC', 'PATHEXT', 'LANG', 'LC_ALL', 'TZ'].includes(key.toUpperCase())));
   const replyPath = join(work, 'reply.txt');
-  const variants = Object.entries(strings).flatMap(([locale, sample]) =>
-    ['dark', 'light'].map((theme) => ({ locale, sample, theme })));
+  const variants = selectedLocales.flatMap((locale) =>
+    ['dark', 'light'].map((theme) => ({ locale, sample: strings[locale], theme })));
   for (const { locale, sample, theme } of variants) {
     await writeFile(replyPath, sample.reply);
     const fixture = await launchVerificationServer({ ...platformEnv, FAKE_CLAUDE_TOOL_CALLS: '[]', FAKE_CLAUDE_REPLY_FILE: replyPath },
@@ -374,6 +441,7 @@ try {
   }
   verifyRevision();
   await writeFile(join(output, 'manifest.json'), `${JSON.stringify({ scenarios: assets }, null, 2)}\n`, { flag: 'wx' });
+  await writeFile(join(output, 'audit.json'), `${JSON.stringify({ productRevision: revision, audit }, null, 2)}\n`, { flag: 'wx' });
   if (incomplete.length) {
     await writeFile(join(output, 'incomplete.json'), `${JSON.stringify(incomplete, null, 2)}\n`, { flag: 'wx' });
     process.exitCode = 1;

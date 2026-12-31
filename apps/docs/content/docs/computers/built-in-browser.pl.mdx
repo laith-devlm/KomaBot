@@ -1,0 +1,19 @@
+---
+title: "Zacznij od wbudowanej przeglądarki"
+description: "Sprawdź dostęp do przeglądarki stroną publiczną, zanim użyjesz jej do pracy zależnej od logowania."
+publication: public
+---
+
+Wbudowana przeglądarka to przeglądarka bota, z własną sesją, a nie zalogowane karty twojej codziennej przeglądarki. Model bota, ustawienia obszaru roboczego i wybór komputera mogą wpływać na dostępność.
+
+## Strona bez konta
+
+1. Zacznij od bota, który [potrafi odpowiedzieć na czacie](/pl/docs/getting-started/first-bot). Sprawdź dostęp **Browser** w ustawieniach bota i upewnij się, że komputer nie jest ustawiony na **Off**. Te etykiety zostają po angielsku, jeśli pakiet polski ich nie tłumaczy.
+2. Poproś bota, by otworzył `https://example.com/` w swojej przeglądarce i podał tylko tytuł strony, bez logowania i bez wysyłania czegokolwiek.
+3. Jeśli jest podgląd przeglądarki, otwórz panel **Komputer** i porównaj pokazaną stronę z odpowiedzią bota. Podgląd potwierdza to, co widzisz, nie to, że możesz pisać, ani że logowanie do konta zadziała.
+
+Jeśli bot nie otworzy strony, zobacz błąd, zanim zmienisz uprawnienia. Na hoście samodzielnym `komabot browser status` podaje konfigurację przeglądarki dla bieżącego użytkownika usługi i katalogu danych. W Linuksie brakujące biblioteki i **No usable sandbox** mają różne środki; zobacz [Konfiguracja przeglądarki na serwerach Linux](/pl/docs/self-hosting/deploy-vps). Nie wyłączaj izolacji i nie dawaj nieograniczonego dostępu do komputera, aby naprawić błąd konfiguracji przeglądarki.
+
+Dla usługi wymagającej logowania rozważ najpierw [połączenie aplikacji](/pl/docs/connected-apps), gdy zadanie potrzebuje tylko obsługiwanych narzędzi tej usługi. Trzymaj hasła i kody weryfikacyjne poza czatem.
+
+<ProductScreenshot id="computer-panel" alt="Panel Komputer proszący o instalację wbudowanej przeglądarki" caption="Ten fixture pokazuje stan konfiguracji na hoście, na którym przeglądarka jest niedostępna." />

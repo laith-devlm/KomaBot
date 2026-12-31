@@ -1,0 +1,19 @@
+---
+title: "CLI và API"
+description: "Kiểm lệnh đã cài và dùng điểm cuối sức khỏe cục bộ trước khi tự động hóa không gian làm việc."
+publication: public
+---
+
+Chạy `komabot --help` trong [không gian làm việc Docker Compose](/vi/docs/self-hosting/docker-compose), hoặc `node dist-server/komabot.js --help` từ bản checkout đã dựng. Xem [Triển khai trên VPS](/vi/docs/self-hosting/deploy-vps) cho dịch vụ độc lập và thiết lập thư mục dữ liệu.
+
+## Kiểm máy chủ từ một script
+
+Trên máy chủ, gửi yêu cầu GET tới cổng đang lắng nghe. Ví dụ này dùng cổng CLI mặc định.
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+Phản hồi thành công nhận diện máy chủ KomaBot. Nó cho biết tiến trình đã trả lời; thao tác mô hình và bot có quyền và kiểm tra sẵn sàng riêng. Với không gian làm việc từ xa, hãy dùng kết nối đã xác thực được phê duyệt. Giữ token ngoài URL và ví dụ lệnh được chia sẻ.
+
+Với máy khách nói Model Context Protocol, xem [Kết nối máy khách MCP bên ngoài](/vi/docs/cli-and-api/mcp-server).

@@ -1,0 +1,26 @@
+---
+title: "Crea tu primer bot"
+description: "Crea un bot con un modelo listo, mantén estrechos sus permisos y comprueba que puede responder."
+publication: public
+---
+
+Empieza en tu espacio de trabajo local con un [proveedor configurado](/es/docs/providers). La primera tarea usará solo el chat, para que puedas saber si el modelo funciona antes de diagnosticar archivos, apps o navegadores.
+
+## Crear un bot para un trabajo pequeño
+
+1. En el menú **Nuevo** de la barra lateral, selecciona **Bot nuevo**.
+2. Llama al bot **Editor de notas** y selecciona un modelo listo. Si usas un rol inicial, revisa sus instrucciones y su acceso antes de continuar.
+3. Revisa el nivel de aprobación del bot. Usa **Pedir aprobación** cuando esté disponible y deja las apps externas desconectadas para esta primera tarea.
+4. Selecciona **Crear bot** y abre la conversación del bot.
+
+<ProductScreenshot id="first-bot" alt="Conversación de ejemplo con una respuesta breve en lista de Atlas" caption="La etiqueta de modelo mostrada es configuración de prueba. La respuesta se escribió localmente." />
+
+## Enviar una prueba solo de texto
+
+Pega esto en la conversación:
+
+> Convierte esta nota en dos elementos de lista: traer un cuaderno; elegir una hora para la reunión. Responde solo en el chat. No abras archivos, no navegues ni uses apps.
+
+Una respuesta en la conversación basta para confirmar que el bot pudo responder a ese turno. No confirma acceso al navegador, ejecución de comandos ni ninguna conexión de app. Si el bot pide realizar una acción no relacionada, deniégala y vuelve a enunciar la tarea. Si no llega respuesta, [comprueba el modelo y el inicio de sesión](/es/docs/troubleshooting/no-reply) antes de crear otro bot.
+
+Cuando la respuesta funcione, usa una [conversación aparte](/es/docs/features/conversations) para un tema nuevo, o revisa los [niveles de aprobación](/es/docs/security/approvals) antes de pedir a este bot que haga un cambio.

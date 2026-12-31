@@ -1,0 +1,28 @@
+---
+title: "用 Docker Compose 运行 KomaBot"
+description: "启动仓库中仅限环回的 Docker Compose 工作区，检查其健康状态，并保留数据卷。"
+publication: public
+---
+
+需要一份 KomaBot 检出，以及使用 Linux 容器的 Docker Compose。此步骤使用仓库根目录的 `compose.yaml`，而不是单独的 Podman 配方。命令作用于你选中的 Docker 上下文；启动前确认那是预期的主机。
+
+## 在本地启动
+
+在仓库根目录：
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+从 Docker 主机打开 `http://localhost:8080`。这些默认值不需要 `.env` 文件。如果页面不可用，在该主机上检查 `docker compose ps` 和 `docker compose logs --tail=80 komabot caddy`。应用健康检查和 Caddy 的主机端口检查的不是同一件事：应用可以在运行，而已发布的端口仍然不可达。
+
+如果工作区要求配对，在 Docker 主机上运行 `docker compose exec komabot komabot pair`。在能够访问所配置 URL 的浏览器中私下使用该链接，或在桌面应用的 **＋ → 连接 Server…** 中使用（这是桌面包中的实际标签，其中保留了英文 Server）。默认链接中的 URL 属于 Docker 主机；在另一台计算机上打开会指向那台计算机自己的 `localhost`。
+
+## 配置并保留数据
+
+要更改时，把根目录的 `.env.example` 复制为 `.env`。`KOMABOT_HTTP_PORT` 控制主机端口；本地访问请保持 `KOMABOT_BIND_ADDRESS=127.0.0.1`。如果使用可信的本地 HTTPS 代理，例如 Tailscale Serve，仓库的 [Compose 部署说明](https://github.com/laith-devlm/KomaBot/blob/main/deploy/local/README.md) 说明了对应的 `KOMABOT_HTTPS_HOST` 和 `KOMABOT_PUBLIC_URL`。不要直接发布 KomaBot 服务器或 webhook 端口。
+
+工作区数据和引擎登录保存在挂载于 `/data` 的命名卷中。在应用停止时备份；复制正在运行的 SQLite 数据库不是可靠的完整备份。`docker compose stop` 会停止服务而不删除卷。避免 `docker compose down -v`：它会删除 Compose 管理的卷。
+
+要更新镜像，先做备份，再运行 `docker compose build --pull`，然后 `docker compose up -d`。重启后检查工作区和所选提供方。

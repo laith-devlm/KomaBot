@@ -1,0 +1,17 @@
+---
+title: "문서 업데이트하기"
+description: "짝을 이루는 영어와 아랍어 안내를 추가하고 정적 출력을 확인해요."
+publication: public
+---
+
+영어 페이지를 `apps/docs/content/docs`에 추가하고 아랍어 버전에는 `.ar.mdx`를 쓰세요. 같은 슬러그, 명령 예시, 구성 키를 유지하세요. 두 페이지를 해당하는 `meta.json`과 `meta.ar.json` 순서에 넣으세요. 두 버전이 정확하고 완전할 때 `publication: public`을 쓰세요.
+
+```bash
+pnpm --filter @komabot/docs validate:content
+pnpm --filter @komabot/docs types:check
+pnpm --filter @komabot/docs lint
+pnpm docs:build
+pnpm docs:preview
+```
+
+미리보기가 출력한 주소를 여세요. 링크, 모바일 탐색, 바뀐 스크린샷을 미드나잇과 데이라이트에서 확인하세요. 제품 스크린샷에는 샘플 데이터를 쓰고, 캡처 방법, 로케일, 테마, 제품 커밋, SHA-256을 매니페스트에 넣으세요.

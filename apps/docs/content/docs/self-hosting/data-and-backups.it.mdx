@@ -1,0 +1,22 @@
+---
+title: "Eseguire il backup dei dati dello spazio di lavoro"
+description: "Trova la directory dati attiva e fai una copia coerente con lo spazio di lavoro fermo."
+publication: public
+---
+
+## Copiare la directory dati a server fermo
+
+Individua la directory dati dello spazio di lavoro in esecuzione. Il valore desktop è `~/.komabot`. Un servizio autonomo può indicare `KOMABOT_DATA_DIR` o `--data-dir`, e [Docker Compose](/it/docs/self-hosting/docker-compose) usa un volume con nome.
+
+1. Annota la versione installata e la posizione di archiviazione. Conferma quale account possiede i dati.
+2. Ferma lo spazio di lavoro prima di copiare directory o volume. Un backup completo include l’intero insieme di dati. La copia di un solo file di database in esecuzione può omettere dati non confermati o dipendenti.
+3. Conserva la copia in privato. Può contenere conversazioni, allegati, configurazione e segreti.
+4. Prova un ripristino in uno spazio di lavoro isolato, con versione e permessi corrispondenti, prima di farvi affidamento. Tieni i dati originali separati e ferma lo spazio di prova prima di avviare quello principale.
+
+## Usare il backup nell’app quando è disponibile
+
+Come amministratore dello spazio di lavoro, apri **Settings → Import & export** e scegli **Export full backup**. Queste etichette restano in inglese se il pacchetto italiano non le traduce. Tieni privati il file `.komabackup` e la sua password. Questa esportazione non include credenziali di account salvate, connessioni attive, dischi di desktop remoto né tabelle di dati. Leggi **Learn more** prima di affidarti a essa per il recupero.
+
+<ProductScreenshot id="workspace-backup" alt="Impostazioni di importazione ed esportazione con i controlli di backup e importazione" />
+
+Per provare un ripristino, scegli **Import backup** su un’installazione isolata, inserisci la password del backup e controlla l’anteprima prima di confermare la sostituzione. Sostituisce i dati di destinazione invece di unirli e richiede un riavvio. Dopo il riavvio, verifica i bot e le conversazioni attesi e gli account da ricollegare.

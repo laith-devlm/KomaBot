@@ -1,0 +1,26 @@
+---
+title: "Thêm máy chủ MCP"
+description: "Đưa máy chủ MCP đã rà soát cho bot đã chọn và kiểm lần gọi công cụ đầu tiên."
+publication: public
+---
+
+Mở thẻ **Máy chủ MCP** trong vùng ứng dụng đã kết nối của không gian làm việc đích. Máy chủ tùy chỉnh có thể cung cấp công cụ truy cập tệp cục bộ, dịch vụ hoặc mạng, nên hãy rà soát chủ sở hữu và hướng dẫn thiết lập trước.
+
+1. Thêm máy chủ bằng cách vận chuyển mà nó cung cấp. Tiến trình cục bộ khởi động trên máy chủ không gian làm việc, nơi lệnh và phần phụ thuộc phải có sẵn. Điểm cuối từ xa phải tới được từ máy chủ đó.
+2. Đưa thông tin đăng nhập qua cấu hình kết nối của máy chủ và giữ chúng ngoài trò chuyện. Bắt đầu với một máy chủ và một tài nguyên thử riêng.
+3. Kiểm trạng thái bật của máy chủ. Mở cài đặt quyền ứng dụng của bot và rà soát các công tắc MCP.
+4. Bảo bot dùng một công cụ chỉ đọc. Nếu thiếu công cụ, hãy kiểm trạng thái máy chủ, quyền của bot và engine đã chọn có gắn được công cụ MCP không.
+
+Chiều ngược lại, khi máy khách khác kết nối tới KomaBot, dùng [bộ thích ứng stdio](/vi/docs/cli-and-api/mcp-server).
+
+## Xác thực cấu hình
+
+Chọn **Thêm máy chủ** và dán URL dịch vụ hoặc cấu hình JSON hợp lệ. Nếu trình sửa hiện lỗi, hãy sửa JSON hoặc dùng URL HTTPS trong hướng dẫn của máy chủ. Kiểm trạng thái kết nối sau khi lưu. Việc xác thực đầu vào xảy ra trước khi liên hệ máy chủ.
+
+<ProductScreenshot id="mcp-list" alt="Thẻ MCP trước khi thêm máy chủ tùy chỉnh" />
+
+<ProductScreenshot id="mcp-editor" alt="Biểu mẫu nhập URL hoặc JSON của máy chủ MCP" />
+
+<ProductScreenshot id="mcp-invalid" alt="Trình sửa MCP hiện lỗi xác thực cho JSON chưa đủ" />
+
+<ProductScreenshot id="mcp-recovery" alt="Trình sửa MCP nhận ra URL ví dụ có định dạng đúng" caption="Ví dụ được xác thực cục bộ mà không kết nối tới máy chủ." />

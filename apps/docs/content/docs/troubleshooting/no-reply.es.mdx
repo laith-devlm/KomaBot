@@ -1,0 +1,12 @@
+---
+title: Diagnosticar cuando no hay respuesta
+description: Comprueba, en orden, una conversación detenida, la selección del modelo y el inicio de sesión del proveedor.
+publication: public
+---
+
+1. Comprueba qué espacio de trabajo, bot y modelo usa la conversación. Lee cualquier error o solicitud de aprobación que aparezca junto a la ejecución.
+2. Prueba una instrucción breve en una conversación nueva del mismo bot. Deja fuera adjuntos, enlaces, apps y acciones del ordenador.
+3. Abre los ajustes del proveedor. Para un CLI de agente, [comprueba el motor en el host del espacio de trabajo](/es/docs/providers/engine-setup) con la cuenta que ejecuta KomaBot. Para una conexión de API, comprueba el modelo configurado y el estado de la cuenta del proveedor.
+4. Si el proveedor está listo pero no se puede alcanzar el propio espacio de trabajo, [comprueba la dirección del espacio de trabajo](/es/docs/troubleshooting/startup-and-ports).
+
+Una respuesta de texto correcta reduce el problema a lo que cambió en la tarea original. Vuelve a añadir el archivo, la herramienta o la app de uno en uno. Si compartes un error, oculta antes los datos de la cuenta y las credenciales.

@@ -1,0 +1,19 @@
+---
+title: "CLI i API"
+description: "Sprawdź zainstalowane polecenie i użyj lokalnego punktu zdrowia, zanim zautomatyzujesz obszar roboczy."
+publication: public
+---
+
+Uruchom `komabot --help` w [obszarze roboczym Docker Compose](/pl/docs/self-hosting/docker-compose) albo `node dist-server/komabot.js --help` z zbudowanego checkoutu. Zobacz [Wdrożenie na VPS](/pl/docs/self-hosting/deploy-vps) dla samodzielnej usługi i konfiguracji katalogu danych.
+
+## Sprawdzić serwer ze skryptu
+
+Na hoście serwera wyślij żądanie GET na nasłuchujący port. Ten przykład używa domyślnego portu CLI.
+
+```bash
+curl -fsS http://127.0.0.1:8799/api/health
+```
+
+Udane odpowiedzi identyfikuje serwer KomaBot. Mówi, że proces odpowiedział; operacje modelu i bota mają osobne uprawnienia i sprawdzenia gotowości. Dla zdalnego obszaru roboczego użyj jego zatwierdzonego uwierzytelnionego połączenia. Trzymaj tokeny poza adresami URL i udostępnianymi przykładami poleceń.
+
+Dla klienta mówiącego Model Context Protocol zobacz [Podłączyć zewnętrznego klienta MCP](/pl/docs/cli-and-api/mcp-server).

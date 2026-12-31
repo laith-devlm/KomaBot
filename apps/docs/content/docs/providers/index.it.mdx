@@ -1,0 +1,25 @@
+---
+title: "Provider di modelli"
+description: "Scegli tra un CLI agente e una connessione API, poi seleziona un modello pronto per il bot."
+publication: public
+---
+
+Un **provider** fornisce il modello o il runtime agente che un bot usa. Un **motore** è l’integrazione di KomaBot con quel runtime. Un modello nel selettore non è necessariamente pronto finché il suo motore non può accedere o usare una chiave configurata.
+
+## Scegliere come connettersi
+
+| Se hai… | Usa… | Dove avviene la configurazione |
+|---|---|---|
+| Un account CLI agente, per esempio Claude Code o Codex | Il motore corrispondente | Installa e accedi sul computer che esegue lo spazio di lavoro, come l’utente che esegue KomaBot. |
+| Una chiave API | Il campo chiave del provider corrispondente | Inseriscila in **Integrazione e provider**, non in chat. Rivedi destinazione e politica di fatturazione prima di usarla. |
+| Un provider configurato in OpenCode | Il motore OpenCode | Usa l’installazione e l’accesso OpenCode che KomaBot eseguirà davvero. Vedi le [note sui provider del repository](https://github.com/laith-devlm/KomaBot/blob/main/model-providers.md) per le differenze di versione. |
+
+Un account provider è distinto da un account KomaBot. I modelli esatti, il supporto degli strumenti, i metodi di autenticazione e i limiti d’uso dipendono da quel provider e dal motore installato. Non presumere che un piano o una chiave di un provider dia accesso a un altro.
+
+## Selezionare e controllare un modello
+
+In **Integrazione e provider → Provider**, apri il provider pertinente e segui la configurazione mostrata. Se hai installato o effettuato l’accesso a un CLI fuori da KomaBot, usa **Controlla di nuovo** dove è offerto. Poi seleziona un modello pronto nel selettore del bot e invia una [prova solo testo](/it/docs/getting-started/first-bot). Un’API raggiungibile o un nome di modello in un elenco non dimostra che il tuo account possa eseguire quel modello.
+
+Se configuri uno spazio di lavoro remoto o il modello non risponde, vedi [Controllare un motore sull’host](/it/docs/providers/engine-setup) e [Diagnosticare una risposta mancante](/it/docs/troubleshooting/no-reply).
+
+<ProductScreenshot id="model-selection" alt="Il selettore del modello che mostra l’ambito di un cambio di modello" caption="L’esempio elenca un motore di verifica finto. Usa i modelli disponibili dal tuo provider." />

@@ -1,0 +1,8 @@
+{
+  "title": "कनेक्टेड ऐप",
+  "icon": "Plug",
+  "pages": [
+    "app-access",
+    "mcp-servers"
+  ]
+}

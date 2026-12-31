@@ -1,0 +1,20 @@
+{
+  "title": "KomaBot दस्तावेज़",
+  "root": true,
+  "pages": [
+    "index",
+    "getting-started",
+    "features",
+    "use-cases",
+    "providers",
+    "connected-apps",
+    "computers",
+    "self-hosting",
+    "security",
+    "troubleshooting",
+    "cli-and-api",
+    "faq",
+    "contributing",
+    "changelog"
+  ]
+}

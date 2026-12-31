@@ -2,6 +2,8 @@
 .source/
 out/
 node_modules/
+/.phase05-evidence/
+/.phase06-evidence/
 public/app-icon.svg
 /next-env.d.ts
 *.tsbuildinfo

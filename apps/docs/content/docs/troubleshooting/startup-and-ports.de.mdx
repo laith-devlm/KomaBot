@@ -1,0 +1,23 @@
+---
+title: "Eine Arbeitsbereichsadresse prüfen"
+description: "Prüfe, ob der Arbeitsbereichsserver antwortet, bevor du Pairing oder Modelleinstellungen änderst."
+publication: public
+---
+
+Führe die Prüfung zuerst auf dem Host des Arbeitsbereichs aus. Nutze den tatsächlich lauschenden Port deiner Einrichtung. Für einen eigenständigen Arbeitsbereich mit Port `8799`:
+
+```bash
+curl --fail --show-error http://127.0.0.1:8799/api/health
+```
+
+Suche in der JSON-Antwort nach der KomaBot-App-Kennung. Meldet der Host einen Verbindungsfehler, prüfe, dass der vorgesehene Prozess läuft, und prüfe Adresse und Port. Starte keinen zweiten Server gegen dasselbe Datenverzeichnis.
+
+Gelingt die Prüfung auf dem Host, der Client verbindet sich aber nicht, bestätige, dass der Client eine erreichbare Adresse nutzt. `127.0.0.1` meint den Computer, auf dem der Befehl läuft. Für Zugriff über Maschinen hinweg nutze die von der Administration freigegebene private Verbindung oder eine authentifizierte HTTPS-Adresse. Siehe [Selbst hosten](/de/docs/self-hosting).
+
+## Die installierte App mit einem freigegebenen Server verbinden [#connect-approved-server]
+
+1. Bitte die Administration des Arbeitsbereichs um die freigegebene Adresse und die Anmeldemethode. Für Pairing fordere einen frischen Einmallink oder die passende Adresse und den Code an. Behandle Link und Code wie Zugangsdaten; poste sie nicht in Chats oder Protokollen.
+2. Nutze in der Desktop-App **Server → Connect to a server…**, wenn dieser Menüeintrag vorhanden ist. Das deutsche Paket enthält diese Beschriftung nicht, daher bleibt sie englisch. Füge den vollständigen Pairing-Link ein oder gib Adresse und Code ein. Nutzt die Installation statt Pairing eine Organisationsanmeldung, folge den Anweisungen der Administration.
+3. Prüfe den Namen des Arbeitsbereichs und dass die erwarteten Bots erscheinen, bevor du eine Anweisung sendest. Die Verbindung ändert den Arbeitsbereich, den die App anzeigt; sie verschiebt deine Unterhaltungen nicht und gibt einem Bot keinen entfernten Desktop.
+
+Ist der Link abgelaufen, fordere einen neuen an. Ist die Adresse unerreichbar, prüfe die freigegebene private Verbindung, bevor du Servereinstellungen änderst. Für einen Computer, den ein *Bot* nutzen kann, siehe [Eigenen VPS mitbringen](/de/docs/computers/byo-vps).

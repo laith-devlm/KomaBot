@@ -1,0 +1,57 @@
+---
+title: "사용 분석"
+description: "선택적 제품 분석 제어와 KomaBot이 보낼 수 있는 이벤트의 전체 목록이에요."
+icon: ShieldCheck
+publication: public
+---
+
+KomaBot의 사용 분석은 선택 사항이에요. **설정 → 일반 → 사용 분석**에서 언제든 끌 수 있어요.
+
+앱은 이름이 있는 이벤트와 선택한 속성을 보내고, 클릭과 페이지 보기의 자동 수집을 꺼요. 이 설정은 제품 분석에 적용돼요. 모델 요청과 연결된 서비스 활동은 그 서비스의 설정을 따라요.
+
+## 이벤트
+
+| 이벤트 | 목적 |
+|---|---|
+| `advanced_back_notice` | 고급 모드에서 돌아올 때 보이는 알림. |
+| `announcement` | 앱 안 제품 공지와의 상호작용. |
+| `api_key_removed` | 설정에서 API 키가 제거됨. |
+| `api_key_saved` | 설정에 API 키가 저장됨. |
+| `app_active` | 활성 세션의 주기적 하트비트. |
+| `app_first_open` | 새 설치의 첫 실행에 기록됨. |
+| `app_opened` | 애플리케이션이 열릴 때 기록됨. |
+| `app_snapshot` | 설정의 일일 집계 스냅샷. |
+| `bot_created` | 새 봇이 만들어짐. |
+| `call_started` | 1대1 음성 통화가 시작됨. |
+| `cloud_add_another` | 사용자가 다른 KomaBot Cloud 환경 추가를 시작함. |
+| `cloud_card_action` | KomaBot Cloud 카드에서 한 동작. |
+| `cloud_card_shown` | KomaBot Cloud 카드가 표시됨. |
+| `cloud_checkout_opened` | KomaBot Cloud 결제 흐름이 열림. |
+| `cloud_dialog_shown` | KomaBot Cloud 대화 상자가 열림. |
+| `cloud_dialog_view` | KomaBot Cloud 대화 상자 안에서 보기가 바뀜. |
+| `cloud_howto` | KomaBot Cloud 설정 안내가 열림. |
+| `cloud_intent_skipped` | KomaBot Cloud 온보딩 의도 단계가 건너뛰어짐. |
+| `cloud_intent_submitted` | KomaBot Cloud 온보딩 의도 단계가 제출됨. |
+| `cloud_setup_started` | KomaBot Cloud 설정 흐름이 시작됨. |
+| `cloud_signin` | KomaBot Cloud 로그인이 시작됨. |
+| `cloud_welcome_ended` | KomaBot Cloud 환영 흐름이 끝남. |
+| `cloud_welcome_step` | KomaBot Cloud 환영 흐름에서 단계가 진행됨. |
+| `connector_connect` | 연결된 앱 통합 흐름이 시작됨. |
+| `engine_signed_in` | AI 엔진 로그인이 완료됨. |
+| `grok_move_popup` | Grok Bot 이전 안내와의 상호작용. |
+| `group_call_started` | 그룹 음성 통화가 시작됨. |
+| `message_sent` | 대화에서 사용자 메시지가 보내짐. |
+| `new_look_notice` | 인터페이스 업데이트 알림과의 상호작용. |
+| `onboarding_cloud` | 온보딩 중 KomaBot Cloud 선택과 상호작용함. |
+| `onboarding_completed` | 첫 실행 온보딩이 완료됨. |
+| `onboarding_step` | 첫 실행 온보딩에서 단계가 진행됨. |
+| `rail_add` | 작업 공간 레일에서 추가 동작이 일어남. |
+| `rail_place_opened` | 레일에서 작업 공간 장소가 열림. |
+| `room_created` | 그룹 채널이 만들어짐. |
+| `room_members_changed` | 그룹 채널 구성원이 바뀜. |
+| `setup_import_applied` | 설정 가져오기가 적용됨. |
+| `simple_mode_prompt` | 단순 모드 안내와의 상호작용. |
+| `team_imported` | 팀 템플릿이 가져와짐. |
+| `team_scouted` | 팀 템플릿이 살펴봐짐. |
+| `two_places_card` | 로컬과 KomaBot Cloud 전환 카드와의 상호작용. |
+| `whats_new` | 새로운 소식 대화 상자와의 상호작용. |

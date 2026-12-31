@@ -1,0 +1,23 @@
+---
+title: "Controllare un indirizzo dello spazio di lavoro"
+description: "Verifica se il server dello spazio di lavoro risponde prima di cambiare l’associazione o le impostazioni del modello."
+publication: public
+---
+
+Esegui il controllo prima sull’host dello spazio di lavoro. Usa la porta in ascolto reale mostrata dalla tua configurazione. Per uno spazio di lavoro autonomo sulla porta `8799`:
+
+```bash
+curl --fail --show-error http://127.0.0.1:8799/api/health
+```
+
+Cerca l’identificativo dell’app KomaBot nella risposta JSON. Se l’host restituisce un errore di connessione, controlla che il processo previsto sia in esecuzione e verifica indirizzo e porta. Evita di avviare un secondo server sullo stesso directory dati.
+
+Se il controllo riesce sull’host ma il client non si connette, conferma che il client usa un indirizzo raggiungibile. `127.0.0.1` indica il computer che esegue il comando. Per l’accesso tra macchine, usa la connessione privata approvata dall’amministratore o un indirizzo HTTPS autenticato. Vedi [Self-hosting](/it/docs/self-hosting).
+
+## Collegare l’app installata a un server approvato [#connect-approved-server]
+
+1. Chiedi all’amministratore dello spazio di lavoro l’indirizzo approvato e il metodo di accesso. Per l’associazione, richiedi un link monouso nuovo o l’indirizzo e il codice corrispondenti. Tratta link e codice come credenziali; non pubblicarli in chat o nei log.
+2. Nell’app desktop, usa **Server → Connect to a server…** quando quella voce di menu esiste. Il pacchetto italiano non ha questa etichetta, quindi resta in inglese. Incolla il link di associazione completo oppure inserisci indirizzo e codice. Se l’installazione usa l’accesso dell’organizzazione invece dell’associazione, segui le istruzioni dell’amministratore.
+3. Controlla il nome dello spazio di lavoro e che compaiano i bot attesi prima di inviare un’istruzione. La connessione cambia lo spazio di lavoro che l’app sta mostrando; non sposta le conversazioni e non dà a un bot un desktop remoto.
+
+Se il link è scaduto, chiedine uno nuovo. Se l’indirizzo è irraggiungibile, controlla la connessione privata approvata prima di cambiare le impostazioni del server. Per un computer che un *bot* può usare, vedi [Porta il tuo VPS](/it/docs/computers/byo-vps).

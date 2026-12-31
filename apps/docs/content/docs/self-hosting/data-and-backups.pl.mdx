@@ -1,0 +1,22 @@
+---
+title: "Kopia danych obszaru roboczego"
+description: "Znajdź aktywny katalog danych i zrób spójną kopię przy zatrzymanym obszarze roboczym."
+publication: public
+---
+
+## Kopiowanie katalogu danych przy zatrzymanym serwerze
+
+Ustal katalog danych działającego obszaru roboczego. Domyślnie na komputerze jest to `~/.komabot`. Usługa samodzielna może podać `KOMABOT_DATA_DIR` lub `--data-dir`, a [Docker Compose](/pl/docs/self-hosting/docker-compose) używa nazwanego woluminu.
+
+1. Zapisz zainstalowaną wersję i lokalizację przechowywania. Potwierdź, które konto jest właścicielem danych.
+2. Zatrzymaj obszar roboczy przed skopiowaniem katalogu lub woluminu. Pełna kopia obejmuje cały zestaw danych. Kopia jednego działającego pliku bazy może pominąć niezatwierdzone lub zależne dane.
+3. Przechowuj kopię prywatnie. Może zawierać rozmowy, załączniki, konfigurację i sekrety.
+4. Zanim na niej polegniesz, przetestuj przywracanie do odizolowanego obszaru roboczego o zgodnej wersji i uprawnieniach. Trzymaj dane oryginalne osobno i zatrzymaj obszar testowy przed uruchomieniem głównego.
+
+## Kopia w aplikacji, gdy jest dostępna
+
+Jako administrator obszaru roboczego otwórz **Settings → Import & export** i wybierz **Export full backup**. Te etykiety zostają po angielsku, jeśli pakiet polski ich nie tłumaczy. Trzymaj prywatnie plik `.komabackup` i jego hasło. Ten eksport nie obejmuje zapisanych poświadczeń kont, aktywnych połączeń, dysków zdalnego pulpitu ani tabel danych. Przeczytaj **Learn more**, zanim polegniesz na nim przy odzyskiwaniu.
+
+<ProductScreenshot id="workspace-backup" alt="Ustawienia importu i eksportu z kontrolkami kopii i importu" />
+
+Aby przetestować przywracanie, wybierz **Import backup** na odizolowanej instalacji, podaj hasło kopii i sprawdź podgląd, zanim potwierdzisz zastąpienie. Zastępuje dane docelowe zamiast je scalać i wymaga ponownego uruchomienia. Po restarcie sprawdź oczekiwane boty i rozmowy oraz konta, które trzeba połączyć ponownie.

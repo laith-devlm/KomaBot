@@ -1,0 +1,26 @@
+---
+title: "Créer votre premier bot"
+description: "Créez un bot avec un modèle prêt, gardez ses permissions étroites et vérifiez qu’il peut répondre."
+publication: public
+---
+
+Commencez dans votre espace de travail local avec un [fournisseur configuré](/fr/docs/providers). La première tâche n’utilisera que le chat, pour savoir si le modèle fonctionne avant de diagnostiquer fichiers, apps ou navigateurs.
+
+## Créer un bot pour un petit travail
+
+1. Dans le menu **Nouveau** de la barre latérale, sélectionnez **Nouveau bot**.
+2. Nommez le bot **Éditeur de notes** et sélectionnez un modèle prêt. Si vous utilisez un rôle de départ, relisez ses instructions et son accès avant de continuer.
+3. Relisez le niveau d’approbation du bot. Utilisez **Demander l'autorisation** lorsqu’il est disponible et laissez les apps externes déconnectées pour cette première tâche.
+4. Sélectionnez **Create bot**. Ce libellé est absent du paquet français et s’affiche en anglais. Ouvrez ensuite la conversation du bot.
+
+<ProductScreenshot id="first-bot" alt="Conversation d’exemple avec une courte réponse en liste d’Atlas" caption="L’étiquette de modèle affichée est une configuration de test. La réponse a été écrite localement." />
+
+## Envoyer un test texte seul
+
+Collez ceci dans la conversation :
+
+> Transforme cette note en deux éléments de liste : apporter un carnet ; choisir une heure pour la réunion. Réponds seulement dans le chat. N’ouvre pas de fichiers, ne navigue pas et n’utilise pas d’apps.
+
+Une réponse dans la conversation suffit à confirmer que le bot a pu répondre à ce tour. Elle ne confirme pas l’accès au navigateur, l’exécution de commandes ni une connexion d’app. Si le bot demande une action sans rapport, refusez-la et reformulez la tâche. Si aucune réponse n’arrive, [vérifiez le modèle et la connexion](/fr/docs/troubleshooting/no-reply) avant de créer un autre bot.
+
+Lorsque la réponse fonctionne, utilisez une [conversation séparée](/fr/docs/features/conversations) pour un nouveau sujet, ou relisez les [niveaux d’approbation](/fr/docs/security/approvals) avant de demander à ce bot d’effectuer un changement.

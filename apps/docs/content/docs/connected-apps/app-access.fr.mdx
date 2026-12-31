@@ -1,0 +1,29 @@
+---
+title: "Vérifier l’accès aux apps"
+description: "Séparez l’autorisation du service, les droits d’outils d’un bot et l’approbation d’envoyer en votre nom."
+publication: public
+---
+
+Un compte connecté et l’autorisation d’un bot de l’utiliser sont des réglages différents. Restreindre les outils d’un bot ne change pas ce que le compte externe a autorisé, et déconnecter le compte peut affecter d’autres bots du même espace de travail.
+
+## Donner à un bot les outils dont il a besoin
+
+1. Dans l’espace de travail, vérifiez le compte connecté et ses autorisations. S’il y a plusieurs comptes, vérifiez le libellé avant d’accorder l’accès ou d’en déconnecter un.
+2. Ouvrez les réglages du bot et cherchez **Bot access → Connected apps**. Dans les réglages avancés, développez une app pour inspecter ses **Per-app tools** lorsqu’ils sont proposés. Ces libellés restent en anglais si le paquet français ne les traduit pas. **Sending on your behalf** est absent du paquet et s’affiche en anglais.
+3. Accordez le plus petit ensemble d’outils capable d’accomplir la tâche. Lorsque vous enregistrez la première autorisation explicite par app, les autres apps connectées n’ont aucun outil pour ce bot tant que vous ne les leur accordez pas aussi. Relisez les tâches existantes avant d’enregistrer.
+4. Pour un compte qui peut envoyer du courrier, des invitations ou des publications, vérifiez **Sending on your behalf** séparément. Rédiger un message et l’envoyer sont des actions différentes. Ne traitez pas **Full access** comme un point de contrôle d’approbation.
+
+Si vous voulez seulement empêcher un bot d’utiliser un service, retirez l’autorisation de ce bot au lieu de déconnecter le compte de l’espace de travail. Si un identifiant n’est plus nécessaire, retirez la connexion et utilisez les réglages du service pour examiner ou révoquer son autorisation. Les [niveaux d’approbation](/fr/docs/security/approvals) expliquent en quoi les demandes d’outils diffèrent du partage de l’accès au compte.
+
+## Restreindre les outils avec Tool selection [#tool-selection]
+
+Séparément des autorisations d'applications connectées, le mode avancé propose **Tool selection** (`toolScope`, libellé anglais dans le pack français actuel) dans l'accès d'un bot pour restreindre ses outils natifs et MCP. Les approbations existantes restent actives. Attendez la fin des tâches en cours avant d'enregistrer.
+
+- Choisissez **All current tools** ou **Custom selection** (libellés anglais).
+- Indiquez une règle par ligne avec les noms d'origine : `native:NAME`, `mcp:SERVER:NAME`, `native:*` ou `mcp:SERVER:*`.
+- **Exclude** l'emporte sur **Allow**. Si **Only allow listed tools** est coché avec une liste Allow vide, aucun outil n'est sélectionné.
+
+La prise en charge dépend du moteur :
+
+- **Outils natifs et MCP :** `grok`, `grokAgent`, `piAgent`, `openai-compat`, `mistral`, `minimax`, `cerebras`, `groq`, `greenference`, `modelgo` et `meta`. Avec `grokAgent` (Grok CLI), la sélection native exige la version `1.0.41` ; pour garder les outils MCP, autorisez aussi `native:search_tool` et `native:use_tool`, ou utilisez `piAgent`.
+- **MCP uniquement (outils natifs non filtrables) :** `claudeAgent`, `codex`, `geminiAgent`, `kimiAgent`, `droidAgent`, `cursorAgent`, `opencodeGo`, `qwenAgent`, `hermesAgent`, `clineAgent`, `copilotAgent`, `commandCodeAgent`, `kiroAgent`, `ompAgent`, `deepseekAgent`, `customAcp`, `antigravityAgent` et `museCode`. Gardez `native:*` dans Allow sans exclusion native, sinon l'envoi est bloqué.

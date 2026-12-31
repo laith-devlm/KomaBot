@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import { files, locales, localFile, nonempty, record, slugSegment } from './docs-paths.mjs';
+import { defaultLocale } from '../lib/locales.mjs';
 
 export const manifestPath = 'screenshots/manifest.json';
 const formats = new Map([['.avif', 'avif'], ['.gif', 'gif'], ['.jpg', 'jpeg'], ['.jpeg', 'jpeg'], ['.png', 'png'], ['.webp', 'webp']]);
@@ -13,7 +14,7 @@ const safeImage = /^screenshots\/(?:[a-z0-9][a-z0-9_.-]*\/)*[a-z0-9][a-z0-9_.-]*
 
 export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
-export async function validateScreenshots(published, publicDir, { report, warn }) {
+export async function validateScreenshots(published, publicDir, { report, warn }, fallbacks = {}) {
   const found = new Map();
   const references = published.flatMap(({ locale, screenshots }) => screenshots.map((item) => ({ ...item, locale })));
   const manifestFile = await localFile(publicDir, manifestPath);
@@ -97,14 +98,24 @@ export async function validateScreenshots(published, publicDir, { report, warn }
       found.set(path, actual);
     }
   }
+  const usedFallbacks = new Set();
   for (const { id, locale, label } of references) {
     const scenario = scenarioCoverage.get(id);
     if (!scenario) report(label, `unknown ProductScreenshot scenario ${id}`);
     else {
       const missing = ['dark', 'light'].filter((theme) => !scenario.coverage.has(`${locale}:${theme}`));
-      if (missing.length === 2 || (missing.length && !scenario.exception)) {
-        report(label, `${id} has no ${locale} ${missing.join('/')} capture${missing.length === 2 ? 's' : ' or documented exception'}`);
+      const fallback = fallbacks[locale]?.[id];
+      const englishPair = ['dark', 'light'].every((theme) => scenario.coverage.has(`${defaultLocale}:${theme}`));
+      if (missing.length === 2 && nonempty(fallback) && englishPair) {
+        usedFallbacks.add(`${locale}:${id}`);
+      } else if (missing.length) {
+        report(label, `${id} has no qualified ${locale} ${missing.join('/')} capture or approved English fallback`);
       }
+    }
+  }
+  for (const [locale, scenarios] of Object.entries(fallbacks)) {
+    for (const id of Object.keys(scenarios)) {
+      if (!usedFallbacks.has(`${locale}:${id}`)) report(`${locale}:${id}`, 'unused screenshot fallback');
     }
   }
   for await (const path of files(resolve(publicDir, 'screenshots'))) {

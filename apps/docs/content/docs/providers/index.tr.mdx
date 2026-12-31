@@ -1,0 +1,25 @@
+---
+title: "Model sağlayıcıları"
+description: "Bir aracı CLI ile bir API bağlantısı arasında seçin, sonra botunuz için hazır bir model seçin."
+publication: public
+---
+
+Bir **sağlayıcı**, botun kullandığı modeli veya aracı çalışma zamanını sağlar. Bir **motor**, KomaBot’un o çalışma zamanıyla entegrasyonudur. Seçicideki bir model, motoru oturum açabilene veya yapılandırılmış bir anahtar kullanabilene kadar hazır olmayabilir.
+
+## Nasıl bağlanacağınızı seçin
+
+| Elinizde olan… | Kullanın… | Kurulumun olduğu yer |
+|---|---|---|
+| Bir aracı CLI hesabı, örneğin Claude Code veya Codex | Eşleşen motor | Çalışma alanını çalıştıran bilgisayarda, KomaBot’u çalıştıran kullanıcı olarak kurun ve oturum açın. |
+| Bir API anahtarı | Eşleşen sağlayıcının anahtar alanı | **Entegrasyon ve sağlayıcılar** içine girin, sohbete değil. Kullanmadan önce hedefi ve faturalama politikasını gözden geçirin. |
+| OpenCode içinde yapılandırılmış bir sağlayıcı | OpenCode motoru | KomaBot’un gerçekten çalıştıracağı OpenCode kurulumunu ve oturumunu kullanın. Sürüm farkları için [deponun sağlayıcı notlarına](https://github.com/laith-devlm/KomaBot/blob/main/model-providers.md) bakın. |
+
+Bir sağlayıcı hesabı bir KomaBot hesabından ayrıdır. Tam modeller, araç desteği, kimlik doğrulama yöntemleri ve kullanım sınırları o sağlayıcıya ve kurulu motora bağlıdır. Bir sağlayıcının planının veya anahtarının başka birine erişim verdiğini varsaymayın.
+
+## Bir model seçip kontrol etmek
+
+**Entegrasyon ve sağlayıcılar → Sağlayıcılar** altında ilgili sağlayıcıyı açın ve gösterilen kurulumu izleyin. Bir CLI’yi KomaBot dışında kurduysanız veya oturum açtıysanız, sunulduğu yerde **Yeniden kontrol et** kullanın. Sonra botun seçicisinde hazır bir model seçin ve [yalnızca metin bir deneme](/tr/docs/getting-started/first-bot) gönderin. Erişilebilir bir API veya listedeki bir model adı, hesabınızın o modeli çalıştırabildiğini kanıtlamaz.
+
+Uzak bir çalışma alanı kuruyorsanız veya model yanıt vermiyorsa [Ana bilgisayardaki bir motoru kontrol etmek](/tr/docs/providers/engine-setup) ve [Yanıt yokken](/tr/docs/troubleshooting/no-reply) sayfalarına bakın.
+
+<ProductScreenshot id="model-selection" alt="Bir model değişikliğinin kapsamını gösteren model seçici" caption="Örnek sahte bir doğrulama motoru listeler. Sağlayıcınızdan kullanılabilir modelleri kullanın." />

@@ -1,0 +1,28 @@
+---
+title: "KomaBot mit Docker Compose ausführen"
+description: "Starte den nur über Loopback erreichbaren Docker-Compose-Arbeitsbereich des Repositorys, prüfe seine Erreichbarkeit und erhalte das Datenvolume."
+publication: public
+---
+
+Du brauchst einen Checkout von KomaBot und Docker Compose mit Linux-Containern. Dieses Verfahren nutzt die `compose.yaml` im Repository-Wurzelverzeichnis, nicht das separate Podman-Rezept. Befehle gelten für den ausgewählten Docker-Kontext; prüfe vor dem Start, dass es der vorgesehene Host ist.
+
+## Lokal starten
+
+Aus dem Repository-Wurzelverzeichnis:
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Öffne `http://localhost:8080` vom Docker-Host aus. Für diese Vorgaben ist keine `.env`-Datei nötig. Ist die Seite nicht erreichbar, prüfe auf diesem Host `docker compose ps` und `docker compose logs --tail=80 komabot caddy`. Die Anwendungsprüfung und der Host-Port von Caddy prüfen Verschiedenes: die Anwendung kann laufen, während der veröffentlichte Port unerreichbar ist.
+
+Wenn der Arbeitsbereich zum Pairing auffordert, führe auf dem Docker-Host `docker compose exec komabot komabot pair` aus. Nutze den Link privat in einem Browser, der die konfigurierte URL erreicht, oder in der Desktop-App unter **＋ → Connect to a server…** (englische Menübeschriftung, wenn das deutsche Paket den Eintrag nicht enthält). Die URL im Standardlink gilt für den Docker-Host; auf einem anderen Computer öffnet sie dessen eigenes `localhost`.
+
+## Konfigurieren und Daten behalten
+
+Für Änderungen kopiere die `.env.example` im Wurzelverzeichnis nach `.env`. `KOMABOT_HTTP_PORT` steuert den Host-Port; lass `KOMABOT_BIND_ADDRESS=127.0.0.1` für lokalen Zugriff. Nutzt du einen vertrauenswürdigen lokalen HTTPS-Proxy wie Tailscale Serve, beschreiben die [Compose-Bereitstellungsnotizen](https://github.com/laith-devlm/KomaBot/blob/main/deploy/local/README.md) des Repositorys die passenden Einstellungen `KOMABOT_HTTPS_HOST` und `KOMABOT_PUBLIC_URL`. Veröffentliche den KomaBot-Server oder Webhook-Ports nicht direkt.
+
+Arbeitsbereichsdaten und Engine-Anmeldungen bleiben im benannten Volume unter `/data`. Sichere es, während die Anwendung gestoppt ist; das Kopieren einer laufenden SQLite-Datenbank ist keine zuverlässige vollständige Sicherung. `docker compose stop` stoppt die Dienste, ohne das Volume zu entfernen. Vermeide `docker compose down -v`: es löscht von Compose verwaltete Volumes.
+
+Zum Aktualisieren der Images erstelle eine Sicherung und führe dann `docker compose build --pull` und danach `docker compose up -d` aus. Prüfe nach dem Neustart den Arbeitsbereich und den gewählten Anbieter.
